@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "DER_700_FreqDroop_711",
+  "updated_at": "2026-12-25T17:46:00+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_701_DER_AC_Measurement.json",
+      "size_bytes": 32927,
+      "sha256": "0ef1c1968241e9ac3d7e4a1ed0da2c63c420a37d7f71bfe300e8da8ce31b34dd"
+    },
+    {
+      "filename": "SunSpec_Model_711_DER_Frequency_Droop.json",
+      "size_bytes": 11070,
+      "sha256": "0b7c476837eb2f14de15224f0d4c862658ac10b318faf07776d3833a9aca191e"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_DER_700_FreqDroop_711_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_DER_700_FreqDroop_711_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b38602da9466f893b0cf598d2218cf51182ce28953a3ba64cf885d0a1291c1a3",
+      "size_bytes": 9728,
+      "register_count": 106,
+      "updated_at": "2026-12-25T17:46:00+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_711_DER_Frequency_Droop.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b38602da9466f893b0cf598d2218cf51182ce28953a3ba64cf885d0a1291c1a3",
+          "size_bytes": 9728,
+          "register_count": 106,
+          "updated_at": "2026-12-25T17:46:00+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_711_DER_Frequency_Droop.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_DER_700_FreqDroop_711_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_DER_700_FreqDroop_711_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2bd0914967e0bc9c3e9fda2be76d5e069c9da775f2c2c067cd2812e5202b2ba0",
+      "size_bytes": 7528,
+      "register_count": 90,
+      "updated_at": "2026-12-25T17:46:00+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_711_DER_Frequency_Droop.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2bd0914967e0bc9c3e9fda2be76d5e069c9da775f2c2c067cd2812e5202b2ba0",
+          "size_bytes": 7528,
+          "register_count": 90,
+          "updated_at": "2026-12-25T17:46:00+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_711_DER_Frequency_Droop.json"
+          ]
+        }
+      ]
+    }
+  }
+}

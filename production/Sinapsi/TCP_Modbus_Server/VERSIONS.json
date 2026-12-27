@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Sinapsi",
   "range": "TCP_Modbus_Server",
-  "updated_at": "2026-12-15T04:44:22+00:00",
+  "updated_at": "2026-12-25T13:22:57+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/COM_Sinapsi_TCP_Modbus_Server_Generic.csv": {
       "file": "WebdynSunPM/COM_Sinapsi_TCP_Modbus_Server_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "cceb98521d3045e6c6b40ba7e42a94ea3be97a7ed3a399522a201c61800eb761",
-      "size_bytes": 1805,
-      "register_count": 34,
-      "updated_at": "2026-12-15T04:44:22+00:00",
+      "version": "1.0.1",
+      "sha256": "ca1308bc4ae84e7cc6a482404b934f44c70b27611214aeac7a475fc8f327e7c0",
+      "size_bytes": 4625,
+      "register_count": 55,
+      "updated_at": "2026-12-25T13:22:57+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 34,
           "updated_at": "2026-12-15T04:44:22+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ca1308bc4ae84e7cc6a482404b934f44c70b27611214aeac7a475fc8f327e7c0",
+          "size_bytes": 4625,
+          "register_count": 55,
+          "updated_at": "2026-12-25T13:22:57+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/COM_Sinapsi_TCP_Modbus_Server_Generic.ini": {
       "file": "WebdynSun/COM_Sinapsi_TCP_Modbus_Server_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "06779e49da578f7834e3f4338d6627160d584a8adec488d3f068684aec3aff61",
-      "size_bytes": 2152,
-      "register_count": 34,
-      "updated_at": "2026-12-15T04:44:22+00:00",
+      "version": "1.0.1",
+      "sha256": "a7bf6864e8f69f182e6db4f0a86e70a7f0aa0cbaa39418755eb0f41fa59cf60d",
+      "size_bytes": 3595,
+      "register_count": 55,
+      "updated_at": "2026-12-25T13:22:57+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 2152,
           "register_count": 34,
           "updated_at": "2026-12-15T04:44:22+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a7bf6864e8f69f182e6db4f0a86e70a7f0aa0cbaa39418755eb0f41fa59cf60d",
+          "size_bytes": 3595,
+          "register_count": 55,
+          "updated_at": "2026-12-25T13:22:57+00:00",
           "sources": []
         }
       ]

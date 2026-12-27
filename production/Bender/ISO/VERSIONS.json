@@ -3,7 +3,14 @@
   "manufacturer": "Bender",
   "range": "ISO",
   "updated_at": "2026-11-27T12:59:43+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "isoPV1685RTU_D00007_A_XXEN.pdf",
+      "relative_path": "sources/Bender/isoPV1685RTU_D00007_A_XXEN.pdf",
+      "size_bytes": 256179,
+      "sha256": "37cadf3d1ccc1d05aaedb62feb52f60afbeaaf226665ce3a02792b8ec4914a87"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Bender_ISO_Generic.csv": {
       "file": "WebdynSunPM/MET_Bender_ISO_Generic.csv",

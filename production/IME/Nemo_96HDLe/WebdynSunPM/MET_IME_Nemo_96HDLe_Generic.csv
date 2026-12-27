@@ -1,0 +1,194 @@
+Modbus;Meter;IME;NEMO 96HDLe Rogowski;;;;;;;
+1;3;256;U16;;Current transformer ratio (KTA) No unit;current_transformer_ratio_kta_no_unit;1.000000;0.000000;;4
+2;3;258;U16;;Voltage transformer ratio (KTV) No unit;voltage_transformer_ratio_ktv_no_unit;1.000000;0.000000;;4
+3;3;768;U16;;Device identifier 0x1101;device_identifier_0x1101;1.000000;0.000000;;4
+4;3;4096;U32;;Phase 1 : phase voltage;U_AC_1;0.001000;0.000000;V;4
+5;3;4098;U32;;Phase 2 : phase voltage;U_AC_2;0.001000;0.000000;V;4
+6;3;4100;U32;;Phase 3 : phase voltage;U_AC_3;0.001000;0.000000;V;4
+7;3;4102;U32;;Phase 1 : current;I_AC_1;0.001000;0.000000;A;4
+8;3;4104;U32;;Phase 2 : current;I_AC_2;0.001000;0.000000;A;4
+9;3;4106;U32;;Phase 3 : current;I_AC_3;0.001000;0.000000;A;4
+10;3;4108;U32;;Neutral current;neutral_current;0.001000;0.000000;A;4
+11;3;4110;U32;;Chained voltage : L1-L2;U_AC_L1L2;0.001000;0.000000;V;4
+12;3;4112;U32;;Chained voltage : L2-L3;U_AC_L2L3;0.001000;0.000000;V;4
+13;3;4114;U32;;Chained voltage : L3-L1;U_AC_L3L1;0.001000;0.000000;V;4
+14;3;4116;U32;;3-phase : active power;P_AC;1.000000;0.000000;;4
+15;3;4118;U32;;3-phase : reactive power;Q_AC;1.000000;0.000000;;4
+16;3;4120;U32;;3-phase : apparent power;S_AC;1.000000;0.000000;;4
+17;3;4122;U16;;3-phase : sign of active power;v_3phase_sign_of_active_power;1.000000;0.000000;;4
+18;3;4123;U16;;3-phase : sign of reactive power;v_3phase_sign_of_reactive_power;1.000000;0.000000;;4
+19;3;4124;U32;;3-phase : positive active energy;v_3phase_positive_active_energy;1.000000;0.000000;;4
+20;3;4126;U32;;3-phase : positive reactive energy;v_3phase_positive_reactive_energy;1.000000;0.000000;;4
+21;3;4128;U32;;3-phase : negative active energy;E_EXP;1.000000;0.000000;;4
+22;3;4130;U32;;3-phase : negative reactive energy;v_3phase_negative_reactive_energy;1.000000;0.000000;;4
+23;3;4132;I16;;3-phase : power factor;PF;0.010000;0.000000;;4
+24;3;4133;U16;;3-phase : sector of power factor (cap or ind);v_3phase_sector_of_power_factor_cap_or_ind;1.000000;0.000000;;4
+25;3;4134;U16;;Frequency;FREQ;0.100000;0.000000;Hz;4
+26;3;4135;U32;;3-phase : average power;v_3phase_average_power;1.000000;0.000000;;4
+27;3;4137;U32;;3-phase : peak maximum demand;v_3phase_peak_maximum_demand;1.000000;0.000000;;4
+28;3;4139;U16;;Time counter for average power minutes;time_counter_for_average_power_minutes;1.000000;0.000000;min;4
+29;3;4140;U32;;Phase 1 : active power;P_AC_1;1.000000;0.000000;;4
+30;3;4142;U32;;Phase 2 : active power;P_AC_2;1.000000;0.000000;;4
+31;3;4144;U32;;Phase 3 : active power;P_AC_3;1.000000;0.000000;;4
+32;3;4146;U16;;Phase 1 : sign of active power;phase_1_sign_of_active_power;1.000000;0.000000;;4
+33;3;4147;U16;;Phase 2 : sign of active power;phase_2_sign_of_active_power;1.000000;0.000000;;4
+34;3;4148;U16;;Phase 3 : sign of active power;phase_3_sign_of_active_power;1.000000;0.000000;;4
+35;3;4149;U32;;Phase 1 : reactive power;Q_AC_1;1.000000;0.000000;;4
+36;3;4151;U32;;Phase 2 : reactive power;Q_AC_2;1.000000;0.000000;;4
+37;3;4153;U32;;Phase 3 : reactive power;Q_AC_3;1.000000;0.000000;;4
+38;3;4155;U16;;Phase 1 : sign of reactive power;phase_1_sign_of_reactive_power;1.000000;0.000000;;4
+39;3;4156;U16;;Phase 2 : sign of reactive power;phase_2_sign_of_reactive_power;1.000000;0.000000;;4
+40;3;4157;U16;;Phase 3 : sign of reactive power;phase_3_sign_of_reactive_power;1.000000;0.000000;;4
+41;3;4158;U32;;Phase 1 : apparent power;S_AC_1;1.000000;0.000000;;4
+42;3;4160;U32;;Phase 2 : apparent power;S_AC_2;1.000000;0.000000;;4
+43;3;4162;U32;;Phase 3 : apparent power;S_AC_3;1.000000;0.000000;;4
+44;3;4164;I16;;Phase 1 : power factor;PF_1;0.010000;0.000000;;4
+45;3;4165;I16;;Phase 2 : power factor;PF_2;0.010000;0.000000;;4
+46;3;4166;I16;;Phase 3 : power factor;PF_3;0.010000;0.000000;;4
+47;3;4167;U16;;Phase 1 : power factor sector;phase_1_power_factor_sector;1.000000;0.000000;;4
+48;3;4168;U16;;Phase 2 : power factor sector;phase_2_power_factor_sector;1.000000;0.000000;;4
+49;3;4169;U16;;Phase 3 : power factor sector;phase_3_power_factor_sector;1.000000;0.000000;;4
+50;3;4170;U16;;Phase 1 : THD V1;phase_1_thd_v1;0.100000;0.000000;%;4
+51;3;4171;U16;;Phase 2 : THD V2;phase_2_thd_v2;0.100000;0.000000;%;4
+52;3;4172;U16;;Phase 3 : THD V3;phase_3_thd_v3;0.100000;0.000000;%;4
+53;3;4173;U16;;Phase 1 : THD I1;phase_1_thd_i1;0.100000;0.000000;%;4
+54;3;4174;U16;;Phase 2 : THD I2;phase_2_thd_i2;0.100000;0.000000;%;4
+55;3;4175;U16;;Phase 3 : THD I3;phase_3_thd_i3;0.100000;0.000000;%;4
+56;3;4176;U32;;Phase 1 : I1 average;phase_1_i1_average;0.001000;0.000000;A;4
+57;3;4178;U32;;Phase 2 : I2 average;phase_2_i2_average;0.001000;0.000000;A;4
+58;3;4180;U32;;Phase 3 : I3 average;phase_3_i3_average;0.001000;0.000000;A;4
+59;3;4182;U32;;Phase 1 : I1 peak maximum;phase_1_i1_peak_maximum;0.001000;0.000000;A;4
+60;3;4184;U32;;Phase 2 : I2 peak maximum;phase_2_i2_peak_maximum;0.001000;0.000000;A;4
+61;3;4186;U32;;Phase 3 : I3 peak maximum;phase_3_i3_peak_maximum;0.001000;0.000000;A;4
+62;3;4188;U32;;(I1+I2+I3)/3;i1i2i33;0.001000;0.000000;A;4
+63;3;4190;U32;;Phase 1 : V1 min;phase_1_v1_min;0.001000;0.000000;V;4
+64;3;4192;U32;;Phase 2 : V2 min;phase_2_v2_min;0.001000;0.000000;V;4
+65;3;4194;U32;;Phase 3 : V3 min;phase_3_v3_min;0.001000;0.000000;V;4
+66;3;4196;U32;;Phase 1 : V1 max;phase_1_v1_max;0.001000;0.000000;V;4
+67;3;4198;U32;;Phase 2 : V2 max;phase_2_v2_max;0.001000;0.000000;V;4
+68;3;4200;U32;;Phase 3 : V3 max;phase_3_v3_max;0.001000;0.000000;V;4
+69;3;4202;U32;;3-phase : active partial energy;v_3phase_active_partial_energy;1.000000;0.000000;;4
+70;3;4204;U32;;3-phase : reactive partial energy;v_3phase_reactive_partial_energy;1.000000;0.000000;;4
+71;3;4206;U16;;Run hour meter Hour;run_hour_meter_hour;1.000000;0.000000;h;4
+72;3;4208;U32;;3-phase : active average power;v_3phase_active_average_power;1.000000;0.000000;;4
+73;3;4210;U32;;3-phase : reactive average power;v_3phase_reactive_average_power;1.000000;0.000000;;4
+74;3;4212;U32;;3-phase : apparent average power;v_3phase_apparent_average_power;1.000000;0.000000;;4
+75;3;4214;U32;;3-phase : active PMD power;v_3phase_active_pmd_power;1.000000;0.000000;;4
+76;3;4216;U32;;3-phase : reactive PMD power;v_3phase_reactive_pmd_power;1.000000;0.000000;;4
+77;3;4218;U32;;3-phase : apparent PMD power;v_3phase_apparent_pmd_power;1.000000;0.000000;;4
+78;3;4608;U16;;Current transformer ratio (KTA) No unit;current_transformer_ratio_kta_no_unit_1;1.000000;0.000000;;4
+79;3;4609;U16;;Voltage transformer ratio (KTV);voltage_transformer_ratio_ktv;0.100000;0.000000;;4
+80;3;4610;U32;;Device configuration;device_configuration;1.000000;0.000000;;4
+81;3;4612;U16;;Device identifier 0x1110;device_identifier_0x1110;1.000000;0.000000;;4
+82;3;4613;U16;;Voltages sequence diagnostic;voltages_sequence_diagnostic;1.000000;0.000000;;4
+83;3;5376;U32;;Positive Active Energy - Low Wh;positive_active_energy_low_wh;1.000000;0.000000;Wh;4
+84;3;5378;U32;;Positive Active Energy – High MWh;positive_active_energy_high_mwh;1.000000;0.000000;MWh;4
+85;3;5380;U32;;Positive Reactive Energy - Low varh;positive_reactive_energy_low_varh;1.000000;0.000000;varh;4
+86;3;5382;U32;;Positive Reactive Energy – High Mvarh;positive_reactive_energy_high_mvarh;1.000000;0.000000;Mvarh;4
+87;3;5384;U32;;Negative Active Energy - Low Wh;negative_active_energy_low_wh;1.000000;0.000000;Wh;4
+88;3;5386;U32;;Negative Active Energy – High MWh;negative_active_energy_high_mwh;1.000000;0.000000;MWh;4
+89;3;5388;U32;;Negative Reactive Energy - Low varh;negative_reactive_energy_low_varh;1.000000;0.000000;varh;4
+90;3;5390;U32;;Negative Reactive Energy – High Mvarh;negative_reactive_energy_high_mvarh;1.000000;0.000000;Mvarh;4
+91;3;5392;U32;;Partial Active Energy - Low Wh;partial_active_energy_low_wh;1.000000;0.000000;Wh;4
+92;3;5394;U32;;Partial Active Energy - High MWh;partial_active_energy_high_mwh;1.000000;0.000000;MWh;4
+93;3;5396;U32;;Partial Reactive Energy - Low varh;partial_reactive_energy_low_varh;1.000000;0.000000;varh;4
+94;3;5398;U32;;Partial Reactive Energy - High Mvarh;partial_reactive_energy_high_mvarh;1.000000;0.000000;Mvarh;4
+95;3;5400;I32;;Signed 3-ph Active Power W;signed_3ph_active_power_w;1.000000;0.000000;W;4
+96;3;5402;I32;;Signed 3-ph Reactive Power var;signed_3ph_reactive_power_var;1.000000;0.000000;var;4
+97;3;5404;I32;;Signed Phase1 Active Power W;signed_phase1_active_power_w;1.000000;0.000000;W;4
+98;3;5406;I32;;Signed Phase2 Active Power W;signed_phase2_active_power_w;1.000000;0.000000;W;4
+99;3;5408;I32;;Signed Phase3 Active Power W;signed_phase3_active_power_w;1.000000;0.000000;W;4
+100;3;5410;I32;;Signed Phase1 Reactive Power var;signed_phase1_reactive_power_var;1.000000;0.000000;var;4
+101;3;5412;I32;;Signed Phase2 Reactive Power var;signed_phase2_reactive_power_var;1.000000;0.000000;var;4
+102;3;5414;I32;;Signed Phase3 Reactive Power var;signed_phase3_reactive_power_var;1.000000;0.000000;var;4
+103;3;5416;I32;;Signed 3-ph Power Factor;signed_3ph_power_factor;0.001000;0.000000;;4
+104;3;5418;I32;;Signed Phase1 Power Factor;signed_phase1_power_factor;0.001000;0.000000;;4
+105;3;5420;I32;;Signed Phase2 Power Factor;signed_phase2_power_factor;0.001000;0.000000;;4
+106;3;5422;I32;;Signed Phase3 Power Factor;signed_phase3_power_factor;0.001000;0.000000;;4
+107;3;5424;U32;;Apparent power VA;apparent_power_va;1.000000;0.000000;VA;4
+108;3;5426;U32;;3-phase : active average power W;v_3phase_active_average_power_w;1.000000;0.000000;W;4
+109;3;5428;U32;;3-phase : reactive average power Var;v_3phase_reactive_average_power_var;1.000000;0.000000;var;4
+110;3;5430;U32;;3-phase : apparent average power VA;v_3phase_apparent_average_power_va;1.000000;0.000000;VA;4
+111;3;5432;U32;;3-phase : active PMD power W;v_3phase_active_pmd_power_w;1.000000;0.000000;W;4
+112;3;5434;U32;;3-phase : reactive PMD power Var;v_3phase_reactive_pmd_power_var;1.000000;0.000000;var;4
+113;3;5436;U32;;3-phase : apparent PMD power VA;v_3phase_apparent_pmd_power_va;1.000000;0.000000;VA;4
+114;3;5504;U16;;Phase1 voltage crest factor;phase1_voltage_crest_factor;0.001000;0.000000;;4
+115;3;5505;U16;;Phase2 voltage crest factor;phase2_voltage_crest_factor;0.001000;0.000000;;4
+116;3;5506;U16;;Phase3 voltage crest factor;phase3_voltage_crest_factor;0.001000;0.000000;;4
+117;3;5507;U16;;Phase1 current crest factor;phase1_current_crest_factor;0.001000;0.000000;;4
+118;3;5508;U16;;Phase2 current crest factor;phase2_current_crest_factor;0.001000;0.000000;;4
+119;3;5509;U16;;Phase3 current crest factor;phase3_current_crest_factor;0.001000;0.000000;;4
+120;3;5510;U16;;Phase12 voltage crest factor;phase12_voltage_crest_factor;0.001000;0.000000;;4
+121;3;5511;U16;;Phase23 voltage crest factor;phase23_voltage_crest_factor;0.001000;0.000000;;4
+122;3;5512;U16;;Phase31 voltage crest factor;phase31_voltage_crest_factor;0.001000;0.000000;;4
+123;3;5888;U32;;Positive Active Energy - Low Wh;positive_active_energy_low_wh_1;1.000000;0.000000;Wh;4
+124;3;5890;U32;;Positive Active Energy – High MWh;positive_active_energy_high_mwh_1;1.000000;0.000000;MWh;4
+125;3;5892;U32;;Positive Reactive Energy - Low varh;positive_reactive_energy_low_varh_1;1.000000;0.000000;varh;4
+126;3;5894;U32;;Positive Reactive Energy – High Mvarh;positive_reactive_energy_high_mvarh_1;1.000000;0.000000;Mvarh;4
+127;3;5896;U32;;Negative Active Energy - Low Wh;negative_active_energy_low_wh_1;1.000000;0.000000;Wh;4
+128;3;5898;U32;;Negative Active Energy – High MWh;negative_active_energy_high_mwh_1;1.000000;0.000000;MWh;4
+129;3;5900;U32;;Negative Reactive Energy - Low varh;negative_reactive_energy_low_varh_1;1.000000;0.000000;varh;4
+130;3;5902;U32;;Negative Reactive Energy – High Mvarh;negative_reactive_energy_high_mvarh_1;1.000000;0.000000;Mvarh;4
+131;3;5904;U32;;Partial+ Active Energy - Low Wh;partial_active_energy_low_wh_1;1.000000;0.000000;Wh;4
+132;3;5906;U32;;Partial+ Active Energy - High MWh;partial_active_energy_high_mwh_1;1.000000;0.000000;MWh;4
+133;3;5908;U32;;Partial+ Reactive Energy - Low varh;partial_reactive_energy_low_varh_1;1.000000;0.000000;varh;4
+134;3;5910;U32;;Partial+ Reactive Energy - High Mvarh;partial_reactive_energy_high_mvarh_1;1.000000;0.000000;Mvarh;4
+135;3;5912;U32;;Partial- Active Energy - Low Wh;partial_active_energy_low_wh_2;1.000000;0.000000;Wh;4
+136;3;5914;U32;;Partial- Active Energy - High MWh;partial_active_energy_high_mwh_2;1.000000;0.000000;MWh;4
+137;3;5916;U32;;Partial- Reactive Energy – Low varh;partial_reactive_energy_low_varh_2;1.000000;0.000000;varh;4
+138;3;5918;U32;;Partial- Reactive Energy - High Mvarh;partial_reactive_energy_high_mvarh_2;1.000000;0.000000;Mvarh;4
+139;3;5920;I32;;Signed 3-ph active power W;signed_3ph_active_power_w_1;1.000000;0.000000;W;4
+140;3;5922;I32;;Signed 3-ph reactive power var;signed_3ph_reactive_power_var_1;1.000000;0.000000;var;4
+141;3;5924;I32;;Signed phase1 active power W;signed_phase1_active_power_w_1;1.000000;0.000000;W;4
+142;3;5926;I32;;Signed phase2 active power W;signed_phase2_active_power_w_1;1.000000;0.000000;W;4
+143;3;5928;I32;;Signed phase3 active power W;signed_phase3_active_power_w_1;1.000000;0.000000;W;4
+144;3;5930;I32;;Signed phase1 reactive power var;signed_phase1_reactive_power_var_1;1.000000;0.000000;var;4
+145;3;5932;I32;;Signed phase2 reactive power var;signed_phase2_reactive_power_var_1;1.000000;0.000000;var;4
+146;3;5934;I32;;Signed phase3 reactive power var;signed_phase3_reactive_power_var_1;1.000000;0.000000;var;4
+147;3;5936;I32;;Signed 3-ph Power Factor;signed_3ph_power_factor_1;0.010000;0.000000;;4
+148;3;5938;I32;;Signed phase1 Power Factor;signed_phase1_power_factor_1;0.010000;0.000000;;4
+149;3;5940;I32;;Signed phase2 Power Factor;signed_phase2_power_factor_1;0.010000;0.000000;;4
+150;3;5942;I32;;Signed phase3 Power Factor;signed_phase3_power_factor_1;0.010000;0.000000;;4
+151;3;8197;U16;;Run hour meter active on 0:V1;run_hour_meter_active_on_0v1;1.000000;0.000000;;4
+152;3;8199;U16;;Rated current 0 : 5A;rated_current_0_5a;1.000000;0.000000;;4
+153;3;8200;U16;;Backlight intensity 0: 0%;backlight_intensity_0_0;1.000000;0.000000;;4
+154;3;8201;U16;;Display contrast 0: level 0;display_contrast_0_level_0;1.000000;0.000000;;4
+155;3;8202;U16;;Power Averaging time 0: 5 min;power_averaging_time_0_5_min;1.000000;0.000000;;4
+156;3;8203;U16;;Insertion type 0: 3n-3e;insertion_type_0_3n3e;1.000000;0.000000;;4
+157;3;8204;U16;;Measure on line 3 of custom page 0: V phase 3;measure_on_line_3_of_custom_page_0_v_phase_3;1.000000;0.000000;;4
+158;3;8205;U16;;Measure on line 2 of custom page 0: V phase 2;measure_on_line_2_of_custom_page_0_v_phase_2;1.000000;0.000000;;4
+159;3;8206;U16;;Measure on line 1 of custom page 0: V phase 1;measure_on_line_1_of_custom_page_0_v_phase_1;1.000000;0.000000;;4
+160;3;28672;U16;;Current phase 1 – fundamental 1000;current_phase_1_fundamental_1000;1.000000;0.000000;;4
+161;3;28673;U16;;Current phase 1 - 2nd harmonic (percentage);current_phase_1_2nd_harmonic_percentage;0.100000;0.000000;%;4
+162;3;28721;U16;;Current phase 1 - 50th harmonic (percentage);current_phase_1_50th_harmonic_percentage;0.100000;0.000000;%;4
+163;3;28736;U16;;Current phase 2 – fundamental 1000;current_phase_2_fundamental_1000;1.000000;0.000000;;4
+164;3;28737;U16;;Current phase 2 - 2nd harmonic (percentage);current_phase_2_2nd_harmonic_percentage;0.100000;0.000000;%;4
+165;3;28785;U16;;Current phase 2 - 50th harmonic (percentage);current_phase_2_50th_harmonic_percentage;0.100000;0.000000;%;4
+166;3;28800;U16;;Current phase 3 – fundamental 1000;current_phase_3_fundamental_1000;1.000000;0.000000;;4
+167;3;28801;U16;;Current phase 3 - 2nd harmonic (percentage);current_phase_3_2nd_harmonic_percentage;0.100000;0.000000;%;4
+168;3;28849;U16;;Current phase 3 - 50th harmonic (percentage);current_phase_3_50th_harmonic_percentage;0.100000;0.000000;%;4
+169;3;28864;U16;;Voltage phase 1 (V12) - fundamental 1000;voltage_phase_1_v12_fundamental_1000;1.000000;0.000000;;4
+170;3;28913;U16;;Voltage phase 1 (V12) - 50th harmonic (percentage);voltage_phase_1_v12_50th_harmonic_percentage;0.100000;0.000000;%;4
+171;3;28928;U16;;Voltage phase 2 (V23) – fundamental 1000;voltage_phase_2_v23_fundamental_1000;1.000000;0.000000;;4
+172;3;28929;U16;;Voltage phase 2 (V23) - 2nd harmonic (percentage);voltage_phase_2_v23_2nd_harmonic_percentage;0.100000;0.000000;%;4
+173;3;28977;U16;;Voltage phase 2 (V23) - 50th harmonic (percentage);voltage_phase_2_v23_50th_harmonic_percentage;0.100000;0.000000;%;4
+174;3;28992;U16;;Voltage phase 3 (V31) – fundamental 1000;voltage_phase_3_v31_fundamental_1000;1.000000;0.000000;;4
+175;3;28993;U16;;Voltage phase 3 (V31) - 2nd harmonic (percentage);voltage_phase_3_v31_2nd_harmonic_percentage;0.100000;0.000000;%;4
+176;3;29041;U16;;Voltage phase 3 (V31) - 50th harmonic (percentage);voltage_phase_3_v31_50th_harmonic_percentage;0.100000;0.000000;%;4
+177;3;29184;U32;;Current phase 1 - fundamental (rms);current_phase_1_fundamental_rms;0.001000;0.000000;A;4
+178;3;29282;U32;;Current phase 1 - 50th harmonic (rms);current_phase_1_50th_harmonic_rms;0.001000;0.000000;A;4
+179;3;29312;U32;;Current phase 2 – fundamental (rms);current_phase_2_fundamental_rms;0.001000;0.000000;A;4
+180;3;29412;U32;;Current phase 2 - 50th harmonic (rms);current_phase_2_50th_harmonic_rms;0.001000;0.000000;A;4
+181;3;29440;U32;;Current phase 3 – fundamental (rms);current_phase_3_fundamental_rms;0.001000;0.000000;A;4
+182;3;29540;U32;;Current phase 3 - 50th harmonic (rms);current_phase_3_50th_harmonic_rms;0.001000;0.000000;A;4
+183;3;29568;U32;;Voltage phase 1 (V12) – fundamental (rms);voltage_phase_1_v12_fundamental_rms;0.001000;0.000000;V;4
+184;3;29666;U32;;Voltage phase 1 (V12) - 50th harmonic (rms);voltage_phase_1_v12_50th_harmonic_rms;0.001000;0.000000;V;4
+185;3;29696;U32;;Voltage phase 2 (V23) – fundamental (rms);voltage_phase_2_v23_fundamental_rms;0.001000;0.000000;V;4
+186;3;29794;U32;;Voltage phase 2 (V23) - 50th harmonic (rms);voltage_phase_2_v23_50th_harmonic_rms;0.001000;0.000000;V;4
+187;3;29824;U32;;Voltage phase 3 (V31) – fundamental (rms);voltage_phase_3_v31_fundamental_rms;0.001000;0.000000;V;4
+188;3;29952;U16;;THD I1;thd_i1;0.100000;0.000000;%;4
+189;3;29953;U16;;THD I2;thd_i2;0.100000;0.000000;%;4
+190;3;29954;U16;;THD I3;thd_i3;0.100000;0.000000;%;4
+191;3;29955;U16;;THD V1;thd_v1;0.100000;0.000000;%;4
+192;3;29956;U16;;THD V2;thd_v2;0.100000;0.000000;%;4
+193;3;29957;U16;;THD V3;thd_v3;0.100000;0.000000;%;4

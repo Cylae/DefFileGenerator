@@ -11,13 +11,23 @@ import csv
 import io
 import json
 import logging
+import math
 import re
+import tempfile
 import threading
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 from DefFileGenerator.discovery.metadata_detector import DocumentMetadata, detect_source_metadata
+from DefFileGenerator.extractors.security import (
+    SUPPORTED_EXTRACT_EXTENSIONS as SUPPORTED_EXTRACT_EXTENSIONS,
+)
+from DefFileGenerator.extractors.security import (
+    ExtractionError,
+)
+from DefFileGenerator.io_utils import staged_bytes_output
 
 logger = logging.getLogger(__name__)
 
@@ -197,6 +207,69 @@ def _extract_tables_from_plain_text(page_text: str, page_idx: int) -> list[Extra
     ]
 
 
+_CANONICAL_INTERNAL_KEYS: frozenset[str] = frozenset(
+    {
+        "is_ocr",
+        "needs_review",
+        "disposition",
+        "ocr_confidence",
+        "page_number",
+        "bit_allocations",
+        "bitfield_symbols",
+        "enum_values",
+        "enum_symbols",
+        "scale_factor_ref",
+        "scale_factor_address",
+        "is_scale_factor",
+        "sunssf_symbol",
+        "Symbol",
+        "footnotes",
+        "sunspec_model_id",
+        "sunspec_type",
+        "sunspec_repeating_group",
+        "sunspec_repeat_index",
+    }
+)
+_SUNSPEC_STR_RE = re.compile(r"^STR(\d+)$", re.IGNORECASE)
+
+
+def _normalize_canonical_row_dict(raw_row: dict[str, Any]) -> dict[str, Any]:
+    """Normalizes canonical Extractor row keys/values for Discovery RegisterNormalizer."""
+    cleaned: dict[str, Any] = {}
+    for k, v in raw_row.items():
+        if k in _CANONICAL_INTERNAL_KEYS:
+            continue
+        cleaned[str(k)] = v
+
+    # Convert SunSpec exponent ScaleFactor (e.g. -2 -> 0.01) when Factor is absent
+    if "ScaleFactor" in cleaned and "Factor" not in cleaned:
+        sf_raw = str(cleaned.pop("ScaleFactor") or "").strip()
+        if sf_raw:
+            try:
+                exp = int(sf_raw)
+                val = math.pow(10.0, exp)
+                cleaned["Factor"] = f"{val:g}"
+            except (ValueError, OverflowError):
+                cleaned["ScaleFactor"] = sf_raw
+
+    # Normalize SunSpec STR<N> into STRING(<N>) recognized by RegisterNormalizer
+    raw_type = str(cleaned.get("Type") or "").strip()
+    m_str = _SUNSPEC_STR_RE.fullmatch(raw_type)
+    if m_str:
+        cleaned["Type"] = f"STRING({m_str.group(1)})"
+        if "Length" in cleaned and "Byte Length" not in cleaned:
+            cleaned["Byte Length"] = cleaned.pop("Length")
+
+    # Normalize ReadWrite tokens (RO/WO)
+    rw_val = str(cleaned.get("ReadWrite") or "").strip().upper()
+    if rw_val == "RO":
+        cleaned["ReadWrite"] = "R"
+    elif rw_val == "WO":
+        cleaned["ReadWrite"] = "W"
+
+    return cleaned
+
+
 class DocumentExtractor:
     """Extracts register tables and metadata from diverse industrial document formats."""
 
@@ -224,6 +297,81 @@ class DocumentExtractor:
         self._tls.last_doc = doc
         return doc.tables
 
+    def _extract_via_canonical_extractor(
+        self,
+        file_bytes: bytes,
+        ext: str,
+        *,
+        enable_ocr: bool = False,
+        source_format: str | None = None,
+    ) -> list[ExtractedTable]:
+        """Delegates extraction to canonical Extractor.extract_file() using a bounded temp file."""
+        norm_ext = ext if ext.startswith(".") else f".{ext}"
+        if norm_ext not in SUPPORTED_EXTRACT_EXTENSIONS:
+            return []
+
+        tables: list[ExtractedTable] = []
+        fmt_label = source_format or norm_ext.lstrip(".")
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp_path = Path(tmpdir) / f"document{norm_ext}"
+                with staged_bytes_output(tmp_path) as fp:
+                    fp.write(file_bytes)
+
+                from DefFileGenerator.extractor import Extractor
+
+                canonical_extractor = Extractor()
+                raw_tables = canonical_extractor.extract_file(
+                    tmp_path,
+                    enable_ocr=enable_ocr,
+                )
+                for tbl_idx, raw_iter in enumerate(raw_tables, start=1):
+                    raw_dicts = list(raw_iter)
+                    if not raw_dicts:
+                        continue
+                    is_ocr_tbl = any(bool(r.get("is_ocr")) for r in raw_dicts)
+                    conf_vals = [
+                        float(r["ocr_confidence"])
+                        for r in raw_dicts
+                        if isinstance(r.get("ocr_confidence"), (int, float))
+                    ]
+                    confidence = min(conf_vals) if conf_vals else (0.75 if is_ocr_tbl else 0.95)
+                    page_vals = [
+                        int(r["page_number"])
+                        for r in raw_dicts
+                        if isinstance(r.get("page_number"), int) and r["page_number"] >= 1
+                    ]
+                    page_num = page_vals[0] if page_vals else 1
+
+                    normalized_dicts = [_normalize_canonical_row_dict(r) for r in raw_dicts]
+                    headers = list(
+                        dict.fromkeys(str(k) for d in normalized_dicts for k in d if str(k).strip())
+                    )
+                    if not headers:
+                        continue
+                    rows = [
+                        ["" if d.get(h) is None else str(d.get(h)).strip() for h in headers]
+                        for d in normalized_dicts
+                    ]
+                    rows = [r for r in rows if any(r)]
+                    if rows:
+                        tables.append(
+                            ExtractedTable(
+                                source_format=fmt_label,
+                                page_number=page_num,
+                                table_index=tbl_idx,
+                                headers=headers,
+                                rows=rows,
+                                is_ocr=is_ocr_tbl,
+                                confidence=confidence,
+                            )
+                        )
+        except (OSError, ValueError, RuntimeError, ExtractionError) as exc:
+            logger.warning("Canonical Extractor failed for %s: %s", norm_ext, exc)
+            return []
+
+        return tables
+
     def extract_document_from_bytes(
         self,
         file_bytes: bytes,
@@ -232,8 +380,10 @@ class DocumentExtractor:
     ) -> ExtractedDocument:
         """
         Extracts both register tables and document-level equipment/protocol metadata.
+        Supports all canonical SUPPORTED_EXTRACT_EXTENSIONS plus SunSpec JSON.
         """
         ext = filename.lower().rsplit(".", 1)[-1] if "." in filename else "pdf"
+        dot_ext = f".{ext}"
         tables: list[ExtractedTable] = []
         text_parts: list[str] = []
         sheet_names: list[str] = []
@@ -243,21 +393,66 @@ class DocumentExtractor:
             if text_sample:
                 text_parts.append(text_sample)
         elif file_bytes.startswith(b"PK\x03\x04"):
-            tables, sheet_names, xlsx_text = self._extract_xlsx_with_meta(file_bytes)
-            if xlsx_text:
-                text_parts.append(xlsx_text)
+            if ext == "docx":
+                tables = self._extract_via_canonical_extractor(
+                    file_bytes, ".docx", enable_ocr=enable_ocr, source_format="docx"
+                )
+            else:
+                tables, sheet_names, xlsx_text = self._extract_xlsx_with_meta(file_bytes)
+                if xlsx_text:
+                    text_parts.append(xlsx_text)
         else:
             sample = file_bytes[:2048].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
-            if ext in ("html", "htm") or re.match(
+            if ext == "md":
+                tables = self._extract_via_canonical_extractor(
+                    file_bytes, ".md", enable_ocr=enable_ocr, source_format="md"
+                )
+                text_parts.append(file_bytes[:16384].decode("utf-8-sig", errors="replace"))
+            elif ext in ("yaml", "yml"):
+                tables = self._extract_via_canonical_extractor(
+                    file_bytes, dot_ext, enable_ocr=enable_ocr, source_format="yaml"
+                )
+                text_parts.append(file_bytes[:16384].decode("utf-8-sig", errors="replace"))
+            elif ext == "docx":
+                tables = self._extract_via_canonical_extractor(
+                    file_bytes, ".docx", enable_ocr=enable_ocr, source_format="docx"
+                )
+            elif ext in ("xls", "xlsm", "xltx", "xltm"):
+                tables = self._extract_via_canonical_extractor(
+                    file_bytes, dot_ext, enable_ocr=enable_ocr, source_format=ext
+                )
+            elif ext in ("html", "htm") or re.match(
                 rb"<(?:!doctype\s+html|html|table)(?:[\s>])", sample
             ):
                 tables = self._extract_html(file_bytes)
+                if not tables and not getattr(self._tls, "html_errored", False):
+                    tables = self._extract_via_canonical_extractor(
+                        file_bytes, ".html", enable_ocr=enable_ocr, source_format="html"
+                    )
                 text_parts.append(file_bytes[:16384].decode("utf-8", errors="replace"))
             elif ext == "xml" or sample.startswith((b"<?xml", b"<modbus")):
                 tables = self._extract_xml(file_bytes)
+                if not tables:
+                    tables = self._extract_via_canonical_extractor(
+                        file_bytes, ".xml", enable_ocr=enable_ocr, source_format="xml"
+                    )
                 text_parts.append(file_bytes[:16384].decode("utf-8", errors="replace"))
             elif ext == "json" or sample.startswith((b"{", b"[")):
-                tables = self._extract_json(file_bytes)
+                from DefFileGenerator.extractors.yaml_sunspec import is_sunspec_model_payload
+
+                is_sunspec_json = False
+                try:
+                    parsed_json = json.loads(file_bytes.decode("utf-8-sig", errors="replace"))
+                    is_sunspec_json = is_sunspec_model_payload(parsed_json)
+                except ValueError:
+                    parsed_json = None
+                if is_sunspec_json:
+                    tables = self._extract_via_canonical_extractor(
+                        file_bytes, ".json", enable_ocr=enable_ocr, source_format="sunspec_json"
+                    )
+                    text_parts.append("SunSpec 0-based protocol address")
+                else:
+                    tables = self._extract_json(file_bytes)
                 text_parts.append(file_bytes[:16384].decode("utf-8", errors="replace"))
             elif (
                 ext in ("csv", "tsv", "txt")
@@ -271,12 +466,27 @@ class DocumentExtractor:
                 tables, text_sample = self._extract_pdf_with_text(file_bytes, enable_ocr=enable_ocr)
                 if text_sample:
                     text_parts.append(text_sample)
+            elif dot_ext in SUPPORTED_EXTRACT_EXTENSIONS:
+                tables = self._extract_via_canonical_extractor(
+                    file_bytes, dot_ext, enable_ocr=enable_ocr, source_format=ext
+                )
             else:
                 logger.warning("Unrecognized document format for %s", filename)
 
-        register_names = [
-            row[1] for tbl in tables for row in tbl.rows[:100] if len(row) > 1 and row[1].strip()
-        ]
+        register_names: list[str] = []
+        for tbl in tables:
+            name_idx = next(
+                (i for i, h in enumerate(tbl.headers) if "name" in h.lower() or "nom" in h.lower()),
+                1,
+            )
+            for row in tbl.rows[:100]:
+                if len(row) > name_idx and row[name_idx].strip():
+                    register_names.append(row[name_idx].strip())
+                    if len(register_names) >= 200:
+                        break
+            if len(register_names) >= 200:
+                break
+
         combined_text = "\n".join(text_parts)
         metadata = detect_source_metadata(
             filename=filename,
@@ -500,6 +710,7 @@ class DocumentExtractor:
 
     def _extract_html(self, html_bytes: bytes) -> list[ExtractedTable]:
         tables: list[ExtractedTable] = []
+        self._tls.html_errored = False
         if len(html_bytes) > 10 * 1024 * 1024:
             logger.warning("HTML document exceeds 10 MiB extraction limit")
             return tables
@@ -535,6 +746,7 @@ class DocumentExtractor:
                         )
                     )
         except Exception as e:
+            self._tls.html_errored = True
             logger.warning("HTML table extraction failed: %s", e)
 
         return tables

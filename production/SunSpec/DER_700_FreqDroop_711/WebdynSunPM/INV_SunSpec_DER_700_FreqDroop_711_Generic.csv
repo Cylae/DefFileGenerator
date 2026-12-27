@@ -1,0 +1,107 @@
+Modbus;Inverter;SunSpec;SunSpec DER 700 Frequency Droop (1+701+711);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 701 ID;sunspec_model_701_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 701 Length;sunspec_model_701_length;1.000000;0.000000;;4
+11;3;40072;U16;;AC Wiring Type (ACType);ac_wiring_type_actype;1.000000;0.000000;;4
+12;3;40073;U16;;Operating State (St);operating_state_st;1.000000;0.000000;;9
+13;3;40074;U16;;Inverter State (InvSt);inverter_state_invst;1.000000;0.000000;;9
+14;3;40075;U16;;Grid Connection State (ConnSt);grid_connection_state_connst;1.000000;0.000000;;9
+15;3;40076;U32;;Alarm Bitfield (Alrm);alarm_bitfield_alrm;1.000000;0.000000;;4
+16;3;40078;U32;;DER Operational Characteristics (DERMode);der_operational_characteristics_dermode;1.000000;0.000000;;4
+17;3;40080;I16;;Active Power (W);P_AC;1.000000;0.000000;W;4
+18;3;40081;I16;;Apparent Power (VA);S_AC;1.000000;0.000000;VA;4
+19;3;40082;I16;;Reactive Power (Var);Q_AC;1.000000;0.000000;var;4
+20;3;40083;I16;;Power Factor (PF);PF;1.000000;0.000000;;4
+21;3;40084;I16;;Total AC Current (A);I_AC;1.000000;0.000000;A;4
+22;3;40085;U16;;Voltage LL (LLV);voltage_ll_llv;1.000000;0.000000;V;4
+23;3;40086;U16;;Voltage LN (LNV);voltage_ln_lnv;1.000000;0.000000;V;4
+24;3;40087;U32;;Frequency (Hz);FREQ;1.000000;0.000000;Hz;4
+25;3;40089;U64;;Total Energy Injected (TotWhInj);E_TOT;1.000000;0.000000;Wh;4
+26;3;40093;U64;;Total Energy Absorbed (TotWhAbs);total_energy_absorbed_totwhabs;1.000000;0.000000;Wh;4
+27;3;40097;U64;;Total Reactive Energy Inj (TotVarhInj);total_reactive_energy_inj_totvarhinj;1.000000;0.000000;varh;4
+28;3;40101;U64;;Total Reactive Energy Abs (TotVarhAbs);total_reactive_energy_abs_totvarhabs;1.000000;0.000000;varh;4
+29;3;40105;I16;;Ambient Temperature (TmpAmb);TEMP_AMB;1.000000;0.000000;C;4
+30;3;40106;I16;;Cabinet Temperature (TmpCab);TEMP_INT;1.000000;0.000000;C;4
+31;3;40107;I16;;Heat Sink Temperature (TmpSnk);heat_sink_temperature_tmpsnk;1.000000;0.000000;C;4
+32;3;40108;I16;;Transformer Temperature (TmpTrns);transformer_temperature_tmptrns;1.000000;0.000000;C;4
+33;3;40109;I16;;IGBT/MOSFET Temperature (TmpSw);igbtmosfet_temperature_tmpsw;1.000000;0.000000;C;4
+34;3;40110;I16;;Other Temperature (TmpOt);other_temperature_tmpot;1.000000;0.000000;C;4
+35;3;40111;I16;;Watts L1 (WL1);watts_l1_wl1;1.000000;0.000000;W;4
+36;3;40112;I16;;VA L1 (VAL1);va_l1_val1;1.000000;0.000000;VA;4
+37;3;40113;I16;;Var L1 (VarL1);var_l1_varl1;1.000000;0.000000;var;4
+38;3;40114;I16;;PF L1 (PFL1);pf_l1_pfl1;1.000000;0.000000;;4
+39;3;40115;I16;;Amps L1 (AL1);amps_l1_al1;1.000000;0.000000;A;4
+40;3;40116;U16;;Phase Voltage L1-L2 (VL1L2);U_AC_L1L2;1.000000;0.000000;V;4
+41;3;40117;U16;;Phase Voltage L1-N (VL1);U_AC_1;1.000000;0.000000;V;4
+42;3;40118;U64;;Total Watt-Hours Inj L1 (TotWhInjL1);total_watthours_inj_l1_totwhinjl1;1.000000;0.000000;Wh;4
+43;3;40122;U64;;Total Watt-Hours Abs L1 (TotWhAbsL1);total_watthours_abs_l1_totwhabsl1;1.000000;0.000000;Wh;4
+44;3;40126;U64;;Total Var-Hours Inj L1 (TotVarhInjL1);total_varhours_inj_l1_totvarhinjl1;1.000000;0.000000;varh;4
+45;3;40130;U64;;Total Var-Hours Abs L1 (TotVarhAbsL1);total_varhours_abs_l1_totvarhabsl1;1.000000;0.000000;varh;4
+46;3;40134;I16;;Watts L2 (WL2);watts_l2_wl2;1.000000;0.000000;W;4
+47;3;40135;I16;;VA L2 (VAL2);va_l2_val2;1.000000;0.000000;VA;4
+48;3;40136;I16;;Var L2 (VarL2);var_l2_varl2;1.000000;0.000000;var;4
+49;3;40137;I16;;PF L2 (PFL2);pf_l2_pfl2;1.000000;0.000000;;4
+50;3;40138;I16;;Amps L2 (AL2);amps_l2_al2;1.000000;0.000000;A;4
+51;3;40139;U16;;Phase Voltage L2-L3 (VL2L3);U_AC_L2L3;1.000000;0.000000;V;4
+52;3;40140;U16;;Phase Voltage L2-N (VL2);U_AC_2;1.000000;0.000000;V;4
+53;3;40141;U64;;Total Watt-Hours Inj L2 (TotWhInjL2);total_watthours_inj_l2_totwhinjl2;1.000000;0.000000;Wh;4
+54;3;40145;U64;;Total Watt-Hours Abs L2 (TotWhAbsL2);total_watthours_abs_l2_totwhabsl2;1.000000;0.000000;Wh;4
+55;3;40149;U64;;Total Var-Hours Inj L2 (TotVarhInjL2);total_varhours_inj_l2_totvarhinjl2;1.000000;0.000000;varh;4
+56;3;40153;U64;;Total Var-Hours Abs L2 (TotVarhAbsL2);total_varhours_abs_l2_totvarhabsl2;1.000000;0.000000;varh;4
+57;3;40157;I16;;Watts L3 (WL3);watts_l3_wl3;1.000000;0.000000;W;4
+58;3;40158;I16;;VA L3 (VAL3);va_l3_val3;1.000000;0.000000;VA;4
+59;3;40159;I16;;Var L3 (VarL3);var_l3_varl3;1.000000;0.000000;var;4
+60;3;40160;I16;;PF L3 (PFL3);pf_l3_pfl3;1.000000;0.000000;;4
+61;3;40161;I16;;Amps L3 (AL3);amps_l3_al3;1.000000;0.000000;A;4
+62;3;40162;U16;;Phase Voltage L3-L1 (VL3L1);U_AC_L3L1;1.000000;0.000000;V;4
+63;3;40163;U16;;Phase Voltage L3-N (VL3);U_AC_3;1.000000;0.000000;V;4
+64;3;40164;U64;;Total Watt-Hours Inj L3 (TotWhInjL3);total_watthours_inj_l3_totwhinjl3;1.000000;0.000000;Wh;4
+65;3;40168;U64;;Total Watt-Hours Abs L3 (TotWhAbsL3);total_watthours_abs_l3_totwhabsl3;1.000000;0.000000;Wh;4
+66;3;40172;U64;;Total Var-Hours Inj L3 (TotVarhInjL3);total_varhours_inj_l3_totvarhinjl3;1.000000;0.000000;varh;4
+67;3;40176;U64;;Total Var-Hours Abs L3 (TotVarhAbsL3);total_varhours_abs_l3_totvarhabsl3;1.000000;0.000000;varh;4
+68;3;40180;U16;;Throttling In Pct (ThrotPct);throttling_in_pct_throtpct;1.000000;0.000000;%;4
+69;3;40181;U32;;Throttle Source Information (ThrotSrc);throttle_source_information_throtsrc;1.000000;0.000000;;4
+70;3;40183;I16;;Current Scale Factor (A_SF);current_scale_factor_a_sf;1.000000;0.000000;;4
+71;3;40184;I16;;Voltage Scale Factor (V_SF);voltage_scale_factor_v_sf;1.000000;0.000000;;4
+72;3;40185;I16;;Frequency Scale Factor (Hz_SF);frequency_scale_factor_hz_sf;1.000000;0.000000;;4
+73;3;40186;I16;;Active Power Scale Factor (W_SF);active_power_scale_factor_w_sf;1.000000;0.000000;;4
+74;3;40187;I16;;Power Factor Scale Factor (PF_SF);power_factor_scale_factor_pf_sf;1.000000;0.000000;;4
+75;3;40188;I16;;Apparent Power Scale Factor (VA_SF);apparent_power_scale_factor_va_sf;1.000000;0.000000;;4
+76;3;40189;I16;;Reactive Power Scale Factor (Var_SF);reactive_power_scale_factor_var_sf;1.000000;0.000000;;4
+77;3;40190;I16;;Active Energy Scale Factor (TotWh_SF);active_energy_scale_factor_totwh_sf;1.000000;0.000000;;4
+78;3;40191;I16;;Reactive Energy Scale Factor (TotVarh_SF);reactive_energy_scale_factor_totvarh_sf;1.000000;0.000000;;4
+79;3;40192;I16;;Temperature Scale Factor (Tmp_SF);temperature_scale_factor_tmp_sf;1.000000;0.000000;;4
+80;3;40193_32;STRING;;Manufacturer Alarm Info (MnAlrmInfo);manufacturer_alarm_info_mnalrminfo;1.000000;0.000000;;4
+81;3;40225;U16;;SunSpec Model 711 ID;sunspec_model_711_id;1.000000;0.000000;;4
+82;3;40226;U16;;SunSpec Model 711 Length;sunspec_model_711_length;1.000000;0.000000;;4
+83;3;40227;U16;;DER Frequency Droop Module Enable (Ena);der_frequency_droop_module_enable_ena;1.000000;0.000000;;1
+84;3;40228;U16;;Set Active Control Request (AdptCtlReq);set_active_control_request_adptctlreq;1.000000;0.000000;;1
+85;3;40229;U16;;Set Active Control Result (AdptCtlRslt);set_active_control_result_adptctlrslt;1.000000;0.000000;;4
+86;3;40230;U16;;Stored Control Count (NCtl);stored_control_count_nctl;1.000000;0.000000;;4
+87;3;40231;U32;;Reversion Timeout (RvrtTms);reversion_timeout_rvrttms;1.000000;0.000000;s;1
+88;3;40233;U32;;Reversion Time Left (RvrtRem);reversion_time_left_rvrtrem;1.000000;0.000000;s;4
+89;3;40235;U16;;Reversion Control (RvrtCtl);reversion_control_rvrtctl;1.000000;0.000000;;1
+90;3;40236;I16;;Deadband Scale Factor (Db_SF);deadband_scale_factor_db_sf;1.000000;0.000000;;4
+91;3;40237;I16;;Frequency Change Scale Factor (K_SF);frequency_change_scale_factor_k_sf;1.000000;0.000000;;4
+92;3;40238;I16;;Open-Loop Scale Factor (RspTms_SF);openloop_scale_factor_rsptms_sf;1.000000;0.000000;;4
+93;3;40239;U32;;Ctl[1] Over-Frequency Deadband (DbOf);ctl1_overfrequency_deadband_dbof;1.000000;0.000000;Hz;1
+94;3;40241;U32;;Ctl[1] Under-Frequency Deadband (DbUf);ctl1_underfrequency_deadband_dbuf;1.000000;0.000000;Hz;1
+95;3;40243;U16;;Ctl[1] Over-Frequency Change Ratio (KOf);ctl1_overfrequency_change_ratio_kof;1.000000;0.000000;;1
+96;3;40244;U16;;Ctl[1] Under-Frequency Change Ratio (KUf);ctl1_underfrequency_change_ratio_kuf;1.000000;0.000000;;1
+97;3;40245;U32;;Ctl[1] Open-Loop Response Time (RspTms);ctl1_openloop_response_time_rsptms;1.000000;0.000000;s;1
+98;3;40247;I16;;Ctl[1] Minimum Active Power (PMin);ctl1_minimum_active_power_pmin;1.000000;0.000000;%;1
+99;3;40248;U16;;Ctl[1] Control Access (ReadOnly);ctl1_control_access_readonly;1.000000;0.000000;;4
+100;3;40249;U32;;Ctl[2] Over-Frequency Deadband (DbOf);ctl2_overfrequency_deadband_dbof;1.000000;0.000000;Hz;1
+101;3;40251;U32;;Ctl[2] Under-Frequency Deadband (DbUf);ctl2_underfrequency_deadband_dbuf;1.000000;0.000000;Hz;1
+102;3;40253;U16;;Ctl[2] Over-Frequency Change Ratio (KOf);ctl2_overfrequency_change_ratio_kof;1.000000;0.000000;;1
+103;3;40254;U16;;Ctl[2] Under-Frequency Change Ratio (KUf);ctl2_underfrequency_change_ratio_kuf;1.000000;0.000000;;1
+104;3;40255;U32;;Ctl[2] Open-Loop Response Time (RspTms);ctl2_openloop_response_time_rsptms;1.000000;0.000000;s;1
+105;3;40257;I16;;Ctl[2] Minimum Active Power (PMin);ctl2_minimum_active_power_pmin;1.000000;0.000000;%;1
+106;3;40258;U16;;Ctl[2] Control Access (ReadOnly);ctl2_control_access_readonly;1.000000;0.000000;;4

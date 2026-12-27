@@ -3,7 +3,14 @@
   "manufacturer": "APsystems",
   "range": "Altenergy_Power",
   "updated_at": "2026-12-23T04:41:22+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "SunSpec-Modbus_Rev3.0_2023-03-03.pdf",
+      "relative_path": "sources/APsystems/SunSpec-Modbus_Rev3.0_2023-03-03.pdf",
+      "size_bytes": 2480082,
+      "sha256": "99bc6714b81f8fd8053c63cdbf77bb3d0675b0f9086bca7efffe55ff9b8c374d"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_APsystems_Altenergy_Power_Generic.csv": {
       "file": "WebdynSunPM/INV_APsystems_Altenergy_Power_Generic.csv",

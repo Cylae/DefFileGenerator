@@ -3,7 +3,14 @@
   "manufacturer": "Advantech",
   "range": "6224",
   "updated_at": "2026-12-05T11:45:11+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "ADAM-6200_User_Manual_Ed.5_FINAL.pdf",
+      "relative_path": "sources/Advantech/ADAM-6200_User_Manual_Ed.5_FINAL.pdf",
+      "size_bytes": 7933815,
+      "sha256": "c5dbd750c3cc4bf5a20b6a40647ff105aa08be0a3732c9779197b00c5a178d1f"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_Advantech_6224_Generic.csv": {
       "file": "WebdynSunPM/OTH_Advantech_6224_Generic.csv",

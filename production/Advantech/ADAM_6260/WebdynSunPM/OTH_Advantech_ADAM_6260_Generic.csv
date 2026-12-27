@@ -1,0 +1,41 @@
+Modbus;Other;Advantech;ADAM-6260 6-ch Relay Output;;;;;;;
+1;1;16_0_1;BITS;;Relay DO Value Ch0;relay_do_value_ch0;1.000000;0.000000;;1
+2;1;17_0_1;BITS;;Relay DO Value Ch1;relay_do_value_ch1;1.000000;0.000000;;1
+3;1;18_0_1;BITS;;Relay DO Value Ch2;relay_do_value_ch2;1.000000;0.000000;;1
+4;1;19_0_1;BITS;;Relay DO Value Ch3;relay_do_value_ch3;1.000000;0.000000;;1
+5;1;20_0_1;BITS;;Relay DO Value Ch4;relay_do_value_ch4;1.000000;0.000000;;1
+6;1;21_0_1;BITS;;Relay DO Value Ch5;relay_do_value_ch5;1.000000;0.000000;;1
+7;1;300_0_1;BITS;;Clear GCL Counter Ch0;clear_gcl_counter_ch0;1.000000;0.000000;;1
+8;1;301_0_1;BITS;;Clear GCL Counter Ch1;clear_gcl_counter_ch1;1.000000;0.000000;;1
+9;1;302_0_1;BITS;;Clear GCL Counter Ch2;clear_gcl_counter_ch2;1.000000;0.000000;;1
+10;1;303_0_1;BITS;;Clear GCL Counter Ch3;clear_gcl_counter_ch3;1.000000;0.000000;;1
+11;1;304_0_1;BITS;;Clear GCL Counter Ch4;clear_gcl_counter_ch4;1.000000;0.000000;;1
+12;1;305_0_1;BITS;;Clear GCL Counter Ch5;clear_gcl_counter_ch5;1.000000;0.000000;;1
+13;1;306_0_1;BITS;;Clear GCL Counter Ch6;clear_gcl_counter_ch6;1.000000;0.000000;;1
+14;1;307_0_1;BITS;;Clear GCL Counter Ch7;clear_gcl_counter_ch7;1.000000;0.000000;;1
+15;3;0;U32;;Pulse Output Low Level Width Ch0;pulse_output_low_level_width_ch0;1.000000;0.000000;;1
+16;3;2;U32;;Pulse Output Low Level Width Ch1;pulse_output_low_level_width_ch1;1.000000;0.000000;;1
+17;3;4;U32;;Pulse Output Low Level Width Ch2;pulse_output_low_level_width_ch2;1.000000;0.000000;;1
+18;3;6;U32;;Pulse Output Low Level Width Ch3;pulse_output_low_level_width_ch3;1.000000;0.000000;;1
+19;3;8;U32;;Pulse Output Low Level Width Ch4;pulse_output_low_level_width_ch4;1.000000;0.000000;;1
+20;3;10;U32;;Pulse Output Low Level Width Ch5;pulse_output_low_level_width_ch5;1.000000;0.000000;;1
+21;3;12;U32;;Pulse Output High Level Width Ch0;pulse_output_high_level_width_ch0;1.000000;0.000000;;1
+22;3;14;U32;;Pulse Output High Level Width Ch1;pulse_output_high_level_width_ch1;1.000000;0.000000;;1
+23;3;16;U32;;Pulse Output High Level Width Ch2;pulse_output_high_level_width_ch2;1.000000;0.000000;;1
+24;3;18;U32;;Pulse Output High Level Width Ch3;pulse_output_high_level_width_ch3;1.000000;0.000000;;1
+25;3;20;U32;;Pulse Output High Level Width Ch4;pulse_output_high_level_width_ch4;1.000000;0.000000;;1
+26;3;22;U32;;Pulse Output High Level Width Ch5;pulse_output_high_level_width_ch5;1.000000;0.000000;;1
+27;3;24;U32;;Set Absolute Pulse Ch0;set_absolute_pulse_ch0;1.000000;0.000000;;1
+28;3;26;U32;;Set Absolute Pulse Ch1;set_absolute_pulse_ch1;1.000000;0.000000;;1
+29;3;28;U32;;Set Absolute Pulse Ch2;set_absolute_pulse_ch2;1.000000;0.000000;;1
+30;3;30;U32;;Set Absolute Pulse Ch3;set_absolute_pulse_ch3;1.000000;0.000000;;1
+31;3;32;U32;;Set Absolute Pulse Ch4;set_absolute_pulse_ch4;1.000000;0.000000;;1
+32;3;34;U32;;Set Absolute Pulse Ch5;set_absolute_pulse_ch5;1.000000;0.000000;;1
+33;3;36;U32;;Set Incremental Pulse Ch0;set_incremental_pulse_ch0;1.000000;0.000000;;1
+34;3;38;U32;;Set Incremental Pulse Ch1;set_incremental_pulse_ch1;1.000000;0.000000;;1
+35;3;40;U32;;Set Incremental Pulse Ch2;set_incremental_pulse_ch2;1.000000;0.000000;;1
+36;3;42;U32;;Set Incremental Pulse Ch3;set_incremental_pulse_ch3;1.000000;0.000000;;1
+37;3;44;U32;;Set Incremental Pulse Ch4;set_incremental_pulse_ch4;1.000000;0.000000;;1
+38;3;46;U32;;Set Incremental Pulse Ch5;set_incremental_pulse_ch5;1.000000;0.000000;;1
+39;3;302;U16;;All DO Value;all_do_value;1.000000;0.000000;;4
+40;3;304;U16;;GCL Internal Flag Value;gcl_internal_flag_value;1.000000;0.000000;;4

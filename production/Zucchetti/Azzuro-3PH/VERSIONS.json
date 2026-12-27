@@ -3,7 +3,14 @@
   "manufacturer": "Zucchetti",
   "range": "Azzuro-3PH",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
+      "relative_path": "sources/SofarSolar/SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
+      "size_bytes": 1874335,
+      "sha256": "cfcf6ee084ecdb6ea55aeec774d6061faf2064d608420a26a69a53084b3f7547"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_Zucchetti_Azzuro-3PH_Generic.csv": {
       "file": "WebdynSunPM/INV_Zucchetti_Azzuro-3PH_Generic.csv",

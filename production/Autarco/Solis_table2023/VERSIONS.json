@@ -3,7 +3,14 @@
   "manufacturer": "Autarco",
   "range": "Solis_table2023",
   "updated_at": "2026-12-08T15:08:34+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
+      "relative_path": "sources/Solis/[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
+      "size_bytes": 488013,
+      "sha256": "e7708cb3fa0b1817859459448aeadd322e26208f193701eaca3a5f96d59449a0"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_Autarco_Solis_table2023_Generic.csv": {
       "file": "WebdynSunPM/INV_Autarco_Solis_table2023_Generic.csv",

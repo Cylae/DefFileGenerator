@@ -3,7 +3,14 @@
   "manufacturer": "BD",
   "range": "FUEL_SENSOR",
   "updated_at": "2026-11-26T09:20:56+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "BA_DCL_MODBUS_E.pdf",
+      "relative_path": "sources/BD/BA_DCL_MODBUS_E.pdf",
+      "size_bytes": 174786,
+      "sha256": "f44d1fcc02aaff4e63982cf52446102336ec31b3994013464bea7dc8df05e159"
+    }
+  ],
   "files": {
     "WebdynSunPM/SEN_BD_FUEL_SENSOR_Generic.csv": {
       "file": "WebdynSunPM/SEN_BD_FUEL_SENSOR_Generic.csv",

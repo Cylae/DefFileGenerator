@@ -145,6 +145,43 @@ class ValidationStatus(StrEnum):
     BLOCKED_ACCESS = "BLOCKED_ACCESS"
     FAILED_EXTRACTION = "FAILED_EXTRACTION"
     FAILED_VALIDATION = "FAILED_VALIDATION"
+    CANCELLED = "CANCELLED"
+
+
+class RowDisposition(StrEnum):
+    CONVERTED = "CONVERTED"
+    SKIPPED_RESERVED = "SKIPPED_RESERVED"
+    REVIEW_REQUIRED = "REVIEW_REQUIRED"
+    FAILED_EXTRACTION = "FAILED_EXTRACTION"
+    CANCELLED = "CANCELLED"
+
+
+class DispositionLedger(BaseModel):
+    total_extracted: int = 0
+    converted: int = 0
+    skipped_reserved: int = 0
+    review_required: int = 0
+    failed_extraction: int = 0
+    cancelled: int = 0
+    entries: list[dict[str, Any]] = Field(default_factory=list)
+
+    def as_counts_dict(self) -> dict[str, int]:
+        return {
+            RowDisposition.CONVERTED.value: self.converted,
+            RowDisposition.SKIPPED_RESERVED.value: self.skipped_reserved,
+            RowDisposition.REVIEW_REQUIRED.value: self.review_required,
+            RowDisposition.FAILED_EXTRACTION.value: self.failed_extraction,
+            RowDisposition.CANCELLED.value: self.cancelled,
+        }
+
+    def verify_invariant(self) -> bool:
+        return self.total_extracted == (
+            self.converted
+            + self.skipped_reserved
+            + self.review_required
+            + self.failed_extraction
+            + self.cancelled
+        )
 
 
 class ValidationOutcome(BaseModel):
@@ -153,6 +190,7 @@ class ValidationOutcome(BaseModel):
     blocking_issues: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     reconciliation: dict[str, int] = Field(default_factory=dict)
+    disposition_ledger: DispositionLedger | None = None
 
 
 class ExportTarget(StrEnum):

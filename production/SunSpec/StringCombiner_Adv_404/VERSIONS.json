@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "StringCombiner_Adv_404",
+  "updated_at": "2026-12-25T17:45:53+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_404_String_Combiner_Advanced.json",
+      "size_bytes": 14500,
+      "sha256": "8df1187f15bc6cebd0dd3bf9b41314fb55b25647380941eaa7022ac488f5e68b"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_SunSpec_StringCombiner_Adv_404_Generic.csv": {
+      "file": "WebdynSunPM/OTH_SunSpec_StringCombiner_Adv_404_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5d507f34f72fadb358dea3b9363d351ba0924ebd778686f177c447a99098b573",
+      "size_bytes": 3922,
+      "register_count": 50,
+      "updated_at": "2026-12-25T17:45:53+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_404_String_Combiner_Advanced.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5d507f34f72fadb358dea3b9363d351ba0924ebd778686f177c447a99098b573",
+          "size_bytes": 3922,
+          "register_count": 50,
+          "updated_at": "2026-12-25T17:45:53+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_404_String_Combiner_Advanced.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_SunSpec_StringCombiner_Adv_404_Generic.ini": {
+      "file": "WebdynSun/OTH_SunSpec_StringCombiner_Adv_404_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ec8c42ec3117ecc12ac28539a10b12b9b425392a1e97d67a9ea302d158b8c0f0",
+      "size_bytes": 2722,
+      "register_count": 50,
+      "updated_at": "2026-12-25T17:45:53+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_404_String_Combiner_Advanced.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ec8c42ec3117ecc12ac28539a10b12b9b425392a1e97d67a9ea302d158b8c0f0",
+          "size_bytes": 2722,
+          "register_count": 50,
+          "updated_at": "2026-12-25T17:45:53+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_404_String_Combiner_Advanced.json"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Inverter_Float_3Ph_113",
+  "updated_at": "2026-12-25T14:28:11+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json",
+      "size_bytes": 11849,
+      "sha256": "d66b811a52f97b81ebc3d47c1685073d570e7c9ae183d3d0aad92ea0d3a37e7f"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "31ee1428c8541850e2f2cdce4f28486297e78474346f45ecc34209d322d34769",
+      "size_bytes": 3107,
+      "register_count": 41,
+      "updated_at": "2026-12-25T14:28:11+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "31ee1428c8541850e2f2cdce4f28486297e78474346f45ecc34209d322d34769",
+          "size_bytes": 3107,
+          "register_count": 41,
+          "updated_at": "2026-12-25T14:28:11+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_Inverter_Float_3Ph_113_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_Inverter_Float_3Ph_113_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0ab5f24901bafd2a83a8ddeee1cfdc18effb20607fe34f831fb9110bccd0c134",
+      "size_bytes": 2311,
+      "register_count": 41,
+      "updated_at": "2026-12-25T14:28:11+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0ab5f24901bafd2a83a8ddeee1cfdc18effb20607fe34f831fb9110bccd0c134",
+          "size_bytes": 2311,
+          "register_count": 41,
+          "updated_at": "2026-12-25T14:28:11+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json"
+          ]
+        }
+      ]
+    }
+  }
+}

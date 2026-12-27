@@ -16,7 +16,7 @@ Modbus;Meter;PDL;Elite440;;;;;;;
 15;3;40058;U16;;SIP;sip;1.000000;0.000000;Minutes;4
 16;3;40060;U16;;Energy parameter BitMask for Load Survey;energy_parameter_bitmask_for_load_survey;1.000000;0.000000;;4
 17;3;40061;U16;;Instantaneous parameter BitMask for Load Survey;instantaneous_parameter_bitmask_for_load_survey;1.000000;0.000000;;4
-18;3;1;U16;;Billing Trigger;billing_trigger;1.000000;0.000000;;4
+18;1;1;U16;;Billing Trigger;billing_trigger;1.000000;0.000000;;1
 19;3;40100;F32;;V1;v1;1.000000;0.000000;Volt;4
 20;3;40102;F32;;V2;v2;1.000000;0.000000;Volt;4
 21;3;40104;F32;;V3;v3;1.000000;0.000000;Volt;4
@@ -305,25 +305,25 @@ Modbus;Meter;PDL;Elite440;;;;;;;
 304;3;40754;U32;;Last OCC Evt Tm;last_occ_evt_tm;1.000000;0.000000;Time in Seconds Since 1988;4
 305;3;40756;U16;;Special Flags ****;special_flags;1.000000;0.000000;;4
 306;3;40757;U16;;Register_40757;register_40757;1.000000;0.000000;;1
-307;3;0;U16;;R-Phase Voltage missing;rphase_voltage_missing;1.000000;0.000000;;4
-308;3;1;U16;;Y-Phase Voltage missing;yphase_voltage_missing;1.000000;0.000000;;4
-309;3;2;U16;;B-Phase Voltage missing;bphase_voltage_missing;1.000000;0.000000;;4
-310;3;3;U16;;Invalid Voltage;invalid_voltage;1.000000;0.000000;;4
-311;3;4;U16;;Voltage Imbalance;voltage_imbalance;1.000000;0.000000;;4
-312;3;5;U16;;High Voltage;high_voltage;1.000000;0.000000;;4
-313;3;6;U16;;Low Voltage;low_voltage;1.000000;0.000000;;4
-314;3;7;U16;;R-Phase CT reverse;rphase_ct_reverse;1.000000;0.000000;;4
-315;3;8;U16;;Y-Phase CT reverse;yphase_ct_reverse;1.000000;0.000000;;4
-316;3;9;U16;;B-Phase CT reverse;bphase_ct_reverse;1.000000;0.000000;;4
-317;3;10;U16;;Low power factor;low_power_factor;1.000000;0.000000;;4
-318;3;11;U16;;Invalid Phase Association;invalid_phase_association;1.000000;0.000000;;4
-319;3;12;U16;;Over Load;over_load;1.000000;0.000000;;4
-320;3;13;U16;;Under Load;under_load;1.000000;0.000000;;4
-321;3;14;U16;;Current Imbalance;current_imbalance;1.000000;0.000000;;4
-322;3;15;U16;;Module Card Unplugged;module_card_unplugged;1.000000;0.000000;;4
-323;3;0;U16;;Battery fail;battery_fail;1.000000;0.000000;;9
-324;3;1;U16;;NVRAM fail;nvram_fail;1.000000;0.000000;;9
-325;3;2;U16;;NVM Fail;nvm_fail;1.000000;0.000000;;9
+307;3;40750_0_1;BITS;;R-Phase Voltage missing;rphase_voltage_missing;1.000000;0.000000;;4
+308;3;40750_1_1;BITS;;Y-Phase Voltage missing;yphase_voltage_missing;1.000000;0.000000;;4
+309;3;40750_2_1;BITS;;B-Phase Voltage missing;bphase_voltage_missing;1.000000;0.000000;;4
+310;3;40750_3_1;BITS;;Invalid Voltage;invalid_voltage;1.000000;0.000000;;4
+311;3;40750_4_1;BITS;;Voltage Imbalance;voltage_imbalance;1.000000;0.000000;;4
+312;3;40750_5_1;BITS;;High Voltage;high_voltage;1.000000;0.000000;;4
+313;3;40750_6_1;BITS;;Low Voltage;low_voltage;1.000000;0.000000;;4
+314;3;40750_7_1;BITS;;R-Phase CT reverse;rphase_ct_reverse;1.000000;0.000000;;4
+315;3;40750_8_1;BITS;;Y-Phase CT reverse;yphase_ct_reverse;1.000000;0.000000;;4
+316;3;40750_9_1;BITS;;B-Phase CT reverse;bphase_ct_reverse;1.000000;0.000000;;4
+317;3;40750_10_1;BITS;;Low power factor;low_power_factor;1.000000;0.000000;;4
+318;3;40750_11_1;BITS;;Invalid Phase Association;invalid_phase_association;1.000000;0.000000;;4
+319;3;40750_12_1;BITS;;Over Load;over_load;1.000000;0.000000;;4
+320;3;40750_13_1;BITS;;Under Load;under_load;1.000000;0.000000;;4
+321;3;40750_14_1;BITS;;Current Imbalance;current_imbalance;1.000000;0.000000;;4
+322;3;40750_15_1;BITS;;Module Card Unplugged;module_card_unplugged;1.000000;0.000000;;4
+323;3;40756_0_1;BITS;;Battery fail;battery_fail;1.000000;0.000000;;9
+324;3;40756_1_1;BITS;;NVRAM fail;nvram_fail;1.000000;0.000000;;9
+325;3;40756_2_1;BITS;;NVM Fail;nvm_fail;1.000000;0.000000;;9
 326;3;40770;U16;;Register_40770;register_40770;1.000000;0.000000;;1
 327;3;40800;U16;;Data Logging Days Available;data_logging_days_available;1.000000;0.000000;;4
 328;3;40801;U16;;SIP Config Indices;sip_config_indices;1.000000;0.000000;;1

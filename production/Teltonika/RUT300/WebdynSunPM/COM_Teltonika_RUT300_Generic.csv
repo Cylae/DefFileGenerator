@@ -1,0 +1,16 @@
+Modbus;Logger;Teltonika;RUT300;;;;;;;
+1;3;1;U32;;System uptime;system_uptime;1.000000;0.000000;s;4
+2;3;7_32;STRING;;System hostname;system_hostname;1.000000;0.000000;;4
+3;3;39_32;STRING;;Serial number;SERIAL;1.000000;0.000000;;4
+4;3;55_32;STRING;;LAN MAC address;lan_mac_address;1.000000;0.000000;;4
+5;3;71_32;STRING;;Device name;device_name;1.000000;0.000000;;4
+6;3;139;U32;;WAN IP address;wan_ip_address;1.000000;0.000000;;4
+7;3;206;U16;;Reboot;reboot;1.000000;0.000000;;1
+8;3;324;U16;;Input (PIN3);input_pin3;1.000000;0.000000;;4
+9;3;325;U16;;Output (PIN4);output_pin4;1.000000;0.000000;;4
+10;3;326;U16;;PIN 3 direction;pin_3_direction;1.000000;0.000000;;4
+11;3;327;U16;;PIN 4 direction;pin_4_direction;1.000000;0.000000;;4
+12;3;364;U32;;Unix timestamp;unix_timestamp;1.000000;0.000000;;4
+13;3;366_24;STRING;;Local ISO time;local_iso_time;1.000000;0.000000;;4
+14;3;378_24;STRING;;UTC time;utc_time;1.000000;0.000000;;4
+15;3;394;U32;;LAN IP;lan_ip;1.000000;0.000000;;4

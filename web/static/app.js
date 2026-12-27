@@ -1,11 +1,121 @@
 document.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
+    // Language Switcher (EN / FR) & WCAG 2.1 AA Live Helpers
+    // =========================================================================
+    const I18N = {
+        en: {
+            skipToMain: 'Skip to main content',
+            navConvert: 'Convert datasheet',
+            navDiscovery: 'Discovery',
+            navSunspec: 'SunSpec Studio',
+            navTag: 'SunPM tagger',
+            navAudit: 'Audit & validate',
+            navLibrary: 'Library',
+            navVersions: 'Versions & Commits',
+            navDuplicates: 'Duplicates & Quality',
+            navAuditTrail: 'Audit trail',
+            navLab: 'Virtual Modbus Lab',
+            uploadTitle: '1. Upload a register map',
+            uploadSubtitle: 'Supports PDF datasheets, Excel workbooks, delimited text, Markdown, HTML, DOCX, YAML, XML and JSON.',
+            configTitle: '2. Configure the definition',
+            convertBtnText: 'Extract & Generate Definition',
+            batchTitle: 'Batch Multi-File Compiler',
+            batchSubtitle: 'Compile up to 20 register maps at once (max 10 MiB total) with shared options and per-file scorecards.',
+            batchRunBtn: 'Compile Batch',
+            labTitle: 'Virtual Modbus Lab & Fault Injector',
+            labSubtitle: 'Closed-loop 127.0.0.1 Modbus TCP simulation verifying CSV & Classic .ini definitions with optional deterministic fault injection.',
+            labRunBtn: 'Run Loopback Verification',
+            diffTitle: 'Side-by-Side Definition Diff Workbench',
+            diffCompareBtn: 'Compare Definitions',
+            qualityObsTitle: 'Catalog Quality Observatory',
+            qualityObsLoadBtn: 'Load Quality Observatory',
+        },
+        fr: {
+            skipToMain: 'Aller au contenu principal',
+            navConvert: 'Convertir un document',
+            navDiscovery: 'Découverte',
+            navSunspec: 'Studio SunSpec',
+            navTag: 'Tagger SunPM',
+            navAudit: 'Auditer & valider',
+            navLibrary: 'Bibliothèque',
+            navVersions: 'Versions & Commits',
+            navDuplicates: 'Doublons & Qualité',
+            navAuditTrail: 'Journal d’audit',
+            navLab: 'Labo Modbus Virtuel',
+            uploadTitle: '1. Importer une table de registres',
+            uploadSubtitle: 'Prend en charge PDF, Excel, CSV/TSV/TXT, Markdown, HTML, DOCX, YAML, XML et JSON.',
+            configTitle: '2. Configurer la définition',
+            convertBtnText: 'Extraire et générer la définition',
+            batchTitle: 'Compilateur multi-fichiers (Lot)',
+            batchSubtitle: 'Compile jusqu’à 20 tables simultanément (max 10 Mio au total) avec scorecard par fichier.',
+            batchRunBtn: 'Compiler le lot',
+            labTitle: 'Labo Modbus Virtuel & Injection de pannes',
+            labSubtitle: 'Simulation Modbus TCP en boucle fermée sur 127.0.0.1 validant CSV et .ini Classic avec injection de pannes déterministe.',
+            labRunBtn: 'Lancer la vérification en boucle',
+            diffTitle: 'Comparateur côte-à-côte de définitions',
+            diffCompareBtn: 'Comparer les définitions',
+            qualityObsTitle: 'Observatoire qualité du catalogue',
+            qualityObsLoadBtn: 'Charger l’observatoire qualité',
+        }
+    };
+
+    let currentLang = 'en';
+    try {
+        const storedLang = localStorage.getItem('webdyn_lang');
+        if (storedLang === 'fr' || storedLang === 'en') currentLang = storedLang;
+    } catch { }
+
+    function t(key, fallback) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || fallback || key;
+    }
+
+    function applyLanguage(lang) {
+        currentLang = lang === 'fr' ? 'fr' : 'en';
+        if (typeof document !== 'undefined' && document.documentElement) {
+            document.documentElement.lang = currentLang;
+        }
+        const langBtn = document.getElementById('langToggleBtn');
+        if (langBtn) {
+            langBtn.textContent = currentLang === 'fr' ? '🌐 FR / EN' : '🌐 EN / FR';
+            langBtn.setAttribute('data-lang', currentLang);
+            langBtn.setAttribute(
+                'aria-label',
+                currentLang === 'fr' ? 'Basculer la langue (Français / Anglais)' : 'Switch language (English / French)'
+            );
+        }
+        if (typeof document !== 'undefined' && typeof document.querySelectorAll === 'function') {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const translated = I18N[currentLang]?.[key];
+                if (translated) el.textContent = translated;
+            });
+        }
+    }
+
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    if (langToggleBtn && langToggleBtn.addEventListener) {
+        langToggleBtn.addEventListener('click', () => {
+            const nextLang = currentLang === 'en' ? 'fr' : 'en';
+            applyLanguage(nextLang);
+            try {
+                localStorage.setItem('webdyn_lang', nextLang);
+            } catch { }
+            showToast(
+                nextLang === 'fr' ? 'Interface passée en Français' : 'Interface switched to English',
+                'info'
+            );
+        });
+    }
+    applyLanguage(currentLang);
+
+    // =========================================================================
     // Tab Navigation & Keyboard Accessibility
     // =========================================================================
     let libraryLoaded = false;
     let auditTrailLoaded = false;
     let versionsLoaded = false;
     let duplicatesLoaded = false;
+    let labLoaded = false;
     let currentLibrarySource = 'production';
     let currentCategoryFilter = '';
 
@@ -41,6 +151,13 @@ document.addEventListener('DOMContentLoaded', () => {
             paneId: 'tab-audit-trail',
             onActivate: () => {
                 if (!auditTrailLoaded) loadAuditTrail();
+            }
+        },
+        {
+            btnId: 'tabBtnLab',
+            paneId: 'tab-lab',
+            onActivate: () => {
+                if (!labLoaded && typeof initLabTab === 'function') initLabTab();
             }
         }
     ];
@@ -110,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================================
-    // Utilities: Toast, Clipboard, and HTML Escaping
+    // Utilities: Toast, Clipboard, HTML Escaping, Packing & Scorecard Renderers
     // =========================================================================
     function errorDetailText(detail, fallback) {
         if (typeof detail === 'string' && detail.trim()) return detail;
@@ -215,6 +332,94 @@ document.addEventListener('DOMContentLoaded', () => {
         link.click();
         document.body.removeChild(link);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function renderPackingVisualizer(containerEl, breakdown) {
+        if (!containerEl) return;
+        containerEl.innerHTML = '';
+        if (!breakdown || !Array.isArray(breakdown.blocks) || breakdown.blocks.length === 0) {
+            containerEl.innerHTML = '<div style="font-size:0.82rem;color:var(--text-secondary);">No request-packing blocks available.</div>';
+            return;
+        }
+        const summary = document.createElement('div');
+        summary.className = 'packing-summary-row';
+        summary.innerHTML = `
+            <span class="badge badge-info">${escapeHtml(breakdown.request_count ?? 0)} req blocks</span>
+            <span class="badge badge-success">${escapeHtml(breakdown.used_words ?? 0)} used words</span>
+            <span class="badge badge-warning">${escapeHtml(breakdown.gap_words ?? 0)} gap words</span>
+            <span class="badge ${(breakdown.packing_efficiency_pct ?? 0) >= 75 ? 'badge-success' : 'badge-warning'}">${escapeHtml(breakdown.packing_efficiency_pct ?? 0)}% efficiency</span>
+        `;
+        containerEl.appendChild(summary);
+
+        const blocksList = document.createElement('div');
+        blocksList.className = 'packing-blocks-list';
+        breakdown.blocks.slice(0, 60).forEach(blk => {
+            const total = Math.max(1, Number(blk.reg_count || 1));
+            const used = Number(blk.used_words || 0);
+            const gaps = Number(blk.gap_words || 0);
+            const vars = Array.isArray(blk.variables) ? blk.variables : [];
+            const gapRanges = Array.isArray(blk.gaps) ? blk.gaps : [];
+
+            const segments = [];
+            const gapByOffset = new Map();
+            gapRanges.forEach(g => gapByOffset.set(g.offset, g.count));
+            let cursor = 0;
+            while (cursor < total) {
+                if (gapByOffset.has(cursor)) {
+                    const cnt = Math.max(1, gapByOffset.get(cursor));
+                    segments.push({ kind: 'gap', count: cnt, label: `Gap (${cnt}w @ ${blk.start_addr + cursor})` });
+                    cursor += cnt;
+                } else {
+                    let run = 0;
+                    while (cursor + run < total && !gapByOffset.has(cursor + run)) run++;
+                    segments.push({ kind: 'used', count: run, label: `Used (${run}w @ ${blk.start_addr + cursor})` });
+                    cursor += run;
+                }
+            }
+
+            const barHtml = segments.map(seg => {
+                const pct = ((seg.count / total) * 100).toFixed(2);
+                const cls = seg.kind === 'gap' ? 'pack-seg-gap' : 'pack-seg-used';
+                return `<span class="${cls}" style="width:${pct}%" title="${escapeHtml(seg.label)}"></span>`;
+            }).join('');
+
+            const blockEl = document.createElement('div');
+            blockEl.className = 'packing-block-item';
+            blockEl.innerHTML = `
+                <div class="packing-block-meta">
+                    <span><strong>${escapeHtml(blk.name || `Req${blk.req_index}`)}</strong> · <code>FC${escapeHtml(blk.fc)}</code> · <code>${escapeHtml(blk.start_addr)}..${escapeHtml(blk.end_addr)}</code> (${total}w)</span>
+                    <span>${vars.length} vars · ${used}w used / ${gaps}w gap · <strong>${escapeHtml(blk.efficiency_pct ?? 100)}%</strong></span>
+                </div>
+                <div class="packing-track" role="img" aria-label="${escapeHtml(`${blk.name}: ${blk.efficiency_pct}% packing efficiency, ${used} used words, ${gaps} gap words`)}">${barHtml}</div>
+            `;
+            blocksList.appendChild(blockEl);
+        });
+        containerEl.appendChild(blocksList);
+    }
+
+    function renderScorecardBar(containerEl, scorecard) {
+        if (!containerEl) return;
+        if (!scorecard) {
+            containerEl.classList?.add('hidden');
+            containerEl.innerHTML = '';
+            return;
+        }
+        containerEl.classList?.remove('hidden');
+        const dims = scorecard.dimensions || {};
+        const metrics = scorecard.metrics || {};
+        const score = Number(scorecard.score ?? 0);
+        const gradeClass = score >= 88 ? 'badge-success' : (score >= 60 ? 'badge-warning' : 'badge-error');
+        containerEl.innerHTML = `
+            <div class="scorecard-strip">
+                <span class="badge ${gradeClass}">Grade ${escapeHtml(scorecard.grade || '?')} (${escapeHtml(score)}/100)</span>
+                <span class="badge badge-info">Tags: ${escapeHtml(metrics.tag_coverage_pct ?? 0)}% (${escapeHtml(metrics.canonical_tag_pct ?? 0)}% canonical)</span>
+                <span class="badge">Syntax ${escapeHtml(dims.syntax_and_pillars ?? 0)}/40</span>
+                <span class="badge">Overlap ${escapeHtml(dims.overlap_hygiene ?? 0)}/15</span>
+                <span class="badge">Semantic ${escapeHtml(dims.semantic_tags ?? 0)}/20</span>
+                <span class="badge">Units ${escapeHtml(dims.units_and_scaling ?? 0)}/15</span>
+                <span class="badge">Pack/Loop ${escapeHtml(dims.verification_and_packing ?? 0)}/10</span>
+            </div>
+        `;
     }
 
     // Load Knowledge Base Stats & Dynamic Certified Counts on startup
@@ -337,9 +542,8 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-
     // =========================================================================
-    // TAB 1: Convert Datasheet
+    // TAB 1: Convert Datasheet & Batch Multi-File Compiler
     // =========================================================================
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
@@ -358,6 +562,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const loopbackBadge = document.getElementById('loopbackBadge');
     const copyBtn = document.getElementById('copyBtn');
     const previewFilterInput = document.getElementById('previewFilterInput');
+    const convertScorecardPanel = document.getElementById('convertScorecardPanel');
+    const convertPackingPanel = document.getElementById('convertPackingPanel');
+    const convertExportedPanel = document.getElementById('convertExportedPanel');
 
     let selectedFile = null;
     let convertedCsvContent = null;
@@ -376,6 +583,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (qualityScoreBadge) qualityScoreBadge.classList.add('hidden');
         if (loopbackBadge) loopbackBadge.classList.add('hidden');
+        if (convertScorecardPanel) {
+            convertScorecardPanel.classList?.add('hidden');
+            convertScorecardPanel.innerHTML = '';
+        }
+        if (convertPackingPanel) {
+            convertPackingPanel.classList?.add('hidden');
+            convertPackingPanel.innerHTML = '';
+        }
+        if (convertExportedPanel) {
+            convertExportedPanel.classList?.add('hidden');
+            convertExportedPanel.innerHTML = '';
+        }
         if (copyBtn) copyBtn.disabled = true;
         if (previewFilterInput) previewFilterInput.value = '';
         const switcher = document.getElementById('convertFileSwitcher');
@@ -448,6 +667,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const extractUnitsEl = document.getElementById('extractUnitsCheck');
             const emitIniEl = document.getElementById('emitIniCheck');
             const verifyLoopbackEl = document.getElementById('verifyLoopbackCheck');
+            const enableOcrEl = document.getElementById('enableOcrCheck');
+            const exportTargetsEl = document.getElementById('exportTargetsSelect');
 
             const convertErrorBox = document.getElementById('convertErrorBox');
             const convertErrorMessage = document.getElementById('convertErrorMessage');
@@ -473,6 +694,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (extractUnitsEl) formData.append('extract_units_from_name', extractUnitsEl.checked ? 'true' : 'false');
             if (emitIniEl) formData.append('emit_classic_ini', emitIniEl.checked ? 'true' : 'false');
             if (verifyLoopbackEl) formData.append('verify_loopback', verifyLoopbackEl.checked ? 'true' : 'false');
+            if (enableOcrEl && enableOcrEl.checked) formData.append('enable_ocr', 'true');
+            if (exportTargetsEl && exportTargetsEl.value) formData.append('export_targets', exportTargetsEl.value);
 
             resetResults();
             convertBtn.disabled = true;
@@ -529,6 +752,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     qualityScoreBadge.classList.toggle('badge-success', data.scorecard.score >= 75);
                     qualityScoreBadge.classList.toggle('badge-error', data.scorecard.score < 75);
                 }
+                if (convertScorecardPanel && data.scorecard) {
+                    renderScorecardBar(convertScorecardPanel, data.scorecard);
+                }
                 if (loopbackBadge && data.loopback) {
                     const ok = data.loopback.passed === true;
                     loopbackBadge.textContent = ok
@@ -543,6 +769,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     convertedIniFilename = data.ini_filename || 'definition.ini';
                     downloadIniBtn.disabled = data.is_valid !== true;
                     downloadIniBtn.classList.remove('hidden');
+                }
+                if (convertPackingPanel && data.packing_breakdown) {
+                    convertPackingPanel.classList.remove('hidden');
+                    renderPackingVisualizer(convertPackingPanel, data.packing_breakdown);
+                }
+                if (convertExportedPanel && data.exported_targets && Object.keys(data.exported_targets).length > 0) {
+                    renderExportedTargets(convertExportedPanel, data.exported_targets);
                 }
                 renderConvertPreview(data.preview || []);
                 resultsSection.classList.remove('hidden');
@@ -598,6 +831,8 @@ document.addEventListener('DOMContentLoaded', () => {
                                 }
                                 if (qualityScoreBadge) qualityScoreBadge.classList.toggle('hidden', !(fileObj.has_native_extras && data.scorecard));
                                 if (loopbackBadge) loopbackBadge.classList.toggle('hidden', !(fileObj.has_native_extras && data.loopback));
+                                if (convertScorecardPanel) convertScorecardPanel.classList.toggle('hidden', !(fileObj.has_native_extras && data.scorecard));
+                                if (convertPackingPanel) convertPackingPanel.classList.toggle('hidden', !(fileObj.has_native_extras && data.packing_breakdown));
                                 renderConvertPreview(fileObj.preview || []);
                             });
                             pillsContainer.appendChild(btn);
@@ -625,6 +860,43 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         });
+    }
+
+    function renderExportedTargets(containerEl, exportedTargets) {
+        if (!containerEl) return;
+        containerEl.innerHTML = '';
+        const entries = Object.entries(exportedTargets || {});
+        if (entries.length === 0) {
+            containerEl.classList.add('hidden');
+            return;
+        }
+        containerEl.classList.remove('hidden');
+        const heading = document.createElement('div');
+        heading.style.fontSize = '0.85rem';
+        heading.style.fontWeight = '600';
+        heading.style.marginBottom = '6px';
+        heading.textContent = 'Exported Multi-Target Artifacts:';
+        containerEl.appendChild(heading);
+
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.flexWrap = 'wrap';
+        row.style.gap = '8px';
+        entries.forEach(([targetName, artifacts]) => {
+            (artifacts || []).forEach(art => {
+                if (!art.is_binary && typeof art.content === 'string') {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'btn btn-secondary btn-sm';
+                    btn.textContent = `⬇ ${targetName}: ${art.filename}`;
+                    btn.addEventListener('click', () => {
+                        triggerDownload(art.content, art.filename, art.media_type || 'text/plain;charset=utf-8;');
+                    });
+                    row.appendChild(btn);
+                }
+            });
+        });
+        containerEl.appendChild(row);
     }
 
     function renderConvertPreview(rows) {
@@ -669,6 +941,115 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     setupTableFilter(previewFilterInput, previewBody);
 
+    // =========================================================================
+    // Batch Multi-File Compiler UI (/api/convert/batch)
+    // =========================================================================
+    const batchFileInput = document.getElementById('batchFileInput');
+    const batchFileList = document.getElementById('batchFileList');
+    const batchConvertBtn = document.getElementById('batchConvertBtn');
+    const batchClearBtn = document.getElementById('batchClearBtn');
+    const batchResultsSection = document.getElementById('batchResultsSection');
+    const batchSummaryBadge = document.getElementById('batchSummaryBadge');
+    const batchResultsBody = document.getElementById('batchResultsBody');
+    const batchRequest = requestSlot();
+    let batchSelectedFiles = [];
+
+    function renderBatchSelection() {
+        if (!batchFileList) return;
+        if (batchSelectedFiles.length === 0) {
+            batchFileList.textContent = 'No batch files selected.';
+            if (batchConvertBtn) batchConvertBtn.disabled = true;
+            return;
+        }
+        batchFileList.innerHTML = batchSelectedFiles
+            .map(f => `<span class="badge badge-info">${escapeHtml(f.name)} (${(f.size / 1024).toFixed(1)} KB)</span>`)
+            .join(' ');
+        if (batchConvertBtn) batchConvertBtn.disabled = false;
+    }
+
+    if (batchFileInput && batchFileInput.addEventListener) {
+        batchFileInput.addEventListener('change', (e) => {
+            const list = Array.from((e && e.target && e.target.files) || []);
+            batchSelectedFiles = list.slice(0, 20);
+            batchResultsSection?.classList.add('hidden');
+            renderBatchSelection();
+        });
+    }
+
+    if (batchClearBtn && batchClearBtn.addEventListener) {
+        batchClearBtn.addEventListener('click', () => {
+            batchRequest.cancel();
+            batchSelectedFiles = [];
+            if (batchFileInput) batchFileInput.value = '';
+            batchResultsSection?.classList.add('hidden');
+            renderBatchSelection();
+        });
+    }
+
+    if (batchConvertBtn && batchConvertBtn.addEventListener) {
+        batchConvertBtn.addEventListener('click', async () => {
+            if (batchSelectedFiles.length === 0) return;
+            const signal = batchRequest.start();
+            const formData = new FormData();
+            batchSelectedFiles.forEach(file => formData.append('files', file));
+            formData.append('manufacturer', (document.getElementById('mfgInput')?.value || '').trim() || 'Manufacturer');
+            formData.append('category', document.getElementById('categorySelect')?.value || 'Inverter');
+            formData.append('protocol', document.getElementById('protocolSelect')?.value || 'Modbus');
+            formData.append('sunspec_mode', 'off');
+            formData.append('emit_classic_ini', document.getElementById('emitIniCheck')?.checked ? 'true' : 'false');
+
+            batchConvertBtn.disabled = true;
+            batchConvertBtn.textContent = 'Compiling Batch...';
+            try {
+                const res = await fetch('/api/convert/batch', { method: 'POST', body: formData, signal });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errorDetailText(errData.detail, `HTTP ${res.status}`));
+                }
+                const data = await res.json();
+                if (signal.aborted) return;
+                if (batchSummaryBadge) {
+                    batchSummaryBadge.textContent = `${data.succeeded}/${data.total_files} succeeded`;
+                    batchSummaryBadge.className = `badge ${data.failed === 0 ? 'badge-success' : 'badge-warning'}`;
+                }
+                if (batchResultsBody) {
+                    batchResultsBody.innerHTML = '';
+                    (data.results || []).forEach(item => {
+                        const tr = document.createElement('tr');
+                        const scoreText = item.scorecard ? `${item.scorecard.grade} (${item.scorecard.score}/100)` : '-';
+                        const statusHtml = item.success
+                            ? `<span class="badge badge-success">OK (${escapeHtml(item.register_count)} regs)</span>`
+                            : `<span class="badge badge-error">${escapeHtml(item.error || 'Failed')}</span>`;
+                        tr.innerHTML = `
+                            <td><code>${escapeHtml(item.filename)}</code></td>
+                            <td>${statusHtml}</td>
+                            <td>${escapeHtml(scoreText)}</td>
+                            <td></td>
+                        `;
+                        const actionTd = tr.children[3];
+                        if (item.success && item.csv_content && actionTd) {
+                            const dlBtn = document.createElement('button');
+                            dlBtn.type = 'button';
+                            dlBtn.className = 'btn btn-primary btn-sm';
+                            dlBtn.textContent = '⬇ CSV';
+                            dlBtn.addEventListener('click', () => triggerDownload(item.csv_content, item.output_filename || `${item.filename}.csv`));
+                            actionTd.appendChild(dlBtn);
+                        }
+                        batchResultsBody.appendChild(tr);
+                    });
+                }
+                batchResultsSection?.classList.remove('hidden');
+                showToast(`Batch finished: ${data.succeeded}/${data.total_files} compiled`, data.failed === 0 ? 'success' : 'warning');
+            } catch (err) {
+                if (!signal.aborted) showToast(`Batch error: ${err.message}`, 'error');
+            } finally {
+                if (!signal.aborted) {
+                    batchConvertBtn.disabled = batchSelectedFiles.length === 0;
+                    batchConvertBtn.textContent = t('batchRunBtn', 'Compile Batch');
+                }
+            }
+        });
+    }
     // =========================================================================
     // TAB: Autonomous Modbus Discovery (Phase B)
     // =========================================================================
@@ -2427,6 +2808,200 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================================
+    // Side-by-Side Definition Diff Workbench (/api/catalog/diff)
+    // =========================================================================
+    const diffLeftSourceSelect = document.getElementById('diffLeftSourceSelect');
+    const diffLeftFilenameInput = document.getElementById('diffLeftFilenameInput');
+    const diffLeftCsvInput = document.getElementById('diffLeftCsvInput');
+    const diffRightSourceSelect = document.getElementById('diffRightSourceSelect');
+    const diffRightFilenameInput = document.getElementById('diffRightFilenameInput');
+    const diffRightCsvInput = document.getElementById('diffRightCsvInput');
+    const diffCompareBtn = document.getElementById('diffCompareBtn');
+    const diffWorkbenchResults = document.getElementById('diffWorkbenchResults');
+    const diffWorkbenchSummary = document.getElementById('diffWorkbenchSummary');
+    const diffWorkbenchTableBody = document.getElementById('diffWorkbenchTableBody');
+    const diffWorkbenchRequest = requestSlot();
+
+    if (diffCompareBtn && diffCompareBtn.addEventListener) {
+        diffCompareBtn.addEventListener('click', async () => {
+            const payload = {
+                left_source: diffLeftSourceSelect ? (diffLeftSourceSelect.value || null) : 'production',
+                left_filename: diffLeftFilenameInput ? (diffLeftFilenameInput.value.trim() || null) : null,
+                left_csv: diffLeftCsvInput ? (diffLeftCsvInput.value.trim() || null) : null,
+                right_source: diffRightSourceSelect ? (diffRightSourceSelect.value || null) : 'production',
+                right_filename: diffRightFilenameInput ? (diffRightFilenameInput.value.trim() || null) : null,
+                right_csv: diffRightCsvInput ? (diffRightCsvInput.value.trim() || null) : null,
+            };
+            if (!payload.left_filename && !payload.left_csv) {
+                showToast('Specify a left catalog filename or paste left CSV.', 'warning');
+                return;
+            }
+            if (!payload.right_filename && !payload.right_csv) {
+                showToast('Specify a right catalog filename or paste right CSV.', 'warning');
+                return;
+            }
+            const signal = diffWorkbenchRequest.start();
+            diffCompareBtn.disabled = true;
+            diffCompareBtn.textContent = 'Comparing...';
+            try {
+                const res = await fetch('/api/catalog/diff', {
+                    method: 'POST',
+                    signal,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errorDetailText(errData.detail, `HTTP ${res.status}`));
+                }
+                const data = await res.json();
+                if (signal.aborted) return;
+
+                if (diffWorkbenchSummary) {
+                    const s = data.summary || {};
+                    diffWorkbenchSummary.innerHTML = `
+                        <span class="badge badge-info">${escapeHtml(data.left_label)} (${escapeHtml(s.left_count ?? 0)}) vs ${escapeHtml(data.right_label)} (${escapeHtml(s.right_count ?? 0)})</span>
+                        <span class="badge badge-success">+${escapeHtml(s.added ?? 0)} added</span>
+                        <span class="badge badge-warning">~${escapeHtml(s.modified ?? 0)} modified</span>
+                        <span class="badge badge-error">-${escapeHtml(s.removed ?? 0)} removed</span>
+                        <span class="badge">=${escapeHtml(s.unchanged ?? 0)} unchanged</span>
+                    `;
+                }
+                if (diffWorkbenchTableBody) {
+                    diffWorkbenchTableBody.innerHTML = '';
+                    const lines = data.line_diff || [];
+                    if (lines.length === 0) {
+                        diffWorkbenchTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">No register rows to compare.</td></tr>';
+                    } else {
+                        lines.slice(0, 500).forEach(item => {
+                            const tr = document.createElement('tr');
+                            const st = item.status || 'equal';
+                            tr.className = st === 'added'
+                                ? 'diff-row-added'
+                                : (st === 'removed' ? 'diff-row-removed' : (st === 'modified' ? 'diff-row-modified' : ''));
+                            const fmtSide = (row) => {
+                                if (!row) return '<span style="color:var(--text-secondary);">—</span>';
+                                return `<code>FC${escapeHtml(row.reg_type)}@${escapeHtml(row.address)}</code> <strong>${escapeHtml(row.name)}</strong> [${escapeHtml(row.data_type)}] <code>${escapeHtml(row.tag || '-')}</code> (${escapeHtml(row.factor)} / ${escapeHtml(row.unit || '-')})`;
+                            };
+                            const changesHtml = item.changes && Object.keys(item.changes).length > 0
+                                ? Object.entries(item.changes).map(([k, [ov, nv]]) => `<span class="diff-field-pill">${escapeHtml(k)}: <span class="val-old">${escapeHtml(ov || '∅')}</span>→<span class="val-new">${escapeHtml(nv || '∅')}</span></span>`).join(' ')
+                                : '<span style="color:var(--text-secondary);">—</span>';
+                            const badgeCls = st === 'added' ? 'badge-success' : (st === 'removed' ? 'badge-error' : (st === 'modified' ? 'badge-warning' : 'badge-info'));
+                            tr.innerHTML = `
+                                <td><span class="badge ${badgeCls}">${escapeHtml(st.toUpperCase())}</span></td>
+                                <td>${fmtSide(item.left)}</td>
+                                <td>${fmtSide(item.right)}</td>
+                                <td>${changesHtml}</td>
+                            `;
+                            diffWorkbenchTableBody.appendChild(tr);
+                        });
+                    }
+                }
+                diffWorkbenchResults?.classList.remove('hidden');
+            } catch (err) {
+                if (!signal.aborted) showToast(`Diff error: ${err.message}`, 'error');
+            } finally {
+                if (!signal.aborted) {
+                    diffCompareBtn.disabled = false;
+                    diffCompareBtn.textContent = t('diffCompareBtn', 'Compare Definitions');
+                }
+            }
+        });
+    }
+
+    // =========================================================================
+    // Catalog Quality Observatory (/api/catalog/quality)
+    // =========================================================================
+    const qualityObsSourceSelect = document.getElementById('qualityObsSourceSelect');
+    const loadQualityObservatoryBtn = document.getElementById('loadQualityObservatoryBtn');
+    const qualityObsKpiAvgScore = document.getElementById('qualityObsKpiAvgScore');
+    const qualityObsKpiTagCov = document.getElementById('qualityObsKpiTagCov');
+    const qualityObsKpiTotal = document.getElementById('qualityObsKpiTotal');
+    const qualityObsGradesBadges = document.getElementById('qualityObsGradesBadges');
+    const qualityObsFilterInput = document.getElementById('qualityObsFilterInput');
+    const qualityObsTableBody = document.getElementById('qualityObsTableBody');
+    const qualityObsRequest = requestSlot();
+    let qualityObsEntries = [];
+
+    function renderQualityObservatoryTable(entries) {
+        if (!qualityObsTableBody) return;
+        qualityObsTableBody.innerHTML = '';
+        if (!entries || entries.length === 0) {
+            qualityObsTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);">No quality entries found.</td></tr>';
+            return;
+        }
+        entries.slice(0, 300).forEach(entry => {
+            const tr = document.createElement('tr');
+            const gradeCls = entry.score >= 88 ? 'badge-success' : (entry.score >= 60 ? 'badge-warning' : 'badge-error');
+            const packText = entry.ini_packing_efficiency_pct != null ? `${entry.ini_packing_efficiency_pct}%` : '—';
+            tr.innerHTML = `
+                <td><code>${escapeHtml(entry.filename)}</code></td>
+                <td>${escapeHtml(entry.manufacturer)} · ${escapeHtml(entry.model)}</td>
+                <td>${escapeHtml(entry.register_count)}</td>
+                <td><span class="badge ${gradeCls}">${escapeHtml(entry.grade)} (${escapeHtml(entry.score)})</span></td>
+                <td>${escapeHtml(entry.tag_coverage_pct)}%</td>
+                <td>${escapeHtml(packText)}</td>
+            `;
+            qualityObsTableBody.appendChild(tr);
+        });
+    }
+
+    if (loadQualityObservatoryBtn && loadQualityObservatoryBtn.addEventListener) {
+        loadQualityObservatoryBtn.addEventListener('click', async () => {
+            const source = qualityObsSourceSelect ? qualityObsSourceSelect.value : 'production';
+            const signal = qualityObsRequest.start();
+            loadQualityObservatoryBtn.disabled = true;
+            loadQualityObservatoryBtn.textContent = 'Analyzing...';
+            try {
+                const res = await fetch(`/api/catalog/quality?source=${encodeURIComponent(source)}&limit=200`, { signal });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errorDetailText(errData.detail, `HTTP ${res.status}`));
+                }
+                const data = await res.json();
+                if (signal.aborted) return;
+                qualityObsEntries = data.entries || [];
+                if (qualityObsKpiTotal) qualityObsKpiTotal.textContent = String(data.total_definitions ?? 0);
+                if (qualityObsKpiAvgScore) qualityObsKpiAvgScore.textContent = `${data.average_score ?? 0}/100`;
+                if (qualityObsKpiTagCov) qualityObsKpiTagCov.textContent = `${data.average_tag_coverage_pct ?? 0}%`;
+                if (qualityObsGradesBadges) {
+                    const dist = data.grade_distribution || {};
+                    qualityObsGradesBadges.innerHTML = Object.entries(dist)
+                        .map(([g, cnt]) => `<span class="badge badge-info">${escapeHtml(g)}: ${escapeHtml(cnt)}</span>`)
+                        .join(' ');
+                }
+                renderQualityObservatoryTable(qualityObsEntries);
+            } catch (err) {
+                if (!signal.aborted) showToast(`Quality observatory error: ${err.message}`, 'error');
+            } finally {
+                if (!signal.aborted) {
+                    loadQualityObservatoryBtn.disabled = false;
+                    loadQualityObservatoryBtn.textContent = t('qualityObsLoadBtn', 'Load Quality Observatory');
+                }
+            }
+        });
+    }
+
+    if (qualityObsFilterInput && qualityObsFilterInput.addEventListener) {
+        qualityObsFilterInput.addEventListener('input', () => {
+            const q = qualityObsFilterInput.value.trim().toLowerCase();
+            if (!q) {
+                renderQualityObservatoryTable(qualityObsEntries);
+                return;
+            }
+            renderQualityObservatoryTable(
+                qualityObsEntries.filter(e =>
+                    (e.filename && e.filename.toLowerCase().includes(q)) ||
+                    (e.manufacturer && e.manufacturer.toLowerCase().includes(q)) ||
+                    (e.model && e.model.toLowerCase().includes(q)) ||
+                    (e.grade && e.grade.toLowerCase().includes(q))
+                )
+            );
+        });
+    }
+
+
+    // =========================================================================
     // MODAL: Definition Inspector & Interactive Editor
     // =========================================================================
     const inspectModal = document.getElementById('inspectModal');
@@ -2460,6 +3035,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const inspectIniOmittedBox = document.getElementById('inspectIniOmittedBox');
     const inspectIniRequestsBody = document.getElementById('inspectIniRequestsBody');
     const inspectIniRawPreview = document.getElementById('inspectIniRawPreview');
+    const inspectIniPackingEfficiencyBadge = document.getElementById('inspectIniPackingEfficiencyBadge');
+    const inspectIniPackingVisualizer = document.getElementById('inspectIniPackingVisualizer');
+    const inspectScorecardBar = document.getElementById('inspectScorecardBar');
+    const inspectBulkBar = document.getElementById('inspectBulkBar');
+    const inspectUndoBtn = document.getElementById('inspectUndoBtn');
+    const inspectRedoBtn = document.getElementById('inspectRedoBtn');
+    const inspectSelectAllCheck = document.getElementById('inspectSelectAllCheck');
+    const bulkFcSelect = document.getElementById('bulkFcSelect');
+    const applyBulkFcBtn = document.getElementById('applyBulkFcBtn');
+    const bulkActionSelect = document.getElementById('bulkActionSelect');
+    const applyBulkActionBtn = document.getElementById('applyBulkActionBtn');
+    const bulkUnitInput = document.getElementById('bulkUnitInput');
+    const applyBulkUnitBtn = document.getElementById('applyBulkUnitBtn');
+    const bulkOffsetInput = document.getElementById('bulkOffsetInput');
+    const applyBulkOffsetBtn = document.getElementById('applyBulkOffsetBtn');
     const inspectWiringStatus = document.getElementById('inspectWiringStatus');
     const inspectWiringRangeCard = document.getElementById('inspectWiringRangeCard');
     const inspectWiringRangeImg = document.getElementById('inspectWiringRangeImg');
@@ -2478,9 +3068,105 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentIniRawText = '';
     let isInspectEditMode = false;
     let inspectSelection = 0;
+    let undoStack = [];
+    let redoStack = [];
+    let selectedInspectRegs = new Set();
+    let currentVisibleRegs = [];
+    const MAX_UNDO_HISTORY = 50;
     const editableRegisterFields = new Set([
         'reg_type', 'address', 'data_type', 'name', 'tag', 'factor', 'offset', 'unit', 'action',
     ]);
+
+    function cloneRegisters(regs) {
+        return (regs || []).map(r => ({ ...r }));
+    }
+
+    function updateUndoRedoButtons() {
+        if (inspectUndoBtn) inspectUndoBtn.disabled = undoStack.length === 0;
+        if (inspectRedoBtn) inspectRedoBtn.disabled = redoStack.length === 0;
+    }
+
+    function pushUndoSnapshot() {
+        if (!currentInspectData) return;
+        undoStack.push(cloneRegisters(currentInspectData.registers));
+        if (undoStack.length > MAX_UNDO_HISTORY) undoStack.shift();
+        redoStack = [];
+        updateUndoRedoButtons();
+    }
+
+    function computeClientScorecard(registers) {
+        const regs = registers || [];
+        const total = regs.length;
+        if (total === 0) {
+            return {
+                score: 0,
+                grade: 'F',
+                dimensions: {
+                    syntax_and_pillars: 0,
+                    overlap_hygiene: 0,
+                    semantic_tags: 0,
+                    units_and_scaling: 0,
+                    verification_and_packing: 0,
+                },
+                metrics: { tag_coverage_pct: 0, canonical_tag_pct: 0 },
+            };
+        }
+        let tagged = 0;
+        let validScaling = 0;
+        const validFcs = new Set(['1', '2', '3', '4']);
+        const validActions = new Set(['0', '1', '2', '4', '8', '9', '10']);
+        let syntaxErrors = 0;
+        const seenAddrs = new Set();
+        let overlaps = 0;
+
+        regs.forEach(r => {
+            const fc = String(r.reg_type ?? '').trim();
+            const act = String(r.action ?? '').trim();
+            const addrStr = String(r.address ?? '').trim();
+            const baseAddr = addrStr.split('_')[0];
+            const addrNum = Number(baseAddr);
+            if (!validFcs.has(fc) || !validActions.has(act) || baseAddr === '' || !Number.isInteger(addrNum) || addrNum < 0 || addrNum > 65535 || !String(r.name || '').trim()) {
+                syntaxErrors++;
+            }
+            const key = `${fc}:${addrStr}`;
+            if (seenAddrs.has(key)) overlaps++;
+            else seenAddrs.add(key);
+
+            if (String(r.tag || '').trim()) tagged++;
+            const f = Number(r.factor);
+            const o = Number(r.offset ?? 0);
+            if (Number.isFinite(f) && f !== 0 && Number.isFinite(o)) validScaling++;
+        });
+
+        const syntaxPts = syntaxErrors === 0 ? 40 : Math.max(0, 40 - 10 * syntaxErrors);
+        const overlapPts = Math.max(0, 15 - 5 * overlaps);
+        const tagCov = tagged / total;
+        const semanticPts = Math.round(20 * tagCov);
+        const unitsScalingPts = Math.round(10 * (validScaling / total)) + 5;
+        const packLoopPts = 6;
+        const score = Math.max(0, Math.min(100, syntaxPts + overlapPts + semanticPts + unitsScalingPts + packLoopPts));
+        const grade = score >= 95 ? 'A+' : (score >= 88 ? 'A' : (score >= 75 ? 'B' : (score >= 60 ? 'C' : (score >= 40 ? 'D' : 'F'))));
+        return {
+            score,
+            grade,
+            dimensions: {
+                syntax_and_pillars: syntaxPts,
+                overlap_hygiene: overlapPts,
+                semantic_tags: semanticPts,
+                units_and_scaling: unitsScalingPts,
+                verification_and_packing: packLoopPts,
+            },
+            metrics: {
+                tag_coverage_pct: Math.round(tagCov * 1000) / 10,
+                canonical_tag_pct: Math.round(tagCov * 1000) / 10,
+            },
+        };
+    }
+
+    function refreshLiveScorecard() {
+        if (!currentInspectData || !inspectScorecardBar) return;
+        renderScorecardBar(inspectScorecardBar, computeClientScorecard(currentInspectData.registers));
+    }
 
     function openWiringZoom(imageUrl, title) {
         if (!wiringZoomDialog || !isSafeAppUrl(imageUrl)) return;
@@ -2606,6 +3292,19 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if (inspectIniReqBadge) inspectIniReqBadge.textContent = `${data.request_count ?? 0} requests`;
             if (inspectIniVarBadge) inspectIniVarBadge.textContent = `${data.variable_count ?? 0} variables`;
+            const effectiveBreakdown = data.packing_breakdown || currentInspectData?.packing_breakdown || null;
+            if (inspectIniPackingEfficiencyBadge) {
+                const eff = effectiveBreakdown?.packing_efficiency_pct;
+                if (eff != null) {
+                    inspectIniPackingEfficiencyBadge.textContent = `${eff}% packing`;
+                    inspectIniPackingEfficiencyBadge.classList?.remove('hidden');
+                } else {
+                    inspectIniPackingEfficiencyBadge.classList?.add('hidden');
+                }
+            }
+            if (inspectIniPackingVisualizer) {
+                renderPackingVisualizer(inspectIniPackingVisualizer, effectiveBreakdown);
+            }
             if (inspectIniRawPreview) inspectIniRawPreview.textContent = currentIniRawText;
 
             if (inspectIniRequestsBody) {
@@ -2746,6 +3445,11 @@ document.addEventListener('DOMContentLoaded', () => {
         currentWiringLoadedSelection = -1;
         currentIniRawText = '';
         isInspectEditMode = false;
+        undoStack = [];
+        redoStack = [];
+        selectedInspectRegs.clear();
+        currentVisibleRegs = [];
+        updateUndoRedoButtons();
     }
     inspectModal?.addEventListener('keydown', event => {
         if (event.key === 'Escape') closeInspectModal();
@@ -2768,7 +3472,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (inspectAddRowBtn) inspectAddRowBtn.classList.toggle('hidden', !isInspectEditMode);
         if (inspectSaveBtn) inspectSaveBtn.classList.toggle('hidden', !isInspectEditMode);
+        if (inspectBulkBar) inspectBulkBar.classList.toggle('hidden', !isInspectEditMode);
         if (inspectActionsTh) inspectActionsTh.classList.toggle('hidden', !isInspectEditMode);
+        updateUndoRedoButtons();
     }
 
     if (inspectEditModeBtn) {
@@ -2776,13 +3482,110 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!currentInspectData) return;
             isInspectEditMode = !isInspectEditMode;
             updateInspectEditModeUI();
-            renderInspectRows(currentInspectData.registers);
+            applyInspectFilter();
+        });
+    }
+
+    if (inspectUndoBtn) {
+        inspectUndoBtn.addEventListener('click', () => {
+            if (!currentInspectData || undoStack.length === 0) return;
+            redoStack.push(cloneRegisters(currentInspectData.registers));
+            currentInspectData.registers = undoStack.pop();
+            selectedInspectRegs.clear();
+            invalidateEditedCsv();
+            updateUndoRedoButtons();
+            applyInspectFilter();
+            refreshLiveScorecard();
+            if (inspectCountBadge) inspectCountBadge.textContent = `${currentInspectData.registers.length} registers`;
+        });
+    }
+
+    if (inspectRedoBtn) {
+        inspectRedoBtn.addEventListener('click', () => {
+            if (!currentInspectData || redoStack.length === 0) return;
+            undoStack.push(cloneRegisters(currentInspectData.registers));
+            currentInspectData.registers = redoStack.pop();
+            selectedInspectRegs.clear();
+            invalidateEditedCsv();
+            updateUndoRedoButtons();
+            applyInspectFilter();
+            refreshLiveScorecard();
+            if (inspectCountBadge) inspectCountBadge.textContent = `${currentInspectData.registers.length} registers`;
+        });
+    }
+
+    if (inspectSelectAllCheck) {
+        inspectSelectAllCheck.addEventListener('change', () => {
+            if (!currentInspectData) return;
+            if (inspectSelectAllCheck.checked) {
+                currentVisibleRegs.forEach(r => selectedInspectRegs.add(r));
+            } else {
+                currentVisibleRegs.forEach(r => selectedInspectRegs.delete(r));
+            }
+            applyInspectFilter();
+        });
+    }
+
+    function applyBulkMutation(mutator, emptyMsg) {
+        if (!currentInspectData) return;
+        const targets = selectedInspectRegs.size > 0
+            ? currentInspectData.registers.filter(r => selectedInspectRegs.has(r))
+            : currentVisibleRegs;
+        if (targets.length === 0) {
+            showToast(emptyMsg || 'No target registers selected.', 'warning');
+            return;
+        }
+        pushUndoSnapshot();
+        invalidateEditedCsv();
+        targets.forEach(mutator);
+        applyInspectFilter();
+        refreshLiveScorecard();
+        showToast(`Updated ${targets.length} register(s)`, 'info');
+    }
+
+    if (applyBulkFcBtn) {
+        applyBulkFcBtn.addEventListener('click', () => {
+            const fc = bulkFcSelect?.value;
+            if (!fc) return;
+            applyBulkMutation(r => { r.reg_type = fc; });
+        });
+    }
+    if (applyBulkActionBtn) {
+        applyBulkActionBtn.addEventListener('click', () => {
+            const act = bulkActionSelect?.value;
+            if (act == null || act === '') return;
+            applyBulkMutation(r => { r.action = act; });
+        });
+    }
+    if (applyBulkUnitBtn) {
+        applyBulkUnitBtn.addEventListener('click', () => {
+            const unitVal = (bulkUnitInput?.value ?? '').trim();
+            applyBulkMutation(r => { r.unit = unitVal; });
+        });
+    }
+    if (applyBulkOffsetBtn) {
+        applyBulkOffsetBtn.addEventListener('click', () => {
+            const delta = Number(bulkOffsetInput?.value ?? 0);
+            if (!Number.isInteger(delta)) {
+                showToast('Enter an integer address offset.', 'error');
+                return;
+            }
+            applyBulkMutation(r => {
+                const raw = String(r.address ?? '').trim();
+                const parts = raw.split('_');
+                const base = Number(parts[0]);
+                if (parts[0] !== '' && Number.isInteger(base)) {
+                    const shifted = Math.max(0, Math.min(65535, base + delta));
+                    r.address = parts.length > 1 ? `${shifted}_${parts.slice(1).join('_')}` : shifted;
+                }
+            });
         });
     }
 
     if (inspectAddRowBtn) {
         inspectAddRowBtn.addEventListener('click', () => {
             if (!currentInspectData) return;
+            pushUndoSnapshot();
             invalidateEditedCsv();
             const newIndex = (currentInspectData.registers.length || 0) + 1;
             currentInspectData.registers.push({
@@ -2798,7 +3601,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 unit: '',
                 action: '4'
             });
-            renderInspectRows(currentInspectData.registers);
+            applyInspectFilter();
+            refreshLiveScorecard();
             if (inspectCountBadge) {
                 inspectCountBadge.textContent = `${currentInspectData.registers.length} registers`;
             }
@@ -2868,6 +3672,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (inspectCountBadge) {
                     inspectCountBadge.textContent = `${data.register_count} registers`;
                 }
+                if (inspectScorecardBar && data.scorecard) {
+                    renderScorecardBar(inspectScorecardBar, data.scorecard);
+                }
+                if (data.packing_breakdown && inspectIniPackingVisualizer) {
+                    renderPackingVisualizer(inspectIniPackingVisualizer, data.packing_breakdown);
+                }
                 if (inspectAlertBox) {
                     if (data.is_valid) {
                         inspectAlertBox.className = 'alert alert-success';
@@ -2896,6 +3706,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderInspectRows(registers) {
         if (!inspectTableBody) return;
         inspectTableBody.innerHTML = '';
+        currentVisibleRegs = Array.isArray(registers) ? registers : [];
         if (!registers || registers.length === 0) {
             inspectTableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: var(--text-secondary);">No registers match query.</td></tr>';
             return;
@@ -2912,23 +3723,35 @@ document.addEventListener('DOMContentLoaded', () => {
             tr.setAttribute('data-orig-idx', origIdx);
 
             if (isInspectEditMode) {
+                const isChecked = selectedInspectRegs.has(reg) ? 'checked' : '';
                 tr.innerHTML = `
-                    <td style="color: var(--text-secondary); font-size: 0.75rem;">${origIdx + 1}</td>
-                    <td><input type="text" name="reg_type" class="cell-input" value="${escapeHtml(reg.reg_type ?? '3')}" style="width: 38px;"></td>
-                    <td><input type="text" name="address" class="cell-input" value="${escapeHtml(reg.address ?? '')}" style="width: 70px;"></td>
-                    <td><input type="text" name="data_type" class="cell-input" value="${escapeHtml(reg.data_type || 'U16')}" style="width: 65px;"></td>
-                    <td><input type="text" name="name" class="cell-input" value="${escapeHtml(reg.name || '')}"></td>
-                    <td><input type="text" name="tag" class="cell-input" value="${escapeHtml(reg.tag || '')}"></td>
-                    <td><input type="text" name="factor" class="cell-input" value="${escapeHtml(reg.factor ?? '1.000000')}" style="width: 75px;"></td>
-                    <td><input type="text" name="offset" class="cell-input" value="${escapeHtml(reg.offset ?? '0.000000')}" style="width: 65px;"></td>
-                    <td><input type="text" name="unit" class="cell-input" value="${escapeHtml(reg.unit || '')}" style="width: 55px;"></td>
-                    <td><input type="text" name="action" class="cell-input" value="${escapeHtml(reg.action ?? '4')}" style="width: 38px;"></td>
-                    <td><button type="button" class="btn-text del-row-btn" style="color: #ef4444; font-size: 1rem;">&times;</button></td>
+                    <td style="color: var(--text-secondary); font-size: 0.75rem; white-space: nowrap;">
+                        <input type="checkbox" class="row-select-check" aria-label="Select row ${origIdx + 1}" ${isChecked}> ${origIdx + 1}
+                    </td>
+                    <td><input type="text" name="reg_type" aria-label="FC row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.reg_type ?? '3')}" style="width: 38px;"></td>
+                    <td><input type="text" name="address" aria-label="Address row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.address ?? '')}" style="width: 70px;"></td>
+                    <td><input type="text" name="data_type" aria-label="Type row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.data_type || 'U16')}" style="width: 65px;"></td>
+                    <td><input type="text" name="name" aria-label="Name row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.name || '')}"></td>
+                    <td><input type="text" name="tag" aria-label="Tag row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.tag || '')}"></td>
+                    <td><input type="text" name="factor" aria-label="Factor row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.factor ?? '1.000000')}" style="width: 75px;"></td>
+                    <td><input type="text" name="offset" aria-label="Offset row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.offset ?? '0.000000')}" style="width: 65px;"></td>
+                    <td><input type="text" name="unit" aria-label="Unit row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.unit || '')}" style="width: 55px;"></td>
+                    <td><input type="text" name="action" aria-label="Action row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.action ?? '4')}" style="width: 38px;"></td>
+                    <td><button type="button" class="btn-text del-row-btn" aria-label="Delete row ${origIdx + 1}" style="color: #ef4444; font-size: 1rem;">&times;</button></td>
                 `;
+                const selCheck = tr.querySelector('.row-select-check');
+                if (selCheck && selCheck.addEventListener) {
+                    selCheck.addEventListener('change', () => {
+                        if (selCheck.checked) selectedInspectRegs.add(reg);
+                        else selectedInspectRegs.delete(reg);
+                    });
+                }
                 tr.addEventListener('input', ({ target }) => {
                     if (editableRegisterFields.has(target.name) && currentInspectData?.registers.includes(reg)) {
+                        pushUndoSnapshot();
                         invalidateEditedCsv();
                         reg[target.name] = target.value;
+                        refreshLiveScorecard();
                     }
                 });
                 const delBtn = tr.querySelector('.del-row-btn');
@@ -2936,9 +3759,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     delBtn.addEventListener('click', () => {
                         const targetIdx = currentInspectData.registers.indexOf(reg);
                         if (targetIdx !== -1) {
+                            pushUndoSnapshot();
                             invalidateEditedCsv();
+                            selectedInspectRegs.delete(reg);
                             currentInspectData.registers.splice(targetIdx, 1);
                             applyInspectFilter();
+                            refreshLiveScorecard();
                             if (inspectCountBadge) {
                                 inspectCountBadge.textContent = `${currentInspectData.registers.length} registers`;
                             }
@@ -3008,6 +3834,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         currentInspectData = null;
         isInspectEditMode = false;
+        undoStack = [];
+        redoStack = [];
+        selectedInspectRegs.clear();
+        currentVisibleRegs = [];
+        if (inspectScorecardBar) {
+            inspectScorecardBar.classList?.add('hidden');
+            inspectScorecardBar.innerHTML = '';
+        }
         updateInspectEditModeUI();
 
         try {
@@ -3027,6 +3861,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (inspectPillarsBadge) {
                 inspectPillarsBadge.textContent = data.pillars_valid ? '✓ 5 Pillars PASS' : '⚠️ 5 Pillars Issues';
                 inspectPillarsBadge.className = `badge ${data.pillars_valid ? 'badge-success' : 'badge-error'}`;
+            }
+            if (inspectScorecardBar) {
+                renderScorecardBar(inspectScorecardBar, data.scorecard || computeClientScorecard(data.registers));
+            }
+            if (inspectIniPackingVisualizer && data.packing_breakdown) {
+                renderPackingVisualizer(inspectIniPackingVisualizer, data.packing_breakdown);
             }
 
             renderInspectRows(data.registers);
@@ -3323,5 +4163,141 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (sunspecGenerateBtn) {
         sunspecGenerateBtn.addEventListener('click', () => runSunSpecEvaluation(true));
+    }
+    // =========================================================================
+    // TAB: Virtual Modbus Lab (/api/lab/fault-modes, /api/lab/simulate)
+    // =========================================================================
+    const labSourceSelect = document.getElementById('labSourceSelect');
+    const labFilenameInput = document.getElementById('labFilenameInput');
+    const labCsvInput = document.getElementById('labCsvInput');
+    const labUnitIdInput = document.getElementById('labUnitIdInput');
+    const labMaxRegsInput = document.getElementById('labMaxRegsInput');
+    const labVerifyIniCheck = document.getElementById('labVerifyIniCheck');
+    const labFaultModeSelect = document.getElementById('labFaultModeSelect');
+    const labFaultFcSelect = document.getElementById('labFaultFcSelect');
+    const labFaultAddrInput = document.getElementById('labFaultAddrInput');
+    const labFaultDelayInput = document.getElementById('labFaultDelayInput');
+    const labRunBtn = document.getElementById('labRunBtn');
+    const labResultsSection = document.getElementById('labResultsSection');
+    const labStatusBadge = document.getElementById('labStatusBadge');
+    const labEndpointBadge = document.getElementById('labEndpointBadge');
+    const labSignalsBadge = document.getElementById('labSignalsBadge');
+    const labFaultEventsList = document.getElementById('labFaultEventsList');
+    const labMismatchesList = document.getElementById('labMismatchesList');
+    const labSampleValuesBody = document.getElementById('labSampleValuesBody');
+    const labRequest = requestSlot();
+
+    async function initLabTab() {
+        labLoaded = true;
+        if (!labFaultModeSelect) return;
+        try {
+            const res = await fetch('/api/lab/fault-modes');
+            if (!res.ok) return;
+            const data = await res.json();
+            const modes = data.modes || [];
+            if (modes.length > 0) {
+                labFaultModeSelect.innerHTML = '';
+                modes.forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m.mode;
+                    opt.textContent = m.exception_code
+                        ? `${m.label} (${m.exception_code})`
+                        : m.label;
+                    opt.title = m.description || '';
+                    labFaultModeSelect.appendChild(opt);
+                });
+            }
+        } catch { }
+    }
+
+    if (labRunBtn && labRunBtn.addEventListener) {
+        labRunBtn.addEventListener('click', async () => {
+            const filename = labFilenameInput ? labFilenameInput.value.trim() : '';
+            const csvContent = labCsvInput ? labCsvInput.value.trim() : '';
+            if (!filename && !csvContent) {
+                showToast('Select a catalog definition or paste a WebdynSunPM CSV.', 'warning');
+                return;
+            }
+            const faultMode = labFaultModeSelect ? labFaultModeSelect.value : 'none';
+            const fcRaw = labFaultFcSelect ? labFaultFcSelect.value : '';
+            const addrRaw = labFaultAddrInput ? labFaultAddrInput.value.trim() : '';
+            const delayVal = Number(labFaultDelayInput ? labFaultDelayInput.value : 0.05);
+            const unitId = Number(labUnitIdInput ? labUnitIdInput.value : 1);
+            const maxRegs = Number(labMaxRegsInput ? labMaxRegsInput.value : 100);
+
+            const payload = {
+                source: labSourceSelect ? (labSourceSelect.value || 'production') : 'production',
+                filename: filename || null,
+                csv_content: csvContent || null,
+                unit_id: Number.isInteger(unitId) ? unitId : 1,
+                max_registers: Number.isInteger(maxRegs) ? maxRegs : 100,
+                verify_ini: labVerifyIniCheck ? labVerifyIniCheck.checked : true,
+                fault: {
+                    mode: faultMode || 'none',
+                    fc: fcRaw ? Number(fcRaw) : null,
+                    address: addrRaw !== '' ? Number(addrRaw) : null,
+                    delay_s: Number.isFinite(delayVal) ? delayVal : 0.05,
+                },
+            };
+
+            const signal = labRequest.start();
+            labRunBtn.disabled = true;
+            labRunBtn.textContent = 'Simulating on 127.0.0.1...';
+            try {
+                const res = await fetch('/api/lab/simulate', {
+                    method: 'POST',
+                    signal,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errorDetailText(errData.detail, `HTTP ${res.status}`));
+                }
+                const data = await res.json();
+                if (signal.aborted) return;
+
+                if (labStatusBadge) {
+                    labStatusBadge.textContent = data.passed ? '✓ Loopback PASS' : `✗ Loopback FAIL (${data.fault_mode})`;
+                    labStatusBadge.className = `badge ${data.passed ? 'badge-success' : 'badge-error'}`;
+                }
+                if (labEndpointBadge) {
+                    labEndpointBadge.textContent = `${data.host}:${data.port} · Unit ${data.unit_id}`;
+                }
+                if (labSignalsBadge) {
+                    labSignalsBadge.textContent = `CSV: ${data.csv_signals_verified} · INI: ${data.ini_signals_verified}`;
+                }
+                if (labFaultEventsList) {
+                    const events = data.fault_events || [];
+                    labFaultEventsList.innerHTML = events.length === 0
+                        ? '<div class="audit-issue-card info"><span class="issue-level">LAB</span><span>No faults triggered during simulation.</span></div>'
+                        : events.map(ev => `<div class="audit-issue-card warning"><span class="issue-level">${escapeHtml(ev.mode)}</span><span>FC${escapeHtml(ev.fc)} @ ${escapeHtml(ev.start_addr)} (count=${escapeHtml(ev.count)}, call #${escapeHtml(ev.call_num)})</span></div>`).join('');
+                }
+                if (labMismatchesList) {
+                    const mismatches = data.mismatches || [];
+                    labMismatchesList.innerHTML = mismatches.length === 0
+                        ? ''
+                        : mismatches.map(m => `<div class="audit-issue-card error"><span class="issue-level">MISMATCH</span><span>${escapeHtml(m)}</span></div>`).join('');
+                }
+                if (labSampleValuesBody) {
+                    const samples = Object.entries(data.sample_values || {});
+                    labSampleValuesBody.innerHTML = samples.length === 0
+                        ? '<tr><td colspan="2" style="text-align:center;color:var(--text-secondary);">No sample decoded values (fault active or 0 numeric signals).</td></tr>'
+                        : samples.map(([name, val]) => `<tr><td>${escapeHtml(name)}</td><td><code>${escapeHtml(val)}</code></td></tr>`).join('');
+                }
+                labResultsSection?.classList.remove('hidden');
+                showToast(
+                    data.passed ? 'Virtual Modbus loopback passed!' : 'Loopback detected faults or mismatches',
+                    data.passed ? 'success' : 'warning'
+                );
+            } catch (err) {
+                if (!signal.aborted) showToast(`Lab error: ${err.message}`, 'error');
+            } finally {
+                if (!signal.aborted) {
+                    labRunBtn.disabled = false;
+                    labRunBtn.textContent = t('labRunBtn', 'Run Loopback Verification');
+                }
+            }
+        });
     }
 });

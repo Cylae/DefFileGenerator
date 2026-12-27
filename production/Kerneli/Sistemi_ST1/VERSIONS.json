@@ -3,7 +3,14 @@
   "manufacturer": "Kerneli",
   "range": "Sistemi_ST1",
   "updated_at": "2026-11-26T09:20:59+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "ST1N2435_eng.pdf",
+      "relative_path": "sources/Kerneli/ST1N2435_eng.pdf",
+      "size_bytes": 1792717,
+      "sha256": "0b4f40a96a7241769ec3ebe6db3dfb484d23b63f0a584b36e7b39de55c99cc89"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_Kerneli_Sistemi_ST1_Generic.csv": {
       "file": "WebdynSunPM/OTH_Kerneli_Sistemi_ST1_Generic.csv",

@@ -23,6 +23,7 @@ SOURCES_FOX_DIR = REPO_ROOT / "sources" / "FoxESS"
 
 EXPECTED_CONSOLIDATED_RANGES = {
     "Battery_HV_ECS_EP_Mira",
+    "Commercial_V1_05",
     "G_MAX",
     "H1_G1_AC1",
     "H1_G2_P1",
@@ -55,7 +56,7 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
         cls.generator = Generator()
 
     def test_zero_duplicate_ranges_and_single_file_per_range(self) -> None:
-        """Verify FoxESS contains exactly the 9 consolidated ranges with 1 CSV and 1 INI each."""
+        """Verify FoxESS contains exactly the 10 consolidated ranges with 1 CSV and 1 INI each."""
         actual = {d.name for d in PROD_FOX_DIR.iterdir() if d.is_dir()}
         historical = {name for name in actual if is_legacy_range(PROD_FOX_DIR / name)}
         self.assertEqual(historical, set())

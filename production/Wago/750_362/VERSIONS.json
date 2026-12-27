@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Wago",
+  "range": "750_362",
+  "updated_at": "2026-12-25T17:44:34+00:00",
+  "sources": [
+    {
+      "filename": "WAGO_750-362_Modbus_TCP_G4_Manual.pdf",
+      "size_bytes": 4163304,
+      "sha256": "680a1f688cbe21e681197be272e071082dd1aa8fc7d4de0efcbf3b6953a7b226"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Wago_750_362_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Wago_750_362_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5e7bf1988b8c3bccafe8d76dd03d91ccc69025963d5e09ae6fb73a83ad49e7b9",
+      "size_bytes": 6808,
+      "register_count": 68,
+      "updated_at": "2026-12-25T17:44:34+00:00",
+      "sources": [
+        "WAGO_750-362_Modbus_TCP_G4_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5e7bf1988b8c3bccafe8d76dd03d91ccc69025963d5e09ae6fb73a83ad49e7b9",
+          "size_bytes": 6808,
+          "register_count": 68,
+          "updated_at": "2026-12-25T17:44:34+00:00",
+          "sources": [
+            "WAGO_750-362_Modbus_TCP_G4_Manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Wago_750_362_Generic.ini": {
+      "file": "WebdynSun/OTH_Wago_750_362_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6d4e0e2f1e18ec2c66141c9980fa636d206b7c82a2b40b2d55c15c52c7fce3c7",
+      "size_bytes": 5015,
+      "register_count": 67,
+      "updated_at": "2026-12-25T17:44:34+00:00",
+      "sources": [
+        "WAGO_750-362_Modbus_TCP_G4_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6d4e0e2f1e18ec2c66141c9980fa636d206b7c82a2b40b2d55c15c52c7fce3c7",
+          "size_bytes": 5015,
+          "register_count": 67,
+          "updated_at": "2026-12-25T17:44:34+00:00",
+          "sources": [
+            "WAGO_750-362_Modbus_TCP_G4_Manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

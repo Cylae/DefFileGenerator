@@ -1,350 +1,251 @@
 Modbus;Inverter;YaskawaSolectria;XGI_1000;;;;;;;
-1;3;40075;U16;;AphC;aphc;1.000000;0.000000;;1
-2;3;40076;U16;;A_SF;a_sf;1.000000;0.000000;;1
-3;3;40000;U16;;SunSpec ID;sunspec_id;1.000000;0.000000;;1
-4;3;40002;U16;;Model 1 - Common;model_1_common;1.000000;0.000000;;1
-5;3;40070;U16;;Model 103 - Inverter (3 phase);model_103_inverter_3_phase;1.000000;0.000000;;1
-6;3;40122;U16;;Model 113 - Inverter (3 phase) FLOAT;model_113_inverter_3_phase_float;1.000000;0.000000;;1
-7;3;40184;U16;;Model 120 - Nameplate;model_120_nameplate;1.000000;0.000000;;1
-8;3;40212;U16;;Model 123 - Basic settings;model_123_basic_settings;1.000000;0.000000;;1
-9;3;40244;U16;;Model 123 - Measurement Status;model_123_measurement_status;1.000000;0.000000;;1
-10;3;40290;U16;;Model 123 - Immediate Controls;model_123_immediate_controls;1.000000;0.000000;;1
-11;3;40316;U16;;Model 129 - LVRTD;model_129_lvrtd;1.000000;0.000000;;1
-12;3;40378;U16;;Model 130 - HVRTD;model_130_hvrtd;1.000000;0.000000;;1
-13;3;40440;U16;;Model 135 - LFRT;model_135_lfrt;1.000000;0.000000;;1
-14;3;40502;U16;;Model 136 - HFRT;model_136_hfrt;1.000000;0.000000;;1
-15;3;40564;U16;;Model 160 - Multiple MPPT inverter extension ,odel;model_160_multiple_mppt_inverter_extension_odel;1.000000;0.000000;;1
-16;3;40654;U16;;Model 16 - Simple IP network 0 (eth1);model_16_simple_ip_network_0_eth1;1.000000;0.000000;;1
-17;3;40708;U16;;Model 16001 - Simple IP network 1 (eth2);model_16001_simple_ip_network_1_eth2;1.000000;0.000000;;1
-18;3;40762;U16;;Model 16002 - Simple IP network 2 (Bridge);model_16002_simple_ip_network_2_bridge;1.000000;0.000000;;1
-19;3;40816;U16;;Model 16003 - Simple IP network 3 (WiFi API);model_16003_simple_ip_network_3_wifi_api;1.000000;0.000000;;1
-20;3;40870;U16;;Model 64190 - Solectria variables;model_64190_solectria_variables;1.000000;0.000000;;1
-21;3;40921;U16;;SunSpec end;sunspec_end;1.000000;0.000000;;1
-22;3;40002;U16;;Model number;model_number;1.000000;0.000000;;1
-23;3;40003;U16;;Model length;model_length;1.000000;0.000000;;1
-24;3;40004;U16;;Manufacturer name;manufacturer_name;1.000000;0.000000;;1
-25;3;40020;U16;;Inverter model;inverter_model;1.000000;0.000000;;1
-26;3;40036;U16;;Inverter option;inverter_option;1.000000;0.000000;;1
-27;3;40044;U16;;Inverter version;inverter_version;1.000000;0.000000;;1
-28;3;40052;U16;;Inverter serial number;inverter_serial_number;1.000000;0.000000;;1
-29;3;40068;U16;;Modbus device address;modbus_device_address;1.000000;0.000000;;1
-30;3;40070;U16;;uint16;uint16;1.000000;0.000000;;1
-31;3;40071;U16;;uint16;uint16_1;1.000000;0.000000;;1
-32;3;40072;U16;;uint16;uint16_2;1.000000;0.000000;A;1
-33;3;40073;U16;;uint16;uint16_3;1.000000;0.000000;A;1
-34;3;40074;U16;;uint16;uint16_4;1.000000;0.000000;A;1
-35;3;40075;U16;;uint16;uint16_5;1.000000;0.000000;A;1
-36;3;40076;U16;;uint16;uint16_6;1.000000;0.000000;;1
-37;3;40077;U16;;uint16;uint16_7;1.000000;0.000000;V;1
-38;3;40078;U16;;uint16;uint16_8;1.000000;0.000000;V;1
-39;3;40079;U16;;uint16;uint16_9;1.000000;0.000000;V;1
-40;3;40080;U16;;uint16;uint16_10;1.000000;0.000000;V;1
-41;3;40081;U16;;uint16;uint16_11;1.000000;0.000000;V;1
-42;3;40082;U16;;uint16;uint16_12;1.000000;0.000000;V;1
-43;3;40083;U16;;uint16;uint16_13;1.000000;0.000000;;1
-44;3;40084;U16;;uint16;uint16_14;1.000000;0.000000;W;1
-45;3;40085;U16;;uint16;uint16_15;1.000000;0.000000;;1
-46;3;40086;U16;;uint16;uint16_16;1.000000;0.000000;Hz;1
-47;3;40087;U16;;uint16;uint16_17;1.000000;0.000000;;1
-48;3;40088;U16;;uint16;uint16_18;1.000000;0.000000;VA;1
-49;3;40089;U16;;uint16;uint16_19;1.000000;0.000000;;1
-50;3;40090;U16;;uint16;uint16_20;1.000000;0.000000;VAr;1
-51;3;40091;U16;;uint16;uint16_21;1.000000;0.000000;;1
-52;3;40092;U16;;uint16;uint16_22;1.000000;0.000000;PF;1
-53;3;40093;U16;;uint16;uint16_23;1.000000;0.000000;;1
-54;3;40094;U16;;uint16;uint16_24;1.000000;0.000000;Wh;1
-55;3;40096;U16;;uint16;uint16_25;1.000000;0.000000;;1
-56;3;40097;U16;;uint16;uint16_26;1.000000;0.000000;DCA;1
-57;3;40098;U16;;uint16;uint16_27;1.000000;0.000000;;1
-58;3;40099;U16;;uint16;uint16_28;1.000000;0.000000;DCV;1
-59;3;40100;U16;;uint16;uint16_29;1.000000;0.000000;;1
-60;3;40101;U16;;uint16;uint16_30;1.000000;0.000000;DCW;1
-61;3;40102;U16;;uint16;uint16_31;1.000000;0.000000;;1
-62;3;40103;U16;;'-;var;1.000000;0.000000;;1
-63;3;40106;U16;;uint16;uint16_32;1.000000;0.000000;C;1
-64;3;40107;U16;;uint16;uint16_33;1.000000;0.000000;;1
-65;3;40108;U16;;enum16;enum16;1.000000;0.000000;;1
-66;3;40109;U16;;enum16;enum16_1;1.000000;0.000000;;1
-67;3;40110;U16;;bitfield32;bitfield32;1.000000;0.000000;;1
-68;3;40112;U16;;'-;var_1;1.000000;0.000000;;1
-69;3;40114;U16;;bitfield32;bitfield32_1;1.000000;0.000000;;1
-70;3;40116;U32;;EvtVnd2;evtvnd2;1.000000;0.000000;;1
-71;3;40118;U32;;EvtVnd3;evtvnd3;1.000000;0.000000;;1
-72;3;0;U16;;Ground fault;ground_fault;1.000000;0.000000;;1
-73;3;1;U16;;DC over voltage;dc_over_voltage;1.000000;0.000000;;1
-74;3;2;U16;;AC disconnected;ac_disconnected;1.000000;0.000000;;1
-75;3;4;U16;;Grid shutdown;grid_shutdown;1.000000;0.000000;;1
-76;3;6;U16;;Manual shutdown;manual_shutdown;1.000000;0.000000;;1
-77;3;7;U16;;Over temperature;over_temperature;1.000000;0.000000;;1
-78;3;8;U16;;Over frequency;over_frequency;1.000000;0.000000;;1
-79;3;9;U16;;Under frequency;under_frequency;1.000000;0.000000;;1
-80;3;10;U16;;AC over voltage;ac_over_voltage;1.000000;0.000000;;1
-81;3;11;U16;;AC under voltage;ac_under_voltage;1.000000;0.000000;;1
-82;3;14;U16;;Memory loss or internal communication error;memory_loss_or_internal_communication_error;1.000000;0.000000;;1
-83;3;15;U16;;Hardware test failure;hardware_test_failure;1.000000;0.000000;;1
-84;3;1;U16;;Software parameter load failure;software_parameter_load_failure;1.000000;0.000000;;1
-85;3;2;U16;;Internal communication 1 failure;internal_communication_1_failure;1.000000;0.000000;;1
-86;3;3;U16;;Internal communication 2 failure;internal_communication_2_failure;1.000000;0.000000;;1
-87;3;4;U16;;Arc fault detected;arc_fault_detected;1.000000;0.000000;;1
-88;3;5;U16;;AC contactor failure;ac_contactor_failure;1.000000;0.000000;;1
-89;3;6;U16;;Over temperature;over_temperature_1;1.000000;0.000000;;1
-90;3;7;U16;;Excessive leakage current;excessive_leakage_current;1.000000;0.000000;;1
-91;3;8;U16;;Low isolation resistance;low_isolation_resistance;1.000000;0.000000;;1
-92;3;9;U16;;Internal hardware failure;internal_hardware_failure;1.000000;0.000000;;1
-93;3;10;U16;;Ground fault detection failure;ground_fault_detection_failure;1.000000;0.000000;;1
-94;3;11;U16;;Self-check failure;selfcheck_failure;1.000000;0.000000;;1
-95;3;12;U16;;Self-check startup failure;selfcheck_startup_failure;1.000000;0.000000;;1
-96;3;1;U16;;Over voltage current;over_voltage_current;1.000000;0.000000;;1
-97;3;2;U16;;Phase lock loop failure;phase_lock_loop_failure;1.000000;0.000000;;1
-98;3;3;U16;;Island detected;island_detected;1.000000;0.000000;;1
-99;3;4;U16;;Open phase detected;open_phase_detected;1.000000;0.000000;;1
-100;3;5;U16;;Low frequency 1 (LF1);low_frequency_1_lf1;1.000000;0.000000;;1
-101;3;6;U16;;Low frequency 2 (LF2);low_frequency_2_lf2;1.000000;0.000000;;1
-102;3;7;U16;;High frequency 1 (HF1);high_frequency_1_hf1;1.000000;0.000000;;1
-103;3;8;U16;;High frequency 2 (HF2);high_frequency_2_hf2;1.000000;0.000000;;1
-104;3;9;U16;;Low voltage 1 (LV1);low_voltage_1_lv1;1.000000;0.000000;;1
-105;3;10;U16;;Low voltage 2 (LV2);low_voltage_2_lv2;1.000000;0.000000;;1
-106;3;11;U16;;Low voltage 3 (LV3);low_voltage_3_lv3;1.000000;0.000000;;1
-107;3;12;U16;;High voltage 1 (HV1);high_voltage_1_hv1;1.000000;0.000000;;1
-108;3;13;U16;;High voltage 2 (HV2);high_voltage_2_hv2;1.000000;0.000000;;1
-109;3;24;U16;;Communications system fault;communications_system_fault;1.000000;0.000000;;1
-110;3;25;U16;;Communications 1 fault;communications_1_fault;1.000000;0.000000;;1
-111;3;26;U16;;Communications 2 fault;communications_2_fault;1.000000;0.000000;;1
-112;3;27;U16;;Communications 3 fault;communications_3_fault;1.000000;0.000000;;1
-113;3;28;U16;;Network fault;network_fault;1.000000;0.000000;;1
-114;3;29;U16;;Software Update fault;software_update_fault;1.000000;0.000000;;1
-115;3;30;U16;;Unauthorized network access fault;unauthorized_network_access_fault;1.000000;0.000000;;1
-116;3;31;U16;;Invalid configuration request;invalid_configuration_request;1.000000;0.000000;;1
-117;3;1;U16;;Power derating – temperature;power_derating_temperature;1.000000;0.000000;;1
-118;3;2;U16;;Power derating – customer command;power_derating_customer_command;1.000000;0.000000;;1
-119;3;40122;U16;;uint16;uint16_34;1.000000;0.000000;;1
-120;3;40123;U16;;uint16;uint16_35;1.000000;0.000000;;1
-121;3;40124;U16;;float32;float32;1.000000;0.000000;A;1
-122;3;40126;U16;;float32;float32_1;1.000000;0.000000;A;1
-123;3;40128;U16;;float32;float32_2;1.000000;0.000000;A;1
-124;3;40130;U16;;float32;float32_3;1.000000;0.000000;A;1
-125;3;40132;U16;;float32;float32_4;1.000000;0.000000;V;1
-126;3;40134;U16;;float32;float32_5;1.000000;0.000000;V;1
-127;3;40136;U16;;float32;float32_6;1.000000;0.000000;V;1
-128;3;40138;U16;;float32;float32_7;1.000000;0.000000;V;1
-129;3;40140;U16;;float32;float32_8;1.000000;0.000000;V;1
-130;3;40142;U16;;float32;float32_9;1.000000;0.000000;V;1
-131;3;40144;U16;;float32;float32_10;1.000000;0.000000;W;1
-132;3;40146;U16;;float32;float32_11;1.000000;0.000000;Hz;1
-133;3;40148;U16;;float32;float32_12;1.000000;0.000000;VA;1
-134;3;40150;U16;;float32;float32_13;1.000000;0.000000;var;1
-135;3;40152;U16;;float32;float32_14;1.000000;0.000000;Pct;1
-136;3;40154;U16;;float32;float32_15;1.000000;0.000000;Wh;1
-137;3;40156;U16;;float32;float32_16;1.000000;0.000000;A;1
-138;3;40158;U16;;float32;float32_17;1.000000;0.000000;V;1
-139;3;40160;U16;;float32;float32_18;1.000000;0.000000;W;1
-140;3;40162;U16;;'-;var_2;1.000000;0.000000;;1
-141;3;40168;U16;;float32;float32_19;1.000000;0.000000;C;1
-142;3;40170;U16;;enum16;enum16_2;1.000000;0.000000;;1
-143;3;40171;U16;;enum16;enum16_3;1.000000;0.000000;;1
-144;3;40172;U16;;bitfield32;bitfield32_2;1.000000;0.000000;;1
-145;3;40174;U16;;'-;var_3;1.000000;0.000000;;1
-146;3;40176;U16;;bitfield32;bitfield32_3;1.000000;0.000000;;1
-147;3;40178;U16;;bitfield32;bitfield32_4;1.000000;0.000000;;1
-148;3;40180;U16;;bitfield32;bitfield32_5;1.000000;0.000000;;1
-149;3;40182;U16;;'-;var_4;1.000000;0.000000;;1
-150;3;40186;U16;;Model number;model_number_1;1.000000;0.000000;;1
-151;3;40185;U16;;Model length;model_length_1;1.000000;0.000000;;1
-152;3;40186;U16;;Type of DER device, see DERTyp Enumerated;type_of_der_device_see_dertyp_enumerated;1.000000;0.000000;;1
-153;3;40187;U16;;Continuous output power capability of the inverter;continuous_output_power_capability_of_the_inverter;1.000000;0.000000;W;1
-154;3;40188;U16;;Scale factor – output power rating;scale_factor_output_power_rating;1.000000;0.000000;;1
-155;3;40189;U16;;Continuous output Volt- Ampere capability of the inverter;continuous_output_volt_ampere_capability_of_the_inverter;1.000000;0.000000;VA;1
-156;3;40190;U16;;Scale factor – output Volt- Ampere rating;scale_factor_output_volt_ampere_rating;1.000000;0.000000;;1
-157;3;40196;U16;;Continuous output current capability of the inverter;continuous_output_current_capability_of_the_inverter;1.000000;0.000000;A;1
-158;3;40197;U16;;Scale factor – output current rating;scale_factor_output_current_rating;1.000000;0.000000;;1
-159;3;40212;U16;;Register_40212;register_40212;1.000000;0.000000;;1
-160;3;40213;U16;;Register_40213;register_40213;1.000000;0.000000;;1
-161;3;40214;U16;;Register_40214;register_40214;1.000000;0.000000;;1
-162;3;40215;U16;;Register_40215;register_40215;1.000000;0.000000;;1
-163;3;40216;U16;;Register_40216;register_40216;1.000000;0.000000;;1
-164;3;40217;U16;;Register_40217;register_40217;1.000000;0.000000;;1
-165;3;40219;U16;;Register_40219;register_40219;1.000000;0.000000;;1
-166;3;40220;U16;;Register_40220;register_40220;1.000000;0.000000;;1
-167;3;40225;U16;;Register_40225;register_40225;1.000000;0.000000;;1
-168;3;40226;U16;;Register_40226;register_40226;1.000000;0.000000;;1
-169;3;40228;U16;;Register_40228;register_40228;1.000000;0.000000;;1
-170;3;40229;U16;;Register_40229;register_40229;1.000000;0.000000;;1
-171;3;40230;U16;;Register_40230;register_40230;1.000000;0.000000;;1
-172;3;40231;U16;;Register_40231;register_40231;1.000000;0.000000;;1
-173;3;40232;U16;;Register_40232;register_40232;1.000000;0.000000;;1
-174;3;40233;U16;;Register_40233;register_40233;1.000000;0.000000;;1
-175;3;40234;U16;;Register_40234;register_40234;1.000000;0.000000;;1
-176;3;40235;U16;;Register_40235;register_40235;1.000000;0.000000;;1
-177;3;40236;U16;;Register_40236;register_40236;1.000000;0.000000;;1
-178;3;40237;U16;;Register_40237;register_40237;1.000000;0.000000;;1
-179;3;40238;U16;;Register_40238;register_40238;1.000000;0.000000;;1
-180;3;40239;U16;;Register_40239;register_40239;1.000000;0.000000;;1
-181;3;40240;U16;;Register_40240;register_40240;1.000000;0.000000;;1
-182;3;40241;U16;;Register_40241;register_40241;1.000000;0.000000;;1
-183;3;40242;U16;;Register_40242;register_40242;1.000000;0.000000;;1
-184;3;40243;U16;;Register_40243;register_40243;1.000000;0.000000;;1
-185;3;40244;U16;;ID;id;1.000000;0.000000;;1
-186;3;40245;U16;;L;l;1.000000;0.000000;;1
-187;3;40246;U32;;PVConn;pvconn;1.000000;0.000000;;1
-188;3;0;U16;;Connected;connected;1.000000;0.000000;;1
-189;3;1;U16;;Available;available;1.000000;0.000000;;1
-190;3;2;U16;;Operating;operating;1.000000;0.000000;;1
-191;3;3;U16;;Test;test;1.000000;0.000000;;1
-192;3;40290;U16;;ID;id_1;1.000000;0.000000;;1
-193;3;40291;U16;;L;l_1;1.000000;0.000000;;1
-194;3;40294;U16;;Conn;conn;1.000000;0.000000;;1
-195;3;40295;U16;;WMaxLimP ct;wmaxlimp_ct;1.000000;0.000000;;1
-196;3;40299;U16;;WMaxLim_ Ena;CMD_P_ENA;1.000000;0.000000;;1
-197;3;40300;I16;;OutPFSet;CMD_PF;1.000000;0.000000;;1
-198;3;40304;U16;;OutPFSet_ Ena;CMD_PF_ENA;1.000000;0.000000;;1
-199;3;40313;I16;;WMaxLimP ct_SF;wmaxlimp_ct_sf;1.000000;0.000000;;1
-200;3;40314;I16;;OutPFSet_ SF;outpfset_sf;1.000000;0.000000;;1
-201;3;40316;U16;;ID;id_2;1.000000;0.000000;;1
-202;3;40317;U16;;L;l_2;1.000000;0.000000;;1
-203;3;40319;U16;;ModEna;modena;1.000000;0.000000;;1
-204;3;40323;U16;;NCrv;ncrv;1.000000;0.000000;;1
-205;3;40324;U16;;NPt;npt;1.000000;0.000000;;1
-206;3;40325;I16;;Tms_SF;tms_sf;1.000000;0.000000;;1
-207;3;40326;I16;;V_SF;v_sf;1.000000;0.000000;;1
-208;3;40328;U16;;ActPt;actpt;1.000000;0.000000;;1
-209;3;40331;U16;;Tms2;tms2;1.000000;0.000000;;1
-210;3;40332;U16;;V2;v2;1.000000;0.000000;;1
-211;3;40335;U16;;Tms4;tms4;1.000000;0.000000;;1
-212;3;40336;U16;;V4;v4;1.000000;0.000000;;1
-213;3;40339;U16;;Tms6;tms6;1.000000;0.000000;;1
-214;3;40340;U16;;V6;v6;1.000000;0.000000;;1
-215;3;0;U16;;Enabled;enabled;1.000000;0.000000;;1
-216;3;40378;U16;;ID;id_3;1.000000;0.000000;;1
-217;3;40379;U16;;L;l_3;1.000000;0.000000;;1
-218;3;40381;U16;;ModEna;modena_1;1.000000;0.000000;;1
-219;3;40385;U16;;NCrv;ncrv_1;1.000000;0.000000;;1
-220;3;40386;U16;;NPt;npt_1;1.000000;0.000000;;1
-221;3;40387;I16;;Tms_SF;tms_sf_1;1.000000;0.000000;;1
-222;3;40388;I16;;V_SF;v_sf_1;1.000000;0.000000;;1
-223;3;40390;U16;;ActPt;actpt_1;1.000000;0.000000;;1
-224;3;40393;U16;;Tms2;tms2_1;1.000000;0.000000;;1
-225;3;40394;U16;;V2;v2_1;1.000000;0.000000;;1
-226;3;40397;U16;;Tms4;tms4_1;1.000000;0.000000;;1
-227;3;40398;U16;;V4;v4_1;1.000000;0.000000;;1
-228;3;40401;U16;;Tms6;tms6_1;1.000000;0.000000;;1
-229;3;40402;U16;;V6;v6_1;1.000000;0.000000;;1
-230;3;40440;U16;;ID;id_4;1.000000;0.000000;;1
-231;3;40441;U16;;L;l_4;1.000000;0.000000;;1
-232;3;40443;U16;;ModEna;modena_2;1.000000;0.000000;;1
-233;3;40447;U16;;NCrv;ncrv_2;1.000000;0.000000;;1
-234;3;40448;U16;;NPt;npt_2;1.000000;0.000000;;1
-235;3;40449;I16;;Tms_SF;tms_sf_2;1.000000;0.000000;;1
-236;3;40450;I16;;V_SF;v_sf_2;1.000000;0.000000;;1
-237;3;40452;U16;;ActPt;actpt_2;1.000000;0.000000;;1
-238;3;40455;U16;;Tms2;tms2_2;1.000000;0.000000;;1
-239;3;40456;U16;;V2;v2_2;1.000000;0.000000;;1
-240;3;40459;U16;;Tms4;tms4_2;1.000000;0.000000;;1
-241;3;40460;U16;;V4;v4_2;1.000000;0.000000;;1
-242;3;40502;U16;;ID;id_5;1.000000;0.000000;;1
-243;3;40503;U16;;L;l_5;1.000000;0.000000;;1
-244;3;40505;U16;;ModEna;modena_3;1.000000;0.000000;;1
-245;3;40509;U16;;NCrv;ncrv_3;1.000000;0.000000;;1
-246;3;40510;U16;;NPt;npt_3;1.000000;0.000000;;1
-247;3;40511;I16;;Tms_SF;tms_sf_3;1.000000;0.000000;;1
-248;3;40512;I16;;V_SF;v_sf_3;1.000000;0.000000;;1
-249;3;40514;U16;;ActPt;actpt_3;1.000000;0.000000;;1
-250;3;40517;U16;;Tms2;tms2_3;1.000000;0.000000;;1
-251;3;40518;U16;;V2;v2_3;1.000000;0.000000;;1
-252;3;40521;U16;;Tms4;tms4_3;1.000000;0.000000;;1
-253;3;40522;U16;;V4;v4_3;1.000000;0.000000;;1
-254;3;40564;U16;;Register_40564;register_40564;1.000000;0.000000;;1
-255;3;40565;U16;;Register_40565;register_40565;1.000000;0.000000;;1
-256;3;40566;U16;;Register_40566;register_40566;1.000000;0.000000;;1
-257;3;40567;U16;;Register_40567;register_40567;1.000000;0.000000;;1
-258;3;40568;U16;;Register_40568;register_40568;1.000000;0.000000;;1
-259;3;40569;U16;;Register_40569;register_40569;1.000000;0.000000;;1
-260;3;40570;U16;;Register_40570;register_40570;1.000000;0.000000;;1
-261;3;40574;U16;;Register_40574;register_40574;1.000000;0.000000;;1
-262;3;40582;U16;;Register_40582;register_40582;1.000000;0.000000;;1
-263;3;40583;U16;;Register_40583;register_40583;1.000000;0.000000;;1
-264;3;40584;U16;;Register_40584;register_40584;1.000000;0.000000;;1
-265;3;40585;U16;;Register_40585;register_40585;1.000000;0.000000;;1
-266;3;40586;U16;;Register_40586;register_40586;1.000000;0.000000;;1
-267;3;40588;U16;;Register_40588;register_40588;1.000000;0.000000;;1
-268;3;40590;U16;;Register_40590;register_40590;1.000000;0.000000;;1
-269;3;40591;U16;;Register_40591;register_40591;1.000000;0.000000;;1
-270;3;40592;U16;;Register_40592;register_40592;1.000000;0.000000;;1
-271;3;40594;U16;;Register_40594;register_40594;1.000000;0.000000;;1
-272;3;40602;U16;;Register_40602;register_40602;1.000000;0.000000;;1
-273;3;40603;U16;;Register_40603;register_40603;1.000000;0.000000;;1
-274;3;40604;U16;;Register_40604;register_40604;1.000000;0.000000;;1
-275;3;40605;U16;;Register_40605;register_40605;1.000000;0.000000;;1
-276;3;40606;U16;;Register_40606;register_40606;1.000000;0.000000;;1
-277;3;40608;U16;;Register_40608;register_40608;1.000000;0.000000;;1
-278;3;40612;U16;;Register_40612;register_40612;1.000000;0.000000;;1
-279;3;40614;U16;;Register_40614;register_40614;1.000000;0.000000;;1
-280;3;40622;U16;;Register_40622;register_40622;1.000000;0.000000;;1
-281;3;40623;U16;;Register_40623;register_40623;1.000000;0.000000;;1
-282;3;40624;U16;;Register_40624;register_40624;1.000000;0.000000;;1
-283;3;40625;U16;;Register_40625;register_40625;1.000000;0.000000;;1
-284;3;40626;U16;;Register_40626;register_40626;1.000000;0.000000;;1
-285;3;40628;U16;;Register_40628;register_40628;1.000000;0.000000;;1
-286;3;40632;U16;;Register_40632;register_40632;1.000000;0.000000;;1
-287;3;40634;U16;;Register_40634;register_40634;1.000000;0.000000;;1
-288;3;40642;U16;;Register_40642;register_40642;1.000000;0.000000;;1
-289;3;40643;U16;;Register_40643;register_40643;1.000000;0.000000;;1
-290;3;40644;U16;;Register_40644;register_40644;1.000000;0.000000;;1
-291;3;40645;U16;;Register_40645;register_40645;1.000000;0.000000;;1
-292;3;40646;U16;;Register_40646;register_40646;1.000000;0.000000;;1
-293;3;40648;U16;;Register_40648;register_40648;1.000000;0.000000;;1
-294;3;40652;U16;;Register_40652;register_40652;1.000000;0.000000;;1
-295;3;15;U16;;Arc detection;arc_detection;1.000000;0.000000;;1
-296;3;40654;U16;;ID;id_6;1.000000;0.000000;;1
-297;3;40655;U16;;L;l_6;1.000000;0.000000;;1
-298;3;40660;U16;;Cfg;cfg;1.000000;0.000000;;1
-299;3;40661;U16;;Ctl;ctl;1.000000;0.000000;;1
-300;3;40702;U64;;MAC;mac;1.000000;0.000000;;1
-301;3;40706;U16;;LnkCtl;lnkctl;1.000000;0.000000;;1
-302;3;0;U16;;Auto-negotiate;autonegotiate;1.000000;0.000000;;1
-303;3;1;U16;;Full duplex;full_duplex;1.000000;0.000000;;1
-304;3;40708;U16;;ID;id_7;1.000000;0.000000;;1
-305;3;40709;U16;;L;l_7;1.000000;0.000000;;1
-306;3;40714;U16;;Cfg;cfg_1;1.000000;0.000000;;1
-307;3;40715;U16;;Ctl;ctl_1;1.000000;0.000000;;1
-308;3;40756;U64;;MAC;mac_1;1.000000;0.000000;;1
-309;3;40760;U16;;LnkCtl;lnkctl_1;1.000000;0.000000;;1
-310;3;40762;U16;;ID;id_8;1.000000;0.000000;;1
-311;3;40763;U16;;L;l_8;1.000000;0.000000;;1
-312;3;40768;U16;;Cfg;cfg_2;1.000000;0.000000;;1
-313;3;40769;U16;;Ctl;ctl_2;1.000000;0.000000;;1
-314;3;40810;U64;;MAC;mac_2;1.000000;0.000000;;1
-315;3;40814;U16;;LnkCtl;lnkctl_2;1.000000;0.000000;;1
-316;3;40816;U16;;ID;id_9;1.000000;0.000000;;1
-317;3;40817;U16;;L;l_9;1.000000;0.000000;;1
-318;3;40822;U16;;Cfg;cfg_3;1.000000;0.000000;;1
-319;3;40823;U16;;Ctl;ctl_3;1.000000;0.000000;;1
-320;3;40864;U64;;MAC;mac_3;1.000000;0.000000;;1
-321;3;40868;U16;;LnkCtl;lnkctl_3;1.000000;0.000000;;1
-322;3;40870;U16;;ID;id_10;1.000000;0.000000;;1
-323;3;40871;U16;;L;l_10;1.000000;0.000000;;1
-324;3;40872;U16;;AFRT;afrt;1.000000;0.000000;;1
-325;3;40873;I16;;AFRT_SF;afrt_sf;1.000000;0.000000;;1
-326;3;40874;F32;;WH;wh;1.000000;0.000000;;1
-327;3;40893;U32;;ClrEvt1;clrevt1;1.000000;0.000000;;1
-328;3;40895;U32;;ClrEvtVnd1;clrevtvnd1;1.000000;0.000000;;1
-329;3;40897;U32;;ClrEvtVnd2;clrevtvnd2;1.000000;0.000000;;1
-330;3;40899;U32;;ClrEvtVnd3;clrevtvnd3;1.000000;0.000000;;1
-331;3;40903;U16;;LedStat;ledstat;1.000000;0.000000;;1
-332;3;40904;U16;;InputZone;inputzone;1.000000;0.000000;;1
-333;3;40916;U16;;stStrtArcTst;ststrtarctst;1.000000;0.000000;;1
-334;3;40917;U16;;stStrtIRTst;ststrtirtst;1.000000;0.000000;;1
-335;3;40918;U16;;stStrtIMITst;ststrtimitst;1.000000;0.000000;;1
-336;3;40919;U16;;AFRWT;afrwt;1.000000;0.000000;;1
-337;3;40920;I16;;AFRWT_SF;afrwt_sf;1.000000;0.000000;;1
-338;3;25;U16;;Communications system fault;communications_system_fault_2;1.000000;0.000000;;1
-339;3;26;U16;;Communications 1 fault;communications_1_fault_2;1.000000;0.000000;;1
-340;3;27;U16;;Communications 2 fault;communications_2_fault_2;1.000000;0.000000;;1
-341;3;28;U16;;Communications 3 fault;communications_3_fault_2;1.000000;0.000000;;1
-342;3;29;U16;;Network fault;network_fault_2;1.000000;0.000000;;1
-343;3;30;U16;;Software Update fault;software_update_fault_2;1.000000;0.000000;;1
-344;3;31;U16;;Unauthorized network access fault;unauthorized_network_access_fault_2;1.000000;0.000000;;1
-345;3;0;U16;;Inverter warning/fault;inverter_warningfault;1.000000;0.000000;;1
-346;3;1;U16;;Inverter service;inverter_service;1.000000;0.000000;;1
-347;3;2;U16;;Inverter AC power generation;inverter_ac_power_generation;1.000000;0.000000;;1
-348;3;3;U16;;Inverter network status;inverter_network_status;1.000000;0.000000;;1
-349;3;4;U16;;System ready;system_ready;1.000000;0.000000;;1
+1;3;40000;U32;;SunSpec ID;sunspec_id;1.000000;0.000000;;4
+2;3;40002;U16;;Model number;model_number;1.000000;0.000000;;4
+3;3;40003;U16;;Model length;model_length;1.000000;0.000000;;4
+4;3;40004;U16;;Manufacturer name;MANUFACTURER;1.000000;0.000000;;4
+5;3;40020;U16;;Inverter model;MODEL;1.000000;0.000000;;4
+6;3;40036;U16;;Inverter option;inverter_option;1.000000;0.000000;;4
+7;3;40044;U16;;Inverter version;inverter_version;1.000000;0.000000;;4
+8;3;40052;U16;;Inverter serial number;SERIAL;1.000000;0.000000;;4
+9;3;40068;U16;;Modbus device address;UNIT_ID;1.000000;0.000000;;4
+10;3;40070;U16;;Model 103 ID;model_103_id;1.000000;0.000000;;4
+11;3;40071;U16;;Model 103 Length;model_103_length;1.000000;0.000000;;4
+12;3;40072;U16;;AC Current Total (A);I_AC;1.000000;0.000000;A;4
+13;3;40073;U16;;AC Current Phase A (AphA);I_AC_1;1.000000;0.000000;A;4
+14;3;40074;U16;;AC Current Phase B (AphB);I_AC_2;1.000000;0.000000;A;4
+15;3;40075;U16;;AC Current Phase C (AphC);I_AC_3;1.000000;0.000000;A;4
+16;3;40076;I16;;AC Current Scale Factor (A_SF);ac_current_scale_factor_a_sf;1.000000;0.000000;;4
+17;3;40077;U16;;Phase Voltage AB (PPVphAB);U_AC_L1L2;1.000000;0.000000;V;4
+18;3;40078;U16;;Phase Voltage BC (PPVphBC);U_AC_L2L3;1.000000;0.000000;V;4
+19;3;40079;U16;;Phase Voltage CA (PPVphCA);U_AC_L3L1;1.000000;0.000000;V;4
+20;3;40080;U16;;Phase Voltage AN (PhVphA);U_AC_1;1.000000;0.000000;V;4
+21;3;40081;U16;;Phase Voltage BN (PhVphB);U_AC_2;1.000000;0.000000;V;4
+22;3;40082;U16;;Phase Voltage CN (PhVphC);U_AC_3;1.000000;0.000000;V;4
+23;3;40083;I16;;AC Voltage Scale Factor (V_SF);ac_voltage_scale_factor_v_sf;1.000000;0.000000;;4
+24;3;40084;I16;;AC Active Power (W);P_AC;1.000000;0.000000;W;4
+25;3;40085;I16;;AC Power Scale Factor (W_SF);ac_power_scale_factor_w_sf;1.000000;0.000000;;4
+26;3;40086;U16;;Line Frequency (Hz);FREQ;1.000000;0.000000;Hz;4
+27;3;40087;I16;;Frequency Scale Factor (Hz_SF);frequency_scale_factor_hz_sf;1.000000;0.000000;;4
+28;3;40088;I16;;AC Apparent Power (VA);S_AC;1.000000;0.000000;VA;4
+29;3;40089;I16;;Apparent Power Scale Factor (VA_SF);apparent_power_scale_factor_va_sf;1.000000;0.000000;;4
+30;3;40090;I16;;AC Reactive Power (VAr);Q_AC;1.000000;0.000000;var;4
+31;3;40091;I16;;Reactive Power Scale Factor (VAr_SF);reactive_power_scale_factor_var_sf;1.000000;0.000000;;4
+32;3;40092;I16;;Power Factor (PF);PF;1.000000;0.000000;;4
+33;3;40093;I16;;Power Factor Scale Factor (PF_SF);power_factor_scale_factor_pf_sf;1.000000;0.000000;;4
+34;3;40094;U32;;AC Lifetime Energy (Wh);E_TOT;1.000000;0.000000;Wh;4
+35;3;40096;I16;;Energy Scale Factor (Wh_SF);energy_scale_factor_wh_sf;1.000000;0.000000;;4
+36;3;40097;U16;;DC Current (DCA);I_DC;1.000000;0.000000;A;4
+37;3;40098;I16;;DC Current Scale Factor (DCA_SF);dc_current_scale_factor_dca_sf;1.000000;0.000000;;4
+38;3;40099;U16;;DC Voltage (DCV);U_DC;1.000000;0.000000;V;4
+39;3;40100;I16;;DC Voltage Scale Factor (DCV_SF);dc_voltage_scale_factor_dcv_sf;1.000000;0.000000;;4
+40;3;40101;I16;;DC Power (DCW);P_DC;1.000000;0.000000;W;4
+41;3;40102;I16;;DC Power Scale Factor (DCW_SF);dc_power_scale_factor_dcw_sf;1.000000;0.000000;;4
+42;3;40106;I16;;IMI Temperature (TmpOt);TEMP_INT;1.000000;0.000000;C;4
+43;3;40107;I16;;Temperature Scale Factor (Tmp_SF);temperature_scale_factor_tmp_sf;1.000000;0.000000;;4
+44;3;40108;U16;;Operating State (St);STATE;1.000000;0.000000;;4
+45;3;40109;U16;;Vendor State (StVnd);vendor_state_stvnd;1.000000;0.000000;;4
+46;3;40110;U32;;Event Bitfield 1 (Evt1);ALARM_1;1.000000;0.000000;;9
+47;3;40114;U32;;Vendor Event 1 (EvtVnd1);ALARM_2;1.000000;0.000000;;9
+48;3;40116;U32;;Vendor Event 2 (EvtVnd2);ALARM_3;1.000000;0.000000;;9
+49;3;40118;U32;;Vendor Event 3 (EvtVnd3);ALARM_4;1.000000;0.000000;;9
+50;3;40122;U16;;Model 113 ID;model_113_id;1.000000;0.000000;;4
+51;3;40123;U16;;Model 113 Length;model_113_length;1.000000;0.000000;;4
+52;3;40124;F32;;AC Current Total Float (A);ac_current_total_float_a;1.000000;0.000000;A;4
+53;3;40126;F32;;AC Current Phase A Float (AphA);ac_current_phase_a_float_apha;1.000000;0.000000;A;4
+54;3;40128;F32;;AC Current Phase B Float (AphB);ac_current_phase_b_float_aphb;1.000000;0.000000;A;4
+55;3;40130;F32;;AC Current Phase C Float (AphC);ac_current_phase_c_float_aphc;1.000000;0.000000;A;4
+56;3;40132;F32;;Phase Voltage AB Float (PPVphAB);phase_voltage_ab_float_ppvphab;1.000000;0.000000;V;4
+57;3;40134;F32;;Phase Voltage BC Float (PPVphBC);phase_voltage_bc_float_ppvphbc;1.000000;0.000000;V;4
+58;3;40136;F32;;Phase Voltage CA Float (PPVphCA);phase_voltage_ca_float_ppvphca;1.000000;0.000000;V;4
+59;3;40138;F32;;Phase Voltage AN Float (PhVphA);phase_voltage_an_float_phvpha;1.000000;0.000000;V;4
+60;3;40140;F32;;Phase Voltage BN Float (PhVphB);phase_voltage_bn_float_phvphb;1.000000;0.000000;V;4
+61;3;40142;F32;;Phase Voltage CN Float (PhVphC);phase_voltage_cn_float_phvphc;1.000000;0.000000;V;4
+62;3;40144;F32;;AC Power Float (W);ac_power_float_w;1.000000;0.000000;W;4
+63;3;40146;F32;;Line Frequency Float (Hz);line_frequency_float_hz;1.000000;0.000000;Hz;4
+64;3;40148;F32;;AC Apparent Power Float (VA);ac_apparent_power_float_va;1.000000;0.000000;VA;4
+65;3;40150;F32;;AC Reactive Power Float (VAr);ac_reactive_power_float_var;1.000000;0.000000;var;4
+66;3;40152;F32;;AC Power Factor Float (PF);ac_power_factor_float_pf;1.000000;0.000000;%;4
+67;3;40154;F32;;AC Energy Float (WH);ac_energy_float_wh;1.000000;0.000000;Wh;4
+68;3;40156;F32;;DC Current Float (DCA);dc_current_float_dca;1.000000;0.000000;A;4
+69;3;40158;F32;;DC Voltage Float (DCV);dc_voltage_float_dcv;1.000000;0.000000;V;4
+70;3;40160;F32;;DC Power Float (DCW);dc_power_float_dcw;1.000000;0.000000;W;4
+71;3;40168;F32;;IMI Temperature Float (TmpOt);imi_temperature_float_tmpot;1.000000;0.000000;C;4
+72;3;40170;U16;;Operating State Float Model (St);operating_state_float_model_st;1.000000;0.000000;;4
+73;3;40171;U16;;Vendor State Float Model (StVnd);vendor_state_float_model_stvnd;1.000000;0.000000;;4
+74;3;40172;U32;;Event Bitfield 1 Float Model (Evt1);event_bitfield_1_float_model_evt1;1.000000;0.000000;;9
+75;3;40176;U32;;Vendor Event 1 Float Model (EvtVnd1);vendor_event_1_float_model_evtvnd1;1.000000;0.000000;;9
+76;3;40178;U32;;Vendor Event 2 Float Model (EvtVnd2);vendor_event_2_float_model_evtvnd2;1.000000;0.000000;;9
+77;3;40180;U32;;Vendor Event 3 Float Model (EvtVnd3);vendor_event_3_float_model_evtvnd3;1.000000;0.000000;;9
+78;3;40184;U16;;Model 120 ID;model_120_id;1.000000;0.000000;;4
+79;3;40185;U16;;Model length;model_length_1;1.000000;0.000000;;4
+80;3;40186;U16;;Type of DER device, see DERTyp Enumerated;type_of_der_device_see_dertyp_enumerated;1.000000;0.000000;;4
+81;3;40187;U16;;Continuous output power capability of the inverter;P_RATED;1.000000;0.000000;W;4
+82;3;40188;U16;;Scale factor – output power rating;scale_factor_output_power_rating;1.000000;0.000000;;4
+83;3;40189;U16;;Continuous output Volt- Ampere capability of the inverter;continuous_output_volt_ampere_capability_of_the_inverter;1.000000;0.000000;VA;4
+84;3;40190;U16;;Scale factor – output Volt- Ampere rating;scale_factor_output_volt_ampere_rating;1.000000;0.000000;;4
+85;3;40196;U16;;Continuous output current capability of the inverter;continuous_output_current_capability_of_the_inverter;1.000000;0.000000;A;4
+86;3;40197;U16;;Scale factor – output current rating;scale_factor_output_current_rating;1.000000;0.000000;;4
+87;3;40212;U16;;Register_40212;register_40212;1.000000;0.000000;;4
+88;3;40213;U16;;Register_40213;register_40213;1.000000;0.000000;;4
+89;3;40214;U16;;Register_40214;register_40214;1.000000;0.000000;;4
+90;3;40215;U16;;Register_40215;register_40215;1.000000;0.000000;;4
+91;3;40216;U16;;Register_40216;register_40216;1.000000;0.000000;;1
+92;3;40217;U16;;Register_40217;register_40217;1.000000;0.000000;;4
+93;3;40219;U16;;Register_40219;register_40219;1.000000;0.000000;;4
+94;3;40220;U16;;Register_40220;register_40220;1.000000;0.000000;;4
+95;3;40225;U16;;Register_40225;register_40225;1.000000;0.000000;;4
+96;3;40226;U16;;Register_40226;register_40226;1.000000;0.000000;;4
+97;3;40228;U16;;Register_40228;register_40228;1.000000;0.000000;;4
+98;3;40229;U16;;Register_40229;register_40229;1.000000;0.000000;;4
+99;3;40230;U16;;Register_40230;register_40230;1.000000;0.000000;;4
+100;3;40231;U16;;Register_40231;register_40231;1.000000;0.000000;;4
+101;3;40232;U16;;Register_40232;register_40232;1.000000;0.000000;;4
+102;3;40233;U16;;Register_40233;register_40233;1.000000;0.000000;;4
+103;3;40234;U16;;Register_40234;register_40234;1.000000;0.000000;;4
+104;3;40235;U16;;Register_40235;register_40235;1.000000;0.000000;;4
+105;3;40236;U16;;Register_40236;register_40236;1.000000;0.000000;;4
+106;3;40237;U16;;Register_40237;register_40237;1.000000;0.000000;;4
+107;3;40238;U16;;Register_40238;register_40238;1.000000;0.000000;;4
+108;3;40239;U16;;Register_40239;register_40239;1.000000;0.000000;;4
+109;3;40240;U16;;Register_40240;register_40240;1.000000;0.000000;;4
+110;3;40241;U16;;Register_40241;register_40241;1.000000;0.000000;;4
+111;3;40242;U16;;Register_40242;register_40242;1.000000;0.000000;;4
+112;3;40243;U16;;Register_40243;register_40243;1.000000;0.000000;;4
+113;3;40244;U16;;ID;id;1.000000;0.000000;;4
+114;3;40245;U16;;L;l;1.000000;0.000000;;4
+115;3;40246;U32;;PVConn;pvconn;1.000000;0.000000;;4
+116;3;40290;U16;;ID;id_1;1.000000;0.000000;;4
+117;3;40291;U16;;L;l_1;1.000000;0.000000;;4
+118;3;40294;U16;;Conn;conn;1.000000;0.000000;;1
+119;3;40295;U16;;WMaxLimP ct;CMD_P_AC_SET_PERCENT;1.000000;0.000000;;1
+120;3;40299;U16;;WMaxLim_ Ena;CMD_P_ENA;1.000000;0.000000;;1
+121;3;40300;I16;;OutPFSet;CMD_PF;1.000000;0.000000;;1
+122;3;40304;U16;;OutPFSet_ Ena;outpfset_ena;1.000000;0.000000;;1
+123;3;40313;I16;;WMaxLimP ct_SF;wmaxlimp_ct_sf;1.000000;0.000000;;4
+124;3;40314;I16;;OutPFSet_ SF;outpfset_sf;1.000000;0.000000;;4
+125;3;40316;U16;;ID;id_2;1.000000;0.000000;;4
+126;3;40317;U16;;L;l_2;1.000000;0.000000;;4
+127;3;40319;U16;;ModEna;modena;1.000000;0.000000;;1
+128;3;40323;U16;;NCrv;ncrv;1.000000;0.000000;;4
+129;3;40324;U16;;NPt;npt;1.000000;0.000000;;4
+130;3;40325;I16;;Tms_SF;tms_sf;1.000000;0.000000;;4
+131;3;40326;I16;;V_SF;v_sf;1.000000;0.000000;;4
+132;3;40328;U16;;ActPt;actpt;1.000000;0.000000;;1
+133;3;40331;U16;;Tms2;tms2;1.000000;0.000000;;1
+134;3;40332;U16;;V2;v2;1.000000;0.000000;;1
+135;3;40335;U16;;Tms4;tms4;1.000000;0.000000;;1
+136;3;40336;U16;;V4;v4;1.000000;0.000000;;1
+137;3;40339;U16;;Tms6;tms6;1.000000;0.000000;;1
+138;3;40340;U16;;V6;v6;1.000000;0.000000;;1
+139;3;40378;U16;;ID;id_3;1.000000;0.000000;;4
+140;3;40379;U16;;L;l_3;1.000000;0.000000;;4
+141;3;40381;U16;;ModEna;modena_1;1.000000;0.000000;;1
+142;3;40385;U16;;NCrv;ncrv_1;1.000000;0.000000;;4
+143;3;40386;U16;;NPt;npt_1;1.000000;0.000000;;4
+144;3;40387;I16;;Tms_SF;tms_sf_1;1.000000;0.000000;;4
+145;3;40388;I16;;V_SF;v_sf_1;1.000000;0.000000;;4
+146;3;40390;U16;;ActPt;actpt_1;1.000000;0.000000;;1
+147;3;40393;U16;;Tms2;tms2_1;1.000000;0.000000;;1
+148;3;40394;U16;;V2;v2_1;1.000000;0.000000;;1
+149;3;40397;U16;;Tms4;tms4_1;1.000000;0.000000;;1
+150;3;40398;U16;;V4;v4_1;1.000000;0.000000;;1
+151;3;40401;U16;;Tms6;tms6_1;1.000000;0.000000;;1
+152;3;40402;U16;;V6;v6_1;1.000000;0.000000;;1
+153;3;40440;U16;;ID;id_4;1.000000;0.000000;;4
+154;3;40441;U16;;L;l_4;1.000000;0.000000;;4
+155;3;40443;U16;;ModEna;modena_2;1.000000;0.000000;;1
+156;3;40447;U16;;NCrv;ncrv_2;1.000000;0.000000;;4
+157;3;40448;U16;;NPt;npt_2;1.000000;0.000000;;4
+158;3;40449;I16;;Tms_SF;tms_sf_2;1.000000;0.000000;;4
+159;3;40450;I16;;V_SF;v_sf_2;1.000000;0.000000;;4
+160;3;40452;U16;;ActPt;actpt_2;1.000000;0.000000;;1
+161;3;40455;U16;;Tms2;tms2_2;1.000000;0.000000;;1
+162;3;40456;U16;;V2;v2_2;1.000000;0.000000;;1
+163;3;40459;U16;;Tms4;tms4_2;1.000000;0.000000;;1
+164;3;40460;U16;;V4;v4_2;1.000000;0.000000;;1
+165;3;40502;U16;;ID;id_5;1.000000;0.000000;;4
+166;3;40503;U16;;L;l_5;1.000000;0.000000;;4
+167;3;40505;U16;;ModEna;modena_3;1.000000;0.000000;;1
+168;3;40509;U16;;NCrv;ncrv_3;1.000000;0.000000;;4
+169;3;40510;U16;;NPt;npt_3;1.000000;0.000000;;4
+170;3;40511;I16;;Tms_SF;tms_sf_3;1.000000;0.000000;;4
+171;3;40512;I16;;V_SF;v_sf_3;1.000000;0.000000;;4
+172;3;40514;U16;;ActPt;actpt_3;1.000000;0.000000;;1
+173;3;40517;U16;;Tms2;tms2_3;1.000000;0.000000;;1
+174;3;40518;U16;;V2;v2_3;1.000000;0.000000;;1
+175;3;40521;U16;;Tms4;tms4_3;1.000000;0.000000;;1
+176;3;40522;U16;;V4;v4_3;1.000000;0.000000;;1
+177;3;40564;U16;;Model 160 ID;model_160_id;1.000000;0.000000;;4
+178;3;40565;U16;;Model 160 Length;model_160_length;1.000000;0.000000;;4
+179;3;40566;I16;;MPPT DC Current Scale Factor (DCA_SF);mppt_dc_current_scale_factor_dca_sf;1.000000;0.000000;;4
+180;3;40567;I16;;MPPT DC Voltage Scale Factor (DCV_SF);mppt_dc_voltage_scale_factor_dcv_sf;1.000000;0.000000;;4
+181;3;40568;I16;;MPPT DC Power Scale Factor (DCW_SF);mppt_dc_power_scale_factor_dcw_sf;1.000000;0.000000;;4
+182;3;40569;I16;;MPPT DC Energy Scale Factor (DCWH_SF);mppt_dc_energy_scale_factor_dcwh_sf;1.000000;0.000000;;4
+183;3;40574;U16;;Zone 1 Input ID;zone_1_input_id;1.000000;0.000000;;4
+184;3;40583;U16;;Zone 1 DC Current (DCA);I_DC_MPPT_1;1.000000;0.000000;A;4
+185;3;40584;U16;;Zone 1 DC Voltage (DCV);U_DC_MPPT_1;1.000000;0.000000;V;4
+186;3;40585;U16;;Zone 1 DC Power (DCW);P_DC_MPPT_1;1.000000;0.000000;W;4
+187;3;40586;U32;;Zone 1 Lifetime Energy (DCWH);zone_1_lifetime_energy_dcwh;1.000000;0.000000;Wh;4
+188;3;40588;U32;;Zone 1 Timestamp (Tms);zone_1_timestamp_tms;1.000000;0.000000;s;4
+189;3;40590;I16;;Zone 1 Temperature (Tmp);zone_1_temperature_tmp;1.000000;0.000000;C;4
+190;3;40591;U16;;Zone 1 Operating State (DCSt);zone_1_operating_state_dcst;1.000000;0.000000;;4
+191;3;40592;U32;;Zone 1 Module Events (DCEvt);zone_1_module_events_dcevt;1.000000;0.000000;;9
+192;3;40594;U16;;Zone 2 Input ID;zone_2_input_id;1.000000;0.000000;;4
+193;3;40603;U16;;Zone 2 DC Current (DCA);I_DC_MPPT_2;1.000000;0.000000;A;4
+194;3;40604;U16;;Zone 2 DC Voltage (DCV);U_DC_MPPT_2;1.000000;0.000000;V;4
+195;3;40605;U16;;Zone 2 DC Power (DCW);P_DC_MPPT_2;1.000000;0.000000;W;4
+196;3;40606;U32;;Zone 2 Lifetime Energy (DCWH);zone_2_lifetime_energy_dcwh;1.000000;0.000000;Wh;4
+197;3;40612;U32;;Zone 2 Module Events (DCEvt);zone_2_module_events_dcevt;1.000000;0.000000;;9
+198;3;40614;U16;;Zone 3 Input ID;zone_3_input_id;1.000000;0.000000;;4
+199;3;40623;U16;;Zone 3 DC Current (DCA);I_DC_MPPT_3;1.000000;0.000000;A;4
+200;3;40624;U16;;Zone 3 DC Voltage (DCV);U_DC_MPPT_3;1.000000;0.000000;V;4
+201;3;40625;U16;;Zone 3 DC Power (DCW);P_DC_MPPT_3;1.000000;0.000000;W;4
+202;3;40626;U32;;Zone 3 Lifetime Energy (DCWH);zone_3_lifetime_energy_dcwh;1.000000;0.000000;Wh;4
+203;3;40632;U32;;Zone 3 Module Events (DCEvt);zone_3_module_events_dcevt;1.000000;0.000000;;9
+204;3;40634;U16;;Zone 4 Input ID;zone_4_input_id;1.000000;0.000000;;4
+205;3;40643;U16;;Zone 4 DC Current (DCA);I_DC_MPPT_4;1.000000;0.000000;A;4
+206;3;40644;U16;;Zone 4 DC Voltage (DCV);U_DC_MPPT_4;1.000000;0.000000;V;4
+207;3;40645;U16;;Zone 4 DC Power (DCW);P_DC_MPPT_4;1.000000;0.000000;W;4
+208;3;40646;U32;;Zone 4 Lifetime Energy (DCWH);zone_4_lifetime_energy_dcwh;1.000000;0.000000;Wh;4
+209;3;40652;U32;;Zone 4 Module Events (DCEvt);zone_4_module_events_dcevt;1.000000;0.000000;;9
+210;3;40654;U16;;ID;id_6;1.000000;0.000000;;4
+211;3;40655;U16;;L;l_6;1.000000;0.000000;;4
+212;3;40660;U16;;Cfg;cfg;1.000000;0.000000;;4
+213;3;40661;U16;;Ctl;ctl;1.000000;0.000000;;4
+214;3;40702;U64;;MAC;mac;1.000000;0.000000;;4
+215;3;40706;U16;;LnkCtl;lnkctl;1.000000;0.000000;;1
+216;3;40708;U16;;ID;id_7;1.000000;0.000000;;4
+217;3;40709;U16;;L;l_7;1.000000;0.000000;;4
+218;3;40714;U16;;Cfg;cfg_1;1.000000;0.000000;;4
+219;3;40715;U16;;Ctl;ctl_1;1.000000;0.000000;;4
+220;3;40756;U64;;MAC;mac_1;1.000000;0.000000;;4
+221;3;40760;U16;;LnkCtl;lnkctl_1;1.000000;0.000000;;1
+222;3;40762;U16;;ID;id_8;1.000000;0.000000;;4
+223;3;40763;U16;;L;l_8;1.000000;0.000000;;4
+224;3;40768;U16;;Cfg;cfg_2;1.000000;0.000000;;4
+225;3;40769;U16;;Ctl;ctl_2;1.000000;0.000000;;4
+226;3;40810;U64;;MAC;mac_2;1.000000;0.000000;;4
+227;3;40814;U16;;LnkCtl;lnkctl_2;1.000000;0.000000;;1
+228;3;40816;U16;;ID;id_9;1.000000;0.000000;;4
+229;3;40817;U16;;L;l_9;1.000000;0.000000;;4
+230;3;40822;U16;;Cfg;cfg_3;1.000000;0.000000;;4
+231;3;40823;U16;;Ctl;ctl_3;1.000000;0.000000;;4
+232;3;40864;U64;;MAC;mac_3;1.000000;0.000000;;4
+233;3;40868;U16;;LnkCtl;lnkctl_3;1.000000;0.000000;;1
+234;3;40870;U16;;ID;id_10;1.000000;0.000000;;4
+235;3;40871;U16;;L;l_10;1.000000;0.000000;;4
+236;3;40872;U16;;AFRT;afrt;1.000000;0.000000;;1
+237;3;40873;I16;;AFRT_SF;afrt_sf;1.000000;0.000000;;4
+238;3;40874;F32;;WH;wh;1.000000;0.000000;;4
+239;3;40893;U32;;ClrEvt1;clrevt1;1.000000;0.000000;;1
+240;3;40895;U32;;ClrEvtVnd1;clrevtvnd1;1.000000;0.000000;;1
+241;3;40897;U32;;ClrEvtVnd2;clrevtvnd2;1.000000;0.000000;;1
+242;3;40899;U32;;ClrEvtVnd3;clrevtvnd3;1.000000;0.000000;;1
+243;3;40903;U16;;LedStat;ledstat;1.000000;0.000000;;4
+244;3;40904;U16;;InputZone;inputzone;1.000000;0.000000;;1
+245;3;40916;U16;;stStrtArcTst;ststrtarctst;1.000000;0.000000;;1
+246;3;40917;U16;;stStrtIRTst;ststrtirtst;1.000000;0.000000;;1
+247;3;40918;U16;;stStrtIMITst;ststrtimitst;1.000000;0.000000;;1
+248;3;40919;U16;;AFRWT;afrwt;1.000000;0.000000;;1
+249;3;40920;I16;;AFRWT_SF;afrwt_sf;1.000000;0.000000;;4
+250;3;40921;U16;;SunSpec end;sunspec_end;1.000000;0.000000;;4

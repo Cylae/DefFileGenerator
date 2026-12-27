@@ -3,7 +3,14 @@
   "manufacturer": "SRegeltechnik",
   "range": "S_REGELTECHNIK",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "rtm-1-modbus__gb.pdf",
+      "relative_path": "sources/SRegeltechnik/rtm-1-modbus__gb.pdf",
+      "size_bytes": 500103,
+      "sha256": "761a67a6fc3d4c618b10da45530ffdd3ecb4e3db8b407326b6b387d8b4cb615f"
+    }
+  ],
   "files": {
     "WebdynSunPM/SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv": {
       "file": "WebdynSunPM/SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv",

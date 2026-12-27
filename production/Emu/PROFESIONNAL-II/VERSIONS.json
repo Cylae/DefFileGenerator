@@ -3,7 +3,14 @@
   "manufacturer": "Emu",
   "range": "PROFESIONNAL-II",
   "updated_at": "2026-11-26T09:20:57+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "1485_Manual_Modbus-Interface_Professional-II_EN.pdf",
+      "relative_path": "sources/Emu/1485_Manual_Modbus-Interface_Professional-II_EN.pdf",
+      "size_bytes": 228767,
+      "sha256": "21ef64683f6542183927c73b2d5d8453b607bfaf3ead96fb9a05e8bc7effd65a"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Emu_PROFESIONNAL-II_Generic.csv": {
       "file": "WebdynSunPM/MET_Emu_PROFESIONNAL-II_Generic.csv",

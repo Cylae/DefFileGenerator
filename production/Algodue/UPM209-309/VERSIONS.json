@@ -3,7 +3,20 @@
   "manufacturer": "Algodue",
   "range": "UPM209-309",
   "updated_at": "2026-11-26T09:20:56+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "UPM209_User-manual-Ed2111.pdf",
+      "relative_path": "sources/Algodue/UPM209_User-manual-Ed2111.pdf",
+      "size_bytes": 10795909,
+      "sha256": "a9f5e09e007758d0ea9c771b07ded92d26199890e44d4d168294499dac0f885d"
+    },
+    {
+      "filename": "upm309-user-manual-v002-eng.pdf",
+      "relative_path": "sources/Algodue/upm309-user-manual-v002-eng.pdf",
+      "size_bytes": 9998934,
+      "sha256": "30770b6a812cfe3a0d8b131d23a3f1fac2ff96b45f4bd350f0d9ff9b69ab02c3"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Algodue_UPM209-309_Generic.csv": {
       "file": "WebdynSunPM/MET_Algodue_UPM209-309_Generic.csv",

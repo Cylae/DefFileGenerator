@@ -92,7 +92,7 @@ Pour les conventions RS-485 et tables de registres Kipp & Zonen (`SMP10`, `RT1`,
 ### Deux couches d'illustrations de câblage
 
 1. **21 planches CAD HD génériques** (`docs/images/`) : brochage de référence par famille (RS-485 2 fils, 4 fils, Ethernet/Modbus TCP, terminaison 120 Ω, mise en service WebdynSunPM).
-2. **888 illustrations uniques par matériel / référence** (1 PNG unique par équipement : **864** `production/` + **24** `catalog/` sur **164+ fabricants**, identifié par un préfixe `SHA-1` de 10 caractères du chemin relatif ; le digest du contenu CSV+INI est stocké dans les métadonnées PNG `WebdynProfile`) : générées localement via `python scripts/dev_actions.py refresh-wiring` (dans `docs/images/ranges/`, ignoré par Git) ou rendues à la demande dans **Web Studio** (`web/wiring_bundle.py`).
+2. **993 illustrations uniques par matériel / référence** (1 PNG unique par équipement : **969** `production/` + **24** `catalog/` sur **166+ fabricants**, identifié par un préfixe `SHA-1` de 10 caractères du chemin relatif ; le digest du contenu CSV+INI est stocké dans les métadonnées PNG `WebdynProfile`) : générées localement via `python scripts/dev_actions.py refresh-wiring` (dans `docs/images/ranges/`, ignoré par Git) ou rendues à la demande dans **Web Studio** (`web/wiring_bundle.py`).
 
 Web Studio et `refresh-wiring` utilisent le [même moteur de rendu](../DefFileGenerator/wiring_illustrations.py). Pour Gill et IMT, l’index du catalogue identifie le fichier INI associé, même quand plusieurs modèles le partagent. Web Studio sépare les schémas de chaque bibliothèque et actualise le PNG si le CSV change ou si son INI apparaît ou disparaît. Le paquet Python contient le moteur de rendu. Les catalogues et les planches HD sont fournis séparément.
 

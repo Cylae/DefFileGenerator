@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "SH_Hybrid_V1.1.9",
+  "updated_at": "2026-12-25T14:19:18+00:00",
+  "sources": [
+    {
+      "filename": "TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf",
+      "size_bytes": 480252,
+      "sha256": "db6092da65a92f6b014716a12a0e82dd35706af68027d402f19af146c7ac99c8"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv": {
+      "file": "WebdynSunPM/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "be2c78d43d035af95ee5d0699d152fff9dce26a33792d03575f070f688777188",
+      "size_bytes": 13315,
+      "register_count": 162,
+      "updated_at": "2026-12-25T14:19:18+00:00",
+      "sources": [
+        "TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "be2c78d43d035af95ee5d0699d152fff9dce26a33792d03575f070f688777188",
+          "size_bytes": 13315,
+          "register_count": 162,
+          "updated_at": "2026-12-25T14:19:18+00:00",
+          "sources": [
+            "TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.ini": {
+      "file": "WebdynSun/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "51d12fbbed4efca5df3e591a0f1f4047ff003a5af44377123d5c8f6ba36995a6",
+      "size_bytes": 10327,
+      "register_count": 162,
+      "updated_at": "2026-12-25T14:19:18+00:00",
+      "sources": [
+        "TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "51d12fbbed4efca5df3e591a0f1f4047ff003a5af44377123d5c8f6ba36995a6",
+          "size_bytes": 10327,
+          "register_count": 162,
+          "updated_at": "2026-12-25T14:19:18+00:00",
+          "sources": [
+            "TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

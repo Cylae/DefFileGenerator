@@ -1,0 +1,80 @@
+Modbus;Battery;SunSpec;SunSpec Inverter Storage Control (1+103+124);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 103 ID;sunspec_model_103_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 103 Length;sunspec_model_103_length;1.000000;0.000000;;4
+11;3;40072;U16;;Amps (A);I_AC;1.000000;0.000000;A;4
+12;3;40073;U16;;Amps PhaseA (AphA);I_AC_1;1.000000;0.000000;A;4
+13;3;40074;U16;;Amps PhaseB (AphB);I_AC_2;1.000000;0.000000;A;4
+14;3;40075;U16;;Amps PhaseC (AphC);I_AC_3;1.000000;0.000000;A;4
+15;3;40076;I16;;A_SF (A_SF);a_sf_a_sf;1.000000;0.000000;;4
+16;3;40077;U16;;Phase Voltage AB (PPVphAB);U_AC_L1L2;1.000000;0.000000;V;4
+17;3;40078;U16;;Phase Voltage BC (PPVphBC);U_AC_L2L3;1.000000;0.000000;V;4
+18;3;40079;U16;;Phase Voltage CA (PPVphCA);U_AC_L3L1;1.000000;0.000000;V;4
+19;3;40080;U16;;Phase Voltage AN (PhVphA);U_AC_1;1.000000;0.000000;V;4
+20;3;40081;U16;;Phase Voltage BN (PhVphB);U_AC_2;1.000000;0.000000;V;4
+21;3;40082;U16;;Phase Voltage CN (PhVphC);U_AC_3;1.000000;0.000000;V;4
+22;3;40083;I16;;V_SF (V_SF);v_sf_v_sf;1.000000;0.000000;;4
+23;3;40084;I16;;Watts (W);P_AC;1.000000;0.000000;W;4
+24;3;40085;I16;;W_SF (W_SF);w_sf_w_sf;1.000000;0.000000;;4
+25;3;40086;U16;;Hz (Hz);FREQ;1.000000;0.000000;Hz;4
+26;3;40087;I16;;Hz_SF (Hz_SF);hz_sf_hz_sf;1.000000;0.000000;;4
+27;3;40088;I16;;VA (VA);S_AC;1.000000;0.000000;VA;4
+28;3;40089;I16;;VA_SF (VA_SF);va_sf_va_sf;1.000000;0.000000;;4
+29;3;40090;I16;;VAr (VAr);Q_AC;1.000000;0.000000;var;4
+30;3;40091;I16;;VAr_SF (VAr_SF);var_sf_var_sf;1.000000;0.000000;;4
+31;3;40092;I16;;PF (PF);PF;1.000000;0.000000;%;4
+32;3;40093;I16;;PF_SF (PF_SF);pf_sf_pf_sf;1.000000;0.000000;;4
+33;3;40094;U32;;WattHours (WH);watthours_wh;1.000000;0.000000;Wh;4
+34;3;40096;I16;;WH_SF (WH_SF);wh_sf_wh_sf;1.000000;0.000000;;4
+35;3;40097;U16;;DC Amps (DCA);I_DC;1.000000;0.000000;A;4
+36;3;40098;I16;;DCA_SF (DCA_SF);dca_sf_dca_sf;1.000000;0.000000;;4
+37;3;40099;U16;;DC Voltage (DCV);U_DC;1.000000;0.000000;V;4
+38;3;40100;I16;;DCV_SF (DCV_SF);dcv_sf_dcv_sf;1.000000;0.000000;;4
+39;3;40101;I16;;DC Watts (DCW);P_DC;1.000000;0.000000;W;4
+40;3;40102;I16;;DCW_SF (DCW_SF);dcw_sf_dcw_sf;1.000000;0.000000;;4
+41;3;40103;I16;;Cabinet Temperature (TmpCab);TEMP_INT;1.000000;0.000000;C;4
+42;3;40104;I16;;Heat Sink Temperature (TmpSnk);heat_sink_temperature_tmpsnk;1.000000;0.000000;C;4
+43;3;40105;I16;;Transformer Temperature (TmpTrns);TEMP;1.000000;0.000000;C;4
+44;3;40106;I16;;Other Temperature (TmpOt);other_temperature_tmpot;1.000000;0.000000;C;4
+45;3;40107;I16;;Tmp_SF (Tmp_SF);tmp_sf_tmp_sf;1.000000;0.000000;;4
+46;3;40108;U16;;Operating State (St);operating_state_st;1.000000;0.000000;;9
+47;3;40109;U16;;Vendor Operating State (StVnd);vendor_operating_state_stvnd;1.000000;0.000000;;9
+48;3;40110;U32;;Event1 (Evt1);event1_evt1;1.000000;0.000000;;9
+49;3;40112;U32;;Event Bitfield 2 (Evt2);event_bitfield_2_evt2;1.000000;0.000000;;9
+50;3;40114;U32;;Vendor Event Bitfield 1 (EvtVnd1);vendor_event_bitfield_1_evtvnd1;1.000000;0.000000;;9
+51;3;40116;U32;;Vendor Event Bitfield 2 (EvtVnd2);vendor_event_bitfield_2_evtvnd2;1.000000;0.000000;;9
+52;3;40118;U32;;Vendor Event Bitfield 3 (EvtVnd3);vendor_event_bitfield_3_evtvnd3;1.000000;0.000000;;9
+53;3;40120;U32;;Vendor Event Bitfield 4 (EvtVnd4);vendor_event_bitfield_4_evtvnd4;1.000000;0.000000;;9
+54;3;40122;U16;;SunSpec Model 124 ID;sunspec_model_124_id;1.000000;0.000000;;4
+55;3;40123;U16;;SunSpec Model 124 Length;sunspec_model_124_length;1.000000;0.000000;;4
+56;3;40124;U16;;WChaMax (WChaMax);wchamax_wchamax;1.000000;0.000000;W;1
+57;3;40125;U16;;WChaGra (WChaGra);wchagra_wchagra;1.000000;0.000000;'% WChaMax/sec;1
+58;3;40126;U16;;WDisChaGra (WDisChaGra);wdischagra_wdischagra;1.000000;0.000000;'% WChaMax/sec;1
+59;3;40127;U16;;StorCtl_Mod (StorCtl_Mod);storctl_mod_storctl_mod;1.000000;0.000000;;1
+60;3;40128;U16;;VAChaMax (VAChaMax);vachamax_vachamax;1.000000;0.000000;VA;1
+61;3;40129;U16;;MinRsvPct (MinRsvPct);minrsvpct_minrsvpct;1.000000;0.000000;'% WChaMax;1
+62;3;40130;U16;;ChaState (ChaState);chastate_chastate;1.000000;0.000000;'% AhrRtg;4
+63;3;40131;U16;;StorAval (StorAval);storaval_storaval;1.000000;0.000000;Ah;4
+64;3;40132;U16;;InBatV (InBatV);inbatv_inbatv;1.000000;0.000000;V;4
+65;3;40133;U16;;ChaSt (ChaSt);chast_chast;1.000000;0.000000;;9
+66;3;40134;I16;;OutWRte (OutWRte);outwrte_outwrte;1.000000;0.000000;'% WDisChaMax;1
+67;3;40135;I16;;InWRte (InWRte);inwrte_inwrte;1.000000;0.000000;'% WChaMax;1
+68;3;40136;U16;;InOutWRte_WinTms (InOutWRte_WinTms);inoutwrte_wintms_inoutwrte_wintms;1.000000;0.000000;s;1
+69;3;40137;U16;;InOutWRte_RvrtTms (InOutWRte_RvrtTms);inoutwrte_rvrttms_inoutwrte_rvrttms;1.000000;0.000000;s;1
+70;3;40138;U16;;InOutWRte_RmpTms (InOutWRte_RmpTms);inoutwrte_rmptms_inoutwrte_rmptms;1.000000;0.000000;s;1
+71;3;40139;U16;;ChaGriSet (ChaGriSet);chagriset_chagriset;1.000000;0.000000;;1
+72;3;40140;I16;;WChaMax_SF (WChaMax_SF);wchamax_sf_wchamax_sf;1.000000;0.000000;;4
+73;3;40141;I16;;WChaDisChaGra_SF (WChaDisChaGra_SF);wchadischagra_sf_wchadischagra_sf;1.000000;0.000000;;4
+74;3;40142;I16;;VAChaMax_SF (VAChaMax_SF);vachamax_sf_vachamax_sf;1.000000;0.000000;;4
+75;3;40143;I16;;MinRsvPct_SF (MinRsvPct_SF);minrsvpct_sf_minrsvpct_sf;1.000000;0.000000;;4
+76;3;40144;I16;;ChaState_SF (ChaState_SF);chastate_sf_chastate_sf;1.000000;0.000000;;4
+77;3;40145;I16;;StorAval_SF (StorAval_SF);storaval_sf_storaval_sf;1.000000;0.000000;;4
+78;3;40146;I16;;InBatV_SF (InBatV_SF);inbatv_sf_inbatv_sf;1.000000;0.000000;;4
+79;3;40147;I16;;InOutWRte_SF (InOutWRte_SF);inoutwrte_sf_inoutwrte_sf;1.000000;0.000000;;4

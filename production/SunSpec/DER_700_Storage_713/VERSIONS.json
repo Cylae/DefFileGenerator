@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "DER_700_Storage_713",
+  "updated_at": "2026-12-25T17:46:01+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_701_DER_AC_Measurement.json",
+      "size_bytes": 32927,
+      "sha256": "0ef1c1968241e9ac3d7e4a1ed0da2c63c420a37d7f71bfe300e8da8ce31b34dd"
+    },
+    {
+      "filename": "SunSpec_Model_713_DER_Storage_Capacity.json",
+      "size_bytes": 4027,
+      "sha256": "1d3e0d06ee10b02c81cbe01a3eab146a9ba75bc850783c8baaa1119539d294c0"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_SunSpec_DER_700_Storage_713_Generic.csv": {
+      "file": "WebdynSunPM/BAT_SunSpec_DER_700_Storage_713_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "aa239f9d7bdd56cda018d0a048cb37b7765b38f7c6801b6ab80157edacaac309",
+      "size_bytes": 7665,
+      "register_count": 89,
+      "updated_at": "2026-12-25T17:46:01+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_713_DER_Storage_Capacity.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "aa239f9d7bdd56cda018d0a048cb37b7765b38f7c6801b6ab80157edacaac309",
+          "size_bytes": 7665,
+          "register_count": 89,
+          "updated_at": "2026-12-25T17:46:01+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_713_DER_Storage_Capacity.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_SunSpec_DER_700_Storage_713_Generic.ini": {
+      "file": "WebdynSun/BAT_SunSpec_DER_700_Storage_713_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "82f1b696de78002e1bdc85c9e707e6118557446f80f347cdd7dbfb25024cdb9c",
+      "size_bytes": 5843,
+      "register_count": 73,
+      "updated_at": "2026-12-25T17:46:01+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_713_DER_Storage_Capacity.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "82f1b696de78002e1bdc85c9e707e6118557446f80f347cdd7dbfb25024cdb9c",
+          "size_bytes": 5843,
+          "register_count": 73,
+          "updated_at": "2026-12-25T17:46:01+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_713_DER_Storage_Capacity.json"
+          ]
+        }
+      ]
+    }
+  }
+}

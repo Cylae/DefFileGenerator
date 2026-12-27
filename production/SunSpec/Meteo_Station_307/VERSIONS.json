@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Meteo_Station_307",
+  "updated_at": "2026-12-25T14:28:20+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_307_Base_Met.json",
+      "size_bytes": 3030,
+      "sha256": "8c45550445e35395c0b63b8b6c31a1a58a7abc1ea4b4c5f652d42acdfa58fee0"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_SunSpec_Meteo_Station_307_Generic.csv": {
+      "file": "WebdynSunPM/SEN_SunSpec_Meteo_Station_307_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4e5f45823eb94dc716dc775eff1483fe47cba7467337680170b83992124f76d6",
+      "size_bytes": 1638,
+      "register_count": 21,
+      "updated_at": "2026-12-25T14:28:20+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_307_Base_Met.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4e5f45823eb94dc716dc775eff1483fe47cba7467337680170b83992124f76d6",
+          "size_bytes": 1638,
+          "register_count": 21,
+          "updated_at": "2026-12-25T14:28:20+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_307_Base_Met.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_SunSpec_Meteo_Station_307_Generic.ini": {
+      "file": "WebdynSun/SEN_SunSpec_Meteo_Station_307_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b6d5f207ad651835655d0899de65297705def77c3d2883d780566d6853e3bf99",
+      "size_bytes": 1416,
+      "register_count": 21,
+      "updated_at": "2026-12-25T14:28:20+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_307_Base_Met.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b6d5f207ad651835655d0899de65297705def77c3d2883d780566d6853e3bf99",
+          "size_bytes": 1416,
+          "register_count": 21,
+          "updated_at": "2026-12-25T14:28:20+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_307_Base_Met.json"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -3,7 +3,14 @@
   "manufacturer": "MCI",
   "range": "contax_d",
   "updated_at": "2026-11-27T12:59:48+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "ins-CONTAX-D-6041-BUS.pdf",
+      "relative_path": "sources/MCI/ins-CONTAX-D-6041-BUS.pdf",
+      "size_bytes": 349132,
+      "sha256": "8215319a6a27feceac80f8e490665028ec01f81014bf6664ec83068a792f0217"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_MCI_contax_d_Generic.csv": {
       "file": "WebdynSunPM/OTH_MCI_contax_d_Generic.csv",

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "FlowBattery_String_807",
+  "updated_at": "2026-12-25T17:46:02+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_807_Flow_Battery_String_Model.json",
+      "size_bytes": 36363,
+      "sha256": "14632837b3c075183a72b6f0a0703baf58e8386c9a4cd9e7e7f4ad7ec46f46a0"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv": {
+      "file": "WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6577c87d8644f1867dfc7412cbfef7ce5579f2fab6d02de816de877cefdc0feb",
+      "size_bytes": 8001,
+      "register_count": 79,
+      "updated_at": "2026-12-25T17:46:02+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_807_Flow_Battery_String_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6577c87d8644f1867dfc7412cbfef7ce5579f2fab6d02de816de877cefdc0feb",
+          "size_bytes": 8001,
+          "register_count": 79,
+          "updated_at": "2026-12-25T17:46:02+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_807_Flow_Battery_String_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_SunSpec_FlowBattery_String_807_Generic.ini": {
+      "file": "WebdynSun/BAT_SunSpec_FlowBattery_String_807_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6e9986e13be5afcb0322ccc30d0a319d415c2af9974558c3353415490182b1bf",
+      "size_bytes": 5149,
+      "register_count": 79,
+      "updated_at": "2026-12-25T17:46:02+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_807_Flow_Battery_String_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6e9986e13be5afcb0322ccc30d0a319d415c2af9974558c3353415490182b1bf",
+          "size_bytes": 5149,
+          "register_count": 79,
+          "updated_at": "2026-12-25T17:46:02+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_807_Flow_Battery_String_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

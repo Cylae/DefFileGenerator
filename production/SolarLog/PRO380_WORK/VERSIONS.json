@@ -3,7 +3,14 @@
   "manufacturer": "SolarLog",
   "range": "PRO380_WORK",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "PRO380-user-manual-V2 18v6.pdf",
+      "relative_path": "sources/Inepro/PRO380-user-manual-V2 18v6.pdf",
+      "size_bytes": 5394838,
+      "sha256": "32a391b92bc34a87dc34ebd136b4191afdaad0b000043c4e46afd61db8643ce0"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_SolarLog_PRO380_WORK_Generic.csv": {
       "file": "WebdynSunPM/MET_SolarLog_PRO380_WORK_Generic.csv",

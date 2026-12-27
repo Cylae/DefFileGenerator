@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "DER_700_TripHF_710",
+  "updated_at": "2026-12-25T17:45:59+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_701_DER_AC_Measurement.json",
+      "size_bytes": 32927,
+      "sha256": "0ef1c1968241e9ac3d7e4a1ed0da2c63c420a37d7f71bfe300e8da8ce31b34dd"
+    },
+    {
+      "filename": "SunSpec_Model_710_DER_Trip_HF.json",
+      "size_bytes": 14785,
+      "sha256": "c71ae5fd67d5a7e69ae9e9337d177138bf04a80637e4c0c02c5b3b78ea5e9949"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_DER_700_TripHF_710_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_DER_700_TripHF_710_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1a36d02e3a6ac57d028ab3b32ca1616f8360b6885d4bd8868fe08ed21a1a49f2",
+      "size_bytes": 15320,
+      "register_count": 151,
+      "updated_at": "2026-12-25T17:45:59+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_710_DER_Trip_HF.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1a36d02e3a6ac57d028ab3b32ca1616f8360b6885d4bd8868fe08ed21a1a49f2",
+          "size_bytes": 15320,
+          "register_count": 151,
+          "updated_at": "2026-12-25T17:45:59+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_710_DER_Trip_HF.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_DER_700_TripHF_710_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_DER_700_TripHF_710_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c1bec806a5914345268e66e25ad0bddf5590e83593e202823f6022a777616a1b",
+      "size_bytes": 11945,
+      "register_count": 135,
+      "updated_at": "2026-12-25T17:45:59+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_710_DER_Trip_HF.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c1bec806a5914345268e66e25ad0bddf5590e83593e202823f6022a777616a1b",
+          "size_bytes": 11945,
+          "register_count": 135,
+          "updated_at": "2026-12-25T17:45:59+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_710_DER_Trip_HF.json"
+          ]
+        }
+      ]
+    }
+  }
+}

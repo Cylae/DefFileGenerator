@@ -737,6 +737,7 @@ class Generator:
         strict_overlap: bool | None = None,
         *,
         check_overlap: bool = True,
+        encoding: str | None = None,
     ) -> ValidationReport:
         """Validate a WebdynSunPM CSV file on disk and return a structured ValidationReport."""
         return _core_validate_csv_detailed(
@@ -746,6 +747,7 @@ class Generator:
             check_overlap=check_overlap,
             allowed_actions=self.allowed_actions,
             overlap_fn=self._check_address_overlap,
+            encoding=encoding,
         )
 
     def validate_csv(
@@ -753,9 +755,18 @@ class Generator:
         filepath: str,
         strict: bool = False,
         strict_overlap: bool | None = None,
+        *,
+        encoding: str | None = None,
     ) -> bool:
         """Validate a WebdynSunPM CSV file and return True if it passes all checks."""
-        report = self.validate_csv_detailed(filepath, strict=strict, strict_overlap=strict_overlap)
+        if encoding is None:
+            report = self.validate_csv_detailed(
+                filepath, strict=strict, strict_overlap=strict_overlap
+            )
+        else:
+            report = self.validate_csv_detailed(
+                filepath, strict=strict, strict_overlap=strict_overlap, encoding=encoding
+            )
         return report.is_valid
 
     @staticmethod
@@ -768,6 +779,18 @@ class Generator:
         **kwargs: Any,
     ) -> bool:
         """Write processed register rows to an atomic WebdynSunPM 11-column semicolon CSV."""
+        raw_enc = (
+            getattr(config, "encoding", None)
+            if isinstance(config, (CSVHeaderConfig, GeneratorConfig))
+            else kwargs.get("encoding")
+        )
+        enc_str = str(raw_enc).strip() if raw_enc else "utf-8"
+
+        def _validate_cb(path: str, strict: bool) -> bool:
+            if enc_str.lower().replace("_", "-") in {"utf-8", "utf8"}:
+                return Generator().validate_csv(path, strict=strict)
+            return Generator().validate_csv(path, strict=strict, encoding=enc_str)
+
         return _core_write_output_csv(
             output,
             processed_rows,
@@ -775,7 +798,7 @@ class Generator:
             *args,
             validation_strict=validation_strict,
             atomic_replace_fn=_atomic_replace,
-            validate_fn=lambda path, strict: Generator().validate_csv(path, strict=strict),
+            validate_fn=_validate_cb,
             tempfile_mod=tempfile,
             **kwargs,
         )

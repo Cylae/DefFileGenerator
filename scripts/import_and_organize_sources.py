@@ -531,6 +531,204 @@ MFG_PROTOCOL_METADATA = {
     },
 }
 
+LEGACY_UNLINKED_VENDOR_CLASSIFICATIONS: dict[str, dict[str, str]] = {
+    "Alan": {
+        "classification": "site_specific_legacy",
+        "reason": "Legacy site-specific Indian field profile (Req 1..75); no public vendor Modbus manual.",
+    },
+    "AlroSolar": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "Private customer BESS/EMS/PCS register tables; no publicly distributed manufacturer manual.",
+    },
+    "Anexo": {
+        "classification": "site_specific_legacy",
+        "reason": "Legacy site-specific meter mapping; no public manufacturer Modbus specification.",
+    },
+    "AnswerDrives": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "Legacy Answer Drives / Ansaldo Solargate inverter (2009); protocol restricted to commissioning tools.",
+    },
+    "Atersa": {
+        "classification": "defunct_or_unreachable_source",
+        "reason": "Official Datasol MET manual server (atersa.shop) resets connections; no clean public PDF mirror.",
+    },
+    "BlueSun": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "OEM hybrid inverter protocol (0x3100); no open public register specification on bluesunpv.com.",
+    },
+    "Bonfiglioli": {
+        "classification": "portal_or_support_restricted",
+        "reason": "RPS/Active indirect index-parameter Modbus guide (0xF01) distributed via Bonfiglioli support only.",
+    },
+    "ChauvinArnoux": {
+        "classification": "portal_or_support_restricted",
+        "reason": "ULYS FLEX / TT-M Modbus register map (MPIC001950) restricted to Chauvin Arnoux Energy support.",
+    },
+    "EcoAdapt": {
+        "classification": "portal_or_support_restricted",
+        "reason": "Power-Elec 6 Modbus TCP register list supplied only on integrator request via Eco-Adapt.",
+    },
+    "EDMI": {
+        "classification": "portal_or_support_restricted",
+        "reason": "EDMI Mk6/Mk6E Modbus address map (Base 9000) gated behind EDMI partner/support channels.",
+    },
+    "Gamesa": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "Legacy Gamesa E-100 utility central inverter; proprietary SCADA register table.",
+    },
+    "Generic": {
+        "classification": "generic_baseline",
+        "reason": "Vendor-neutral SunSpec / generic Modbus fallback baselines, not bound to one OEM document.",
+    },
+    "Hitachi": {
+        "classification": "portal_or_support_restricted",
+        "reason": "Hitachi Hi-Rel Hiverter PV inverter Modbus register list distributed under NDA/support request.",
+    },
+    "Hopewind": {
+        "classification": "portal_or_support_restricted",
+        "reason": "Hopewind inverter Modbus communication protocol gated behind support.hopewind.com login.",
+    },
+    "Inaccess": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "Site-specific Inaccess SCADA telemetry map (pvpgroup001); proprietary plant integrator config.",
+    },
+    "Intelec": {
+        "classification": "site_specific_legacy",
+        "reason": "Legacy industrial annunciator profile; no publicly published Modbus register document.",
+    },
+    "INVT": {
+        "classification": "portal_or_support_restricted",
+        "reason": "INVT Solar RS485 Modbus protocol PDF (0x3811) gated behind installer support / Scribd.",
+    },
+    "Monichek": {
+        "classification": "site_specific_legacy",
+        "reason": "Legacy localized combiner box profile; no public manufacturer Modbus manual.",
+    },
+    "Nidec": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "Nidec/Ansaldo Solargate utility inverter protocol supplied only via Nidec Conversion support.",
+    },
+    "OG": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "NHEOBOX proprietary energy gateway register mapping; no public Modbus specification.",
+    },
+    "PowerElectronics": {
+        "classification": "portal_or_support_restricted",
+        "reason": "Freesun HEC/HEM/PCS Modbus register maps restricted to Power Electronics customer portal.",
+    },
+    "Riello": {
+        "classification": "portal_or_support_restricted",
+        "reason": "Riello/Aros Sirio inverter Modbus register map (ModCOM PV) gated in installer portal.",
+    },
+    "Robestec": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "Private customer BESS/EMS Modbus TCP integration tables; no public OEM manual.",
+    },
+    "Salgueirinha": {
+        "classification": "site_specific_legacy",
+        "reason": "Site-specific photovoltaic plant Modbus register table; no public manufacturer document.",
+    },
+    "Satcon": {
+        "classification": "defunct_or_unreachable_source",
+        "reason": "Defunct inverter OEM (Satcon); historical PM00488-R3 mirror returns HTTP 404.",
+    },
+    "Secure": {
+        "classification": "portal_or_support_restricted",
+        "reason": "Secure Meters Elite 440 Modbus register mapping (BGX501-729) gated behind vendor support.",
+    },
+    "SESAutomation": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "WT-485-PRO pyranometer register map not publicly hosted on manufacturer website.",
+    },
+    "Siebert": {
+        "classification": "non_modbus_public_doc",
+        "reason": "Public XC410 manual (BAL XC410 EN.pdf) documents SolarDisplayConfigurator only, without Modbus register map.",
+    },
+    "Sineng": {
+        "classification": "portal_or_support_restricted",
+        "reason": "Sineng Electric SN/SP Modbus RTU protocol PDFs restricted to authorized installers.",
+    },
+    "SLEnergy": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "OEM customer/site EMS, PCS, and BMS register tables; no public manufacturer manual.",
+    },
+    "SNEF": {
+        "classification": "site_specific_legacy",
+        "reason": "Integrator/project-specific inverter Modbus profile; no public OEM documentation.",
+    },
+    "Socorel": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "French integrator Linky/teleinfo Modbus gateway profile; no public specification PDF.",
+    },
+    "Tata": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "Tata Power white-labeled site inverter profile; OEM-specific Modbus map not publicly released.",
+    },
+    "TMEIC": {
+        "classification": "portal_or_support_restricted",
+        "reason": "TMEIC SOLAR WARE (4GBG0941/4GBG1011) Modbus mapping guides restricted to project customers.",
+    },
+    "Trackso": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "TrackSo SOZ03 irradiance & cell temperature sensor profile; no public Modbus register PDF.",
+    },
+    "Waaree": {
+        "classification": "site_specific_legacy",
+        "reason": "Legacy Waaree site inverter profile; no public manufacturer Modbus manual.",
+    },
+    "ZeverSolar": {
+        "classification": "proprietary_oem_protocol",
+        "reason": "Zeversolar/ZeverCom uses proprietary Eversolar binary protocol; no public Modbus register PDF.",
+    },
+}
+
+
+def build_unlinked_legacy_vendors(
+    documents: list[dict],
+    production_dir: Path | None = None,
+) -> list[dict[str, object]]:
+    """Classify all production/ manufacturers without an archived or cross-linked source document."""
+    root = PRODUCTION_DIR if production_dir is None else production_dir
+    if not root.is_dir():
+        return []
+
+    linked_mfgs = {
+        str(doc.get("manufacturer") or "").casefold()
+        for doc in documents
+        if isinstance(doc, dict) and doc.get("manufacturer")
+    }
+    linked_defs = {
+        str(df).casefold()
+        for doc in documents
+        if isinstance(doc, dict)
+        for df in (doc.get("definitions_generated") or [])
+        if isinstance(df, str) and df
+    }
+
+    unlinked: list[dict[str, object]] = []
+    for mfg_dir in sorted(p for p in root.iterdir() if p.is_dir()):
+        mfg = mfg_dir.name
+        csv_names = {csv_p.name.casefold() for csv_p in iter_definition_csvs(mfg_dir)}
+        if mfg.casefold() in linked_mfgs or (csv_names & linked_defs):
+            continue
+        ranges = sorted(r.name for r in mfg_dir.iterdir() if r.is_dir())
+        meta = LEGACY_UNLINKED_VENDOR_CLASSIFICATIONS.get(
+            mfg,
+            {
+                "classification": "unclassified_legacy",
+                "reason": "No local source document linked in sources/MANIFEST.json.",
+            },
+        )
+        unlinked.append(
+            {
+                "manufacturer": mfg,
+                "classification": meta["classification"],
+                "reason": meta["reason"],
+                "production_ranges": ranges,
+            }
+        )
+    return unlinked
+
 
 def _read_source(path: Path) -> bytes:
     with path.open("rb") as handle:
@@ -996,12 +1194,16 @@ def scan_and_index_sources():
             old_time if old_fields == document and isinstance(old_time, str) else now
         )
 
+    unlinked_legacy_vendors = build_unlinked_legacy_vendors(documents, PRODUCTION_DIR)
+
     manifest = {
         "schema_version": "2.0.0",
         "last_updated": previous.get("last_updated"),
         "total_documents": len(documents),
         "total_manufacturers": len(set(d["manufacturer"] for d in documents)),
+        "total_unlinked_legacy_vendors": len(unlinked_legacy_vendors),
         "documents": documents,
+        "unlinked_legacy_vendors": unlinked_legacy_vendors,
     }
 
     if manifest != previous or not isinstance(manifest["last_updated"], str):
@@ -1179,6 +1381,31 @@ def generate_documentation(documents: list, *, update_production_readme: bool = 
 
         src_lines.append("")
         src_lines.append("---")
+        src_lines.append("")
+
+    unlinked_legacy = build_unlinked_legacy_vendors(documents, PRODUCTION_DIR)
+    if unlinked_legacy:
+        src_lines.extend(
+            [
+                "## Legacy & Restricted-Source Vendors (Unlinked Historical Catalog)",
+                "",
+                "The following production manufacturers represent legacy site-specific profiles, customer-proprietary OEM tables, or vendor-portal/NDA-restricted protocols where no freely redistributable official Modbus manual is publicly available for local archival.",
+                "",
+                f"- **Total unlinked legacy/restricted vendors**: `{len(unlinked_legacy)}`",
+                "",
+                "| Manufacturer | Classification | Production Ranges | Reason / Provenance Status |",
+                "|---|---|---|---|",
+            ]
+        )
+        for entry in unlinked_legacy:
+            mfg_name = str(entry["manufacturer"])
+            classification = str(entry["classification"])
+            ranges_list = [str(r) for r in entry.get("production_ranges") or ()]
+            ranges_md = ", ".join(f"`{r}`" for r in ranges_list[:5])
+            if len(ranges_list) > 5:
+                ranges_md += f" *(+{len(ranges_list) - 5} more)*"
+            reason = str(entry["reason"]).replace("|", "\\|")
+            src_lines.append(f"| **{mfg_name}** | `{classification}` | {ranges_md} | {reason} |")
         src_lines.append("")
 
     src_doc_path = PRODUCTION_DIR / "SOURCES.md"

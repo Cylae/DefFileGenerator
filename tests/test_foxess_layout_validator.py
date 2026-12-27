@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_production_foxess_has_all_canonical_ranges() -> None:
-    assert len(CANONICAL_FOXESS_RANGES) == 9
+    assert len(CANONICAL_FOXESS_RANGES) == 10
     assert validate_foxess_catalog(ROOT / "production") == []
 
 
@@ -71,6 +71,33 @@ def test_validator_allows_word_plus_disjoint_bits_and_rejects_overlapping_bits(
 
     assert not any("H3: row 2 overlaps" in error for error in errors)
     assert any("H3: row 3 overlaps" in error for error in errors)
+
+
+def test_validator_allows_u16_parent_plus_disjoint_bits_and_rejects_dup_u16(
+    tmp_path: Path,
+) -> None:
+    range_dir = tmp_path / "production" / "FoxESS" / "H3"
+    csv_dir = range_dir / "WebdynSunPM"
+    ini_dir = range_dir / "WebdynSun"
+    csv_dir.mkdir(parents=True)
+    ini_dir.mkdir()
+    (csv_dir / "H3.csv").write_text(
+        "Modbus;Inverter;FoxESS;H3;;;;;;;\n"
+        "1;3;39063;U16;;Fault Word;;1;0;;4\n"
+        "2;3;39063_0_1;BITS;;Fault Bit 0;;1;0;;9\n"
+        "3;3;39063_1_1;BITS;;Fault Bit 1;;1;0;;9\n"
+        "4;3;39063;U16;;Duplicate Word;;1;0;;4\n"
+        "5;3;39063_0_2;BITS;;Overlapping Bit Slice;;1;0;;9\n",
+        encoding="utf-8",
+    )
+    (ini_dir / "H3.ini").write_text("[definition]\n", encoding="utf-8")
+
+    errors = validate_foxess_catalog(tmp_path / "production")
+
+    assert not any("H3: row 2 overlaps" in error for error in errors)
+    assert not any("H3: row 3 overlaps" in error for error in errors)
+    assert any("H3: row 4 overlaps" in error for error in errors)
+    assert any("H3: row 5 overlaps" in error for error in errors)
 
 
 def test_validator_rejects_legacy_controls_quotes_reserves_and_cmd_action4(

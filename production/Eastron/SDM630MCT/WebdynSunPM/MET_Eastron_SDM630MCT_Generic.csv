@@ -1,0 +1,113 @@
+Modbus;Meter;Eastron;SDM630MCT;;;;;;;
+1;3;0;F32;;Demand Time;demand_time;1.000000;0.000000;;4
+2;3;2;F32;;Demand Period;demand_period;1.000000;0.000000;;1
+3;3;12;F32;;Pulse output 1 Width;pulse_output_1_width;1.000000;0.000000;;1
+4;3;14;F32;;Password Lock;password_lock;1.000000;0.000000;;4
+5;3;18;F32;;Parity Stop;parity_stop;1.000000;0.000000;;1
+6;3;20;F32;;Modbus Address;UNIT_ID;1.000000;0.000000;;1
+7;3;22;F32;;Pulse 1 Divisor;pulse_1_divisor;1.000000;0.000000;;1
+8;3;24;F32;;Password;password;1.000000;0.000000;;1
+9;3;28;F32;;Baud Rate;baud_rate;1.000000;0.000000;;1
+10;3;48;F32;;PT2;pt2;1.000000;0.000000;;1
+11;3;52;F32;;CT2;ct2;1.000000;0.000000;;1
+12;3;62;F32;;CT ratio;ct_ratio;1.000000;0.000000;;1
+13;3;64;F32;;PT ratio;pt_ratio;1.000000;0.000000;;1
+14;3;86;F32;;Pulse 1 Energy Type;pulse_1_energy_type;1.000000;0.000000;;1
+15;3;61456;U16;;Reset;reset;1.000000;0.000000;;1
+16;3;64512;U32;;Serial number;SERIAL;1.000000;0.000000;;4
+17;3;64514;U16;;Meter code;meter_code;1.000000;0.000000;;4
+18;3;64515;U16;;Software version;software_version;1.000000;0.000000;;4
+19;4;0;F32;;Phase 1 line to neutral volts.;U_AC_1;1.000000;0.000000;V;4
+20;4;2;F32;;Phase 2 line to neutral volts.;U_AC_2;1.000000;0.000000;V;4
+21;4;4;F32;;Phase 3 line to neutral volts.;U_AC_3;1.000000;0.000000;V;4
+22;4;6;F32;;Phase 1 current.;I_AC_1;1.000000;0.000000;A;4
+23;4;8;F32;;Phase 2 current.;I_AC_2;1.000000;0.000000;A;4
+24;4;10;F32;;Phase 3 current.;I_AC_3;1.000000;0.000000;A;4
+25;4;12;F32;;Phase 1 active power.;P_AC_1;1.000000;0.000000;W;4
+26;4;14;F32;;Phase 2 active power.;P_AC_2;1.000000;0.000000;W;4
+27;4;16;F32;;Phase 3 active power.;P_AC_3;1.000000;0.000000;W;4
+28;4;18;F32;;Phase 1 apparent power.;S_AC_1;1.000000;0.000000;VA;4
+29;4;20;F32;;Phase 2 apparent power.;S_AC_2;1.000000;0.000000;VA;4
+30;4;22;F32;;Phase 3 apparent power.;S_AC_3;1.000000;0.000000;VA;4
+31;4;24;F32;;Phase 1 reactive power.;Q_AC_1;1.000000;0.000000;var;4
+32;4;26;F32;;Phase 2 reactive power.;Q_AC_2;1.000000;0.000000;var;4
+33;4;28;F32;;Phase 3 reactive power.;Q_AC_3;1.000000;0.000000;var;4
+34;4;30;F32;;Phase 1 power factor (1).;PF_1;1.000000;0.000000;;4
+35;4;32;F32;;Phase 2 power factor (1).;PF_2;1.000000;0.000000;;4
+36;4;34;F32;;Phase 3 power factor (1).;PF_3;1.000000;0.000000;;4
+37;4;36;F32;;Phase 1 phase angle.;phase_1_phase_angle;1.000000;0.000000;Degrees;4
+38;4;38;F32;;Phase 2 phase angle.;phase_2_phase_angle;1.000000;0.000000;Degrees;4
+39;4;40;F32;;Phase 3 phase angle.;phase_3_phase_angle;1.000000;0.000000;Degrees;4
+40;4;42;F32;;Average line to neutral volts.;average_line_to_neutral_volts;1.000000;0.000000;V;4
+41;4;46;F32;;Average line current.;average_line_current;1.000000;0.000000;A;4
+42;4;48;F32;;Sum of line currents.;sum_of_line_currents;1.000000;0.000000;A;4
+43;4;52;F32;;Total system power.;P_AC;1.000000;0.000000;W;4
+44;4;56;F32;;Total system volt amps.;total_system_volt_amps;1.000000;0.000000;VA;4
+45;4;60;F32;;Total system VAr.;total_system_var;1.000000;0.000000;var;4
+46;4;62;F32;;Total system power factor (1).;PF;1.000000;0.000000;;4
+47;4;66;F32;;Total system phase angle.;total_system_phase_angle;1.000000;0.000000;Degrees;4
+48;4;70;F32;;Frequency of supply voltages.;FREQ;1.000000;0.000000;Hz;4
+49;4;72;F32;;Total Import kWh;E_IMP;1.000000;0.000000;kWh;4
+50;4;74;F32;;Total Export kWh.;E_EXP;1.000000;0.000000;kWh;4
+51;4;76;F32;;Total Import kVArh .;total_import_kvarh;1.000000;0.000000;kvarh;4
+52;4;78;F32;;Total Export kVArh .;total_export_kvarh;1.000000;0.000000;kvarh;4
+53;4;80;F32;;Total VAh;total_vah;1.000000;0.000000;kVAh;4
+54;4;82;F32;;Ah;ah;1.000000;0.000000;Ah;4
+55;4;84;F32;;Total system power demand (2) .;total_system_power_demand_2;1.000000;0.000000;W;4
+56;4;86;F32;;Maximum total system power demand (2).;maximum_total_system_power_demand_2;1.000000;0.000000;W;4
+57;4;100;F32;;Total system VA demand.;total_system_va_demand;1.000000;0.000000;VA;4
+58;4;102;F32;;Maximum total system VA demand.;maximum_total_system_va_demand;1.000000;0.000000;VA;4
+59;4;104;F32;;Neutral current demand.;neutral_current_demand;1.000000;0.000000;A;4
+60;4;106;F32;;Maximum neutral current demand.;maximum_neutral_current_demand;1.000000;0.000000;A;4
+61;4;108;F32;;Total system reactive power demand. (2);total_system_reactive_power_demand_2;1.000000;0.000000;var;4
+62;4;110;F32;;Maximum total system reactive power demand(2);maximum_total_system_reactive_power_demand2;1.000000;0.000000;var;4
+63;4;200;F32;;Line 1 to Line 2 volts.;U_AC_L1L2;1.000000;0.000000;V;4
+64;4;202;F32;;Line 2 to Line 3 volts.;U_AC_L2L3;1.000000;0.000000;V;4
+65;4;204;F32;;Line 3 to Line 1 volts.;U_AC_L3L1;1.000000;0.000000;V;4
+66;4;206;F32;;Average line to line volts.;average_line_to_line_volts;1.000000;0.000000;V;4
+67;4;224;F32;;Neutral current.;neutral_current;1.000000;0.000000;A;4
+68;4;234;F32;;Phase 1 L/N volts THD;phase_1_ln_volts_thd;1.000000;0.000000;%;4
+69;4;236;F32;;Phase 2 L/N volts THD;phase_2_ln_volts_thd;1.000000;0.000000;%;4
+70;4;238;F32;;Phase 3 L/N volts THD;phase_3_ln_volts_thd;1.000000;0.000000;%;4
+71;4;240;F32;;Phase 1 Current THD;phase_1_current_thd;1.000000;0.000000;%;4
+72;4;242;F32;;Phase 2 Current THD;phase_2_current_thd;1.000000;0.000000;%;4
+73;4;244;F32;;Phase 3 Current THD;phase_3_current_thd;1.000000;0.000000;%;4
+74;4;248;F32;;Average line to neutral volts THD.;average_line_to_neutral_volts_thd;1.000000;0.000000;%;4
+75;4;250;F32;;Average line current THD.;average_line_current_thd;1.000000;0.000000;%;4
+76;4;254;F32;;Total system power factor (1).;total_system_power_factor_1_1;1.000000;0.000000;Degrees;4
+77;4;258;F32;;Phase 1 current demand.;phase_1_current_demand;1.000000;0.000000;A;4
+78;4;260;F32;;Phase 2 current demand.;phase_2_current_demand;1.000000;0.000000;A;4
+79;4;262;F32;;Phase 3 current demand.;phase_3_current_demand;1.000000;0.000000;A;4
+80;4;264;F32;;Maximum phase 1 current demand.;maximum_phase_1_current_demand;1.000000;0.000000;A;4
+81;4;266;F32;;Maximum phase 2 current demand.;maximum_phase_2_current_demand;1.000000;0.000000;A;4
+82;4;268;F32;;Maximum phase 3 current demand.;maximum_phase_3_current_demand;1.000000;0.000000;A;4
+83;4;334;F32;;Line 1 to line 2 volts THD.;line_1_to_line_2_volts_thd;1.000000;0.000000;%;4
+84;4;336;F32;;Line 2 to line 3 volts THD.;line_2_to_line_3_volts_thd;1.000000;0.000000;%;4
+85;4;338;F32;;Line 3 to line 1 volts THD.;line_3_to_line_1_volts_thd;1.000000;0.000000;%;4
+86;4;340;F32;;Average line to line volts THD.;average_line_to_line_volts_thd;1.000000;0.000000;%;4
+87;4;342;F32;;Total kWh (3);E_TOT;1.000000;0.000000;kWh;4
+88;4;344;F32;;Total kVArh (3);total_kvarh_3;1.000000;0.000000;kvarh;4
+89;4;346;F32;;L1 import kWh;l1_import_kwh;1.000000;0.000000;kWh;4
+90;4;348;F32;;L2 import kWh;l2_import_kwh;1.000000;0.000000;kWh;4
+91;4;350;F32;;L3 import kWh;l3_import_kwh;1.000000;0.000000;kWh;4
+92;4;352;F32;;L1 export kWh;l1_export_kwh;1.000000;0.000000;kWh;4
+93;4;354;F32;;L2 export kWh;l2_export_kwh;1.000000;0.000000;kWh;4
+94;4;356;F32;;L3 export kWh;l3_export_kwh;1.000000;0.000000;kWh;4
+95;4;358;F32;;L1 total kWh;l1_total_kwh;1.000000;0.000000;kWh;4
+96;4;360;F32;;L2 total kWh;l2_total_kwh;1.000000;0.000000;kWh;4
+97;4;362;F32;;L3 total kWh;l3_total_kwh;1.000000;0.000000;kWh;4
+98;4;364;F32;;L1 import kVArh;l1_import_kvarh;1.000000;0.000000;kvarh;4
+99;4;366;F32;;L2 import kVArh;l2_import_kvarh;1.000000;0.000000;kvarh;4
+100;4;368;F32;;L3 import kVArh;l3_import_kvarh;1.000000;0.000000;kvarh;4
+101;4;370;F32;;L1 export kVArh;l1_export_kvarh;1.000000;0.000000;kvarh;4
+102;4;372;F32;;L2 export kVArh;l2_export_kvarh;1.000000;0.000000;kvarh;4
+103;4;374;F32;;L3 export kVArh;l3_export_kvarh;1.000000;0.000000;kvarh;4
+104;4;376;F32;;L1 total kVArh;l1_total_kvarh;1.000000;0.000000;kvarh;4
+105;4;378;F32;;L2 total kVArh;l2_total_kvarh;1.000000;0.000000;kvarh;4
+106;4;380;F32;;L3 total kVArh;l3_total_kvarh;1.000000;0.000000;kvarh;4
+107;4;384;F32;;resettable total active energy;resettable_total_active_energy;1.000000;0.000000;kWh;4
+108;4;386;F32;;resettable total reactive energy;resettable_total_reactive_energy;1.000000;0.000000;kvarh;4
+109;4;388;F32;;resettable import active energy;resettable_import_active_energy;1.000000;0.000000;kWh;4
+110;4;390;F32;;resettable export active energy;resettable_export_active_energy;1.000000;0.000000;kWh;4
+111;4;392;F32;;resettable import reactive energy;resettable_import_reactive_energy;1.000000;0.000000;kvarh;4
+112;4;394;F32;;resettable export reactive energy;resettable_export_reactive_energy;1.000000;0.000000;kvarh;4

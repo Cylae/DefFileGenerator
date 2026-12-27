@@ -49,9 +49,22 @@ Dans le catalogue, une commande `CMD_*` possède une action d’écriture `1` ou
 | Rayonnement | `POA` dans le plan des modules et `GHI` sur plan horizontal, en W/m² |
 | Température | `TEMP_AMB` pour l’air ambiant et `TEMP_CELL` pour le module, en °C |
 | Météo | `WIND_SPEED` en m/s, `WIND_BEARING` en degrés, `HUMIDITY` en %, `PRESSURE` en hPa et `RAIN` en mm |
-| Batteries | `SOC` pour la charge, `SOH` pour l’état de santé, `TEMP` pour la température et `U_DC` pour la tension du rack |
-| Passerelles | `P_AC`, `E_DAY`, `E_TOT` et `PF` peuvent représenter les agrégats du site |
-| Afficheurs | `AVOIDED_CO2`, `AVOIDED_CO2_DAY`, `SELF_CONSUMPTION_RATIO` et `LOAD_P_AC` pour les émissions évitées, l’autoconsommation et la charge |
+| `Batteries` | `SOC`, `SOH`, `TEMP`, `TEMP_MAX`, `TEMP_MIN`, `U_DC`, `U_CELL_MAX`, `U_CELL_MIN`, `CMD_BATTERY` |
+| `Passerelles` | `P_AC`, `E_DAY`, `E_TOT` et `PF` peuvent représenter les agrégats du site |
+| `Afficheurs` | `AVOIDED_CO2`, `AVOIDED_CO2_DAY`, `SELF_CONSUMPTION_RATIO` et `LOAD_P_AC` pour les émissions évitées, l’autoconsommation et la charge |
+| `Bornes VE (EVSE)` | `STATE`, `FAULT_CODE`, `E_DAY` (session), `E_TOT`, `SOC`, `I_AC_1..3`, `U_AC_1..3`, `P_AC`, `CMD_ON`, `CMD_OFF` (protégés contre les limites de courant et verrous) |
+| `CVC / Pompes à chaleur` | `TEMP_AMB` (extérieure), `HUMIDITY`, `PRESSURE`, `TEMP_INT` (protégés contre les températures de circuit hydraulique et vitesses compresseur) |
+| `Variateurs / E/S` | `U_DC` (bus continu), `TEMP_INT` (radiateur/IGBT), `STATE`, `FAULT_CODE` (protégés contre les voies DI/DO/AI/AO génériques) |
+
+## Moteur sémantique explicable, packs métier et validation métrologique
+
+L’architecture sémantique dans [DefFileGenerator/semantics/](../../DefFileGenerator/semantics/__init__.py) repose sur 8 packs métier spécialisés (`pv_inverter`, `bess_bms`, `meters_pq`, `evse`, `hvac_thermal`, `weather_sensors`, `drives_io`, `commands_status`) orchestrés par [rules.py](../../DefFileGenerator/semantics/rules.py) et validés par [metrology.py](../../DefFileGenerator/semantics/metrology.py) :
+
+- **Normalisation multilingue** : décomposition Unicode NFKD et suppression des marques diacritiques *avant* filtrage ASCII, avec prise en charge **EN, FR, DE, ES, IT et CN/Pinyin**.
+- **Attribution explicable (`TagAttribution`)** : `infer_sunpm_tag_explained(...)` retourne `(tag, confidence, evidence)` avec une confiance bornée dans `[0.0, 1.0]` (`0.0` si aucun tag n’est retenu) et la règle source.
+- **Garde-fous métrologiques stricts** :
+  - Rejet des tags d’énergie cumulée (`E_TOT`, `E_DAY`, `E_EXP`, `E_IMP`) sur unités de puissance instantanée (`W`, `kW`, `VA`, `var`) et inversement (`P_AC*`/`Q_AC*`/`S_AC*`/`P_DC*` sur `Wh`/`kWh`/`MWh`).
+  - Rejet de `FREQ` sur `V`/`A`/`W`, de `U_AC*`/`I_AC*` sur unités incompatibles, de `CMD_*` sur codes fonction en lecture seule (`2`, `4`) ou `Action=4`, de `PF` sur énumérations d’excitation/mode, et des tags physiques scalaires sur types non numériques (`STRING`, `STR*`, `RAW`, `IP`, `IPV6`, `MAC`).
 
 ## Migrer des définitions anciennes
 
@@ -74,4 +87,4 @@ deffilegen audit essai/enrichi.csv --fix -o essai/corrige.csv
 deffilegen validate essai/corrige.csv
 ```
 
-En Python, [knowledge_miner.py](../../DefFileGenerator/knowledge_miner.py) expose `normalize_tag_to_sunpm` pour les anciens tags, `infer_sunpm_tag` pour les suggestions et `audit_definition_file` pour contrôler un fichier. L’option `strict_overlap=True` transforme les collisions d’adresses en erreurs.
+En Python, [knowledge_miner.py](../../DefFileGenerator/knowledge_miner.py) expose `normalize_tag_to_sunpm` pour les anciens tags, `infer_sunpm_tag` et `infer_sunpm_tag_explained` pour les suggestions explicables, `validate_tag_metrology` pour les contrôles physiques, et `audit_definition_file` pour contrôler un fichier. L’option `strict_overlap=True` transforme les collisions d’adresses en erreurs.

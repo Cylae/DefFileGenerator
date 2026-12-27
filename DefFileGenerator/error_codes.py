@@ -232,6 +232,30 @@ ERROR_CODE_CATALOG: dict[str, ErrorCodeSpec] = {
         summary="Classic .ini variable row has invalid varType, varSigned, varPosition, or varAction.",
         remediation="Use valid WebdynSun Classic variable types (1..10), signedness (1..2), and actions (0,1,2,4,8).",
     ),
+    "E_PDF_SCANNED_OCR_REQUIRED": ErrorCodeSpec(
+        code="E_PDF_SCANNED_OCR_REQUIRED",
+        severity="ERROR",
+        subsystem="extractors",
+        rule_id="OCR-001",
+        summary="PDF contains no extractable text or vector tables (scanned raster PDF) and OCR is unavailable or disabled.",
+        remediation="Install the optional OCR extra ('pip install .[ocr]') and enable OCR extraction, or provide a text-searchable PDF.",
+    ),
+    "E_LIVE_READ_ONLY_VIOLATION": ErrorCodeSpec(
+        code="E_LIVE_READ_ONLY_VIOLATION",
+        severity="ERROR",
+        subsystem="virtual_lab",
+        rule_id="LIVE-001",
+        summary="Write operation or mismatched target attempted while live prober is in read-only or target-pinned mode.",
+        remediation="Keep allow_writes=False for read-only commissioning, or explicitly opt in with a matching pinned TargetIdentity.",
+    ),
+    "E_RTU_DEPENDENCY_MISSING": ErrorCodeSpec(
+        code="E_RTU_DEPENDENCY_MISSING",
+        severity="ERROR",
+        subsystem="virtual_lab",
+        rule_id="LIVE-002",
+        summary="Modbus RTU transport requires the optional 'pyserial' package, which is not installed.",
+        remediation="Install pyserial (e.g. 'pip install pyserial') or use Modbus TCP transport.",
+    ),
 }
 
 

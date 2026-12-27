@@ -1,0 +1,40 @@
+Modbus;Other;SunSpec;SunSpec Solar Tracker Controller (1+601);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 601 ID;sunspec_model_601_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 601 Length;sunspec_model_601_length;1.000000;0.000000;;4
+11;3;40072_16;STRING;;Controller (Nam);controller_nam;1.000000;0.000000;;4
+12;3;40080;U16;;Type (Typ);type_typ;1.000000;0.000000;;4
+13;3;40081_10;STRING;;Date (DtLoc);date_dtloc;1.000000;0.000000;YYYYMMDD;4
+14;3;40086_6;STRING;;Time (TmLoc);time_tmloc;1.000000;0.000000;hhmmss;4
+15;3;40089;U16;;Day (Day);U_DC;1.000000;0.000000;;4
+16;3;40090;I32;;Manual Elevation (GlblElCtl);manual_elevation_glblelctl;1.000000;0.000000;Degrees;1
+17;3;40092;I32;;Manual Azimuth (GlblAzCtl);manual_azimuth_glblazctl;1.000000;0.000000;Degrees;1
+18;3;40094;U16;;Global Mode (GlblCtl);global_mode_glblctl;1.000000;0.000000;;1
+19;3;40095;U16;;Global Alarm (GlblAlm);global_alarm_glblalm;1.000000;0.000000;;9
+20;3;40096;I16;;SF (Dgr_SF);sf_dgr_sf;1.000000;0.000000;;4
+21;3;40097;U16;;Trackers (N);trackers_n;1.000000;0.000000;;4
+22;3;40098_16;STRING;;tracker[1] Tracker (Id);tracker1_tracker_id;1.000000;0.000000;;4
+23;3;40106;I32;;tracker[1] Target Elevation (ElTrgt);tracker1_target_elevation_eltrgt;1.000000;0.000000;Degrees;4
+24;3;40108;I32;;tracker[1] Target Azimuth (AzTrgt);tracker1_target_azimuth_aztrgt;1.000000;0.000000;Degrees;4
+25;3;40110;I32;;tracker[1] Elevation (ElPos);tracker1_elevation_elpos;1.000000;0.000000;Degrees;4
+26;3;40112;I32;;tracker[1] Azimuth (AzPos);tracker1_azimuth_azpos;1.000000;0.000000;Degrees;4
+27;3;40114;I32;;tracker[1] Manual Elevation (ElCtl);tracker1_manual_elevation_elctl;1.000000;0.000000;Degrees;1
+28;3;40116;I32;;tracker[1] Manual Azimuth (AzCtl);tracker1_manual_azimuth_azctl;1.000000;0.000000;Degrees;1
+29;3;40118;U16;;tracker[1] Mode (Ctl);tracker1_mode_ctl;1.000000;0.000000;;1
+30;3;40119;U16;;tracker[1] Alarm (Alm);tracker1_alarm_alm;1.000000;0.000000;;9
+31;3;40120_16;STRING;;tracker[2] Tracker (Id);tracker2_tracker_id;1.000000;0.000000;;4
+32;3;40128;I32;;tracker[2] Target Elevation (ElTrgt);tracker2_target_elevation_eltrgt;1.000000;0.000000;Degrees;4
+33;3;40130;I32;;tracker[2] Target Azimuth (AzTrgt);tracker2_target_azimuth_aztrgt;1.000000;0.000000;Degrees;4
+34;3;40132;I32;;tracker[2] Elevation (ElPos);tracker2_elevation_elpos;1.000000;0.000000;Degrees;4
+35;3;40134;I32;;tracker[2] Azimuth (AzPos);tracker2_azimuth_azpos;1.000000;0.000000;Degrees;4
+36;3;40136;I32;;tracker[2] Manual Elevation (ElCtl);tracker2_manual_elevation_elctl;1.000000;0.000000;Degrees;1
+37;3;40138;I32;;tracker[2] Manual Azimuth (AzCtl);tracker2_manual_azimuth_azctl;1.000000;0.000000;Degrees;1
+38;3;40140;U16;;tracker[2] Mode (Ctl);tracker2_mode_ctl;1.000000;0.000000;;1
+39;3;40141;U16;;tracker[2] Alarm (Alm);tracker2_alarm_alm;1.000000;0.000000;;9

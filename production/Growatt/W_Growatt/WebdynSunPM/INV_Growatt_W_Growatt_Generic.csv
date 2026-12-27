@@ -714,8 +714,8 @@ Modbus;Inverter;Growatt;W_Growatt Generic;;;;;;;
 713;4;3100;U16;;Inverter output PF now_1;;1.000000;0.000000;;4
 714;4;3101;U16;;Real Output power Percent_1;;1.000000;0.000000;%;4
 715;4;3102;U32;;Output Maxpower Limited_1;;0.100000;0.000000;W;4
-716;4;3103_1_1;BITS;;Inverter standby : PV low;;1.000000;0.000000;;4
-717;4;3103_2_1;BITS;;Inverter standby : AC Volt/Freq out of scope;;1.000000;0.000000;;4
+716;4;3104_1_1;BITS;;Inverter standby : PV low;;1.000000;0.000000;;4
+717;4;3104_2_1;BITS;;Inverter standby : AC Volt/Freq out of scope;;1.000000;0.000000;;4
 718;4;3104_0_1;BITS;;Inverter standby : turn off;;1.000000;0.000000;;4
 719;4;3105;U16;;Inverter fault maincode;;1.000000;0.000000;;9
 720;4;3106;U16;;Inverter Warning maincode;;1.000000;0.000000;;9

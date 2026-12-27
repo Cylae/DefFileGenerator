@@ -3,7 +3,14 @@
   "manufacturer": "Saci",
   "range": "MDL3-MID_M1DL3T-MID",
   "updated_at": "2026-12-08T15:09:11+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "SACI_ENG_M1DL3_RS485_MANUAL.pdf",
+      "relative_path": "sources/Saci/SACI_ENG_M1DL3_RS485_MANUAL.pdf",
+      "size_bytes": 601507,
+      "sha256": "d2cdfa2df46b0b0d156c8b042c6c1f9c0e5f23d09b9c51a56da703db0935283a"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv": {
       "file": "WebdynSunPM/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv",

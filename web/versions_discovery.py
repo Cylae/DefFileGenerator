@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import os
 import tempfile
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import TYPE_CHECKING, Any
 
 import anyio
@@ -53,14 +53,15 @@ def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
     """Resolve raw_path and ensure it stays within safe workspace or temp subdirectories."""
 
     candidate = Path(raw_path)
+    windows_path = PureWindowsPath(raw_path)
     if (
         not raw_path
         or "\x00" in raw_path
         or raw_path.startswith("\\\\")
         or raw_path.startswith("//")
-        or candidate.drive.startswith("\\\\")
-        or (candidate.drive and not candidate.is_absolute())
-        or ".." in candidate.parts
+        or windows_path.drive.startswith("\\\\")
+        or (windows_path.drive and not candidate.is_absolute())
+        or ".." in windows_path.parts
     ):
         raise HTTPException(status_code=400, detail="Invalid or unsafe path.")
 

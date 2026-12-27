@@ -1,0 +1,465 @@
+Modbus;Inverter;SMA;Sunny Tripower PEAK3 (STP 125-70);;;;;;;
+1;3;30001;U32;;Versionsnummer SMA Modbus-Profil (-);versionsnummer_sma_modbusprofil;1.000000;0.000000;;4
+2;3;30003;U32;;SUSyID Modul (Nameplate.SusyId);susyid_modul_nameplatesusyid;1.000000;0.000000;;4
+3;3;30005;U32;;Seriennummer (Nameplate.SerNum);SERIAL;1.000000;0.000000;;4
+4;3;30051;U32;;Device class (Nameplate.MainModel);MODEL;1.000000;0.000000;;4
+5;3;30053;U32;;Device type (Nameplate.Model);device_type_nameplatemodel;1.000000;0.000000;;4
+6;3;30055;U32;;Manufacturer (Nameplate.Vendor);MANUFACTURER;1.000000;0.000000;;4
+7;3;30057;U32;;Serial number (Nameplate.SerNum);serial_number_nameplatesernum;1.000000;0.000000;;4
+8;3;30059;U32;;Firmware version (Nameplate.PkgRev);firmware_version_nameplatepkgrev;1.000000;0.000000;;4
+9;3;30193;U32;;Systemzeit (DtTm.Tm);systemzeit_dttmtm;1.000000;0.000000;;4
+10;3;30199;U32;;Waiting time until feed-in (Operation.RmgTms);waiting_time_until_feedin_operationrmgtms;1.000000;0.000000;s;4
+11;3;30201;U32;;Condition (Operation.Health);condition_operationhealth;1.000000;0.000000;;9
+12;3;30203;U32;;Nominal power in Ok Mode (Operation.HealthStt.Ok);P_RATED;1.000000;0.000000;W;4
+13;3;30205;U32;;Nominal power in Warning Mode (Operation.HealthStt.Wrn);nominal_power_in_warning_mode_operationhealthsttwrn;1.000000;0.000000;W;9
+14;3;30207;U32;;Nominal power in Fault Mode (Operation.HealthStt.Alm);nominal_power_in_fault_mode_operationhealthsttalm;1.000000;0.000000;W;9
+15;3;30211;U32;;Recommended action (Operation.Evt.Prio);recommended_action_operationevtprio;1.000000;0.000000;;4
+16;3;30213;U32;;Message (Operation.Evt.Msg);message_operationevtmsg;1.000000;0.000000;;4
+17;3;30215;U32;;Fault correction measure (Operation.Evt.Dsc);fault_correction_measure_operationevtdsc;1.000000;0.000000;;9
+18;3;30217;U32;;Grid relay/contactor (Operation.GriSwStt);grid_relaycontactor_operationgriswstt;1.000000;0.000000;;4
+19;3;30225;U32;;Insulation resistance (Isolation.LeakRis);R_ISO;1.000000;0.000000;Ω;4
+20;3;30231;U32;;Rated active power WMaxOutRtg (Inverter.WLim);rated_active_power_wmaxoutrtg_inverterwlim;1.000000;0.000000;W;4
+21;3;30233;U32;;Set active power limit (Inverter.WMax);set_active_power_limit_inverterwmax;1.000000;0.000000;W;4
+22;3;30247;U32;;Current event number for manufacturer (Operation.Evt.EvtNo);current_event_number_for_manufacturer_operationevtevtno;1.000000;0.000000;;9
+23;3;30251;U32;;Block status (Operation.RstrLokStt);block_status_operationrstrlokstt;1.000000;0.000000;;9
+24;3;30513;U64;;Total yield (Metering.TotWhOut);E_TOT;1.000000;0.000000;Wh;4
+25;3;30517;U64;;Daily yield (Metering.DyWhOut);E_DAY;1.000000;0.000000;Wh;4
+26;3;30529;U32;;Total yield (Metering.TotWhOut);total_yield_meteringtotwhout_1;1.000000;0.000000;Wh;4
+27;3;30531;U32;;Total yield (Metering.TotWhOut);total_yield_meteringtotwhout_2;1.000000;0.000000;kWh;4
+28;3;30533;U32;;Total yield (Metering.TotWhOut);total_yield_meteringtotwhout_3;1.000000;0.000000;;4
+29;3;30535;U32;;Daily yield (Metering.DyWhOut);daily_yield_meteringdywhout_1;1.000000;0.000000;Wh;4
+30;3;30537;U32;;Daily yield (Metering.DyWhOut);daily_yield_meteringdywhout_2;1.000000;0.000000;kWh;4
+31;3;30539;U32;;Daily yield (Metering.DyWhOut);daily_yield_meteringdywhout_3;1.000000;0.000000;;4
+32;3;30559;U32;;Number of events for user (Operation.EvtCntUsr);number_of_events_for_user_operationevtcntusr;1.000000;0.000000;;9
+33;3;30561;U32;;Number of events for installer (Operation.EvtCntIstl);number_of_events_for_installer_operationevtcntistl;1.000000;0.000000;;9
+34;3;30563;U32;;Number of events for service (Operation.EvtCntSvc);number_of_events_for_service_operationevtcntsvc;1.000000;0.000000;;9
+35;3;30581;U32;;Counter reading of power drawn counter (Metering.GridMs.TotWhIn);counter_reading_of_power_drawn_counter_meteringgridmstotwhin;1.000000;0.000000;Wh;4
+36;3;30583;U32;;Grid feed-in counter reading (Metering.GridMs.TotWhOut);E_EXP;1.000000;0.000000;Wh;4
+37;3;30599;U32;;Number of grid connections (Operation.GriSwCnt);number_of_grid_connections_operationgriswcnt;1.000000;0.000000;;4
+38;3;30769;I32;;DC current input (DcMs.Amp);I_DC;0.001000;0.000000;A;4
+39;3;30771;I32;;DC voltage input (DcMs.Vol);U_DC;0.010000;0.000000;V;4
+40;3;30773;I32;;DC power input (DcMs.Watt);P_DC;1.000000;0.000000;W;4
+41;3;30775;I32;;Power (GridMs.TotW);P_AC;1.000000;0.000000;W;4
+42;3;30777;I32;;Power L1 (GridMs.W.phsA);power_l1_gridmswphsa;1.000000;0.000000;W;4
+43;3;30779;I32;;Power L2 (GridMs.W.phsB);power_l2_gridmswphsb;1.000000;0.000000;W;4
+44;3;30781;I32;;Power L3 (GridMs.W.phsC);power_l3_gridmswphsc;1.000000;0.000000;W;4
+45;3;30783;U32;;Grid voltage phase L1 (GridMs.PhV.phsA);U_AC_1;0.010000;0.000000;V;4
+46;3;30785;U32;;Grid voltage phase L2 (GridMs.PhV.phsB);U_AC_2;0.010000;0.000000;V;4
+47;3;30787;U32;;Grid voltage phase L3 (GridMs.PhV.phsC);U_AC_3;0.010000;0.000000;V;4
+48;3;30789;U32;;Grid voltage phase L1 against L2 (GridMs.PhV.phsA2B);grid_voltage_phase_l1_against_l2_gridmsphvphsa2b;0.010000;0.000000;V;4
+49;3;30791;U32;;Grid voltage phase L2 against L3 (GridMs.PhV.phsB2C);grid_voltage_phase_l2_against_l3_gridmsphvphsb2c;0.010000;0.000000;V;4
+50;3;30793;U32;;Grid voltage phase L3 against L1 (GridMs.PhV.phsC2A);grid_voltage_phase_l3_against_l1_gridmsphvphsc2a;0.010000;0.000000;V;4
+51;3;30795;U32;;Grid current (GridMs.TotA);I_AC;0.001000;0.000000;A;4
+52;3;30803;U32;;Grid frequency (GridMs.Hz);FREQ;0.010000;0.000000;Hz;4
+53;3;30807;I32;;Reactive power L1 (GridMs.VAr.phsA);Q_AC_1;1.000000;0.000000;;4
+54;3;30809;I32;;Reactive power L2 (GridMs.VAr.phsB);Q_AC_2;1.000000;0.000000;;4
+55;3;30811;I32;;Reactive power L3 (GridMs.VAr.phsC);Q_AC_3;1.000000;0.000000;;4
+56;3;30813;I32;;Apparent power (GridMs.TotVA);S_AC;1.000000;0.000000;VA;4
+57;3;30815;I32;;Apparent power L1 (GridMs.VA.phsA);S_AC_1;1.000000;0.000000;VA;4
+58;3;30817;I32;;Apparent power L2 (GridMs.VA.phsB);S_AC_2;1.000000;0.000000;VA;4
+59;3;30819;I32;;Apparent power L3 (GridMs.VA.phsC);S_AC_3;1.000000;0.000000;VA;4
+60;3;30827;I32;;Manual reactive power setting for active power output (Inverter.VArModCfg.VArCnstCfg.VAr);manual_reactive_power_setting_for_active_power_output_invertervarmodcfgvarcnstcfgvar;1.000000;0.000000;;4
+61;3;30829;I32;;Manual reactive power setting for active power output (Inverter.VArModCfg.VArCnstCfg.VArNom);manual_reactive_power_setting_for_active_power_output_invertervarmodcfgvarcnstcfgvarnom;0.100000;0.000000;%;4
+62;3;30835;U32;;Operating mode active power setting (Inverter.WModCfg.WMod);operating_mode_active_power_setting_inverterwmodcfgwmod;1.000000;0.000000;;4
+63;3;30837;U32;;Active power limitation P, active power configuration (Inverter.WModCfg.WCnstCfg.W);active_power_limitation_p_active_power_configuration_inverterwmodcfgwcnstcfgw;1.000000;0.000000;W;4
+64;3;30839;U32;;Active power limitation P, active power configuration (Inverter.WModCfg.WCnstCfg.WNom);active_power_limitation_p_active_power_configuration_inverterwmodcfgwcnstcfgwnom;1.000000;0.000000;%;4
+65;3;30865;I32;;Power drawn (Metering.GridMs.TotWIn);power_drawn_meteringgridmstotwin;1.000000;0.000000;W;4
+66;3;30867;I32;;Power grid feed-in (Metering.GridMs.TotWOut);power_grid_feedin_meteringgridmstotwout;1.000000;0.000000;W;4
+67;3;30875;U32;;Multifunction relay status (MltFncSw.Stt);multifunction_relay_status_mltfncswstt;1.000000;0.000000;;9
+68;3;30881;U32;;Plant mains connection (Operation.PvGriConn);plant_mains_connection_operationpvgriconn;1.000000;0.000000;;4
+69;3;30921;I32;;Manual reactive power setpoint for zero power output (Inverter.VArModCfg.VArCnstCfgDmd.VAr);manual_reactive_power_setpoint_for_zero_power_output_invertervarmodcfgvarcnstcfgdmdvar;1.000000;0.000000;;4
+70;3;30923;I32;;Manual reactive power setpoint for zero power output (Inverter.VArModCfg.VArCnstCfgDmd.VArNom);manual_reactive_power_setpoint_for_zero_power_output_invertervarmodcfgvarcnstcfgdmdvarnom;0.100000;0.000000;%;4
+71;3;30925;U32;;Connection speed of SMACOM A (Spdwr.ComSocA.ConnSpd);connection_speed_of_smacom_a_spdwrcomsocaconnspd;1.000000;0.000000;;4
+72;3;30927;U32;;Duplex mode of SMACOM A (Spdwr.ComSocA.DpxMode);duplex_mode_of_smacom_a_spdwrcomsocadpxmode;1.000000;0.000000;;4
+73;3;30929;U32;;Speedwire connection status of SMACOM A (Spdwr.ComSocA.Stt);speedwire_connection_status_of_smacom_a_spdwrcomsocastt;1.000000;0.000000;;9
+74;3;30931;U32;;Connection speed of SMACOM B (Spdwr.ComSocB.ConnSpd);connection_speed_of_smacom_b_spdwrcomsocbconnspd;1.000000;0.000000;;4
+75;3;30933;U32;;Duplex mode of SMACOM B (Spdwr.ComSocB.DpxMode);duplex_mode_of_smacom_b_spdwrcomsocbdpxmode;1.000000;0.000000;;4
+76;3;30935;U32;;Speedwire connection status of SMACOM B (Spdwr.ComSocB.Stt);speedwire_connection_status_of_smacom_b_spdwrcomsocbstt;1.000000;0.000000;;9
+77;3;30949;U32;;Displacement power factor (GridMs.TotPFPrc);PF;0.001000;0.000000;;4
+78;3;30953;I32;;Internal temperature (Coolsys.Cab.TmpVal);TEMP_INT;0.100000;0.000000;°C;4
+79;3;30957;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_1;0.001000;0.000000;A;4
+80;3;30959;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_1;0.010000;0.000000;V;4
+81;3;30961;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_1;1.000000;0.000000;W;4
+82;3;30963;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_2;0.001000;0.000000;A;4
+83;3;30965;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_2;0.010000;0.000000;V;4
+84;3;30967;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_2;1.000000;0.000000;W;4
+85;3;30969;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_3;0.001000;0.000000;A;4
+86;3;30971;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_3;0.010000;0.000000;V;4
+87;3;30973;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_3;1.000000;0.000000;W;4
+88;3;30977;I32;;Grid current phase L1 (GridMs.A.phsA);I_AC_1;0.001000;0.000000;A;4
+89;3;30979;I32;;Grid current phase L2 (GridMs.A.phsB);I_AC_2;0.001000;0.000000;A;4
+90;3;30981;I32;;Grid current phase L3 (GridMs.A.phsC);I_AC_3;0.001000;0.000000;A;4
+91;3;31017_16;STRING;;‒ (Spdwr.ActlIp);spdwractlip;1.000000;0.000000;;4
+92;3;31025_16;STRING;;‒ (Spdwr.ActlSnetMsk);spdwractlsnetmsk;1.000000;0.000000;;4
+93;3;31033_16;STRING;;‒ (Spdwr.ActlGwIp);spdwractlgwip;1.000000;0.000000;;4
+94;3;31041_16;STRING;;‒ (Spdwr.ActlDnsSrvIp);spdwractldnssrvip;1.000000;0.000000;;4
+95;3;31061;U32;;Control of battery charging via communication available (Bat.ChaCtlComAval);control_of_battery_charging_via_communication_available_batchactlcomaval;1.000000;0.000000;;4
+96;3;31085;U32;;Nominal power in Ok Mode (Operation.HealthStt.Ok);nominal_power_in_ok_mode_operationhealthsttok_1;1.000000;0.000000;W;4
+97;3;31209;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_4;0.001000;0.000000;A;4
+98;3;31211;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_4;0.010000;0.000000;V;4
+99;3;31213;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_4;1.000000;0.000000;W;4
+100;3;31215;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_5;0.001000;0.000000;A;4
+101;3;31217;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_5;0.010000;0.000000;V;4
+102;3;31219;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_5;1.000000;0.000000;W;4
+103;3;31221;I32;;EEI displacement power factor (GridMs.TotPFEEI);eei_displacement_power_factor_gridmstotpfeei;0.001000;0.000000;;4
+104;3;31247;I32;;Residual current (Isolation.FltA);residual_current_isolationflta;0.001000;0.000000;A;4
+105;3;31253;U32;;Grid voltage phase L1 (Metering.GridMs.PhV.phsA);grid_voltage_phase_l1_meteringgridmsphvphsa;0.010000;0.000000;V;4
+106;3;31255;U32;;Grid voltage phase L2 (Metering.GridMs.PhV.phsB);grid_voltage_phase_l2_meteringgridmsphvphsb;0.010000;0.000000;V;4
+107;3;31257;U32;;Grid voltage phase L3 (Metering.GridMs.PhV.phsC);grid_voltage_phase_l3_meteringgridmsphvphsc;0.010000;0.000000;V;4
+108;3;31259;U32;;Power grid feeding L1 (Metering.GridMs.W.phsA);power_grid_feeding_l1_meteringgridmswphsa;1.000000;0.000000;W;4
+109;3;31261;U32;;Power grid feeding L2 (Metering.GridMs.W.phsB);power_grid_feeding_l2_meteringgridmswphsb;1.000000;0.000000;W;4
+110;3;31263;U32;;Power grid feeding L3 (Metering.GridMs.W.phsC);power_grid_feeding_l3_meteringgridmswphsc;1.000000;0.000000;W;4
+111;3;31265;U32;;Power drawn from grid phase L1 (Metering.GridMs.WIn.phsA);power_drawn_from_grid_phase_l1_meteringgridmswinphsa;1.000000;0.000000;W;4
+112;3;31267;U32;;Power drawn from grid phase L2 (Metering.GridMs.WIn.phsB);power_drawn_from_grid_phase_l2_meteringgridmswinphsb;1.000000;0.000000;W;4
+113;3;31269;U32;;Power drawn from grid phase L3 (Metering.GridMs.WIn.phsC);power_drawn_from_grid_phase_l3_meteringgridmswinphsc;1.000000;0.000000;W;4
+114;3;31271;I32;;Reactive power grid feeding phase L1 (Metering.GridMs.VAr.phsA);reactive_power_grid_feeding_phase_l1_meteringgridmsvarphsa;1.000000;0.000000;;4
+115;3;31273;I32;;Reactive power grid feeding phase L2 (Metering.GridMs.VAr.phsB);reactive_power_grid_feeding_phase_l2_meteringgridmsvarphsb;1.000000;0.000000;;4
+116;3;31275;I32;;Reactive power grid feeding phase L3 (Metering.GridMs.VAr.phsC);reactive_power_grid_feeding_phase_l3_meteringgridmsvarphsc;1.000000;0.000000;;4
+117;3;31277;I32;;Reactive power grid feeding (Metering.GridMs.TotVAr);Q_AC;1.000000;0.000000;;4
+118;3;31397;U64;;Battery charge (BatChrg.BatChrg);battery_charge_batchrgbatchrg;1.000000;0.000000;Wh;4
+119;3;31401;U64;;Battery discharge (BatDsch.BatDsch);battery_discharge_batdschbatdsch;1.000000;0.000000;Wh;4
+120;3;31433;U32;;Displacement power factor (Metering.GridMs.TotPF);displacement_power_factor_meteringgridmstotpf;0.010000;0.000000;;4
+121;3;31435;I32;;Grid current phase L1 (Metering.GridMs.A.phsA);grid_current_phase_l1_meteringgridmsaphsa;0.001000;0.000000;A;4
+122;3;31437;I32;;Grid current phase L2 (Metering.GridMs.A.phsB);grid_current_phase_l2_meteringgridmsaphsb;0.001000;0.000000;A;4
+123;3;31439;I32;;Grid current phase L3 (Metering.GridMs.A.phsC);grid_current_phase_l3_meteringgridmsaphsc;0.001000;0.000000;A;4
+124;3;31441;I32;;Apparent power L1 (Metering.GridMs.VA.phsA);apparent_power_l1_meteringgridmsvaphsa;1.000000;0.000000;VA;4
+125;3;31443;I32;;Apparent power L2 (Metering.GridMs.VA.phsB);apparent_power_l2_meteringgridmsvaphsb;1.000000;0.000000;VA;4
+126;3;31445;I32;;Apparent power L3 (Metering.GridMs.VA.phsC);apparent_power_l3_meteringgridmsvaphsc;1.000000;0.000000;VA;4
+127;3;31447;U32;;Grid frequency (Metering.GridMs.Hz);grid_frequency_meteringgridmshz;0.010000;0.000000;Hz;4
+128;3;31449;U32;;Grid voltage phase L3 against L1 (Metering.GridMs.PhV.phsC2A);grid_voltage_phase_l3_against_l1_meteringgridmsphvphsc2a;0.010000;0.000000;V;4
+129;3;31451;U32;;Grid voltage phase L1 against L2 (Metering.GridMs.PhV.phsA2B);grid_voltage_phase_l1_against_l2_meteringgridmsphvphsa2b;0.010000;0.000000;V;4
+130;3;31453;U32;;Grid voltage phase L2 against L3 (Metering.GridMs.PhV.phsB2C);grid_voltage_phase_l2_against_l3_meteringgridmsphvphsb2c;0.010000;0.000000;V;4
+131;3;31455;I32;;Apparent power (Metering.GridMs.TotVA);apparent_power_meteringgridmstotva;1.000000;0.000000;VA;4
+132;3;31497;I32;;Reactive power (GridMs.TotVAr);reactive_power_gridmstotvar;1.000000;0.000000;;4
+133;3;31499;I32;;EEI displacement power factor (Metering.GridMs.TotPFEEI);eei_displacement_power_factor_meteringgridmstotpfeei;0.001000;0.000000;;4
+134;3;31549;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_6;0.001000;0.000000;A;4
+135;3;31551;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_6;0.010000;0.000000;V;4
+136;3;31553;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_6;1.000000;0.000000;W;4
+137;3;31555;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_7;0.001000;0.000000;A;4
+138;3;31557;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_7;0.010000;0.000000;V;4
+139;3;31559;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_7;1.000000;0.000000;W;4
+140;3;31561;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_8;0.001000;0.000000;A;4
+141;3;31563;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_8;0.010000;0.000000;V;4
+142;3;31565;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_8;1.000000;0.000000;W;4
+143;3;31567;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_9;0.001000;0.000000;A;4
+144;3;31569;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_9;0.010000;0.000000;V;4
+145;3;31571;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_9;1.000000;0.000000;W;4
+146;3;31573;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_10;0.001000;0.000000;A;4
+147;3;31575;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_10;0.010000;0.000000;V;4
+148;3;31577;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_10;1.000000;0.000000;W;4
+149;3;31579;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_11;0.001000;0.000000;A;4
+150;3;31581;I32;;DC voltage input (DcMs.Vol);dc_voltage_input_dcmsvol_11;0.010000;0.000000;V;4
+151;3;31583;I32;;DC power input (DcMs.Watt);dc_power_input_dcmswatt_11;1.000000;0.000000;W;4
+152;3;31793;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_12;0.001000;0.000000;A;4
+153;3;31795;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_13;0.001000;0.000000;A;4
+154;3;31797;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_14;0.001000;0.000000;A;4
+155;3;31799;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_15;0.001000;0.000000;A;4
+156;3;31801;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_16;0.001000;0.000000;A;4
+157;3;31803;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_17;0.001000;0.000000;A;4
+158;3;31805;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_18;0.001000;0.000000;A;4
+159;3;31807;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_19;0.001000;0.000000;A;4
+160;3;31809;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_20;0.001000;0.000000;A;4
+161;3;31811;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_21;0.001000;0.000000;A;4
+162;3;31813;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_22;0.001000;0.000000;A;4
+163;3;31815;I32;;DC current input (DcMs.Amp);dc_current_input_dcmsamp_23;0.001000;0.000000;A;4
+164;3;32201;U64;;Current charging power (CmpBMS.GetBatChaWh);current_charging_power_cmpbmsgetbatchawh;1.000000;0.000000;Wh;4
+165;3;32205;U64;;Current discharging power (CmpBMS.GetBatDschWh);current_discharging_power_cmpbmsgetbatdschwh;1.000000;0.000000;Wh;4
+166;3;32341;I32;;Power grid feed-in (Metering.GridMs.TotWOut);power_grid_feedin_meteringgridmstotwout_1;1.000000;0.000000;W;4
+167;3;32385;U32;;Inverter status (Operation.Inverter.Health);inverter_status_operationinverterhealth;1.000000;0.000000;;9
+168;3;32405;U32;;Remaining duration until CP restart (Operation.ComRsTms);remaining_duration_until_cp_restart_operationcomrstms;1.000000;0.000000;s;4
+169;3;33003;U32;;Operating status (Operation.RunStt);operating_status_operationrunstt;1.000000;0.000000;;9
+170;3;33013;U32;;Q(P), max. number of support points (Inverter.VArModCfg.VArCtlWCfg.Crv.NumPtMax);qp_max_number_of_support_points_invertervarmodcfgvarctlwcfgcrvnumptmax;1.000000;0.000000;;4
+171;3;33015;U32;;cos φ(P), max. number of support points (Inverter.VArModCfg.PFCtlWCfg.Crv.NumPtMax);cos_p_max_number_of_support_points_invertervarmodcfgpfctlwcfgcrvnumptmax;1.000000;0.000000;;4
+172;3;33025;U32;;Rated apparent power VAMaxOutRtg (Inverter.VAMaxOutRtg);rated_apparent_power_vamaxoutrtg_invertervamaxoutrtg;1.000000;0.000000;VA;4
+173;3;33027;U32;;Rated apparent power VAMaxInRtg (Inverter.VAMaxInRtg);rated_apparent_power_vamaxinrtg_invertervamaxinrtg;1.000000;0.000000;VA;4
+174;3;33029;I32;;Rated reactive power VArMaxQ1Rtg (Inverter.VArMaxQ1Rtg);Q_RATED;1.000000;0.000000;;4
+175;3;33035;I32;;Rated reactive power VArMaxQ4Rtg (Inverter.VArMaxQ4Rtg);rated_reactive_power_varmaxq4rtg_invertervarmaxq4rtg;1.000000;0.000000;;4
+176;3;33045;U32;;Q(V), max. number of support points (Inverter.VArModCfg.VArCtlVolCfg.Crv.NumPtMax);qv_max_number_of_support_points_invertervarmodcfgvarctlvolcfgcrvnumptmax;1.000000;0.000000;;4
+177;3;33047;U32;;P(V), max. number of support points (Inverter.WModCfg.WCtlVolCfg.Crv.NumPtMax);pv_max_number_of_support_points_inverterwmodcfgwctlvolcfgcrvnumptmax;1.000000;0.000000;;4
+178;3;34113;I32;;Internal temperature (Coolsys.Cab.TmpVal);internal_temperature_coolsyscabtmpval_1;0.100000;0.000000;°C;4
+179;3;34609;I32;;Ambient temperature (Env.TmpVal);TEMP_AMB;0.100000;0.000000;°C;4
+180;3;34611;I32;;Highest measured ambient temperature (Env.TmpValMax);highest_measured_ambient_temperature_envtmpvalmax;0.100000;0.000000;°C;4
+181;3;34615;U32;;Wind speed (Env.HorWSpd);WIND_SPEED;0.010000;0.000000;;4
+182;3;34621;I32;;Module temperature (Mdul.TmpVal);TEMP_CELL;0.100000;0.000000;°C;4
+183;3;34623;U32;;Insolation on external sensor (Env.ExInsol);insolation_on_external_sensor_envexinsol;1.000000;0.000000;;4
+184;3;34625;I32;;Ambient temperature (Env.TmpVal);ambient_temperature_envtmpval_1;0.100000;0.000000;°C;4
+185;3;34627;I32;;Ambient temperature (Env.TmpVal);ambient_temperature_envtmpval_2;0.100000;0.000000;°C;4
+186;3;34629;I32;;Module temperature (Mdul.TmpVal);module_temperature_mdultmpval_1;0.100000;0.000000;°C;4
+187;3;34631;I32;;Module temperature (Mdul.TmpVal);module_temperature_mdultmpval_2;0.100000;0.000000;°C;4
+188;3;34633;U32;;Wind speed (Env.HorWSpd);wind_speed_envhorwspd_1;0.010000;0.000000;;4
+189;3;34635;U32;;Wind speed (Env.HorWSpd);wind_speed_envhorwspd_2;0.010000;0.000000;;4
+190;3;34669;U32;;Control of battery charging via communication available (Bat.ChaCtlComAval);control_of_battery_charging_via_communication_available_batchactlcomaval_1;1.000000;0.000000;;4
+191;3;35377;U64;;Number of events for user (Operation.EvtCntUsr);number_of_events_for_user_operationevtcntusr_1;1.000000;0.000000;;9
+192;3;35381;U64;;Number of events for installer (Operation.EvtCntIstl);number_of_events_for_installer_operationevtcntistl_1;1.000000;0.000000;;9
+193;3;35385;U64;;Number of events for service (Operation.EvtCntSvc);number_of_events_for_service_operationevtcntsvc_1;1.000000;0.000000;;9
+194;3;40003;U32;;Time zone (DtTm.TmZn);time_zone_dttmtmzn;1.000000;0.000000;;1
+195;3;40005;U32;;Standard/Daylight saving time conversion on (DtTm.DlSvIsOn);standarddaylight_saving_time_conversion_on_dttmdlsvison;1.000000;0.000000;;1
+196;3;40009;U32;;General operating mode (Operation.OpMod);general_operating_mode_operationopmod;1.000000;0.000000;;1
+197;3;40013;U32;;Language of the user interface (CntrySettings.Lang);language_of_the_user_interface_cntrysettingslang;1.000000;0.000000;;1
+198;3;40015;I16;;Standardized reactive power setpoint by system control (Inverter.VArModCfg.VArCtlComCfg.VArNom);CMD_Q_AC_SET_PERCENT;0.100000;0.000000;%;1
+199;3;40016;I16;;Normalized active power limitation by PV system control (Inverter.WModCfg.WCtlComCfg.WNom);CMD_P_AC_SET_PERCENT;1.000000;0.000000;%;1
+200;3;40018;U32;;Fast shut-down (Inverter.FstStop);fast_shutdown_inverterfststop;1.000000;0.000000;;1
+201;3;40022;I16;;Extern. reactive power mode (Inverter.VArModCfg.VArCtlComCfg.VArNomPrc);extern_reactive_power_mode_invertervarmodcfgvarctlcomcfgvarnomprc;0.010000;0.000000;%;1
+202;3;40023;I16;;Normalized active power limitation by PV system control (Inverter.WModCfg.WCtlComCfg.WNomPrc);normalized_active_power_limitation_by_pv_system_control_inverterwmodcfgwctlcomcfgwnomprc;0.010000;0.000000;%;1
+203;3;40024;U16;;External cos φ setpoint specification, cos φ setpoint for active power output (Inverter.VArModCfg.PFCtlComCfg.PF);external_cos_setpoint_specification_cos_setpoint_for_active_power_output_invertervarmodcfgpfctlcomcfgpf;0.000100;0.000000;;1
+204;3;40025;U32;;External cos φ setpoint specification, excitation type for active power output (Inverter.VArModCfg.PFCtlComCfg.PFExt);external_cos_setpoint_specification_excitation_type_for_active_power_output_invertervarmodcfgpfctlcomcfgpfext;1.000000;0.000000;;1
+205;3;40029;U32;;General operating status (Operation.OpStt);general_operating_status_operationopstt;1.000000;0.000000;;9
+206;3;40063;U32;;Firmware version of the main processor (Nameplate.CmpMain.SwRev);firmware_version_of_the_main_processor_nameplatecmpmainswrev;1.000000;0.000000;;4
+207;3;40067;U32;;Serial number (Nameplate.SerNum);serial_number_nameplatesernum_1;1.000000;0.000000;;4
+208;3;40077;U32;;Initiate device restart (Sys.DevRstr);initiate_device_restart_sysdevrstr;1.000000;0.000000;;1
+209;3;40101;U32;;Frequency monitoring, lower minimum threshold (GridGuard.Cntry.FrqCtl.Min);frequency_monitoring_lower_minimum_threshold_gridguardcntryfrqctlmin;0.010000;0.000000;Hz;1
+210;3;40103;U32;;Frequency monitoring upper maximum threshold (GridGuard.Cntry.FrqCtl.Max);frequency_monitoring_upper_maximum_threshold_gridguardcntryfrqctlmax;0.010000;0.000000;Hz;1
+211;3;40109;U32;;Country standard set (GridGuard.Cntry);country_standard_set_gridguardcntry;1.000000;0.000000;;4
+212;3;40135;U32;;Nominal frequency (GridGuard.Cntry.HzRtg);nominal_frequency_gridguardcntryhzrtg;0.010000;0.000000;Hz;1
+213;3;40149;I32;;Active power setpoint (Inverter.WModCfg.WCtlComCfg.WSpt);active_power_setpoint_inverterwmodcfgwctlcomcfgwspt;1.000000;0.000000;W;1
+214;3;40151;U32;;Eff./reac. pow. contr. via comm. (Inverter.WModCfg.WCtlComCfg.WCtlComAct);effreac_pow_contr_via_comm_inverterwmodcfgwctlcomcfgwctlcomact;1.000000;0.000000;;1
+215;3;40157;U32;;Automatic speedwire configuration switched on (Spdwr.AutoCfgIsOn);automatic_speedwire_configuration_switched_on_spdwrautocfgison;1.000000;0.000000;;1
+216;3;40159_16;STRING;;‒ (Spdwr.Ip);spdwrip;1.000000;0.000000;;1
+217;3;40167_16;STRING;;‒ (Spdwr.SnetMsk);spdwrsnetmsk;1.000000;0.000000;;1
+218;3;40175_16;STRING;;‒ (Spdwr.GwIp);spdwrgwip;1.000000;0.000000;;1
+219;3;40185;U32;;Maximum apparent power device (Inverter.VALim);maximum_apparent_power_device_invertervalim;1.000000;0.000000;VA;4
+220;3;40195;U32;;Currently set apparent power limit (Inverter.VAMax);CMD_P_AC_SET_ABS;1.000000;0.000000;VA;1
+221;3;40202;I32;;Manual reactive power setting for active power output (Inverter.VArModCfg.VArCnstCfg.VAr);manual_reactive_power_setting_for_active_power_output_invertervarmodcfgvarcnstcfgvar_1;1.000000;0.000000;;1
+222;3;40204;I32;;Manual reactive power setting for active power output (Inverter.VArModCfg.VArCnstCfg.VArNom);manual_reactive_power_setting_for_active_power_output_invertervarmodcfgvarcnstcfgvarnom_1;0.100000;0.000000;%;1
+223;3;40210;U32;;Operating mode active power setting (Inverter.WModCfg.WMod);operating_mode_active_power_setting_inverterwmodcfgwmod_1;1.000000;0.000000;;1
+224;3;40212;U32;;Active power limitation P, active power configuration (Inverter.WModCfg.WCnstCfg.W);active_power_limitation_p_active_power_configuration_inverterwmodcfgwcnstcfgw_1;1.000000;0.000000;W;1
+225;3;40214;U32;;Active power limitation P, active power configuration (Inverter.WModCfg.WCnstCfg.WNom);active_power_limitation_p_active_power_configuration_inverterwmodcfgwcnstcfgwnom_1;1.000000;0.000000;%;1
+226;3;40242;U32;;P(f), active power change rate after fault end (Inverter.WCtlHzModCfg.WCtlHzCfg.HzStopWGra);pf_active_power_change_rate_after_fault_end_inverterwctlhzmodcfgwctlhzcfghzstopwgra;1.000000;0.000000;;1
+227;3;40246;U32;;Dynamic grid support, k-factor of react. current stat. for undervolt. (Inverter.DGSModCfg.DGSFlCfg.ArGraSag);dynamic_grid_support_kfactor_of_react_current_stat_for_undervolt_inverterdgsmodcfgdgsflcfgargrasag;0.010000;0.000000;%;1
+228;3;40248;U32;;Dynamic grid support, k-factor of react. current stat. for overvolt. (Inverter.DGSModCfg.DGSFlCfg.ArGraSwell);dynamic_grid_support_kfactor_of_react_current_stat_for_overvolt_inverterdgsmodcfgdgsflcfgargraswell;0.010000;0.000000;%;1
+229;3;40250;U32;;Dynamic grid support, operating mode (Inverter.DGSModCfg.DGSMod);dynamic_grid_support_operating_mode_inverterdgsmodcfgdgsmod;1.000000;0.000000;;1
+230;3;40426;U32;;Frequency monitoring upper max. threshold trip. time (GridGuard.Cntry.FrqCtl.MaxTmms);frequency_monitoring_upper_max_threshold_trip_time_gridguardcntryfrqctlmaxtmms;1.000000;0.000000;;1
+231;3;40428;U32;;Frequency monitoring median maximum threshold (GridGuard.Cntry.FrqCtl.hhLim);frequency_monitoring_median_maximum_threshold_gridguardcntryfrqctlhhlim;0.010000;0.000000;Hz;1
+232;3;40430;U32;;Frq. monitoring median max. threshold trip. time (GridGuard.Cntry.FrqCtl.hhLimTmms);frq_monitoring_median_max_threshold_trip_time_gridguardcntryfrqctlhhlimtmms;1.000000;0.000000;;1
+233;3;40432;U32;;Frequency monitoring, lower maximum threshold (GridGuard.Cntry.FrqCtl.hLim);frequency_monitoring_lower_maximum_threshold_gridguardcntryfrqctlhlim;0.010000;0.000000;Hz;1
+234;3;40434;U32;;Frequency monitoring, lower max. threshold trip. time (GridGuard.Cntry.FrqCtl.hLimTmms);frequency_monitoring_lower_max_threshold_trip_time_gridguardcntryfrqctlhlimtmms;1.000000;0.000000;;1
+235;3;40436;U32;;Frequency monitoring upper minimum threshold (GridGuard.Cntry.FrqCtl.lLim);frequency_monitoring_upper_minimum_threshold_gridguardcntryfrqctlllim;0.010000;0.000000;Hz;1
+236;3;40438;U32;;Frequency monitoring, upper min. threshold trip. time (GridGuard.Cntry.FrqCtl.lLimTmms);frequency_monitoring_upper_min_threshold_trip_time_gridguardcntryfrqctlllimtmms;1.000000;0.000000;;1
+237;3;40440;U32;;Frequency monitoring median minimum threshold (GridGuard.Cntry.FrqCtl.llLim);frequency_monitoring_median_minimum_threshold_gridguardcntryfrqctllllim;0.010000;0.000000;Hz;1
+238;3;40442;U32;;Frq. monitoring median min. threshold trip. time (GridGuard.Cntry.FrqCtl.llLimTmms);frq_monitoring_median_min_threshold_trip_time_gridguardcntryfrqctllllimtmms;1.000000;0.000000;;1
+239;3;40444;U32;;Frequency monitoring, lower min. threshold trip. time (GridGuard.Cntry.FrqCtl.MinTmms);frequency_monitoring_lower_min_threshold_trip_time_gridguardcntryfrqctlmintmms;1.000000;0.000000;;1
+240;3;40450;U32;;Voltage monitoring, median max. threshold trip.time (GridGuard.Cntry.VolCtl.hhLimTmms);voltage_monitoring_median_max_threshold_triptime_gridguardcntryvolctlhhlimtmms;1.000000;0.000000;;1
+241;3;40456;U32;;Voltage monitoring, lower max. threshold trip. time (GridGuard.Cntry.VolCtl.hLimTmms);voltage_monitoring_lower_max_threshold_trip_time_gridguardcntryvolctlhlimtmms;1.000000;0.000000;;1
+242;3;40462;U32;;Voltage monitoring, upper min. threshold trip. time (GridGuard.Cntry.VolCtl.lLimTmms);voltage_monitoring_upper_min_threshold_trip_time_gridguardcntryvolctlllimtmms;1.000000;0.000000;;1
+243;3;40466;U32;;Voltage monitoring, median min. threshold trip.time (GridGuard.Cntry.VolCtl.llLimTmms);voltage_monitoring_median_min_threshold_triptime_gridguardcntryvolctllllimtmms;1.000000;0.000000;;1
+244;3;40468;U32;;Voltage monitoring, lower min. threshold trip. time (GridGuard.Cntry.VolCtl.MinTmms);voltage_monitoring_lower_min_threshold_trip_time_gridguardcntryvolctlmintmms;1.000000;0.000000;;1
+245;3;40472;U32;;Grid nominal voltage (Inverter.PlntCtl.VRef);grid_nominal_voltage_inverterplntctlvref;1.000000;0.000000;V;1
+246;3;40474;I32;;Reference correction voltage, PV system control (Inverter.PlntCtl.VRefOfs);reference_correction_voltage_pv_system_control_inverterplntctlvrefofs;1.000000;0.000000;V;1
+247;3;40480;U32;;Nominal current of all phases (Nameplate.ARtg);nominal_current_of_all_phases_nameplateartg;0.001000;0.000000;A;4
+248;3;40497_32;STRING;;‒ (Nameplate.MacId);nameplatemacid;1.000000;0.000000;;4
+249;3;40513_16;STRING;;‒ (Spdwr.DnsSrvIp);spdwrdnssrvip;1.000000;0.000000;;1
+250;3;40575;U32;;Operating mode of multifunction relay (MltFncSw.OpMode);operating_mode_of_multifunction_relay_mltfncswopmode;1.000000;0.000000;;1
+251;3;40577;U32;;Operating mode of multifunction relay (MltFncSw.OpMode);operating_mode_of_multifunction_relay_mltfncswopmode_1;1.000000;0.000000;;1
+252;3;40631_24;STRING;;‒ (Nameplate.Location);nameplatelocation;1.000000;0.000000;;1
+253;3;40647;U32;;Automatic updates activated (Upd.AutoUpdIsOn);automatic_updates_activated_updautoupdison;1.000000;0.000000;;1
+254;3;40789;U32;;Communication version (Nameplate.ComRev);communication_version_nameplatecomrev;1.000000;0.000000;;4
+255;3;40915;U32;;Set active power limit (Inverter.WMax);set_active_power_limit_inverterwmax_1;1.000000;0.000000;W;1
+256;3;40999;I32;;Setpoint cos(phi) as per EEI convention (Inverter.VArModCfg.PFCtlComCfg.PFEEI);setpoint_cosphi_as_per_eei_convention_invertervarmodcfgpfctlcomcfgpfeei;0.000100;0.000000;;1
+257;3;41121;U32;;Set country standard (GridGuard.CntrySet);set_country_standard_gridguardcntryset;1.000000;0.000000;;1
+258;3;41127;U32;;Minimum switching frequency (GridGuard.Cntry.FrqCtl.ReconMin);minimum_switching_frequency_gridguardcntryfrqctlreconmin;0.010000;0.000000;Hz;1
+259;3;41129;U32;;Maximum switching frequency (GridGuard.Cntry.FrqCtl.ReconMax);maximum_switching_frequency_gridguardcntryfrqctlreconmax;0.010000;0.000000;Hz;1
+260;3;41169;U32;;Minimum insulation resistance (GridGuard.Cntry.LeakRisMin);minimum_insulation_resistance_gridguardcntryleakrismin;1.000000;0.000000;Ω;1
+261;3;41187;U32;;Source of ref. meas. for reactive/active power reduction (Inverter.CtlComCfg.CtlMsSrc);source_of_ref_meas_for_reactiveactive_power_reduction_inverterctlcomcfgctlmssrc;1.000000;0.000000;;1
+262;3;41193;U32;;External active power setting, fallback behavior (Inverter.CtlComCfg.WCtlCom.CtlComMssMod);external_active_power_setting_fallback_behavior_inverterctlcomcfgwctlcomctlcommssmod;1.000000;0.000000;;1
+263;3;41195;U32;;External active power setting, timeout (Inverter.CtlComCfg.WCtlCom.TmsOut);external_active_power_setting_timeout_inverterctlcomcfgwctlcomtmsout;1.000000;0.000000;s;1
+264;3;41199;U32;;Set active power limit at grid connection point (PCC.WMaxNom);set_active_power_limit_at_grid_connection_point_pccwmaxnom;1.000000;0.000000;%;1
+265;3;41201;U32;;Increase rate in case of insolation change (Inverter.WGraMpp);increase_rate_in_case_of_insolation_change_inverterwgrampp;1.000000;0.000000;;1
+266;3;41203;U32;;Nominal PV system power (Plnt.DcWRtg);nominal_pv_system_power_plntdcwrtg;1.000000;0.000000;W;1
+267;3;41215;I32;;External active power setpoint specification, fallback value for active power setpoint specification (Inverter.WModCfg.WCtlComCfg.FlbWSpt);external_active_power_setpoint_specification_fallback_value_for_active_power_setpoint_specification_inverterwmodcfgwctlcomcfgflbwspt;1.000000;0.000000;W;1
+268;3;41217;U32;;Set active power limit at grid connection point (PCC.WMax);set_active_power_limit_at_grid_connection_point_pccwmax;1.000000;0.000000;W;1
+269;3;41219;U32;;External reactive power setting, fallback behavior (Inverter.CtlComCfg.VArCtlCom.CtlComMssMod);external_reactive_power_setting_fallback_behavior_inverterctlcomcfgvarctlcomctlcommssmod;1.000000;0.000000;;1
+270;3;41221;U32;;External reactive power setting, timeout (Inverter.CtlComCfg.VArCtlCom.TmsOut);external_reactive_power_setting_timeout_inverterctlcomcfgvarctlcomtmsout;1.000000;0.000000;s;1
+271;3;41223;I32;;External reactive power setting, fallback value (Inverter.CtlComCfg.VArCtlCom.FlbVArNom);external_reactive_power_setting_fallback_value_inverterctlcomcfgvarctlcomflbvarnom;0.010000;0.000000;%;1
+272;3;41225;U32;;External cos φ setting, fallback behavior (Inverter.CtlComCfg.PFCtlCom.CtlComMssMod);external_cos_setting_fallback_behavior_inverterctlcomcfgpfctlcomctlcommssmod;1.000000;0.000000;;1
+273;3;41227;U32;;External cos φ setting, timeout (Inverter.CtlComCfg.PFCtlCom.TmsOut);external_cos_setting_timeout_inverterctlcomcfgpfctlcomtmsout;1.000000;0.000000;s;1
+274;3;41229;I32;;External cos φ setpoint specification, fallback value of cos φ for active power output (Inverter.CtlComCfg.PFCtlCom.FlbPF);external_cos_setpoint_specification_fallback_value_of_cos_for_active_power_output_inverterctlcomcfgpfctlcomflbpf;0.000100;0.000000;;1
+275;3;41249;I32;;Limitation of the active power consumption in % (Inverter.WModCfg.WCtlComCfg.WMaxInNomPrc);limitation_of_the_active_power_consumption_in_inverterwmodcfgwctlcomcfgwmaxinnomprc;0.010000;0.000000;%;1
+276;3;41251;I32;;Limitation of the active power consumption in W (Inverter.WModCfg.WCtlComCfg.WMaxIn);limitation_of_the_active_power_consumption_in_w_inverterwmodcfgwctlcomcfgwmaxin;1.000000;0.000000;W;1
+277;3;41253;U32;;Fast shut-down (Inverter.FstStop);fast_shutdown_inverterfststop_1;1.000000;0.000000;;1
+278;3;41255;I16;;Normalized active power limitation by PV system control (Inverter.WModCfg.WCtlComCfg.WNomPrc);normalized_active_power_limitation_by_pv_system_control_inverterwmodcfgwctlcomcfgwnomprc_1;0.010000;0.000000;%;1
+279;3;41256;I16;;Extern. reactive power mode (Inverter.VArModCfg.VArCtlComCfg.VArNomPrc);extern_reactive_power_mode_invertervarmodcfgvarctlcomcfgvarnomprc_1;0.010000;0.000000;%;1
+280;3;41257;I32;;Setpoint cos(phi) as per EEI convention (Inverter.VArModCfg.PFCtlComCfg.PFEEI);setpoint_cosphi_as_per_eei_convention_invertervarmodcfgpfctlcomcfgpfeei_1;0.000100;0.000000;;1
+281;3;41265;U32;;AFCI switched on (Inverter.AfciIsOn);afci_switched_on_inverterafciison;1.000000;0.000000;;1
+282;3;41303;U32;;Q(V), voltage value (Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal);qv_voltage_value_invertervarmodcfgvarctlvolcfgcrvxval;0.001000;0.000000;;1
+283;3;41305;I32;;Q(V), reactive power value (Inverter.VArModCfg.VArCtlVolCfg.Crv.YVal);qv_reactive_power_value_invertervarmodcfgvarctlvolcfgcrvyval;0.001000;0.000000;%;1
+284;3;41319;U32;;Reactive power mode in case of active power output (Inverter.VArModCfg.VArModOut);reactive_power_mode_in_case_of_active_power_output_invertervarmodcfgvarmodout;1.000000;0.000000;;1
+285;3;41323;U32;;Reactive power for zero active power (Inverter.VArModCfg.VArModZerW);reactive_power_for_zero_active_power_invertervarmodcfgvarmodzerw;1.000000;0.000000;;1
+286;3;41325;U32;;Q(V), voltage value (Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal);qv_voltage_value_invertervarmodcfgvarctlvolcfgcrvxval_1;0.001000;0.000000;;1
+287;3;41327;U32;;Q(V), voltage value (Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal);qv_voltage_value_invertervarmodcfgvarctlvolcfgcrvxval_2;0.001000;0.000000;;1
+288;3;41329;U32;;Q(V), voltage value (Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal);qv_voltage_value_invertervarmodcfgvarctlvolcfgcrvxval_3;0.001000;0.000000;;1
+289;3;41331;U32;;Q(V), voltage value (Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal);qv_voltage_value_invertervarmodcfgvarctlvolcfgcrvxval_4;0.001000;0.000000;;1
+290;3;41333;U32;;Q(V), voltage value (Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal);qv_voltage_value_invertervarmodcfgvarctlvolcfgcrvxval_5;0.001000;0.000000;;1
+291;3;41335;U32;;Q(V), voltage value (Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal);qv_voltage_value_invertervarmodcfgvarctlvolcfgcrvxval_6;0.001000;0.000000;;1
+292;3;41337;U32;;Q(V), voltage value (Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal);qv_voltage_value_invertervarmodcfgvarctlvolcfgcrvxval_7;0.001000;0.000000;;1
+293;3;41339;U32;;Q(V), voltage value (Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal);qv_voltage_value_invertervarmodcfgvarctlvolcfgcrvxval_8;0.001000;0.000000;;1
+294;3;41341;I32;;Q(V), reactive power value (Inverter.VArModCfg.VArCtlVolCfg.Crv.YVal);qv_reactive_power_value_invertervarmodcfgvarctlvolcfgcrvyval_1;0.001000;0.000000;%;1
+295;3;41343;I32;;Q(V), reactive power value (Inverter.VArModCfg.VArCtlVolCfg.Crv.YVal);qv_reactive_power_value_invertervarmodcfgvarctlvolcfgcrvyval_2;0.001000;0.000000;%;1
+296;3;41345;I32;;Q(V), reactive power value (Inverter.VArModCfg.VArCtlVolCfg.Crv.YVal);qv_reactive_power_value_invertervarmodcfgvarctlvolcfgcrvyval_3;0.001000;0.000000;%;1
+297;3;41347;I32;;Q(V), reactive power value (Inverter.VArModCfg.VArCtlVolCfg.Crv.YVal);qv_reactive_power_value_invertervarmodcfgvarctlvolcfgcrvyval_4;0.001000;0.000000;%;1
+298;3;41349;I32;;Q(V), reactive power value (Inverter.VArModCfg.VArCtlVolCfg.Crv.YVal);qv_reactive_power_value_invertervarmodcfgvarctlvolcfgcrvyval_5;0.001000;0.000000;%;1
+299;3;41351;I32;;Q(V), reactive power value (Inverter.VArModCfg.VArCtlVolCfg.Crv.YVal);qv_reactive_power_value_invertervarmodcfgvarctlvolcfgcrvyval_6;0.001000;0.000000;%;1
+300;3;41353;I32;;Q(V), reactive power value (Inverter.VArModCfg.VArCtlVolCfg.Crv.YVal);qv_reactive_power_value_invertervarmodcfgvarctlvolcfgcrvyval_7;0.001000;0.000000;%;1
+301;3;41355;I32;;Q(V), reactive power value (Inverter.VArModCfg.VArCtlVolCfg.Crv.YVal);qv_reactive_power_value_invertervarmodcfgvarctlvolcfgcrvyval_8;0.001000;0.000000;%;1
+302;3;41363;U32;;Charge energy (CmpBMS.BatChaWh);charge_energy_cmpbmsbatchawh;1.000000;0.000000;Wh;1
+303;3;41365;U32;;Discharge energy (CmpBMS.BatDschWh);discharge_energy_cmpbmsbatdschwh;1.000000;0.000000;Wh;1
+304;3;41367;U32;;PFMinQ1-Q4 Limit for all reactive power modes (Inverter.VArModCfg.PFMinEna);pfminq1q4_limit_for_all_reactive_power_modes_invertervarmodcfgpfminena;1.000000;0.000000;;1
+305;3;41369;I32;;Activation threshold for active power output (Inverter.VArModCfg.OutWNomLimAct);activation_threshold_for_active_power_output_invertervarmodcfgoutwnomlimact;0.001000;0.000000;%;1
+306;3;41371;I32;;Deactivation threshold for active power output (Inverter.VArModCfg.OutWNomLimDeAct);deactivation_threshold_for_active_power_output_invertervarmodcfgoutwnomlimdeact;0.001000;0.000000;%;1
+307;3;41431;I32;;Maximum active power (Inverter.WModCfg.WCtlComCfg.WSptMax);maximum_active_power_inverterwmodcfgwctlcomcfgwsptmax;1.000000;0.000000;W;1
+308;3;41433;I32;;Minimum active power (Inverter.WModCfg.WCtlComCfg.WSptMin);minimum_active_power_inverterwmodcfgwctlcomcfgwsptmin;1.000000;0.000000;W;1
+309;3;41435;U32;;External cos φ setpoint specification, fallback value of the excitation type for active power output (Inverter.CtlComCfg.PFCtlCom.FlbPFExt);external_cos_setpoint_specification_fallback_value_of_the_excitation_type_for_active_power_output_inverterctlcomcfgpfctlcomflbpfext;1.000000;0.000000;;1
+310;3;41437;U32;;Apply configuration of curve parameters (Inverter.CtlComCfg.AdptCrvReq);apply_configuration_of_curve_parameters_inverterctlcomcfgadptcrvreq;1.000000;0.000000;;1
+311;3;41439;U32;;Result of application of curve parameter configuration (Inverter.CtlComCfg.AdptCrvRsl);result_of_application_of_curve_parameter_configuration_inverterctlcomcfgadptcrvrsl;1.000000;0.000000;;1
+312;3;41445;U32;;External active power setting 2, fallback behavior (Inverter.CtlComCfg.WCtlCom2.CtlComMssMod);external_active_power_setting_2_fallback_behavior_inverterctlcomcfgwctlcom2ctlcommssmod;1.000000;0.000000;;1
+313;3;41451;U32;;External active power setting 2, timeout (Inverter.CtlComCfg.WCtlCom2.TmsOut);external_active_power_setting_2_timeout_inverterctlcomcfgwctlcom2tmsout;1.000000;0.000000;s;1
+314;3;41457;U32;;Dependent reference reactive power setpoint (Mb.SunSpec.VarModDeptRef);dependent_reference_reactive_power_setpoint_mbsunspecvarmoddeptref;1.000000;0.000000;;1
+315;3;41459;U32;;Dependent reference Q(V) reactive power curve point (Mb.SunSpec.VoltVarDeptRef);dependent_reference_qv_reactive_power_curve_point_mbsunspecvoltvardeptref;1.000000;0.000000;;1
+316;3;41461;U32;;Dependent reference Q(P) reactive power curve point (Mb.SunSpec.WattVarDeptRef);dependent_reference_qp_reactive_power_curve_point_mbsunspecwattvardeptref;1.000000;0.000000;;1
+317;3;42109;U64;;Unit ID des Wechselrichters (-);unit_id_des_wechselrichters;1.000000;0.000000;;1
+318;3;43090;U32;;SMA Grid Guard-Code (-);sma_grid_guardcode;1.000000;0.000000;;1
+319;3;44001;U32;;Soft start-up rate P (Inverter.WGraConn);soft_startup_rate_p_inverterwgraconn;1.000000;0.000000;;1
+320;3;44009;U32;;Reconnection time upon restart (GridGuard.Cntry.GriStrTms);reconnection_time_upon_restart_gridguardcntrygristrtms;0.001000;0.000000;s;1
+321;3;44011;U32;;Reconnect gradient after grid fault (Inverter.WGraRecon);reconnect_gradient_after_grid_fault_inverterwgrarecon;1.000000;0.000000;;1
+322;3;44013;U32;;Soft start-up P after grid fault (Inverter.WGraReconEna);soft_startup_p_after_grid_fault_inverterwgrareconena;1.000000;0.000000;;1
+323;3;44015;U32;;Reconnection time after grid fault (GridGuard.Cntry.GriFltMonTms);reconnection_time_after_grid_fault_gridguardcntrygrifltmontms;0.001000;0.000000;s;1
+324;3;44021;U32;;Reset operating data (Operation.ValRsIstl);reset_operating_data_operationvalrsistl;1.000000;0.000000;;1
+325;3;44023;U32;;Increase rate in case of insolation change (Inverter.WGraMpp);increase_rate_in_case_of_insolation_change_inverterwgrampp_1;1.000000;0.000000;;1
+326;3;44025;U32;;External active power setting, nominal value filter (Inverter.WModCfg.WCtlComCfg.Dyn.WTmEna);external_active_power_setting_nominal_value_filter_inverterwmodcfgwctlcomcfgdynwtmena;1.000000;0.000000;;1
+327;3;44027;U32;;External active power setting, setting time, nominal value filter (Inverter.WModCfg.WCtlComCfg.Dyn.WTms);external_active_power_setting_setting_time_nominal_value_filter_inverterwmodcfgwctlcomcfgdynwtms;0.010000;0.000000;s;1
+328;3;44029;U32;;External active power setting, limitation of change rate (Inverter.WModCfg.WCtlComCfg.Dyn.WGraEna);external_active_power_setting_limitation_of_change_rate_inverterwmodcfgwctlcomcfgdynwgraena;1.000000;0.000000;;1
+329;3;44031;U32;;External active power setting, increase rate (Inverter.WModCfg.WCtlComCfg.Dyn.WGraPos);external_active_power_setting_increase_rate_inverterwmodcfgwctlcomcfgdynwgrapos;0.010000;0.000000;;1
+330;3;44033;U32;;External active power setting, decrease rate (Inverter.WModCfg.WCtlComCfg.Dyn.WGraNeg);external_active_power_setting_decrease_rate_inverterwmodcfgwctlcomcfgdynwgraneg;0.010000;0.000000;;1
+331;3;44039;I32;;Maximum active power (Inverter.WModCfg.WCtlComCfg.WSptMaxNom);maximum_active_power_inverterwmodcfgwctlcomcfgwsptmaxnom;0.010000;0.000000;%;1
+332;3;44041;I32;;Minimum active power (Inverter.WModCfg.WCtlComCfg.WSptMinNom);minimum_active_power_inverterwmodcfgwctlcomcfgwsptminnom;0.010000;0.000000;%;1
+333;3;44043;U32;;P(V), activation (Inverter.WModCfg.WCtlVolCfg.Ena);pv_activation_inverterwmodcfgwctlvolcfgena;1.000000;0.000000;;1
+334;3;44045;U32;;P(V), type of reference voltage (Inverter.WModCfg.WCtlVolCfg.VRefMod);pv_type_of_reference_voltage_inverterwmodcfgwctlvolcfgvrefmod;1.000000;0.000000;;1
+335;3;44047;U32;;P(V), type of reference active power (Inverter.WModCfg.WCtlVolCfg.WRefMod);pv_type_of_reference_active_power_inverterwmodcfgwctlvolcfgwrefmod;1.000000;0.000000;;1
+336;3;44049;U32;;P(V), number of points used (Inverter.WModCfg.WCtlVolCfg.Crv.NumPt);pv_number_of_points_used_inverterwmodcfgwctlvolcfgcrvnumpt;1.000000;0.000000;;1
+337;3;44051;U32;;P(V), voltage value (Inverter.WModCfg.WCtlVolCfg.Crv.XVal);pv_voltage_value_inverterwmodcfgwctlvolcfgcrvxval;0.001000;0.000000;;1
+338;3;44053;U32;;P(V), voltage value (Inverter.WModCfg.WCtlVolCfg.Crv.XVal);pv_voltage_value_inverterwmodcfgwctlvolcfgcrvxval_1;0.001000;0.000000;;1
+339;3;44055;U32;;P(V), voltage value (Inverter.WModCfg.WCtlVolCfg.Crv.XVal);pv_voltage_value_inverterwmodcfgwctlvolcfgcrvxval_2;0.001000;0.000000;;1
+340;3;44057;U32;;P(V), voltage value (Inverter.WModCfg.WCtlVolCfg.Crv.XVal);pv_voltage_value_inverterwmodcfgwctlvolcfgcrvxval_3;0.001000;0.000000;;1
+341;3;44059;U32;;P(V), voltage value (Inverter.WModCfg.WCtlVolCfg.Crv.XVal);pv_voltage_value_inverterwmodcfgwctlvolcfgcrvxval_4;0.001000;0.000000;;1
+342;3;44061;U32;;P(V), voltage value (Inverter.WModCfg.WCtlVolCfg.Crv.XVal);pv_voltage_value_inverterwmodcfgwctlvolcfgcrvxval_5;0.001000;0.000000;;1
+343;3;44063;U32;;P(V), voltage value (Inverter.WModCfg.WCtlVolCfg.Crv.XVal);pv_voltage_value_inverterwmodcfgwctlvolcfgcrvxval_6;0.001000;0.000000;;1
+344;3;44065;U32;;P(V), voltage value (Inverter.WModCfg.WCtlVolCfg.Crv.XVal);pv_voltage_value_inverterwmodcfgwctlvolcfgcrvxval_7;0.001000;0.000000;;1
+345;3;44067;I32;;P(V), active power value (Inverter.WModCfg.WCtlVolCfg.Crv.YVal);pv_active_power_value_inverterwmodcfgwctlvolcfgcrvyval;0.001000;0.000000;%;1
+346;3;44069;I32;;P(V), active power value (Inverter.WModCfg.WCtlVolCfg.Crv.YVal);pv_active_power_value_inverterwmodcfgwctlvolcfgcrvyval_1;0.001000;0.000000;%;1
+347;3;44071;I32;;P(V), active power value (Inverter.WModCfg.WCtlVolCfg.Crv.YVal);pv_active_power_value_inverterwmodcfgwctlvolcfgcrvyval_2;0.001000;0.000000;%;1
+348;3;44073;I32;;P(V), active power value (Inverter.WModCfg.WCtlVolCfg.Crv.YVal);pv_active_power_value_inverterwmodcfgwctlvolcfgcrvyval_3;0.001000;0.000000;%;1
+349;3;44075;I32;;P(V), active power value (Inverter.WModCfg.WCtlVolCfg.Crv.YVal);pv_active_power_value_inverterwmodcfgwctlvolcfgcrvyval_4;0.001000;0.000000;%;1
+350;3;44077;I32;;P(V), active power value (Inverter.WModCfg.WCtlVolCfg.Crv.YVal);pv_active_power_value_inverterwmodcfgwctlvolcfgcrvyval_5;0.001000;0.000000;%;1
+351;3;44079;I32;;P(V), active power value (Inverter.WModCfg.WCtlVolCfg.Crv.YVal);pv_active_power_value_inverterwmodcfgwctlvolcfgcrvyval_6;0.001000;0.000000;%;1
+352;3;44081;I32;;P(V), active power value (Inverter.WModCfg.WCtlVolCfg.Crv.YVal);pv_active_power_value_inverterwmodcfgwctlvolcfgcrvyval_7;0.001000;0.000000;%;1
+353;3;44083;U32;;P(V), nominal value filter (Inverter.WModCfg.WCtlVolCfg.WTmEna);pv_nominal_value_filter_inverterwmodcfgwctlvolcfgwtmena;1.000000;0.000000;;1
+354;3;44085;U32;;P(V), setting time, nominal value filter (Inverter.WModCfg.WCtlVolCfg.WTms);pv_setting_time_nominal_value_filter_inverterwmodcfgwctlvolcfgwtms;0.010000;0.000000;s;1
+355;3;44087;U32;;P(V), limitation of change rate (Inverter.WModCfg.WCtlVolCfg.WGraEna);pv_limitation_of_change_rate_inverterwmodcfgwctlvolcfgwgraena;1.000000;0.000000;;1
+356;3;44089;U32;;P(V), increase rate (Inverter.WModCfg.WCtlVolCfg.WGraPos);pv_increase_rate_inverterwmodcfgwctlvolcfgwgrapos;0.010000;0.000000;;1
+357;3;44091;U32;;P(V), decrease rate (Inverter.WModCfg.WCtlVolCfg.WGraNeg);pv_decrease_rate_inverterwmodcfgwctlvolcfgwgraneg;0.010000;0.000000;;1
+358;3;44095;U32;;Reactive power mode, reference size for reactive power setting (Inverter.VArModCfg.VArNomRefMod);reactive_power_mode_reference_size_for_reactive_power_setting_invertervarmodcfgvarnomrefmod;1.000000;0.000000;;1
+359;3;44097;U32;;External cos φ setting, fallback behavior (Inverter.CtlComCfg.PFCtlCom.CtlComMssMod);external_cos_setting_fallback_behavior_inverterctlcomcfgpfctlcomctlcommssmod_1;1.000000;0.000000;;1
+360;3;44099;U32;;External cos φ setting, timeout (Inverter.CtlComCfg.PFCtlCom.TmsOut);external_cos_setting_timeout_inverterctlcomcfgpfctlcomtmsout_1;1.000000;0.000000;s;1
+361;3;44101;U32;;Reactive power setting, nominal value filter (Inverter.VArModCfg.VArCfg.Dyn.VArTmEna);reactive_power_setting_nominal_value_filter_invertervarmodcfgvarcfgdynvartmena;1.000000;0.000000;;1
+362;3;44103;U32;;Reactive power setting, setting time, nominal value filter (Inverter.VArModCfg.VArCfg.Dyn.VArTms);reactive_power_setting_setting_time_nominal_value_filter_invertervarmodcfgvarcfgdynvartms;0.010000;0.000000;s;1
+363;3;44127;U32;;cos φ setting, nominal value filter (Inverter.VArModCfg.PFCfg.Dyn.VArTmEna);cos_setting_nominal_value_filter_invertervarmodcfgpfcfgdynvartmena;1.000000;0.000000;;1
+364;3;44129;U32;;cos φ setting, setting time, nominal value filter (Inverter.VArModCfg.PFCfg.Dyn.VArTms);cos_setting_setting_time_nominal_value_filter_invertervarmodcfgpfcfgdynvartms;0.010000;0.000000;s;1
+365;3;44145;U32;;Q(P), number of support points to be used (Inverter.VArModCfg.VArCtlWCfg.Crv.NumPt);qp_number_of_support_points_to_be_used_invertervarmodcfgvarctlwcfgcrvnumpt;1.000000;0.000000;;1
+366;3;44147;I32;;Q(P), active power value (Inverter.VArModCfg.VArCtlWCfg.Crv.XVal);qp_active_power_value_invertervarmodcfgvarctlwcfgcrvxval;0.001000;0.000000;%;1
+367;3;44149;I32;;Q(P), active power value (Inverter.VArModCfg.VArCtlWCfg.Crv.XVal);qp_active_power_value_invertervarmodcfgvarctlwcfgcrvxval_1;0.001000;0.000000;%;1
+368;3;44151;I32;;Q(P), active power value (Inverter.VArModCfg.VArCtlWCfg.Crv.XVal);qp_active_power_value_invertervarmodcfgvarctlwcfgcrvxval_2;0.001000;0.000000;%;1
+369;3;44153;I32;;Q(P), active power value (Inverter.VArModCfg.VArCtlWCfg.Crv.XVal);qp_active_power_value_invertervarmodcfgvarctlwcfgcrvxval_3;0.001000;0.000000;%;1
+370;3;44155;I32;;Q(P), active power value (Inverter.VArModCfg.VArCtlWCfg.Crv.XVal);qp_active_power_value_invertervarmodcfgvarctlwcfgcrvxval_4;0.001000;0.000000;%;1
+371;3;44157;I32;;Q(P), active power value (Inverter.VArModCfg.VArCtlWCfg.Crv.XVal);qp_active_power_value_invertervarmodcfgvarctlwcfgcrvxval_5;0.001000;0.000000;%;1
+372;3;44159;I32;;Q(P), active power value (Inverter.VArModCfg.VArCtlWCfg.Crv.XVal);qp_active_power_value_invertervarmodcfgvarctlwcfgcrvxval_6;0.001000;0.000000;%;1
+373;3;44161;I32;;Q(P), active power value (Inverter.VArModCfg.VArCtlWCfg.Crv.XVal);qp_active_power_value_invertervarmodcfgvarctlwcfgcrvxval_7;0.001000;0.000000;%;1
+374;3;44163;I32;;Q(P), reactive power value (Inverter.VArModCfg.VArCtlWCfg.Crv.YVal);qp_reactive_power_value_invertervarmodcfgvarctlwcfgcrvyval;0.001000;0.000000;%;1
+375;3;44165;I32;;Q(P), reactive power value (Inverter.VArModCfg.VArCtlWCfg.Crv.YVal);qp_reactive_power_value_invertervarmodcfgvarctlwcfgcrvyval_1;0.001000;0.000000;%;1
+376;3;44167;I32;;Q(P), reactive power value (Inverter.VArModCfg.VArCtlWCfg.Crv.YVal);qp_reactive_power_value_invertervarmodcfgvarctlwcfgcrvyval_2;0.001000;0.000000;%;1
+377;3;44169;I32;;Q(P), reactive power value (Inverter.VArModCfg.VArCtlWCfg.Crv.YVal);qp_reactive_power_value_invertervarmodcfgvarctlwcfgcrvyval_3;0.001000;0.000000;%;1
+378;3;44171;I32;;Q(P), reactive power value (Inverter.VArModCfg.VArCtlWCfg.Crv.YVal);qp_reactive_power_value_invertervarmodcfgvarctlwcfgcrvyval_4;0.001000;0.000000;%;1
+379;3;44173;I32;;Q(P), reactive power value (Inverter.VArModCfg.VArCtlWCfg.Crv.YVal);qp_reactive_power_value_invertervarmodcfgvarctlwcfgcrvyval_5;0.001000;0.000000;%;1
+380;3;44175;I32;;Q(P), reactive power value (Inverter.VArModCfg.VArCtlWCfg.Crv.YVal);qp_reactive_power_value_invertervarmodcfgvarctlwcfgcrvyval_6;0.001000;0.000000;%;1
+381;3;44177;I32;;Q(P), reactive power value (Inverter.VArModCfg.VArCtlWCfg.Crv.YVal);qp_reactive_power_value_invertervarmodcfgvarctlwcfgcrvyval_7;0.001000;0.000000;%;1
+382;3;44179;U32;;Q(P), nominal value filter (Inverter.VArModCfg.VArCtlWCfg.Dyn.VArTmEna);qp_nominal_value_filter_invertervarmodcfgvarctlwcfgdynvartmena;1.000000;0.000000;;1
+383;3;44181;U32;;Q(P), setting time, nominal value filter (Inverter.VArModCfg.VArCtlWCfg.Dyn.VArTms);qp_setting_time_nominal_value_filter_invertervarmodcfgvarctlwcfgdynvartms;0.010000;0.000000;s;1
+384;3;44191;U32;;Q(V), number of support points to be used (Inverter.VArModCfg.VArCtlVolCfg.Crv.NumPt);qv_number_of_support_points_to_be_used_invertervarmodcfgvarctlvolcfgcrvnumpt;1.000000;0.000000;;1
+385;3;44199;U32;;Q(V), nominal value filter (Inverter.VArModCfg.VArCtlVolCfg.Dyn.VArTmEna);qv_nominal_value_filter_invertervarmodcfgvarctlvolcfgdynvartmena;1.000000;0.000000;;1
+386;3;44209;U32;;Q(V), tripping delay (Inverter.VArModCfg.VArCtlVolCfg.Dyn.ActTms);qv_tripping_delay_invertervarmodcfgvarctlvolcfgdynacttms;1.000000;0.000000;s;1
+387;3;44213;U32;;cos φ(P), number of support points to be used (Inverter.VArModCfg.PFCtlWCfg.Crv.NumPt);cos_p_number_of_support_points_to_be_used_invertervarmodcfgpfctlwcfgcrvnumpt;1.000000;0.000000;;1
+388;3;44215;U32;;cos φ(P), excitation type (Inverter.VArModCfg.PFCtlWCfg.Crv.PFExt);cos_p_excitation_type_invertervarmodcfgpfctlwcfgcrvpfext;1.000000;0.000000;;1
+389;3;44217;U32;;cos φ(P), excitation type (Inverter.VArModCfg.PFCtlWCfg.Crv.PFExt);cos_p_excitation_type_invertervarmodcfgpfctlwcfgcrvpfext_1;1.000000;0.000000;;1
+390;3;44219;U32;;cos φ(P), excitation type (Inverter.VArModCfg.PFCtlWCfg.Crv.PFExt);cos_p_excitation_type_invertervarmodcfgpfctlwcfgcrvpfext_2;1.000000;0.000000;;1
+391;3;44221;U32;;cos φ(P), excitation type (Inverter.VArModCfg.PFCtlWCfg.Crv.PFExt);cos_p_excitation_type_invertervarmodcfgpfctlwcfgcrvpfext_3;1.000000;0.000000;;1
+392;3;44223;U32;;cos φ(P), cos φ nominal value (Inverter.VArModCfg.PFCtlWCfg.Crv.PF);cos_p_cos_nominal_value_invertervarmodcfgpfctlwcfgcrvpf;0.000100;0.000000;;1
+393;3;44225;U32;;cos φ(P), cos φ nominal value (Inverter.VArModCfg.PFCtlWCfg.Crv.PF);cos_p_cos_nominal_value_invertervarmodcfgpfctlwcfgcrvpf_1;0.000100;0.000000;;1
+394;3;44227;U32;;cos φ(P), cos φ nominal value (Inverter.VArModCfg.PFCtlWCfg.Crv.PF);cos_p_cos_nominal_value_invertervarmodcfgpfctlwcfgcrvpf_2;0.000100;0.000000;;1
+395;3;44229;U32;;cos φ(P), cos φ nominal value (Inverter.VArModCfg.PFCtlWCfg.Crv.PF);cos_p_cos_nominal_value_invertervarmodcfgpfctlwcfgcrvpf_3;0.000100;0.000000;;1
+396;3;44231;I32;;cos φ(P), active power (Inverter.VArModCfg.PFCtlWCfg.Crv.WNom);cos_p_active_power_invertervarmodcfgpfctlwcfgcrvwnom;1.000000;0.000000;%;1
+397;3;44233;I32;;cos φ(P), active power (Inverter.VArModCfg.PFCtlWCfg.Crv.WNom);cos_p_active_power_invertervarmodcfgpfctlwcfgcrvwnom_1;1.000000;0.000000;%;1
+398;3;44235;I32;;cos φ(P), active power (Inverter.VArModCfg.PFCtlWCfg.Crv.WNom);cos_p_active_power_invertervarmodcfgpfctlwcfgcrvwnom_2;1.000000;0.000000;%;1
+399;3;44237;I32;;cos φ(P), active power (Inverter.VArModCfg.PFCtlWCfg.Crv.WNom);cos_p_active_power_invertervarmodcfgpfctlwcfgcrvwnom_3;1.000000;0.000000;%;1
+400;3;44243;U32;;cos φ(P), nominal value filter (Inverter.VArModCfg.PFCtlWCfg.Dyn.VArTmEna);cos_p_nominal_value_filter_invertervarmodcfgpfctlwcfgdynvartmena;1.000000;0.000000;;1
+401;3;44245;U32;;cos φ(P), setting time, nominal value filter (Inverter.VArModCfg.PFCtlWCfg.Dyn.VArTms);cos_p_setting_time_nominal_value_filter_invertervarmodcfgpfctlwcfgdynvartms;0.010000;0.000000;s;1
+402;3;44249;U32;;cos φ(P), increase rate (Inverter.VArModCfg.PFCtlWCfg.Dyn.VArGraPos);cos_p_increase_rate_invertervarmodcfgpfctlwcfgdynvargrapos;0.010000;0.000000;;1
+403;3;44251;U32;;cos φ(P), decrease rate (Inverter.VArModCfg.PFCtlWCfg.Dyn.VArGraNeg);cos_p_decrease_rate_invertervarmodcfgpfctlwcfgdynvargraneg;0.010000;0.000000;;1
+404;3;44297;U32;;Voltage monitoring, upper maximum threshold (GridGuard.Cntry.VolCtl.MaxPu);voltage_monitoring_upper_maximum_threshold_gridguardcntryvolctlmaxpu;0.001000;0.000000;;1
+405;3;44299;U32;;Voltage monitoring, median maximum threshold (GridGuard.Cntry.VolCtl.hhLimPu);voltage_monitoring_median_maximum_threshold_gridguardcntryvolctlhhlimpu;0.001000;0.000000;;1
+406;3;44301;U32;;Voltage monitoring, lower maximum threshold (GridGuard.Cntry.VolCtl.hLimPu);voltage_monitoring_lower_maximum_threshold_gridguardcntryvolctlhlimpu;0.001000;0.000000;;1
+407;3;44303;U32;;Voltage monitoring, upper max. threshold trip. time (GridGuard.Cntry.VolCtl.MaxPuTmms);voltage_monitoring_upper_max_threshold_trip_time_gridguardcntryvolctlmaxputmms;1.000000;0.000000;;1
+408;3;44305;U32;;Voltage monitoring, lower minimum threshold (GridGuard.Cntry.VolCtl.MinPu);voltage_monitoring_lower_minimum_threshold_gridguardcntryvolctlminpu;0.001000;0.000000;;1
+409;3;44307;U32;;Voltage monitoring, median minimum threshold (GridGuard.Cntry.VolCtl.llLimPu);voltage_monitoring_median_minimum_threshold_gridguardcntryvolctllllimpu;0.001000;0.000000;;1
+410;3;44309;U32;;Voltage monitoring, upper minimum threshold (GridGuard.Cntry.VolCtl.lLimPu);voltage_monitoring_upper_minimum_threshold_gridguardcntryvolctlllimpu;0.001000;0.000000;;1
+411;3;44311;U32;;Max. voltage for reconnection (GridGuard.Cntry.VolCtl.ReconMaxPu);max_voltage_for_reconnection_gridguardcntryvolctlreconmaxpu;0.001000;0.000000;;1
+412;3;44313;U32;;Min. voltage for reconnection (GridGuard.Cntry.VolCtl.ReconMinPu);min_voltage_for_reconnection_gridguardcntryvolctlreconminpu;0.001000;0.000000;;1
+413;3;44319;U32;;Dynamic grid support, overvoltage threshold for zero current (Inverter.DGSModCfg.ZerCurOvVolPu);dynamic_grid_support_overvoltage_threshold_for_zero_current_inverterdgsmodcfgzercurovvolpu;0.010000;0.000000;;1
+414;3;44321;U32;;Dynamic grid support, undervoltage threshold for zero current (Inverter.DGSModCfg.ZerCurUnVolPu);dynamic_grid_support_undervoltage_threshold_for_zero_current_inverterdgsmodcfgzercurunvolpu;0.010000;0.000000;;1
+415;3;44327;U32;;Dynamic grid support, overvoltage threshold for reactive current (Inverter.DGSModCfg.DGSFlCfg.DbVMaxPu);dynamic_grid_support_overvoltage_threshold_for_reactive_current_inverterdgsmodcfgdgsflcfgdbvmaxpu;0.010000;0.000000;;1
+416;3;44329;U32;;Dynamic grid support, undervoltage threshold for reactive current (Inverter.DGSModCfg.DGSFlCfg.DbVMinPu);dynamic_grid_support_undervoltage_threshold_for_reactive_current_inverterdgsmodcfgdgsflcfgdbvminpu;0.010000;0.000000;;1
+417;3;44331;U32;;Dynamic grid support, voltage leap height (Inverter.DGSModCfg.DGSFlCfg.StepVolPu);dynamic_grid_support_voltage_leap_height_inverterdgsmodcfgdgsflcfgstepvolpu;0.010000;0.000000;;1
+418;3;44333;U32;;P(f) characteristic curve (Inverter.WCtlHzModCfg.Ena);pf_characteristic_curve_inverterwctlhzmodcfgena;1.000000;0.000000;;1
+419;3;44335;U32;;P(f) reference value for active power in case of overfrequency (Inverter.WCtlHzModCfg.RefModOv);pf_reference_value_for_active_power_in_case_of_overfrequency_inverterwctlhzmodcfgrefmodov;1.000000;0.000000;;1
+420;3;44337;U32;;P(f), reference value for active power for underfrequency (Inverter.WCtlHzModCfg.RefModUn);pf_reference_value_for_active_power_for_underfrequency_inverterwctlhzmodcfgrefmodun;1.000000;0.000000;;1
+421;3;44341;U32;;P(f), hysteresis in case of overfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HystEnaOv);pf_hysteresis_in_case_of_overfrequency_inverterwctlhzmodcfgwctlhzcfghystenaov;1.000000;0.000000;;1
+422;3;44343;U32;;P(f), hysteresis in case of underfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HystEnaUn);pf_hysteresis_in_case_of_underfrequency_inverterwctlhzmodcfgwctlhzcfghystenaun;1.000000;0.000000;;1
+423;3;44345;U32;;P(f), buckling overfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzOv);pf_buckling_overfrequency_inverterwctlhzmodcfgwctlhzcfghzov;0.001000;0.000000;Hz;1
+424;3;44347;U32;;P(f), buckling overfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzOv);pf_buckling_overfrequency_inverterwctlhzmodcfgwctlhzcfghzov_1;0.001000;0.000000;Hz;1
+425;3;44349;U32;;P(f), buckling overfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzOv);pf_buckling_overfrequency_inverterwctlhzmodcfgwctlhzcfghzov_2;0.001000;0.000000;Hz;1
+426;3;44351;I32;;P(f), active power change per Hz in case of overfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzOvGra);pf_active_power_change_per_hz_in_case_of_overfrequency_inverterwctlhzmodcfgwctlhzcfghzovgra;0.001000;0.000000;%;1
+427;3;44353;I32;;P(f), active power change per Hz in case of overfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzOvGra);pf_active_power_change_per_hz_in_case_of_overfrequency_inverterwctlhzmodcfgwctlhzcfghzovgra_1;0.001000;0.000000;%;1
+428;3;44355;I32;;P(f), active power change per Hz in case of overfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzOvGra);pf_active_power_change_per_hz_in_case_of_overfrequency_inverterwctlhzmodcfgwctlhzcfghzovgra_2;0.001000;0.000000;%;1
+429;3;44357;I32;;P(f), reset underfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzOvStop);pf_reset_underfrequency_inverterwctlhzmodcfgwctlhzcfghzovstop;0.001000;0.000000;Hz;1
+430;3;44359;I32;;P(f), buckling underfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzUn);pf_buckling_underfrequency_inverterwctlhzmodcfgwctlhzcfghzun;0.001000;0.000000;Hz;1
+431;3;44361;I32;;P(f), buckling underfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzUn);pf_buckling_underfrequency_inverterwctlhzmodcfgwctlhzcfghzun_1;0.001000;0.000000;Hz;1
+432;3;44363;I32;;P(f), buckling underfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzUn);pf_buckling_underfrequency_inverterwctlhzmodcfgwctlhzcfghzun_2;0.001000;0.000000;Hz;1
+433;3;44365;I32;;P(f), active power change per Hz in case of underfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzUnGra);pf_active_power_change_per_hz_in_case_of_underfrequency_inverterwctlhzmodcfgwctlhzcfghzungra;0.001000;0.000000;%;1
+434;3;44367;I32;;P(f), active power change per Hz in case of underfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzUnGra);pf_active_power_change_per_hz_in_case_of_underfrequency_inverterwctlhzmodcfgwctlhzcfghzungra_1;0.001000;0.000000;%;1
+435;3;44369;I32;;P(f), active power change per Hz in case of underfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzUnGra);pf_active_power_change_per_hz_in_case_of_underfrequency_inverterwctlhzmodcfgwctlhzcfghzungra_2;0.001000;0.000000;%;1
+436;3;44371;I32;;P(f), reset underfrequency (Inverter.WCtlHzModCfg.WCtlHzCfg.HzUnStop);pf_reset_underfrequency_inverterwctlhzmodcfgwctlhzcfghzunstop;0.001000;0.000000;Hz;1
+437;3;44373;U32;;P(f), tripping delay (Inverter.WCtlHzModCfg.WCtlHzCfg.WCtlTmms);pf_tripping_delay_inverterwctlhzmodcfgwctlhzcfgwctltmms;1.000000;0.000000;;1
+438;3;44375;U32;;P(f), lag time (Inverter.WCtlHzModCfg.WCtlHzCfg.HzStopWGraTms);pf_lag_time_inverterwctlhzmodcfgwctlhzcfghzstopwgratms;1.000000;0.000000;s;1
+439;3;44377;U32;;Islanding detection, status of frequency monitor (GridGuard.Cntry.Aid.HzMon.Stt);islanding_detection_status_of_frequency_monitor_gridguardcntryaidhzmonstt;1.000000;0.000000;;1
+440;3;44379;U32;;Islanding detection, tripping time of the frequency monitor (GridGuard.Cntry.Aid.HzMon.HzMonTmms);islanding_detection_tripping_time_of_the_frequency_monitor_gridguardcntryaidhzmonhzmontmms;1.000000;0.000000;;1
+441;3;44389;U32;;Nominal apparent power VAMaxOut (Inverter.VAMaxOut);nominal_apparent_power_vamaxout_invertervamaxout;1.000000;0.000000;VA;1
+442;3;44391;U32;;Nominal apparent power VAMaxIn (Inverter.VAMaxIn);nominal_apparent_power_vamaxin_invertervamaxin;1.000000;0.000000;VA;1
+443;3;44393;I32;;Nominal reactive power VArMaxQ1 (Inverter.VArMaxQ1);nominal_reactive_power_varmaxq1_invertervarmaxq1;1.000000;0.000000;;1
+444;3;44399;I32;;Nominal reactive power VArMaxQ4 (Inverter.VArMaxQ4);nominal_reactive_power_varmaxq4_invertervarmaxq4;1.000000;0.000000;;1
+445;3;44401;I32;;Nominal reactive power VArMaxZerWQ1 (Inverter.VArMaxZerWQ1);nominal_reactive_power_varmaxzerwq1_invertervarmaxzerwq1;1.000000;0.000000;;1
+446;3;44407;I32;;Nominal reactive power VArMaxZerWQ4 (Inverter.VArMaxZerWQ4);nominal_reactive_power_varmaxzerwq4_invertervarmaxzerwq4;1.000000;0.000000;;1
+447;3;44409;U32;;Nominal cos φ PFMinQ1 (Inverter.PFMinQ1);nominal_cos_pfminq1_inverterpfminq1;0.000100;0.000000;;1
+448;3;44415;U32;;Nominal cos φ PFMinQ4 (Inverter.PFMinQ4);nominal_cos_pfminq4_inverterpfminq4;0.000100;0.000000;;1
+449;3;44417;U32;;Islanding detection, status of the unbalance detection (GridGuard.Cntry.Aid.AsymDet.Stt);islanding_detection_status_of_the_unbalance_detection_gridguardcntryaidasymdetstt;1.000000;0.000000;;1
+450;3;44419;U32;;Islanding detection, permissible grid unbalance (GridGuard.Cntry.Aid.AsymDet.AsymMax);islanding_detection_permissible_grid_unbalance_gridguardcntryaidasymdetasymmax;1.000000;0.000000;%;1
+451;3;44421;U32;;Islanding detection, tripping time of the unbalance detection (GridGuard.Cntry.Aid.AsymDet.AsymMaxTmms);islanding_detection_tripping_time_of_the_unbalance_detection_gridguardcntryaidasymdetasymmaxtmms;1.000000;0.000000;;1
+452;3;44425;I32;;Active power setpoint (Inverter.WModCfg.WCtlComCfg.WSpt);active_power_setpoint_inverterwmodcfgwctlcomcfgwspt_1;1.000000;0.000000;W;1
+453;3;44427;U32;;Eff./reac. pow. contr. via comm. (Inverter.WModCfg.WCtlComCfg.WCtlComAct);effreac_pow_contr_via_comm_inverterwmodcfgwctlcomcfgwctlcomact_1;1.000000;0.000000;;1
+454;3;44461;U32;;External active power setting 2, nominal value filter (Inverter.WModCfg.WCtlComCfg2.Dyn.WTmEna);external_active_power_setting_2_nominal_value_filter_inverterwmodcfgwctlcomcfg2dynwtmena;1.000000;0.000000;;1
+455;3;44463;U32;;External active power setting 2, limitation of change rate (Inverter.WModCfg.WCtlComCfg2.Dyn.WGraEna);external_active_power_setting_2_limitation_of_change_rate_inverterwmodcfgwctlcomcfg2dynwgraena;1.000000;0.000000;;1
+456;3;44465;U32;;External active power setting 2, increase rate (Inverter.WModCfg.WCtlComCfg2.Dyn.WGraPos);external_active_power_setting_2_increase_rate_inverterwmodcfgwctlcomcfg2dynwgrapos;0.010000;0.000000;;1
+457;3;44467;U32;;External active power setting 2, decrease rate (Inverter.WModCfg.WCtlComCfg2.Dyn.WGraNeg);external_active_power_setting_2_decrease_rate_inverterwmodcfgwctlcomcfg2dynwgraneg;0.010000;0.000000;;1
+458;3;44477;U32;;Q(V), response time for setpoint filter (Inverter.VArModCfg.VArCtlVolCfg.Dyn.VArTmsPrc);qv_response_time_for_setpoint_filter_invertervarmodcfgvarctlvolcfgdynvartmsprc;0.010000;0.000000;s;1
+459;3;44493;I32;;Active power limitation by PV system control (Inverter.WModCfg.WCtlComCfg.W);active_power_limitation_by_pv_system_control_inverterwmodcfgwctlcomcfgw;1.000000;0.000000;W;1
+460;3;44495;U32;;Maximum connection voltage after restart (GridGuard.Cntry.VolCtl.ConnMaxPu);maximum_connection_voltage_after_restart_gridguardcntryvolctlconnmaxpu;0.001000;0.000000;;1
+461;3;44497;U32;;Minimum connection voltage after restart (GridGuard.Cntry.VolCtl.ConnMinPu);minimum_connection_voltage_after_restart_gridguardcntryvolctlconnminpu;0.001000;0.000000;;1
+462;3;44499;U32;;Maximum connection frequency after restart (GridGuard.Cntry.FrqCtl.ConnMax);maximum_connection_frequency_after_restart_gridguardcntryfrqctlconnmax;0.010000;0.000000;Hz;1
+463;3;44501;U32;;Minimum connection frequency after restart (GridGuard.Cntry.FrqCtl.ConnMin);minimum_connection_frequency_after_restart_gridguardcntryfrqctlconnmin;0.010000;0.000000;Hz;1
+464;3;44503;U32;;Maximum connection frequency after overfrequency disconnection (GridGuard.Cntry.FrqCtl.ReconMaxFrqMax);maximum_connection_frequency_after_overfrequency_disconnection_gridguardcntryfrqctlreconmaxfrqmax;0.010000;0.000000;Hz;1

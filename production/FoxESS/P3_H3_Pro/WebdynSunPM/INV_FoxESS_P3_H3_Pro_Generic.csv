@@ -250,13 +250,13 @@ Modbus;Inverter;FoxESS;P3_H3_Pro Generic;;;;;;;
 249;3;39059;I32;;Maximum reactive power (Qmax fed into the grid);;0.001000;0.000000;kVar;4
 250;3;39061;I32;;Maximum reactive power (Qmax absorbed from the grid);;0.001000;0.000000;kVar;4
 251;3;39063_0_1;BITS;;Standby status;;1.000000;0.000000;;4
-252;3;39063_0_16;BITS;;Status 1;;1.000000;0.000000;;4
+252;3;39063;U16;;Status 1;;1.000000;0.000000;;4
 253;3;39063_2_1;BITS;;Operation status;STATE;1.000000;0.000000;;4
 254;3;39063_6_1;BITS;;Fault status;STATE_FAULT;1.000000;0.000000;;9
 255;3;39065_0_1;BITS;;Off-grid status;;1.000000;0.000000;;4
-256;3;39065_0_16;BITS;;Status 3;;1.000000;0.000000;;4
+256;3;39065;U16;;Status 3;;1.000000;0.000000;;4
 257;3;39067_0_1;BITS;;Input string voltage is high;;1.000000;0.000000;;9
-258;3;39067_0_16;BITS;;Alarm 1;;1.000000;0.000000;;9
+258;3;39067;U16;;Alarm 1;;1.000000;0.000000;;9
 259;3;39067_11_1;BITS;;Abnormal power grid frequency;;1.000000;0.000000;;9
 260;3;39067_14_1;BITS;;Output overcurrent;;1.000000;0.000000;;9
 261;3;39067_15_1;BITS;;The DC component of the output current is too large;;1.000000;0.000000;;9
@@ -265,13 +265,13 @@ Modbus;Inverter;FoxESS;P3_H3_Pro Generic;;;;;;;
 264;3;39067_7_1;BITS;;Grid power outage;;1.000000;0.000000;;9
 265;3;39067_8_1;BITS;;Abnormal power grid voltage;;1.000000;0.000000;;9
 266;3;39068_0_1;BITS;;Abnormal residual current;;1.000000;0.000000;;9
-267;3;39068_0_16;BITS;;Alarm 2;;1.000000;0.000000;;9
+267;3;39068;U16;;Alarm 2;;1.000000;0.000000;;9
 268;3;39068_10_1;BITS;;Isolated island;;1.000000;0.000000;;9
 269;3;39068_14_1;BITS;;Off-grid output overload;;1.000000;0.000000;;9
 270;3;39068_1_1;BITS;;System grounding abnormality;;1.000000;0.000000;;9
 271;3;39068_2_1;BITS;;Low insulation resistance;;1.000000;0.000000;;9
 272;3;39068_3_1;BITS;;Temperature is too high;;1.000000;0.000000;;9
-273;3;39069_0_16;BITS;;Alarm 3;;1.000000;0.000000;;9
+273;3;39069;U16;;Alarm 3;;1.000000;0.000000;;9
 274;3;39069_10_1;BITS;;BMS Lost;;1.000000;0.000000;;9
 275;3;39069_3_1;BITS;;External fan abnormality;;1.000000;0.000000;;9
 276;3;39069_9_1;BITS;;Meter Lost;ALARM;1.000000;0.000000;;9
@@ -502,7 +502,7 @@ Modbus;Inverter;FoxESS;P3_H3_Pro Generic;;;;;;;
 501;3;45006;U16;;Battery power ON/OFF;;1.000000;0.000000;;4
 502;3;45007;U16;;Battery Connect Enable;;1.000000;0.000000;;1
 503;3;46001_0_1;BITS;;Remote control enabled;;1.000000;0.000000;;1
-504;3;46001_0_16;BITS;;Remote Control;;1.000000;0.000000;;1
+504;3;46001;U16;;Remote Control;;1.000000;0.000000;;1
 505;3;46001_1_1;BITS;;Remote control positive direction;;1.000000;0.000000;;1
 506;3;46001_2_2;BITS;;Remote control target;;1.000000;0.000000;;1
 507;3;46001_9_1;BITS;;Remote control PV enabled;;1.000000;0.000000;;1

@@ -3,7 +3,26 @@
   "manufacturer": "Axun",
   "range": "SunSpecInformationModelReference",
   "updated_at": "2026-12-23T04:41:23+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "relative_path": "sources/Axun/SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_101_Inverter_SinglePhase.json",
+      "relative_path": "sources/Axun/SunSpec_Model_101_Inverter_SinglePhase.json",
+      "size_bytes": 13892,
+      "sha256": "9d223f5e09734c70cec9435ac107f1e41fa54029ba2895f57e513a8f9d8df2bc"
+    },
+    {
+      "filename": "SunSpec_Model_103_Inverter_ThreePhase.json",
+      "relative_path": "sources/Axun/SunSpec_Model_103_Inverter_ThreePhase.json",
+      "size_bytes": 14165,
+      "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_Generic.csv": {
       "file": "WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_Generic.csv",

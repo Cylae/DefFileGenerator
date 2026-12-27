@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Meter_Float_3Ph_Delta_214",
+  "updated_at": "2026-12-25T14:28:19+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_214_delta-connect_three_phase_abc_meter.json",
+      "size_bytes": 19351,
+      "sha256": "47016e3f04dacffdf3a07bc12c8b7c09054b24c1d9fba512113dd99b5829dc41"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv": {
+      "file": "WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "875660d5ec56dd67775dff59867dc3d570454acddf8c5d9fa942799f3f34f2f5",
+      "size_bytes": 7075,
+      "register_count": 72,
+      "updated_at": "2026-12-25T14:28:19+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_214_delta-connect_three_phase_abc_meter.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "875660d5ec56dd67775dff59867dc3d570454acddf8c5d9fa942799f3f34f2f5",
+          "size_bytes": 7075,
+          "register_count": 72,
+          "updated_at": "2026-12-25T14:28:19+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_214_delta-connect_three_phase_abc_meter.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.ini": {
+      "file": "WebdynSun/MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c433d6212183bf61cd57dc295c3768237c468e5396e46b596a1afc5e50296136",
+      "size_bytes": 4637,
+      "register_count": 72,
+      "updated_at": "2026-12-25T14:28:19+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_214_delta-connect_three_phase_abc_meter.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c433d6212183bf61cd57dc295c3768237c468e5396e46b596a1afc5e50296136",
+          "size_bytes": 4637,
+          "register_count": 72,
+          "updated_at": "2026-12-25T14:28:19+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_214_delta-connect_three_phase_abc_meter.json"
+          ]
+        }
+      ]
+    }
+  }
+}

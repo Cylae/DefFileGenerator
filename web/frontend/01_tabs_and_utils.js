@@ -1,10 +1,120 @@
     // =========================================================================
+    // Language Switcher (EN / FR) & WCAG 2.1 AA Live Helpers
+    // =========================================================================
+    const I18N = {
+        en: {
+            skipToMain: 'Skip to main content',
+            navConvert: 'Convert datasheet',
+            navDiscovery: 'Discovery',
+            navSunspec: 'SunSpec Studio',
+            navTag: 'SunPM tagger',
+            navAudit: 'Audit & validate',
+            navLibrary: 'Library',
+            navVersions: 'Versions & Commits',
+            navDuplicates: 'Duplicates & Quality',
+            navAuditTrail: 'Audit trail',
+            navLab: 'Virtual Modbus Lab',
+            uploadTitle: '1. Upload a register map',
+            uploadSubtitle: 'Supports PDF datasheets, Excel workbooks, delimited text, Markdown, HTML, DOCX, YAML, XML and JSON.',
+            configTitle: '2. Configure the definition',
+            convertBtnText: 'Extract & Generate Definition',
+            batchTitle: 'Batch Multi-File Compiler',
+            batchSubtitle: 'Compile up to 20 register maps at once (max 10 MiB total) with shared options and per-file scorecards.',
+            batchRunBtn: 'Compile Batch',
+            labTitle: 'Virtual Modbus Lab & Fault Injector',
+            labSubtitle: 'Closed-loop 127.0.0.1 Modbus TCP simulation verifying CSV & Classic .ini definitions with optional deterministic fault injection.',
+            labRunBtn: 'Run Loopback Verification',
+            diffTitle: 'Side-by-Side Definition Diff Workbench',
+            diffCompareBtn: 'Compare Definitions',
+            qualityObsTitle: 'Catalog Quality Observatory',
+            qualityObsLoadBtn: 'Load Quality Observatory',
+        },
+        fr: {
+            skipToMain: 'Aller au contenu principal',
+            navConvert: 'Convertir un document',
+            navDiscovery: 'Découverte',
+            navSunspec: 'Studio SunSpec',
+            navTag: 'Tagger SunPM',
+            navAudit: 'Auditer & valider',
+            navLibrary: 'Bibliothèque',
+            navVersions: 'Versions & Commits',
+            navDuplicates: 'Doublons & Qualité',
+            navAuditTrail: 'Journal d’audit',
+            navLab: 'Labo Modbus Virtuel',
+            uploadTitle: '1. Importer une table de registres',
+            uploadSubtitle: 'Prend en charge PDF, Excel, CSV/TSV/TXT, Markdown, HTML, DOCX, YAML, XML et JSON.',
+            configTitle: '2. Configurer la définition',
+            convertBtnText: 'Extraire et générer la définition',
+            batchTitle: 'Compilateur multi-fichiers (Lot)',
+            batchSubtitle: 'Compile jusqu’à 20 tables simultanément (max 10 Mio au total) avec scorecard par fichier.',
+            batchRunBtn: 'Compiler le lot',
+            labTitle: 'Labo Modbus Virtuel & Injection de pannes',
+            labSubtitle: 'Simulation Modbus TCP en boucle fermée sur 127.0.0.1 validant CSV et .ini Classic avec injection de pannes déterministe.',
+            labRunBtn: 'Lancer la vérification en boucle',
+            diffTitle: 'Comparateur côte-à-côte de définitions',
+            diffCompareBtn: 'Comparer les définitions',
+            qualityObsTitle: 'Observatoire qualité du catalogue',
+            qualityObsLoadBtn: 'Charger l’observatoire qualité',
+        }
+    };
+
+    let currentLang = 'en';
+    try {
+        const storedLang = localStorage.getItem('webdyn_lang');
+        if (storedLang === 'fr' || storedLang === 'en') currentLang = storedLang;
+    } catch { }
+
+    function t(key, fallback) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || fallback || key;
+    }
+
+    function applyLanguage(lang) {
+        currentLang = lang === 'fr' ? 'fr' : 'en';
+        if (typeof document !== 'undefined' && document.documentElement) {
+            document.documentElement.lang = currentLang;
+        }
+        const langBtn = document.getElementById('langToggleBtn');
+        if (langBtn) {
+            langBtn.textContent = currentLang === 'fr' ? '🌐 FR / EN' : '🌐 EN / FR';
+            langBtn.setAttribute('data-lang', currentLang);
+            langBtn.setAttribute(
+                'aria-label',
+                currentLang === 'fr' ? 'Basculer la langue (Français / Anglais)' : 'Switch language (English / French)'
+            );
+        }
+        if (typeof document !== 'undefined' && typeof document.querySelectorAll === 'function') {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const translated = I18N[currentLang]?.[key];
+                if (translated) el.textContent = translated;
+            });
+        }
+    }
+
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    if (langToggleBtn && langToggleBtn.addEventListener) {
+        langToggleBtn.addEventListener('click', () => {
+            const nextLang = currentLang === 'en' ? 'fr' : 'en';
+            applyLanguage(nextLang);
+            try {
+                localStorage.setItem('webdyn_lang', nextLang);
+            } catch { }
+            showToast(
+                nextLang === 'fr' ? 'Interface passée en Français' : 'Interface switched to English',
+                'info'
+            );
+        });
+    }
+    applyLanguage(currentLang);
+
+    // =========================================================================
     // Tab Navigation & Keyboard Accessibility
     // =========================================================================
     let libraryLoaded = false;
     let auditTrailLoaded = false;
     let versionsLoaded = false;
     let duplicatesLoaded = false;
+    let labLoaded = false;
     let currentLibrarySource = 'production';
     let currentCategoryFilter = '';
 
@@ -40,6 +150,13 @@
             paneId: 'tab-audit-trail',
             onActivate: () => {
                 if (!auditTrailLoaded) loadAuditTrail();
+            }
+        },
+        {
+            btnId: 'tabBtnLab',
+            paneId: 'tab-lab',
+            onActivate: () => {
+                if (!labLoaded && typeof initLabTab === 'function') initLabTab();
             }
         }
     ];
@@ -109,7 +226,7 @@
     }
 
     // =========================================================================
-    // Utilities: Toast, Clipboard, and HTML Escaping
+    // Utilities: Toast, Clipboard, HTML Escaping, Packing & Scorecard Renderers
     // =========================================================================
     function errorDetailText(detail, fallback) {
         if (typeof detail === 'string' && detail.trim()) return detail;
@@ -214,6 +331,94 @@
         link.click();
         document.body.removeChild(link);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function renderPackingVisualizer(containerEl, breakdown) {
+        if (!containerEl) return;
+        containerEl.innerHTML = '';
+        if (!breakdown || !Array.isArray(breakdown.blocks) || breakdown.blocks.length === 0) {
+            containerEl.innerHTML = '<div style="font-size:0.82rem;color:var(--text-secondary);">No request-packing blocks available.</div>';
+            return;
+        }
+        const summary = document.createElement('div');
+        summary.className = 'packing-summary-row';
+        summary.innerHTML = `
+            <span class="badge badge-info">${escapeHtml(breakdown.request_count ?? 0)} req blocks</span>
+            <span class="badge badge-success">${escapeHtml(breakdown.used_words ?? 0)} used words</span>
+            <span class="badge badge-warning">${escapeHtml(breakdown.gap_words ?? 0)} gap words</span>
+            <span class="badge ${(breakdown.packing_efficiency_pct ?? 0) >= 75 ? 'badge-success' : 'badge-warning'}">${escapeHtml(breakdown.packing_efficiency_pct ?? 0)}% efficiency</span>
+        `;
+        containerEl.appendChild(summary);
+
+        const blocksList = document.createElement('div');
+        blocksList.className = 'packing-blocks-list';
+        breakdown.blocks.slice(0, 60).forEach(blk => {
+            const total = Math.max(1, Number(blk.reg_count || 1));
+            const used = Number(blk.used_words || 0);
+            const gaps = Number(blk.gap_words || 0);
+            const vars = Array.isArray(blk.variables) ? blk.variables : [];
+            const gapRanges = Array.isArray(blk.gaps) ? blk.gaps : [];
+
+            const segments = [];
+            const gapByOffset = new Map();
+            gapRanges.forEach(g => gapByOffset.set(g.offset, g.count));
+            let cursor = 0;
+            while (cursor < total) {
+                if (gapByOffset.has(cursor)) {
+                    const cnt = Math.max(1, gapByOffset.get(cursor));
+                    segments.push({ kind: 'gap', count: cnt, label: `Gap (${cnt}w @ ${blk.start_addr + cursor})` });
+                    cursor += cnt;
+                } else {
+                    let run = 0;
+                    while (cursor + run < total && !gapByOffset.has(cursor + run)) run++;
+                    segments.push({ kind: 'used', count: run, label: `Used (${run}w @ ${blk.start_addr + cursor})` });
+                    cursor += run;
+                }
+            }
+
+            const barHtml = segments.map(seg => {
+                const pct = ((seg.count / total) * 100).toFixed(2);
+                const cls = seg.kind === 'gap' ? 'pack-seg-gap' : 'pack-seg-used';
+                return `<span class="${cls}" style="width:${pct}%" title="${escapeHtml(seg.label)}"></span>`;
+            }).join('');
+
+            const blockEl = document.createElement('div');
+            blockEl.className = 'packing-block-item';
+            blockEl.innerHTML = `
+                <div class="packing-block-meta">
+                    <span><strong>${escapeHtml(blk.name || `Req${blk.req_index}`)}</strong> · <code>FC${escapeHtml(blk.fc)}</code> · <code>${escapeHtml(blk.start_addr)}..${escapeHtml(blk.end_addr)}</code> (${total}w)</span>
+                    <span>${vars.length} vars · ${used}w used / ${gaps}w gap · <strong>${escapeHtml(blk.efficiency_pct ?? 100)}%</strong></span>
+                </div>
+                <div class="packing-track" role="img" aria-label="${escapeHtml(`${blk.name}: ${blk.efficiency_pct}% packing efficiency, ${used} used words, ${gaps} gap words`)}">${barHtml}</div>
+            `;
+            blocksList.appendChild(blockEl);
+        });
+        containerEl.appendChild(blocksList);
+    }
+
+    function renderScorecardBar(containerEl, scorecard) {
+        if (!containerEl) return;
+        if (!scorecard) {
+            containerEl.classList?.add('hidden');
+            containerEl.innerHTML = '';
+            return;
+        }
+        containerEl.classList?.remove('hidden');
+        const dims = scorecard.dimensions || {};
+        const metrics = scorecard.metrics || {};
+        const score = Number(scorecard.score ?? 0);
+        const gradeClass = score >= 88 ? 'badge-success' : (score >= 60 ? 'badge-warning' : 'badge-error');
+        containerEl.innerHTML = `
+            <div class="scorecard-strip">
+                <span class="badge ${gradeClass}">Grade ${escapeHtml(scorecard.grade || '?')} (${escapeHtml(score)}/100)</span>
+                <span class="badge badge-info">Tags: ${escapeHtml(metrics.tag_coverage_pct ?? 0)}% (${escapeHtml(metrics.canonical_tag_pct ?? 0)}% canonical)</span>
+                <span class="badge">Syntax ${escapeHtml(dims.syntax_and_pillars ?? 0)}/40</span>
+                <span class="badge">Overlap ${escapeHtml(dims.overlap_hygiene ?? 0)}/15</span>
+                <span class="badge">Semantic ${escapeHtml(dims.semantic_tags ?? 0)}/20</span>
+                <span class="badge">Units ${escapeHtml(dims.units_and_scaling ?? 0)}/15</span>
+                <span class="badge">Pack/Loop ${escapeHtml(dims.verification_and_packing ?? 0)}/10</span>
+            </div>
+        `;
     }
 
     // Load Knowledge Base Stats & Dynamic Certified Counts on startup
@@ -336,4 +541,3 @@
             });
         }
     }
-

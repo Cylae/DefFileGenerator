@@ -3,7 +3,14 @@
   "manufacturer": "Maximet",
   "range": "GMX600",
   "updated_at": "2026-11-26T09:21:00+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "1957-ps-021-maximet-manual-iss14.pdf",
+      "relative_path": "sources/Maximet/1957-ps-021-maximet-manual-iss14.pdf",
+      "size_bytes": 9101104,
+      "sha256": "30d38e0ee7b94700ddbc2ac86aa7ec54e87f2e7aa86c49ca4917c13500f38942"
+    }
+  ],
   "files": {
     "WebdynSunPM/SEN_Maximet_GMX600_Generic.csv": {
       "file": "WebdynSunPM/SEN_Maximet_GMX600_Generic.csv",

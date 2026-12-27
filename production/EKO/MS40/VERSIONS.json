@@ -3,7 +3,14 @@
   "manufacturer": "EKO",
   "range": "MS40",
   "updated_at": "2026-11-27T12:59:44+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "RSB-02_Manual20260430V3.pdf",
+      "relative_path": "sources/EKO/RSB-02_Manual20260430V3.pdf",
+      "size_bytes": 4275423,
+      "sha256": "56ed69010b0ab534fbb70e1c98bf3a270ac761f85aa9c0b79a94aab93c7a87a6"
+    }
+  ],
   "files": {
     "WebdynSunPM/SEN_EKO_MS40_Generic.csv": {
       "file": "WebdynSunPM/SEN_EKO_MS40_Generic.csv",

@@ -3,7 +3,14 @@
   "manufacturer": "SolarLog",
   "range": "POLIER_PROMOD380",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "PRO380-Modbus table.pdf",
+      "relative_path": "sources/Inepro/PRO380-Modbus table.pdf",
+      "size_bytes": 134052,
+      "sha256": "c3a9af2e54468063bf89d84d3f02a26f386b10f1af82dbb812d4a86ef26d87a7"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_SolarLog_POLIER_PROMOD380_Generic.csv": {
       "file": "WebdynSunPM/MET_SolarLog_POLIER_PROMOD380_Generic.csv",

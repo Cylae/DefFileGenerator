@@ -43,6 +43,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## APsystems
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-APS-001` | Protocol | **SunSpec-Modbus_Rev3.0_2023-03-03** | [SunSpec-Modbus_Rev3.0_2023-03-03.pdf](../sources/APsystems/SunSpec-Modbus_Rev3.0_2023-03-03.pdf) | `PDF` | [`INV_APsystems_Altenergy_Power_Generic.csv`](./APsystems/Altenergy_Power/WebdynSunPM/INV_APsystems_Altenergy_Power_Generic.csv) | `99bc6714b81f8fd8...` |
+
+---
+
 ## Acrel
 - **Standard Protocol**: Modbus RTU (FC 03)
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None/Even parity, 1 stop bit
@@ -68,6 +80,31 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Advantech
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-ADV-003` | Protocol | **ADAM-6200_User_Manual_Ed.5_FINAL** | [ADAM-6200_User_Manual_Ed.5_FINAL.pdf](../sources/Advantech/ADAM-6200_User_Manual_Ed.5_FINAL.pdf) | `PDF` | [`OTH_Advantech_6224_Generic.csv`](./Advantech/6224/WebdynSunPM/OTH_Advantech_6224_Generic.csv)<br>[`OTH_Advantech_ADAM_6250_Generic.csv`](./Advantech/ADAM_6250/WebdynSunPM/OTH_Advantech_ADAM_6250_Generic.csv)<br>[`OTH_Advantech_ADAM_6251_Generic.csv`](./Advantech/ADAM_6251/WebdynSunPM/OTH_Advantech_ADAM_6251_Generic.csv)<br>[`OTH_Advantech_ADAM_6256_Generic.csv`](./Advantech/ADAM_6256/WebdynSunPM/OTH_Advantech_ADAM_6256_Generic.csv)<br>[`OTH_Advantech_ADAM_6260_Generic.csv`](./Advantech/ADAM_6260/WebdynSunPM/OTH_Advantech_ADAM_6260_Generic.csv)<br>*(+2 more files)* | `c5dbd750c3cc4bf5...` |
+
+---
+
+## Algodue
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `2` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-ALG-001` | Protocol | **UPM209_User-manual-Ed2111** | [UPM209_User-manual-Ed2111.pdf](../sources/Algodue/UPM209_User-manual-Ed2111.pdf) | `PDF` | [`MET_Algodue_UPM209-309_Generic.csv`](./Algodue/UPM209-309/WebdynSunPM/MET_Algodue_UPM209-309_Generic.csv)<br>[`MET_Algodue_UPM209_Generic.csv`](./Algodue/UPM209/WebdynSunPM/MET_Algodue_UPM209_Generic.csv)<br>[`MET_Universal_Algodue_UPM209_Generic.csv`](./Universal/Algodue_UPM209/WebdynSunPM/MET_Universal_Algodue_UPM209_Generic.csv) | `a9f5e09e007758d0...` |
+| `SRC-ALG-002` | Protocol | **upm309-user-manual-v002-eng** | [upm309-user-manual-v002-eng.pdf](../sources/Algodue/upm309-user-manual-v002-eng.pdf) | `PDF` | [`MET_Algodue_UPM209-309_Generic.csv`](./Algodue/UPM209-309/WebdynSunPM/MET_Algodue_UPM209-309_Generic.csv) | `30770b6a812cfe3a...` |
+
+---
+
 ## AlphaESS
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -80,6 +117,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Atess
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-ATE-001` | Protocol | **Atess_Power_HPS-XX_series_Register_List** | [Atess_Power_HPS-XX_series_Register_List.pdf](../sources/Atess/Atess_Power_HPS-XX_series_Register_List.pdf) | `PDF` | [`INV_Atess_GENERIC_Generic.csv`](./Atess/Generic/WebdynSunPM/INV_Atess_GENERIC_Generic.csv) | `8c86526e87011492...` |
+
+---
+
 ## Atmoce
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -89,6 +138,45 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-ATM-001` | Protocol | **Atmoce Gateway Modbus_Protocol Interface Description 1.2** | [Atmoce Gateway Modbus_Protocol Interface Description 1.2.pdf](../sources/Atmoce/Atmoce%20Gateway%20Modbus_Protocol%20Interface%20Description%201.2.pdf) | `PDF` | [`COM_Atmoce_Gateway_V1.2_Generic.csv`](./Atmoce/Gateway_V1.2/WebdynSunPM/COM_Atmoce_Gateway_V1.2_Generic.csv) | `a566ea4c8a2351ad...` |
+
+---
+
+## Axun
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `3` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-AXU-001` | Protocol | **SunSpec_Model_101_Inverter_SinglePhase** | [SunSpec_Model_101_Inverter_SinglePhase.json](../sources/Axun/SunSpec_Model_101_Inverter_SinglePhase.json) | `JSON` | [`INV_SunSpec_Inverter_1Ph_101_Generic.csv`](./SunSpec/Inverter_1Ph_101/WebdynSunPM/INV_SunSpec_Inverter_1Ph_101_Generic.csv)<br>[`OTH_Axun_SunSpecInformationModelReference_Generic.csv`](./Axun/SunSpecInformationModelReference/WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_Generic.csv) | `9d223f5e09734c70...` |
+| `SRC-AXU-002` | Protocol | **SunSpec_Model_103_Inverter_ThreePhase** | [SunSpec_Model_103_Inverter_ThreePhase.json](../sources/Axun/SunSpec_Model_103_Inverter_ThreePhase.json) | `JSON` | [`BAT_SunSpec_Inverter_Storage_124_Generic.csv`](./SunSpec/Inverter_Storage_124/WebdynSunPM/BAT_SunSpec_Inverter_Storage_124_Generic.csv)<br>[`INV_SunSpec_Inverter_3Ph_103_Generic.csv`](./SunSpec/Inverter_3Ph_103/WebdynSunPM/INV_SunSpec_Inverter_3Ph_103_Generic.csv)<br>[`INV_SunSpec_Inverter_Controls_123_Generic.csv`](./SunSpec/Inverter_Controls_123/WebdynSunPM/INV_SunSpec_Inverter_Controls_123_Generic.csv)<br>[`INV_SunSpec_Inverter_MPPT_160_Generic.csv`](./SunSpec/Inverter_MPPT_160/WebdynSunPM/INV_SunSpec_Inverter_MPPT_160_Generic.csv)<br>[`INV_SunSpec_Inverter_Settings_121_Generic.csv`](./SunSpec/Inverter_Settings_121/WebdynSunPM/INV_SunSpec_Inverter_Settings_121_Generic.csv)<br>*(+5 more files)* | `5b5dd26a9cb8058e...` |
+| `SRC-AXU-003` | Protocol | **SunSpec_Model_1_Common** | [SunSpec_Model_1_Common.json](../sources/Axun/SunSpec_Model_1_Common.json) | `JSON` | [`BAT_SunSpec_DER_700_Storage_713_Generic.csv`](./SunSpec/DER_700_Storage_713/WebdynSunPM/BAT_SunSpec_DER_700_Storage_713_Generic.csv)<br>[`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv)<br>[`BAT_SunSpec_Inverter_Storage_124_Generic.csv`](./SunSpec/Inverter_Storage_124/WebdynSunPM/BAT_SunSpec_Inverter_Storage_124_Generic.csv)<br>[`BAT_SunSpec_LiIon_Bank_803_Generic.csv`](./SunSpec/LiIon_Bank_803/WebdynSunPM/BAT_SunSpec_LiIon_Bank_803_Generic.csv)<br>[`BAT_SunSpec_LiIon_Module_805_Generic.csv`](./SunSpec/LiIon_Module_805/WebdynSunPM/BAT_SunSpec_LiIon_Module_805_Generic.csv)<br>*(+50 more files)* | `04af1c080d2fe21c...` |
+
+---
+
+## BD
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-BD-001` | Protocol | **BA_DCL_MODBUS_E** | [BA_DCL_MODBUS_E.pdf](../sources/BD/BA_DCL_MODBUS_E.pdf) | `PDF` | [`SEN_BD_FUEL_SENSOR_Generic.csv`](./BD/FUEL_SENSOR/WebdynSunPM/SEN_BD_FUEL_SENSOR_Generic.csv) | `f44d1fcc02aaff4e...` |
+
+---
+
+## Bender
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `2` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-BEN-001` | Protocol | **Bender_iso685_Modbus_TCP_EN** | [Bender_iso685_Modbus_TCP_EN.pdf](../sources/Bender/Bender_iso685_Modbus_TCP_EN.pdf) | `PDF` | [`MET_Bender_iso685_Generic.csv`](./Bender/iso685/WebdynSunPM/MET_Bender_iso685_Generic.csv) | `b9c17a27c369dcc4...` |
+| `SRC-BEN-002` | Protocol | **isoPV1685RTU_D00007_A_XXEN** | [isoPV1685RTU_D00007_A_XXEN.pdf](../sources/Bender/isoPV1685RTU_D00007_A_XXEN.pdf) | `PDF` | [`MET_Bender_ISO_Generic.csv`](./Bender/ISO/WebdynSunPM/MET_Bender_ISO_Generic.csv) | `37cadf3d1ccc1d05...` |
 
 ---
 
@@ -247,12 +335,13 @@ Every production definition follows the five Apollo quality standards:
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
 - **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `2` source(s)
+- **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-DEY-001` | Protocol | **SUN 30-60K-G03 user manual** | [SUN 30-60K-G03 user manual.pdf](../sources/Deye/SUN%2030-60K-G03%20user%20manual.pdf) | `PDF` | [`OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv`](./Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv) | `a37a8ec2d8a41bff...` |
-| `SRC-DEY-002` | Protocol | **Sunspec-PICS-DEYE-SUN-0820** | [Sunspec-PICS-DEYE-SUN-0820.xlsx](../sources/Deye/Sunspec-PICS-DEYE-SUN-0820.xlsx) | `XLSX` | [`INV_Deye_SUN_0820_Controls.csv`](./Deye/SUN_0820_Controls/WebdynSunPM/INV_Deye_SUN_0820_Controls.csv)<br>[`INV_Deye_SUN_0820_SunSpec.csv`](./Deye/SUN_0820_SunSpec/WebdynSunPM/INV_Deye_SUN_0820_SunSpec.csv)<br>[`OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv`](./Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv) | `d72e01f8a1ad5a9b...` |
+| `SRC-DEY-001` | Protocol | **Deye_Modbus_Protocol_V118** | [Deye_Modbus_Protocol_V118.pdf](../sources/Deye/Deye_Modbus_Protocol_V118.pdf) | `PDF` | [`INV_Deye_SUN_Hybrid_1Ph_V118_Generic.csv`](./Deye/SUN_Hybrid_1Ph_V118/WebdynSunPM/INV_Deye_SUN_Hybrid_1Ph_V118_Generic.csv)<br>[`INV_Deye_SUN_Microinverter_V118_Generic.csv`](./Deye/SUN_Microinverter_V118/WebdynSunPM/INV_Deye_SUN_Microinverter_V118_Generic.csv)<br>[`INV_Deye_SUN_String_V118_Generic.csv`](./Deye/SUN_String_V118/WebdynSunPM/INV_Deye_SUN_String_V118_Generic.csv) | `7444d2ef7dee282d...` |
+| `SRC-DEY-002` | Protocol | **SUN 30-60K-G03 user manual** | [SUN 30-60K-G03 user manual.pdf](../sources/Deye/SUN%2030-60K-G03%20user%20manual.pdf) | `PDF` | [`OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv`](./Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv) | `a37a8ec2d8a41bff...` |
+| `SRC-DEY-003` | Protocol | **Sunspec-PICS-DEYE-SUN-0820** | [Sunspec-PICS-DEYE-SUN-0820.xlsx](../sources/Deye/Sunspec-PICS-DEYE-SUN-0820.xlsx) | `XLSX` | [`INV_Deye_SUN_0820_Controls.csv`](./Deye/SUN_0820_Controls/WebdynSunPM/INV_Deye_SUN_0820_Controls.csv)<br>[`INV_Deye_SUN_0820_SunSpec.csv`](./Deye/SUN_0820_SunSpec/WebdynSunPM/INV_Deye_SUN_0820_SunSpec.csv)<br>[`OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv`](./Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv) | `d72e01f8a1ad5a9b...` |
 
 ---
 
@@ -281,18 +370,43 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## EKO
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-EKO-001` | Protocol | **RSB-02_Manual20260430V3** | [RSB-02_Manual20260430V3.pdf](../sources/EKO/RSB-02_Manual20260430V3.pdf) | `PDF` | [`SEN_EKO_MS40_Generic.csv`](./EKO/MS40/WebdynSunPM/SEN_EKO_MS40_Generic.csv)<br>[`SEN_EKO_MS80_Generic.csv`](./EKO/MS80/WebdynSunPM/SEN_EKO_MS80_Generic.csv) | `56ed69010b0ab534...` |
+
+---
+
 ## Eastron
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
 - **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `4` source(s)
+- **Indexed Documents**: `5` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-EAS-001` | Protocol | **Eastron_SDM120_Modbus_Protocol_V2.4** | [Eastron_SDM120_Modbus_Protocol_V2.4.pdf](../sources/Eastron/Eastron_SDM120_Modbus_Protocol_V2.4.pdf) | `PDF` | [`MET_Eastron_SDM120_Modbus_Generic.csv`](./Eastron/SDM120_Modbus/WebdynSunPM/MET_Eastron_SDM120_Modbus_Generic.csv) | `9353b6813b2de3bc...` |
 | `SRC-EAS-002` | Protocol | **Eastron_SDM230_Modbus_Protocol** | [Eastron_SDM230_Modbus_Protocol.pdf](../sources/Eastron/Eastron_SDM230_Modbus_Protocol.pdf) | `PDF` | [`MET_Eastron_SDM230_Modbus_Generic.csv`](./Eastron/SDM230_Modbus/WebdynSunPM/MET_Eastron_SDM230_Modbus_Generic.csv) | `054df0b07ea30a3a...` |
-| `SRC-EAS-003` | Protocol | **Eastron_SDM72D_M_Modbus_Protocol** | [Eastron_SDM72D_M_Modbus_Protocol.pdf](../sources/Eastron/Eastron_SDM72D_M_Modbus_Protocol.pdf) | `PDF` | [`MET_Eastron_SDM72D_M_Generic.csv`](./Eastron/SDM72D_M/WebdynSunPM/MET_Eastron_SDM72D_M_Generic.csv) | `1b4c18526485422b...` |
-| `SRC-EAS-004` | Protocol | **SDM630-Modbus_Protocol** | [SDM630-Modbus_Protocol.pdf](../sources/Eastron/SDM630-Modbus_Protocol.pdf) | `PDF` | [`MET_Eastron_SDM630_Modbus_V2_Generic.csv`](./Eastron/SDM630_Modbus_V2/WebdynSunPM/MET_Eastron_SDM630_Modbus_V2_Generic.csv) | `3d52dbcc452ffc9f...` |
+| `SRC-EAS-003` | Protocol | **Eastron_SDM630MCT_Modbus_Protocol_V1.7** | [Eastron_SDM630MCT_Modbus_Protocol_V1.7.pdf](../sources/Eastron/Eastron_SDM630MCT_Modbus_Protocol_V1.7.pdf) | `PDF` | [`MET_Eastron_SDM630MCT_Generic.csv`](./Eastron/SDM630MCT/WebdynSunPM/MET_Eastron_SDM630MCT_Generic.csv) | `3f48bbb3bd7ffc55...` |
+| `SRC-EAS-004` | Protocol | **Eastron_SDM72D_M_Modbus_Protocol** | [Eastron_SDM72D_M_Modbus_Protocol.pdf](../sources/Eastron/Eastron_SDM72D_M_Modbus_Protocol.pdf) | `PDF` | [`MET_Eastron_SDM72D_M_Generic.csv`](./Eastron/SDM72D_M/WebdynSunPM/MET_Eastron_SDM72D_M_Generic.csv) | `1b4c18526485422b...` |
+| `SRC-EAS-005` | Protocol | **SDM630-Modbus_Protocol** | [SDM630-Modbus_Protocol.pdf](../sources/Eastron/SDM630-Modbus_Protocol.pdf) | `PDF` | [`MET_Eastron_SDM630_Modbus_V2_Generic.csv`](./Eastron/SDM630_Modbus_V2/WebdynSunPM/MET_Eastron_SDM630_Modbus_V2_Generic.csv) | `3d52dbcc452ffc9f...` |
+
+---
+
+## EcsOptec
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-ECS-001` | Protocol | **HC_Modbus_Protocol_M1PRO_M3PRO_Technical_description_Rev_1_0** | [HC_Modbus_Protocol_M1PRO_M3PRO_Technical_description_Rev_1_0.pdf](../sources/EcsOptec/HC_Modbus_Protocol_M1PRO_M3PRO_Technical_description_Rev_1_0.pdf) | `PDF` | [`MET_EcsOptec_ECS_GENERIC_Generic.csv`](./EcsOptec/ECS_Generic/WebdynSunPM/MET_EcsOptec_ECS_GENERIC_Generic.csv) | `ed2e3affc5623513...` |
 
 ---
 
@@ -311,6 +425,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Eflex4u
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-EFL-001` | Protocol | **Mapping-Modbus-eFLEX-4U** | [Mapping-Modbus-eFLEX-4U.pdf](../sources/Eflex4u/Mapping-Modbus-eFLEX-4U.pdf) | `PDF` | [`MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv`](./Eflex4u/OTMETRIC_EFLEX4U/WebdynSunPM/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv) | `c0f23c98ccad982e...` |
+
+---
+
 ## Elster
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -320,6 +446,19 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-ELS-001` | Protocol | **A1800 meter comunication PG42-1012A** | [A1800 meter comunication PG42-1012A.pdf](../sources/Elster/A1800%20meter%20comunication%20PG42-1012A.pdf) | `PDF` | [`MET_Elster_A1800_Generic.csv`](./Elster/A1800/WebdynSunPM/MET_Elster_A1800_Generic.csv) | `4fc474c98d35a36e...` |
+
+---
+
+## Emu
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `2` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-EMU-001` | Protocol | **1485_Manual_Modbus-Interface_Professional-II_EN** | [1485_Manual_Modbus-Interface_Professional-II_EN.pdf](../sources/Emu/1485_Manual_Modbus-Interface_Professional-II_EN.pdf) | `PDF` | [`MET_Emu_PROFESIONNAL-II_Generic.csv`](./Emu/PROFESIONNAL-II/WebdynSunPM/MET_Emu_PROFESIONNAL-II_Generic.csv) | `21ef64683f654218...` |
+| `SRC-EMU-002` | Protocol | **Manual_Modbus-TCP-Interface_Professional_EN** | [Manual_Modbus-TCP-Interface_Professional_EN.pdf](../sources/Emu/Manual_Modbus-TCP-Interface_Professional_EN.pdf) | `PDF` | [`MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL_Generic.csv`](./Emu/EMUELECTRONIC_EMUPROFESSIONAL/WebdynSunPM/MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL_Generic.csv) | `508b53dc3c6e1da7...` |
 
 ---
 
@@ -358,11 +497,11 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-FOX-001` | Protocol | **EN-Mini-Qube-datasheet-V1.1-20250523-2** | [EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf](../sources/FoxESS/EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf) | `PDF` | *Manufacturer reference* | `82313f3005e103e5...` |
 | `SRC-FOX-002` | Protocol | **EN-V-VL-Series-User-Manual-V1.3** | [EN-V-VL-Series-User-Manual-V1.3.pdf](../sources/FoxESS/EN-V-VL-Series-User-Manual-V1.3.pdf) | `PDF` | *Manufacturer reference* | `f095aa9552d3c65b...` |
 | `SRC-FOX-003` | Protocol | **FR-R-Series-Datasheet-4.20** | [FR-R-Series-Datasheet-4.20.pdf](../sources/FoxESS/FR-R-Series-Datasheet-4.20.pdf) | `PDF` | *Manufacturer reference* | `7386c63d3c1500ab...` |
-| `SRC-FOX-004` | Protocol | **FoxESS Modbus Protocol--20260701 (V1.05.05.00)** | [FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf](../sources/FoxESS/FoxESS%20Modbus%20Protocol--20260701%20%28V1.05.05.00%29.pdf) | `PDF` | *Manufacturer reference* | `2b1642aa345db58c...` |
+| `SRC-FOX-004` | Protocol | **FoxESS Modbus Protocol--20260701 (V1.05.05.00)** | [FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf](../sources/FoxESS/FoxESS%20Modbus%20Protocol--20260701%20%28V1.05.05.00%29.pdf) | `PDF` | [`INV_FoxESS_Commercial_V1_05_Generic.csv`](./FoxESS/Commercial_V1_05/WebdynSunPM/INV_FoxESS_Commercial_V1_05_Generic.csv) | `2b1642aa345db58c...` |
 | `SRC-FOX-005` | Protocol | **FoxESS RSeries xml file** | [FoxESS RSeries xml file.xml](../sources/FoxESS/FoxESS%20RSeries%20xml%20file.xml) | `XML` | *Manufacturer reference* | `1c694144110cb349...` |
 | `SRC-FOX-006` | Protocol | **FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie** | [FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf](../sources/FoxESS/FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf) | `PDF` | *Manufacturer reference* | `88854af0b5861fdf...` |
 | `SRC-FOX-007` | Protocol | **FoxESS_Modbus_Protocol_V1.05.04.00** | [FoxESS_Modbus_Protocol_V1.05.04.00.pdf](../sources/FoxESS/FoxESS_Modbus_Protocol_V1.05.04.00.pdf) | `PDF` | *Manufacturer reference* | `9eb12cd268a56068...` |
-| `SRC-FOX-008` | Protocol | **Fox_ESS_MQ2200_User_Manual** | [Fox_ESS_MQ2200_User_Manual.pdf](../sources/FoxESS/Fox_ESS_MQ2200_User_Manual.pdf) | `PDF` | [`BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv`](./FoxESS/Battery_HV_ECS_EP_Mira/WebdynSunPM/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv)<br>[`BAT_FoxESS_G_MAX_Generic.csv`](./FoxESS/G_MAX/WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv)<br>[`INV_FoxESS_H1_G1_AC1_Generic.csv`](./FoxESS/H1_G1_AC1/WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv)<br>[`INV_FoxESS_H1_G2_P1_Generic.csv`](./FoxESS/H1_G2_P1/WebdynSunPM/INV_FoxESS_H1_G2_P1_Generic.csv)<br>[`INV_FoxESS_H3_Generic.csv`](./FoxESS/H3/WebdynSunPM/INV_FoxESS_H3_Generic.csv)<br>*(+4 more files)* | `6c74e049e49c9b28...` |
+| `SRC-FOX-008` | Protocol | **Fox_ESS_MQ2200_User_Manual** | [Fox_ESS_MQ2200_User_Manual.pdf](../sources/FoxESS/Fox_ESS_MQ2200_User_Manual.pdf) | `PDF` | [`BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv`](./FoxESS/Battery_HV_ECS_EP_Mira/WebdynSunPM/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv)<br>[`BAT_FoxESS_G_MAX_Generic.csv`](./FoxESS/G_MAX/WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv)<br>[`INV_FoxESS_Commercial_V1_05_Generic.csv`](./FoxESS/Commercial_V1_05/WebdynSunPM/INV_FoxESS_Commercial_V1_05_Generic.csv)<br>[`INV_FoxESS_H1_G1_AC1_Generic.csv`](./FoxESS/H1_G1_AC1/WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv)<br>[`INV_FoxESS_H1_G2_P1_Generic.csv`](./FoxESS/H1_G2_P1/WebdynSunPM/INV_FoxESS_H1_G2_P1_Generic.csv)<br>*(+5 more files)* | `6c74e049e49c9b28...` |
 | `SRC-FOX-009` | Protocol | **G-MAX Communication Protocol modbusTcp-EN-20250425(1)** | [G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx](../sources/FoxESS/G-MAX%20Communication%20Protocol%20modbusTcp-EN-20250425%281%29.xlsx) | `XLSX` | [`BAT_FoxESS_G_MAX_Generic.csv`](./FoxESS/G_MAX/WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv)<br>[`INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv`](./FoxESS/R_V_H3plus_GmaxPlus/WebdynSunPM/INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv) | `e5f95ce99f907db0...` |
 | `SRC-FOX-010` | Protocol | **R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514)** | [R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf](../sources/FoxESS/R%26V%26H3plus%26GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08%2820260514%29.pdf) | `PDF` | [`INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv`](./FoxESS/R_V_H3plus_GmaxPlus/WebdynSunPM/INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv) | `3ffe46e16904c7dd...` |
 | `SRC-FOX-011` | Protocol | **RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO** | [RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md](../sources/FoxESS/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md) | `MD` | [`INV_FoxESS_P3_H3_Pro_Generic.csv`](./FoxESS/P3_H3_Pro/WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv) | `9fb69927dda4a1a4...` |
@@ -426,7 +565,7 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-GOO-007` | Protocol | **GW_Ezlogger Pro_User Manual-EN** | [GW_Ezlogger Pro_User Manual-EN.pdf](../sources/GoodWe/GW_Ezlogger%20Pro_User%20Manual-EN.pdf) | `PDF` | [`COM_GoodWe_EzLogger_Pro_Generic.csv`](./GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) | `3c55a5a4bc9901a1...` |
 | `SRC-GOO-008` | Protocol | **GoodWe grid-tied HT-series Modbus Protocol-customer version_V1.3** | [GoodWe grid-tied HT-series Modbus Protocol-customer version_V1.3.pdf](../sources/GoodWe/GoodWe%20grid-tied%20HT-series%20Modbus%20Protocol-customer%20version_V1.3.pdf) | `PDF` | [`INV_GoodWe_HT1100_Generic.csv`](./GoodWe/HT1100/WebdynSunPM/INV_GoodWe_HT1100_Generic.csv)<br>[`INV_GoodWe_HT1500_Generic.csv`](./GoodWe/HT1500/WebdynSunPM/INV_GoodWe_HT1500_Generic.csv)<br>[`INV_GoodWe_HT_Series_Generic.csv`](./GoodWe/HT_Series/WebdynSunPM/INV_GoodWe_HT_Series_Generic.csv) | `f9ff45d92ff20def...` |
 | `SRC-GOO-009` | Protocol | **GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6** | [GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf](../sources/GoodWe/GoodWe%20grid-tied%20MTG2SMTSDTG2MSDNSXS%20Series%20Modbus%20Protocol-Costomer%20Ver1.6.pdf) | `PDF` | [`INV_GoodWe_MS_DNS_Generic.csv`](./GoodWe/MS_DNS/WebdynSunPM/INV_GoodWe_MS_DNS_Generic.csv)<br>[`INV_GoodWe_MT_series_Generic.csv`](./GoodWe/MT_series/WebdynSunPM/INV_GoodWe_MT_series_Generic.csv)<br>[`INV_GoodWe_SDTG2_Generic.csv`](./GoodWe/SDTG2/WebdynSunPM/INV_GoodWe_SDTG2_Generic.csv)<br>[`INV_GoodWe_SDT_G2_Generic.csv`](./GoodWe/SDT_G2/WebdynSunPM/INV_GoodWe_SDT_G2_Generic.csv) | `162292750f5e1c1b...` |
-| `SRC-GOO-010` | Protocol | **GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5)** | [GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5).pdf](../sources/GoodWe/GoodWe%20grid-tied%20MTG2SMTSDTG2MSDNSXS%20Series%20Modbus%20Protocol-Costomer%20Version_V1.1%20230301%20%285%29.pdf) | `PDF` | *Manufacturer reference* | `ba3540286013d581...` |
+| `SRC-GOO-010` | Protocol | **GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5)** | [GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5).pdf](../sources/GoodWe/GoodWe%20grid-tied%20MTG2SMTSDTG2MSDNSXS%20Series%20Modbus%20Protocol-Costomer%20Version_V1.1%20230301%20%285%29.pdf) | `PDF` | [`INV_GoodWe_MT_SMT_SDT_G2_V1_1_Generic.csv`](./GoodWe/MT_SMT_SDT_G2_V1_1/WebdynSunPM/INV_GoodWe_MT_SMT_SDT_G2_V1_1_Generic.csv) | `ba3540286013d581...` |
 | `SRC-GOO-011` | Protocol | **GoodWe grid-tied SMT60K-G2 SMT80K  GT-series Modubus Protocol-customer version_V1.2_Malik Ding_20251013** | [GoodWe grid-tied SMT60K-G2 SMT80K  GT-series Modubus Protocol-customer version_V1.2_Malik Ding_20251013.pdf](../sources/GoodWe/GoodWe%20grid-tied%20SMT60K-G2%20SMT80K%20%20GT-series%20Modubus%20Protocol-customer%20version_V1.2_Malik%20Ding_20251013.pdf) | `PDF` | [`INV_GoodWe_SMT50K_SMT60K_Generic.csv`](./GoodWe/SMT50K_SMT60K/WebdynSunPM/INV_GoodWe_SMT50K_SMT60K_Generic.csv) | `895823e1dc7ec13a...` |
 | `SRC-GOO-012` | Protocol | **Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP)** | [Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf](../sources/GoodWe/Modbus_Protocol_Hybrid_%28ARM105%29_V2.5_%28ES%2CEM%2CSBP%2CBP%29.pdf) | `PDF` | [`INV_GoodWe_ES-EM-SBP-BP_Generic.csv`](./GoodWe/ES-EM-SBP-BP/WebdynSunPM/INV_GoodWe_ES-EM-SBP-BP_Generic.csv) | `888b1547a59c9cf1...` |
 | `SRC-GOO-013` | Protocol | **Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726** | [Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf](../sources/GoodWe/Modbus_Protocol_Hybrid_%28ARM205%29_V1.9%28ET%2CEH%2CBT%2CBH%2CEHB%2CAES%2CABP%2CBTC%29%2020210726.pdf) | `PDF` | [`INV_GoodWe_ET_EH_Generic.csv`](./GoodWe/ET_EH/WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv)<br>[`INV_GoodWe_ET_Series_Generic.csv`](./GoodWe/ET_Series/WebdynSunPM/INV_GoodWe_ET_Series_Generic.csv) | `9d2e03a1cb44b6b6...` |
@@ -471,6 +610,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Hoymiles
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-HOY-001` | Protocol | **Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2** | [Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf](../sources/Hoymiles/Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf) | `PDF` | [`COM_Hoymiles_GENERIC_Generic.csv`](./Hoymiles/GENERIC/WebdynSunPM/COM_Hoymiles_GENERIC_Generic.csv)<br>[`INV_Hoymiles_MICRO_Generic.csv`](./Hoymiles/MICRO/WebdynSunPM/INV_Hoymiles_MICRO_Generic.csv)<br>[`MET_Hoymiles_METER_Generic.csv`](./Hoymiles/METER/WebdynSunPM/MET_Hoymiles_METER_Generic.csv) | `cfa8a751dcb878b9...` |
+
+---
+
 ## Huawei
 - **Standard Protocol**: Modbus RTU / TCP (FC 03, 06, 16)
 - **Baudrate & Framing**: 9600, 19200 bps (RS485) / TCP 502 | 8 data bits, None parity, 1 stop bit
@@ -479,38 +630,38 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-HUA-001` | Protocol | **01. Fiche technique LUNA2000-S1** | [01. Fiche technique LUNA2000-S1.pdf](../sources/Huawei/01.%20Fiche%20technique%20LUNA2000-S1.pdf) | `PDF` | [`BAT_Huawei_LUNA2000_Generic.csv`](./Huawei/LUNA2000/WebdynSunPM/BAT_Huawei_LUNA2000_Generic.csv) | `2c7233ea0dfd5af1...` |
+| `SRC-HUA-001` | Protocol | **01. Fiche technique LUNA2000-S1** | [01. Fiche technique LUNA2000-S1.pdf](../sources/Huawei/01.%20Fiche%20technique%20LUNA2000-S1.pdf) | `PDF` | [`BAT_Huawei_LUNA2000C_Generic.csv`](./Huawei/LUNA2000C/WebdynSunPM/BAT_Huawei_LUNA2000C_Generic.csv)<br>[`BAT_Huawei_LUNA2000_Generic.csv`](./Huawei/LUNA2000/WebdynSunPM/BAT_Huawei_LUNA2000_Generic.csv) | `2c7233ea0dfd5af1...` |
 | `SRC-HUA-002` | Protocol | **DTSU666-H 100 A and 250 A Smart Power Sensor User Manual** | [DTSU666-H 100 A and 250 A Smart Power Sensor User Manual.pdf](../sources/Huawei/DTSU666-H%20100%20A%20and%20250%20A%20Smart%20Power%20Sensor%20User%20Manual.pdf) | `PDF` | [`MET_Huawei_DTSU666_H_Generic.csv`](./Huawei/DTSU666_H/WebdynSunPM/MET_Huawei_DTSU666_H_Generic.csv) | `6333c9370a82ea88...` |
 | `SRC-HUA-003` | Protocol | **INV_Huawei_SUN2000MC_V200R023C00InterfaceDefinitions_issue01_2023** | [INV_Huawei_SUN2000MC_V200R023C00InterfaceDefinitions_issue01_2023.csv](../sources/Huawei/INV_Huawei_SUN2000MC_V200R023C00InterfaceDefinitions_issue01_2023.csv) | `CSV` | [`INV_Huawei_INV_Generic.csv`](./Huawei/INV/WebdynSunPM/INV_Huawei_INV_Generic.csv) | `fc7f7a68be38dba4...` |
-| `SRC-HUA-004` | Protocol | **LUNA2000C Modbus Port Definitions** | [LUNA2000C Modbus Port Definitions.pdf](../sources/Huawei/LUNA2000C%20Modbus%20Port%20Definitions.pdf) | `PDF` | [`BAT_Huawei_LUNA2000_Generic.csv`](./Huawei/LUNA2000/WebdynSunPM/BAT_Huawei_LUNA2000_Generic.csv)<br>[`BAT_Huawei_Luna_2000_Generic.csv`](./Huawei/Luna_2000/WebdynSunPM/BAT_Huawei_Luna_2000_Generic.csv) | `e41c774e2e645eb1...` |
-| `SRC-HUA-005` | Protocol | **Manuel d'utilisation Smart Power Control System LUNA2000-100KTL-M1** | [Manuel d'utilisation Smart Power Control System LUNA2000-100KTL-M1.pdf](../sources/Huawei/Manuel%20d%27utilisation%20Smart%20Power%20Control%20System%20LUNA2000-100KTL-M1.pdf) | `PDF` | [`BAT_Huawei_LUNA2000_Generic.csv`](./Huawei/LUNA2000/WebdynSunPM/BAT_Huawei_LUNA2000_Generic.csv)<br>[`INV_Huawei_SmartLogger_Generic.csv`](./Huawei/SmartLogger/WebdynSunPM/INV_Huawei_SmartLogger_Generic.csv)<br>[`MET_Huawei_Power_Generic.csv`](./Huawei/Power/WebdynSunPM/MET_Huawei_Power_Generic.csv) | `2099fe56c2604955...` |
-| `SRC-HUA-006` | Protocol | **Manuel d'utilisation Smart String ESS LUNA2000-(97KWH-1H1, 129KWH-2H1, 161KWH-2H1, 200KWH-2H1)** | [Manuel d'utilisation Smart String ESS LUNA2000-(97KWH-1H1, 129KWH-2H1, 161KWH-2H1, 200KWH-2H1).pdf](../sources/Huawei/Manuel%20d%27utilisation%20Smart%20String%20ESS%20LUNA2000-%2897KWH-1H1%2C%20129KWH-2H1%2C%20161KWH-2H1%2C%20200KWH-2H1%29.pdf) | `PDF` | [`BAT_Huawei_LUNA2000_Generic.csv`](./Huawei/LUNA2000/WebdynSunPM/BAT_Huawei_LUNA2000_Generic.csv)<br>[`INV_Huawei_SmartLogger_Generic.csv`](./Huawei/SmartLogger/WebdynSunPM/INV_Huawei_SmartLogger_Generic.csv) | `0212f1ce5f5ee389...` |
-| `SRC-HUA-007` | Protocol | **SUN2000 33-40 KTL MODBUS Interface Definitions** | [SUN2000 33-40 KTL MODBUS Interface Definitions.pdf](../sources/Huawei/SUN2000%2033-40%20KTL%20MODBUS%20Interface%20Definitions.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `58a26caac247eb35...` |
-| `SRC-HUA-008` | Protocol | **SUN2000 364233-A MODBUS Interface Definitions-20170731 (002)** | [SUN2000 364233-A MODBUS Interface Definitions-20170731 (002).pdf](../sources/Huawei/SUN2000%20364233-A%20MODBUS%20Interface%20Definitions-20170731%20%28002%29.pdf) | `PDF` | [`INV_Huawei_364233-A_Generic.csv`](./Huawei/364233-A/WebdynSunPM/INV_Huawei_364233-A_Generic.csv)<br>[`INV_Huawei_364233-A_noBF_Generic.csv`](./Huawei/364233-A_noBF/WebdynSunPM/INV_Huawei_364233-A_noBF_Generic.csv)<br>[`INV_Huawei_Modbus_364233-A_Generic.csv`](./Huawei/Modbus_364233-A/WebdynSunPM/INV_Huawei_Modbus_364233-A_Generic.csv)<br>[`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `694111e724438408...` |
-| `SRC-HUA-009` | Protocol | **SUN2000 8 10121517202328KTL MODBUS Interface Definitions** | [SUN2000 8 10121517202328KTL MODBUS Interface Definitions.pdf](../sources/Huawei/SUN2000%208%2010121517202328KTL%20MODBUS%20Interface%20Definitions.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `00a2123edcbc082f...` |
-| `SRC-HUA-010` | Protocol | **SUN2000-(12KTL-25KTL)-M5 Series User Manual** | [SUN2000-(12KTL-25KTL)-M5 Series User Manual.pdf](../sources/Huawei/SUN2000-%2812KTL-25KTL%29-M5%20Series%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `26913489d6e40588...` |
-| `SRC-HUA-011` | Protocol | **SUN2000-(29.9KTL, 33KTL-A, 36KTL, 42KTL) User Manual** | [SUN2000-(29.9KTL, 33KTL-A, 36KTL, 42KTL) User Manual.pdf](../sources/Huawei/SUN2000-%2829.9KTL%2C%2033KTL-A%2C%2036KTL%2C%2042KTL%29%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `8803ffc1fd34b801...` |
-| `SRC-HUA-012` | Protocol | **SUN2000-(30K, 40K)-MC0 Series User Manual** | [SUN2000-(30K, 40K)-MC0 Series User Manual.pdf](../sources/Huawei/SUN2000-%2830K%2C%2040K%29-MC0%20Series%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `9d481972fb8de195...` |
-| `SRC-HUA-013` | Protocol | **SUN2000-(50KTL-M060KTL-M065KTL-M070KTL-INM070KTL-C175KTL-C1) MODBUS Interface Definitions (003)** | [SUN2000-(50KTL-M060KTL-M065KTL-M070KTL-INM070KTL-C175KTL-C1) MODBUS Interface Definitions (003).pdf](../sources/Huawei/SUN2000-%2850KTL-M060KTL-M065KTL-M070KTL-INM070KTL-C175KTL-C1%29%20MODBUS%20Interface%20Definitions%20%28003%29.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `6dd01447c774775a...` |
-| `SRC-HUA-014` | Protocol | **SUN2000-(50KTL-ZHM3, 50KTL-M3, 50KTL-BRM3) User Manual** | [SUN2000-(50KTL-ZHM3, 50KTL-M3, 50KTL-BRM3) User Manual.pdf](../sources/Huawei/SUN2000-%2850KTL-ZHM3%2C%2050KTL-M3%2C%2050KTL-BRM3%29%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `bd1b2c3a864132c7...` |
-| `SRC-HUA-015` | Protocol | **SUN2000-(5K-12K)-MAP0 Series User Manual** | [SUN2000-(5K-12K)-MAP0 Series User Manual.pdf](../sources/Huawei/SUN2000-%285K-12K%29-MAP0%20Series%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `1972763fd5d6c21a...` |
-| `SRC-HUA-016` | Protocol | **SUN2000-(90KTL 95KTL 100KTL 105KTL) Series MODBUS Interface Definition** | [SUN2000-(90KTL 95KTL 100KTL 105KTL) Series MODBUS Interface Definition.pdf](../sources/Huawei/SUN2000-%2890KTL%2095KTL%20100KTL%20105KTL%29%20Series%20MODBUS%20Interface%20Definition.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `fe22298ad70d6d03...` |
-| `SRC-HUA-017` | Protocol | **SUN2000-100-125KTL-Series-UserManual** | [SUN2000-100-125KTL-Series-UserManual.pdf](../sources/Huawei/SUN2000-100-125KTL-Series-UserManual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv)<br>[`OTH_Huawei_9095100105_Generic.csv`](./Huawei/9095100105/WebdynSunPM/OTH_Huawei_9095100105_Generic.csv) | `6dbdc1f429fde2c2...` |
-| `SRC-HUA-018` | Protocol | **SUN2000-100KTL-USH0_User_Manual** | [SUN2000-100KTL-USH0_User_Manual.pdf](../sources/Huawei/SUN2000-100KTL-USH0_User_Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `af6aa45ad2e2bd60...` |
-| `SRC-HUA-019` | Protocol | **SUN2000-12~25K-MB0 ModbusInterfaceDefinitions_issue01_2023** | [SUN2000-12~25K-MB0 ModbusInterfaceDefinitions_issue01_2023.pdf](../sources/Huawei/SUN2000-12~25K-MB0%20ModbusInterfaceDefinitions_issue01_2023.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `07a0ce50cd8db105...` |
-| `SRC-HUA-020` | Protocol | **SUN2000-20-40KTL-M3-UserManual** | [SUN2000-20-40KTL-M3-UserManual.pdf](../sources/Huawei/SUN2000-20-40KTL-M3-UserManual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `df34a26bbbc8b685...` |
-| `SRC-HUA-021` | Protocol | **SUN2000-50K-MC0 User Manual** | [SUN2000-50K-MC0 User Manual.pdf](../sources/Huawei/SUN2000-50K-MC0%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `b4517a9e7770b27c...` |
-| `SRC-HUA-022` | Protocol | **SUN2000-55KTL-60KTL** | [SUN2000-55KTL-60KTL.pdf](../sources/Huawei/SUN2000-55KTL-60KTL.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `dcea8aa0abd4b8bd...` |
-| `SRC-HUA-023` | Protocol | **SUN2000-8-20KTL-M2_UserManual** | [SUN2000-8-20KTL-M2_UserManual.pdf](../sources/Huawei/SUN2000-8-20KTL-M2_UserManual.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `99be079a8ef504de...` |
-| `SRC-HUA-024` | Protocol | **SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023** | [SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf](../sources/Huawei/SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `300435994d5512a1...` |
+| `SRC-HUA-004` | Protocol | **LUNA2000C Modbus Port Definitions** | [LUNA2000C Modbus Port Definitions.pdf](../sources/Huawei/LUNA2000C%20Modbus%20Port%20Definitions.pdf) | `PDF` | [`BAT_Huawei_LUNA2000C_Generic.csv`](./Huawei/LUNA2000C/WebdynSunPM/BAT_Huawei_LUNA2000C_Generic.csv)<br>[`BAT_Huawei_LUNA2000_Generic.csv`](./Huawei/LUNA2000/WebdynSunPM/BAT_Huawei_LUNA2000_Generic.csv)<br>[`BAT_Huawei_Luna_2000_Generic.csv`](./Huawei/Luna_2000/WebdynSunPM/BAT_Huawei_Luna_2000_Generic.csv) | `e41c774e2e645eb1...` |
+| `SRC-HUA-005` | Protocol | **Manuel d'utilisation Smart Power Control System LUNA2000-100KTL-M1** | [Manuel d'utilisation Smart Power Control System LUNA2000-100KTL-M1.pdf](../sources/Huawei/Manuel%20d%27utilisation%20Smart%20Power%20Control%20System%20LUNA2000-100KTL-M1.pdf) | `PDF` | [`BAT_Huawei_LUNA2000C_Generic.csv`](./Huawei/LUNA2000C/WebdynSunPM/BAT_Huawei_LUNA2000C_Generic.csv)<br>[`BAT_Huawei_LUNA2000_Generic.csv`](./Huawei/LUNA2000/WebdynSunPM/BAT_Huawei_LUNA2000_Generic.csv)<br>[`INV_Huawei_SmartLogger_Generic.csv`](./Huawei/SmartLogger/WebdynSunPM/INV_Huawei_SmartLogger_Generic.csv)<br>[`MET_Huawei_Power_Generic.csv`](./Huawei/Power/WebdynSunPM/MET_Huawei_Power_Generic.csv) | `2099fe56c2604955...` |
+| `SRC-HUA-006` | Protocol | **Manuel d'utilisation Smart String ESS LUNA2000-(97KWH-1H1, 129KWH-2H1, 161KWH-2H1, 200KWH-2H1)** | [Manuel d'utilisation Smart String ESS LUNA2000-(97KWH-1H1, 129KWH-2H1, 161KWH-2H1, 200KWH-2H1).pdf](../sources/Huawei/Manuel%20d%27utilisation%20Smart%20String%20ESS%20LUNA2000-%2897KWH-1H1%2C%20129KWH-2H1%2C%20161KWH-2H1%2C%20200KWH-2H1%29.pdf) | `PDF` | [`BAT_Huawei_LUNA2000C_Generic.csv`](./Huawei/LUNA2000C/WebdynSunPM/BAT_Huawei_LUNA2000C_Generic.csv)<br>[`BAT_Huawei_LUNA2000_Generic.csv`](./Huawei/LUNA2000/WebdynSunPM/BAT_Huawei_LUNA2000_Generic.csv)<br>[`INV_Huawei_SmartLogger_Generic.csv`](./Huawei/SmartLogger/WebdynSunPM/INV_Huawei_SmartLogger_Generic.csv) | `0212f1ce5f5ee389...` |
+| `SRC-HUA-007` | Protocol | **SUN2000 33-40 KTL MODBUS Interface Definitions** | [SUN2000 33-40 KTL MODBUS Interface Definitions.pdf](../sources/Huawei/SUN2000%2033-40%20KTL%20MODBUS%20Interface%20Definitions.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `58a26caac247eb35...` |
+| `SRC-HUA-008` | Protocol | **SUN2000 364233-A MODBUS Interface Definitions-20170731 (002)** | [SUN2000 364233-A MODBUS Interface Definitions-20170731 (002).pdf](../sources/Huawei/SUN2000%20364233-A%20MODBUS%20Interface%20Definitions-20170731%20%28002%29.pdf) | `PDF` | [`INV_Huawei_364233-A_Generic.csv`](./Huawei/364233-A/WebdynSunPM/INV_Huawei_364233-A_Generic.csv)<br>[`INV_Huawei_364233-A_noBF_Generic.csv`](./Huawei/364233-A_noBF/WebdynSunPM/INV_Huawei_364233-A_noBF_Generic.csv)<br>[`INV_Huawei_Modbus_364233-A_Generic.csv`](./Huawei/Modbus_364233-A/WebdynSunPM/INV_Huawei_Modbus_364233-A_Generic.csv)<br>[`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>*(+5 more files)* | `694111e724438408...` |
+| `SRC-HUA-009` | Protocol | **SUN2000 8 10121517202328KTL MODBUS Interface Definitions** | [SUN2000 8 10121517202328KTL MODBUS Interface Definitions.pdf](../sources/Huawei/SUN2000%208%2010121517202328KTL%20MODBUS%20Interface%20Definitions.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `00a2123edcbc082f...` |
+| `SRC-HUA-010` | Protocol | **SUN2000-(12KTL-25KTL)-M5 Series User Manual** | [SUN2000-(12KTL-25KTL)-M5 Series User Manual.pdf](../sources/Huawei/SUN2000-%2812KTL-25KTL%29-M5%20Series%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `26913489d6e40588...` |
+| `SRC-HUA-011` | Protocol | **SUN2000-(29.9KTL, 33KTL-A, 36KTL, 42KTL) User Manual** | [SUN2000-(29.9KTL, 33KTL-A, 36KTL, 42KTL) User Manual.pdf](../sources/Huawei/SUN2000-%2829.9KTL%2C%2033KTL-A%2C%2036KTL%2C%2042KTL%29%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `8803ffc1fd34b801...` |
+| `SRC-HUA-012` | Protocol | **SUN2000-(30K, 40K)-MC0 Series User Manual** | [SUN2000-(30K, 40K)-MC0 Series User Manual.pdf](../sources/Huawei/SUN2000-%2830K%2C%2040K%29-MC0%20Series%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `9d481972fb8de195...` |
+| `SRC-HUA-013` | Protocol | **SUN2000-(50KTL-M060KTL-M065KTL-M070KTL-INM070KTL-C175KTL-C1) MODBUS Interface Definitions (003)** | [SUN2000-(50KTL-M060KTL-M065KTL-M070KTL-INM070KTL-C175KTL-C1) MODBUS Interface Definitions (003).pdf](../sources/Huawei/SUN2000-%2850KTL-M060KTL-M065KTL-M070KTL-INM070KTL-C175KTL-C1%29%20MODBUS%20Interface%20Definitions%20%28003%29.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `6dd01447c774775a...` |
+| `SRC-HUA-014` | Protocol | **SUN2000-(50KTL-ZHM3, 50KTL-M3, 50KTL-BRM3) User Manual** | [SUN2000-(50KTL-ZHM3, 50KTL-M3, 50KTL-BRM3) User Manual.pdf](../sources/Huawei/SUN2000-%2850KTL-ZHM3%2C%2050KTL-M3%2C%2050KTL-BRM3%29%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `bd1b2c3a864132c7...` |
+| `SRC-HUA-015` | Protocol | **SUN2000-(5K-12K)-MAP0 Series User Manual** | [SUN2000-(5K-12K)-MAP0 Series User Manual.pdf](../sources/Huawei/SUN2000-%285K-12K%29-MAP0%20Series%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `1972763fd5d6c21a...` |
+| `SRC-HUA-016` | Protocol | **SUN2000-(90KTL 95KTL 100KTL 105KTL) Series MODBUS Interface Definition** | [SUN2000-(90KTL 95KTL 100KTL 105KTL) Series MODBUS Interface Definition.pdf](../sources/Huawei/SUN2000-%2890KTL%2095KTL%20100KTL%20105KTL%29%20Series%20MODBUS%20Interface%20Definition.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `fe22298ad70d6d03...` |
+| `SRC-HUA-017` | Protocol | **SUN2000-100-125KTL-Series-UserManual** | [SUN2000-100-125KTL-Series-UserManual.pdf](../sources/Huawei/SUN2000-100-125KTL-Series-UserManual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+3 more files)* | `6dbdc1f429fde2c2...` |
+| `SRC-HUA-018` | Protocol | **SUN2000-100KTL-USH0_User_Manual** | [SUN2000-100KTL-USH0_User_Manual.pdf](../sources/Huawei/SUN2000-100KTL-USH0_User_Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `af6aa45ad2e2bd60...` |
+| `SRC-HUA-019` | Protocol | **SUN2000-12~25K-MB0 ModbusInterfaceDefinitions_issue01_2023** | [SUN2000-12~25K-MB0 ModbusInterfaceDefinitions_issue01_2023.pdf](../sources/Huawei/SUN2000-12~25K-MB0%20ModbusInterfaceDefinitions_issue01_2023.pdf) | `PDF` | [`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv) | `07a0ce50cd8db105...` |
+| `SRC-HUA-020` | Protocol | **SUN2000-20-40KTL-M3-UserManual** | [SUN2000-20-40KTL-M3-UserManual.pdf](../sources/Huawei/SUN2000-20-40KTL-M3-UserManual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `df34a26bbbc8b685...` |
+| `SRC-HUA-021` | Protocol | **SUN2000-50K-MC0 User Manual** | [SUN2000-50K-MC0 User Manual.pdf](../sources/Huawei/SUN2000-50K-MC0%20User%20Manual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `b4517a9e7770b27c...` |
+| `SRC-HUA-022` | Protocol | **SUN2000-55KTL-60KTL** | [SUN2000-55KTL-60KTL.pdf](../sources/Huawei/SUN2000-55KTL-60KTL.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `dcea8aa0abd4b8bd...` |
+| `SRC-HUA-023` | Protocol | **SUN2000-8-20KTL-M2_UserManual** | [SUN2000-8-20KTL-M2_UserManual.pdf](../sources/Huawei/SUN2000-8-20KTL-M2_UserManual.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `99be079a8ef504de...` |
+| `SRC-HUA-024` | Protocol | **SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023** | [SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf](../sources/Huawei/SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf) | `PDF` | [`INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv`](./Huawei/SUN2000_8_10KTL_LC0/WebdynSunPM/INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv) | `300435994d5512a1...` |
 | `SRC-HUA-025` | Protocol | **SUN2000C00_MODBUS Protocol** | [SUN2000C00_MODBUS Protocol.xlsm](../sources/Huawei/SUN2000C00_MODBUS%20Protocol.xlsm) | `XLSM` | *Manufacturer reference* | `c734287da6135dca...` |
 | `SRC-HUA-026` | Protocol | **SUN2000C11_MODBUS Protocol** | [SUN2000C11_MODBUS Protocol.xlsm](../sources/Huawei/SUN2000C11_MODBUS%20Protocol.xlsm) | `XLSM` | *Manufacturer reference* | `c9a7bf111b054f60...` |
 | `SRC-HUA-027` | Protocol | **SUN2000HA (60KTL-HV) MODBUS Interface Definitions** | [SUN2000HA (60KTL-HV) MODBUS Interface Definitions.pdf](../sources/Huawei/SUN2000HA%20%2860KTL-HV%29%20MODBUS%20Interface%20Definitions.pdf) | `PDF` | [`INV_Huawei_MODBUS_60-HV_Generic.csv`](./Huawei/MODBUS_60-HV/WebdynSunPM/INV_Huawei_MODBUS_60-HV_Generic.csv)<br>[`OTH_Huawei_60-HV_Generic.csv`](./Huawei/60-HV/WebdynSunPM/OTH_Huawei_60-HV_Generic.csv) | `8f62fe1535f7486c...` |
-| `SRC-HUA-028` | Protocol | **SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL)** | [SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL).pdf](../sources/Huawei/SUN2000L%20V100R001%20MODBUS%20Interface%20Definitions%282KTL%203KTL%203.6KTL%204%20KTL%205%20KTL%29.pdf) | `PDF` | *Manufacturer reference* | `cc7a3130e575d2c7...` |
-| `SRC-HUA-029` | Protocol | **SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025** | [SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf](../sources/Huawei/SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf) | `PDF` | *Manufacturer reference* | `ad635d997af4775f...` |
-| `SRC-HUA-030` | Protocol | **SUN2000MA_V100R001C00_ModbusInterfaceDefinitions_issue08_2024** | [SUN2000MA_V100R001C00_ModbusInterfaceDefinitions_issue08_2024.pdf](../sources/Huawei/SUN2000MA_V100R001C00_ModbusInterfaceDefinitions_issue08_2024.pdf) | `PDF` | *Manufacturer reference* | `27493fbbeb0eec03...` |
-| `SRC-HUA-031` | Protocol | **SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023** | [SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023.pdf](../sources/Huawei/SUN2000MC_V200R023C00_ModbusInterfaceDefinitions%20issue01_2023.pdf) | `PDF` | *Manufacturer reference* | `aee1ca1e60069ad4...` |
-| `SRC-HUA-032` | Protocol | **SUN2000_33-40ktlMODBUS Interface Definitions** | [SUN2000_33-40ktlMODBUS Interface Definitions.pdf](../sources/Huawei/SUN2000_33-40ktlMODBUS%20Interface%20Definitions.pdf) | `PDF` | [`INV_Huawei_SUN2000_Generic.csv`](./Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | `578b92b4235b6ec6...` |
+| `SRC-HUA-028` | Protocol | **SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL)** | [SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL).pdf](../sources/Huawei/SUN2000L%20V100R001%20MODBUS%20Interface%20Definitions%282KTL%203KTL%203.6KTL%204%20KTL%205%20KTL%29.pdf) | `PDF` | [`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv) | `cc7a3130e575d2c7...` |
+| `SRC-HUA-029` | Protocol | **SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025** | [SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf](../sources/Huawei/SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv) | `ad635d997af4775f...` |
+| `SRC-HUA-030` | Protocol | **SUN2000MA_V100R001C00_ModbusInterfaceDefinitions_issue08_2024** | [SUN2000MA_V100R001C00_ModbusInterfaceDefinitions_issue08_2024.pdf](../sources/Huawei/SUN2000MA_V100R001C00_ModbusInterfaceDefinitions_issue08_2024.pdf) | `PDF` | [`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv) | `27493fbbeb0eec03...` |
+| `SRC-HUA-031` | Protocol | **SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023** | [SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023.pdf](../sources/Huawei/SUN2000MC_V200R023C00_ModbusInterfaceDefinitions%20issue01_2023.pdf) | `PDF` | [`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv) | `aee1ca1e60069ad4...` |
+| `SRC-HUA-032` | Protocol | **SUN2000_33-40ktlMODBUS Interface Definitions** | [SUN2000_33-40ktlMODBUS Interface Definitions.pdf](../sources/Huawei/SUN2000_33-40ktlMODBUS%20Interface%20Definitions.pdf) | `PDF` | [`INV_Huawei_SUN2000LC_Generic.csv`](./Huawei/SUN2000LC/WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv)<br>[`INV_Huawei_SUN2000L_2_5KTL_Generic.csv`](./Huawei/SUN2000L_2_5KTL/WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv)<br>[`INV_Huawei_SUN2000MA_MB0_Generic.csv`](./Huawei/SUN2000MA_MB0/WebdynSunPM/INV_Huawei_SUN2000MA_MB0_Generic.csv)<br>[`INV_Huawei_SUN2000MC_Generic.csv`](./Huawei/SUN2000MC/WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv)<br>[`INV_Huawei_SUN2000_12_25K_MB0_Generic.csv`](./Huawei/SUN2000_12_25K_MB0/WebdynSunPM/INV_Huawei_SUN2000_12_25K_MB0_Generic.csv)<br>*(+2 more files)* | `578b92b4235b6ec6...` |
 | `SRC-HUA-033` | Protocol | **SmartLogger V300R024C00SPC100 ModBus Interface Definitions_19092024** | [SmartLogger V300R024C00SPC100 ModBus Interface Definitions_19092024.pdf](../sources/Huawei/SmartLogger%20V300R024C00SPC100%20ModBus%20Interface%20Definitions_19092024.pdf) | `PDF` | [`INV_Huawei_SmartLogger_Generic.csv`](./Huawei/SmartLogger/WebdynSunPM/INV_Huawei_SmartLogger_Generic.csv) | `3f7f74d8dbfc48db...` |
 
 ---
@@ -527,6 +678,18 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-HUK-002` | Protocol | **Hukseflux_SR20-D2_Doc_FR** | [Hukseflux_SR20-D2_Doc_FR.pdf](../sources/Hukseflux/Hukseflux_SR20-D2_Doc_FR.pdf) | `PDF` | [`SEN_Hukseflux_SR20-D2_Generic.csv`](./Hukseflux/SR20-D2/WebdynSunPM/SEN_Hukseflux_SR20-D2_Generic.csv)<br>[`SEN_Hukseflux_SR20_D2_Generic.csv`](./Hukseflux/SR20_D2/WebdynSunPM/SEN_Hukseflux_SR20_D2_Generic.csv) | `dfa6460731f2d6fb...` |
 | `SRC-HUK-003` | Protocol | **SR30_manual_v1803** | [SR30_manual_v1803.pdf](../sources/Hukseflux/SR30_manual_v1803.pdf) | `PDF` | [`SEN_Hukseflux_SR30_Generic.csv`](./Hukseflux/SR30/WebdynSunPM/SEN_Hukseflux_SR30_Generic.csv) | `2ae4a06afd35b61d...` |
 | `SRC-HUK-004` | Protocol | **sr20-d2** | [sr20-d2.pdf](../sources/Hukseflux/sr20-d2.pdf) | `PDF` | [`SEN_Hukseflux_SR20-D2_Generic.csv`](./Hukseflux/SR20-D2/WebdynSunPM/SEN_Hukseflux_SR20-D2_Generic.csv)<br>[`SEN_Hukseflux_SR20_D2_Generic.csv`](./Hukseflux/SR20_D2/WebdynSunPM/SEN_Hukseflux_SR20_D2_Generic.csv) | `ffbb6ead949fbfda...` |
+
+---
+
+## Hypercharger
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-HYP-001` | Protocol | **EN_HYC_XX_MAN_Load_management_manual_v2.3** | [EN_HYC_XX_MAN_Load_management_manual_v2.3.pdf](../sources/Hypercharger/EN_HYC_XX_MAN_Load_management_manual_v2.3.pdf) | `PDF` | [`OTH_Hypercharger_by_alpitronic_Generic.csv`](./Hypercharger/by_alpitronic/WebdynSunPM/OTH_Hypercharger_by_alpitronic_Generic.csv) | `f81911c3effe34d2...` |
 
 ---
 
@@ -555,6 +718,20 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## IME
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `3` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-IME-001` | Protocol | **NEMO96HD_Protokoll** | [NEMO96HD_Protokoll.pdf](../sources/IME/NEMO96HD_Protokoll.pdf) | `PDF` | [`MET_IME_Nemo_96HD_Generic.csv`](./IME/Nemo_96HD/WebdynSunPM/MET_IME_Nemo_96HD_Generic.csv)<br>[`MET_Imesys_NEMO_96HDLe_Generic.csv`](./Imesys/NEMO_96HDLe/WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv) | `11e0f08b6221dd90...` |
+| `SRC-IME-002` | Protocol | **PR139FR** | [PR139FR.pdf](../sources/IME/PR139FR.pdf) | `PDF` | [`MET_IME_Nemo_96HDLe_Generic.csv`](./IME/Nemo_96HDLe/WebdynSunPM/MET_IME_Nemo_96HDLe_Generic.csv)<br>[`MET_Imesys_NEMO_96HDLe_Generic.csv`](./Imesys/NEMO_96HDLe/WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv)<br>[`OTH_Imesys_PR139FR_Generic.csv`](./Imesys/PR139FR/WebdynSunPM/OTH_Imesys_PR139FR_Generic.csv) | `0435382818290ecc...` |
+| `SRC-IME-003` | Protocol | **PR_CE4DF3DTCL1FR** | [PR_CE4DF3DTCL1FR.pdf](../sources/IME/PR_CE4DF3DTCL1FR.pdf) | `PDF` | [`MET_IME_CE4DF3DTMID_Generic.csv`](./IME/CE4DF3DTMID/WebdynSunPM/MET_IME_CE4DF3DTMID_Generic.csv)<br>[`MET_IME_CE4TBDTMID_Generic.csv`](./IME/CE4TBDTMID/WebdynSunPM/MET_IME_CE4TBDTMID_Generic.csv)<br>[`MET_IME_GENERIC_Generic.csv`](./IME/Generic/WebdynSunPM/MET_IME_GENERIC_Generic.csv)<br>[`MET_IME_IM-MFD4ORFCDT1_Generic.csv`](./IME/IM-MFD4ORFCDT1/WebdynSunPM/MET_IME_IM-MFD4ORFCDT1_Generic.csv) | `297f303a604187e6...` |
+
+---
+
 ## Inepro
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -564,8 +741,8 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-INE-001` | Protocol | **Modbus register map - Inepro PRO1MOD_PRO380MOD** | [Modbus register map - Inepro PRO1MOD_PRO380MOD.pdf](../sources/Inepro/Modbus%20register%20map%20-%20Inepro%20PRO1MOD_PRO380MOD.pdf) | `PDF` | [`MET_Inepro_PRO380-MOD-CT_Generic.csv`](./Inepro/PRO380-MOD-CT/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Generic.csv)<br>[`MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv`](./Inepro/PRO380-MOD-CT_Inepro/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv) | `d3199a3178ba9beb...` |
-| `SRC-INE-002` | Protocol | **PRO380-Modbus table** | [PRO380-Modbus table.pdf](../sources/Inepro/PRO380-Modbus%20table.pdf) | `PDF` | [`MET_Inepro_PRO380-MOD-CT_Generic.csv`](./Inepro/PRO380-MOD-CT/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Generic.csv)<br>[`MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv`](./Inepro/PRO380-MOD-CT_Inepro/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv) | `c3a9af2e54468063...` |
-| `SRC-INE-003` | Protocol | **PRO380-user-manual-V2 18v6** | [PRO380-user-manual-V2 18v6.pdf](../sources/Inepro/PRO380-user-manual-V2%2018v6.pdf) | `PDF` | [`MET_Inepro_PRO380-MOD-CT_Generic.csv`](./Inepro/PRO380-MOD-CT/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Generic.csv)<br>[`MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv`](./Inepro/PRO380-MOD-CT_Inepro/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv) | `32a391b92bc34a87...` |
+| `SRC-INE-002` | Protocol | **PRO380-Modbus table** | [PRO380-Modbus table.pdf](../sources/Inepro/PRO380-Modbus%20table.pdf) | `PDF` | [`MET_Inepro_PRO380-MOD-CT_Generic.csv`](./Inepro/PRO380-MOD-CT/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Generic.csv)<br>[`MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv`](./Inepro/PRO380-MOD-CT_Inepro/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv)<br>[`MET_SolarLog_POLIER_PROMOD380_Generic.csv`](./SolarLog/POLIER_PROMOD380/WebdynSunPM/MET_SolarLog_POLIER_PROMOD380_Generic.csv) | `c3a9af2e54468063...` |
+| `SRC-INE-003` | Protocol | **PRO380-user-manual-V2 18v6** | [PRO380-user-manual-V2 18v6.pdf](../sources/Inepro/PRO380-user-manual-V2%2018v6.pdf) | `PDF` | [`MET_Inepro_PRO380-MOD-CT_Generic.csv`](./Inepro/PRO380-MOD-CT/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Generic.csv)<br>[`MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv`](./Inepro/PRO380-MOD-CT_Inepro/WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Inepro_Generic.csv)<br>[`MET_SolarLog_PRO380_WORK_Generic.csv`](./SolarLog/PRO380_WORK/WebdynSunPM/MET_SolarLog_PRO380_WORK_Generic.csv) | `32a391b92bc34a87...` |
 
 ---
 
@@ -694,6 +871,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Kerneli
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-KER-001` | Protocol | **ST1N2435_eng** | [ST1N2435_eng.pdf](../sources/Kerneli/ST1N2435_eng.pdf) | `PDF` | [`INV_Kerneli_Sistemi_ST124-22_Generic.csv`](./Kerneli/Sistemi_ST124-22/WebdynSunPM/INV_Kerneli_Sistemi_ST124-22_Generic.csv)<br>[`OTH_Kerneli_Sistemi_ST1_Generic.csv`](./Kerneli/Sistemi_ST1/WebdynSunPM/OTH_Kerneli_Sistemi_ST1_Generic.csv) | `0b4f40a96a724176...` |
+
+---
+
 ## KippZonen
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -742,7 +931,31 @@ Every production definition follows the five Apollo quality standards:
 |---|---|---|---|:---:|---|:---:|
 | `SRC-KST-001` | Protocol | **3_KSG1－250KInverterModbusCommunicationProtocol3.6** | [3_KSG1－250KInverterModbusCommunicationProtocol3.6.pdf](../sources/Kstar/3_KSG1%EF%BC%8D250KInverterModbusCommunicationProtocol3.6.pdf) | `PDF` | [`INV_Kstar_KIG1-250K_Generic.csv`](./Kstar/KIG1-250K/WebdynSunPM/INV_Kstar_KIG1-250K_Generic.csv)<br>[`INV_Kstar_KSG1-250K_Generic.csv`](./Kstar/KSG1-250K/WebdynSunPM/INV_Kstar_KSG1-250K_Generic.csv) | `e10931717484d843...` |
 | `SRC-KST-002` | Protocol | **KSG1_250K inverter MODBUS communication protocol V3.7 standard 20240614 (English)** | [KSG1_250K inverter MODBUS communication protocol V3.7 standard 20240614 (English).pdf](../sources/Kstar/KSG1_250K%20inverter%20MODBUS%20communication%20protocol%20V3.7%20standard%2020240614%20%28English%29.pdf) | `PDF` | [`INV_Kstar_KIG1-250K_Generic.csv`](./Kstar/KIG1-250K/WebdynSunPM/INV_Kstar_KIG1-250K_Generic.csv) | `546181135533b0d2...` |
-| `SRC-KST-003` | Protocol | **KSTAR_KSG1－60K Inverter Modbus Communication Protocol** | [KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf](../sources/Kstar/KSTAR_KSG1%EF%BC%8D60K%20Inverter%20Modbus%20Communication%20Protocol.pdf) | `PDF` | *Manufacturer reference* | `96dd4162f60f15bd...` |
+| `SRC-KST-003` | Protocol | **KSTAR_KSG1－60K Inverter Modbus Communication Protocol** | [KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf](../sources/Kstar/KSTAR_KSG1%EF%BC%8D60K%20Inverter%20Modbus%20Communication%20Protocol.pdf) | `PDF` | [`INV_Kstar_KSG_1_60K_Generic.csv`](./Kstar/KSG_1_60K/WebdynSunPM/INV_Kstar_KSG_1_60K_Generic.csv) | `96dd4162f60f15bd...` |
+
+---
+
+## LSI
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-LSI-001` | Protocol | **INSTUM_01242_en** | [INSTUM_01242_en.pdf](../sources/LSI/INSTUM_01242_en.pdf) | `PDF` | [`SEN_LSI_DPA870_873_Generic.csv`](./LSI/DPA870_873/WebdynSunPM/SEN_LSI_DPA870_873_Generic.csv)<br>[`SEN_LSI_SRL_LSILASTEM_Generic.csv`](./LSI/SRL_LSILASTEM/WebdynSunPM/SEN_LSI_SRL_LSILASTEM_Generic.csv) | `2aa524617749eebc...` |
+
+---
+
+## Lacecal
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-LAC-001` | Protocol | **Lacecal-ITR-2.0-manual** | [Lacecal-ITR-2.0-manual.pdf](../sources/Lacecal/Lacecal-ITR-2.0-manual.pdf) | `PDF` | [`MET_Lacecal_ITR2_0_Generic.csv`](./Lacecal/ITR2_0/WebdynSunPM/MET_Lacecal_ITR2_0_Generic.csv) | `927717dd17c563c8...` |
 
 ---
 
@@ -820,6 +1033,19 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## MCI
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `2` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-MCI-001` | Protocol | **RI-D140-C-COMM-V01** | [RI-D140-C-COMM-V01.pdf](../sources/MCI/RI-D140-C-COMM-V01.pdf) | `PDF` | [`MET_MCI_RI-D140-C_Generic.csv`](./MCI/RI-D140-C/WebdynSunPM/MET_MCI_RI-D140-C_Generic.csv) | `6323746c9db45a6f...` |
+| `SRC-MCI-002` | Protocol | **ins-CONTAX-D-6041-BUS** | [ins-CONTAX-D-6041-BUS.pdf](../sources/MCI/ins-CONTAX-D-6041-BUS.pdf) | `PDF` | [`OTH_MCI_contax_d_Generic.csv`](./MCI/contax_d/WebdynSunPM/OTH_MCI_contax_d_Generic.csv) | `8215319a6a27fece...` |
+
+---
+
 ## MarsRenewable
 - **Standard Protocol**: Modbus TCP (FC 03, 04, 06, 16)
 - **Baudrate & Framing**: TCP Port 502 | Modbus TCP encapsulation
@@ -829,6 +1055,18 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-MAR-001` | Protocol | **MarsLocalController_IO List_ModbusTCP_V7.0** | [MarsLocalController_IO List_ModbusTCP_V7.0.xlsx](../sources/MarsRenewable/MarsLocalController_IO%20List_ModbusTCP_V7.0.xlsx) | `XLSX` | [`COM_MarsRenewable_LocalController_EMS_Generic.csv`](./MarsRenewable/LocalController_EMS/WebdynSunPM/COM_MarsRenewable_LocalController_EMS_Generic.csv) | `a7604630355335c4...` |
+
+---
+
+## Maximet
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-MAX-001` | Protocol | **1957-ps-021-maximet-manual-iss14** | [1957-ps-021-maximet-manual-iss14.pdf](../sources/Maximet/1957-ps-021-maximet-manual-iss14.pdf) | `PDF` | [`SEN_Maximet_GMX600_Generic.csv`](./Maximet/GMX600/WebdynSunPM/SEN_Maximet_GMX600_Generic.csv) | `30d38e0ee7b94700...` |
 
 ---
 
@@ -912,8 +1150,8 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-PQP-001` | Protocol | **14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96** | [14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv](../sources/PQPlus/14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv) | `CSV` | [`MET_PQPlus_UMD96_Generic.csv`](./PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv) | `e20ce8c459407b27...` |
-| `SRC-PQP-002` | Protocol | **pqplus-com-protokoll-modbus_3_0** | [pqplus-com-protokoll-modbus_3_0.pdf](../sources/PQPlus/pqplus-com-protokoll-modbus_3_0.pdf) | `PDF` | [`MET_PQPlus_UMD96_Generic.csv`](./PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv) | `766db730562de093...` |
+| `SRC-PQP-001` | Protocol | **14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96** | [14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv](../sources/PQPlus/14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv) | `CSV` | [`MET_AEberle_14178-PM_MODBUS_Generic.csv`](./AEberle/14178-PM_MODBUS/WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv)<br>[`MET_PQPlus_UMD96_Generic.csv`](./PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv) | `e20ce8c459407b27...` |
+| `SRC-PQP-002` | Protocol | **pqplus-com-protokoll-modbus_3_0** | [pqplus-com-protokoll-modbus_3_0.pdf](../sources/PQPlus/pqplus-com-protokoll-modbus_3_0.pdf) | `PDF` | [`MET_AEberle_14178-PM_MODBUS_Generic.csv`](./AEberle/14178-PM_MODBUS/WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv)<br>[`MET_PQPlus_UMD96_Generic.csv`](./PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv) | `766db730562de093...` |
 
 ---
 
@@ -987,7 +1225,7 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-SAJ-001` | Protocol | **CM2 Smart CI BESS Datasheet-New-EN** | [CM2 Smart CI BESS Datasheet-New-EN.pdf](../sources/SAJ/CM2%20Smart%20CI%20BESS%20Datasheet-New-EN.pdf) | `PDF` | [`OTH_SAJ_CM2-_Generic.csv`](./SAJ/CM2-/WebdynSunPM/OTH_SAJ_CM2-_Generic.csv) | `15489da578601277...` |
-| `SRC-SAJ-002` | Protocol | **H2-3~6K-S2 single phase communication protocol -2022.12.02-EN** | [H2-3~6K-S2 single phase communication protocol -2022.12.02-EN.pdf](../sources/SAJ/H2-3~6K-S2%20single%20phase%20communication%20protocol%20-2022.12.02-EN.pdf) | `PDF` | *Manufacturer reference* | `5a07485335e123aa...` |
+| `SRC-SAJ-002` | Protocol | **H2-3~6K-S2 single phase communication protocol -2022.12.02-EN** | [H2-3~6K-S2 single phase communication protocol -2022.12.02-EN.pdf](../sources/SAJ/H2-3~6K-S2%20single%20phase%20communication%20protocol%20-2022.12.02-EN.pdf) | `PDF` | [`INV_SAJ_H2_3_6K_S2_Generic.csv`](./SAJ/H2_3_6K_S2/WebdynSunPM/INV_SAJ_H2_3_6K_S2_Generic.csv) | `5a07485335e123aa...` |
 | `SRC-SAJ-003` | Protocol | **Modbus protocol for SAJ CM2-EMS Module-EN-2026.02** | [Modbus protocol for SAJ CM2-EMS Module-EN-2026.02.xlsx](../sources/SAJ/Modbus%20protocol%20for%20SAJ%20CM2-EMS%20Module-EN-2026.02.xlsx) | `XLSX` | [`OTH_SAJ_CM2-_Generic.csv`](./SAJ/CM2-/WebdynSunPM/OTH_SAJ_CM2-_Generic.csv) | `7ff9d0ae06b337a3...` |
 | `SRC-SAJ-004` | Protocol | **SAJ_MODBUS-communication protocol-R5R6C6 V7.2 (004)** | [SAJ_MODBUS-communication protocol-R5R6C6 V7.2 (004).pdf](../sources/SAJ/SAJ_MODBUS-communication%20protocol-R5R6C6%20V7.2%20%28004%29.pdf) | `PDF` | [`INV_SAJ_PLUS_R5_Generic.csv`](./SAJ/PLUS_R5/WebdynSunPM/INV_SAJ_PLUS_R5_Generic.csv)<br>[`INV_SAJ_R5_R6_Generic.csv`](./SAJ/R5_R6/WebdynSunPM/INV_SAJ_R5_R6_Generic.csv)<br>[`INV_SAJ_R6_Generic.csv`](./SAJ/R6/WebdynSunPM/INV_SAJ_R6_Generic.csv) | `05f83b64cf6a23f1...` |
 | `SRC-SAJ-005` | Protocol | **Suntrio-TL Modbus protocal** | [Suntrio-TL Modbus protocal.pdf](../sources/SAJ/Suntrio-TL%20Modbus%20protocal.pdf) | `PDF` | [`INV_SAJ_sunTrioTL_Generic.csv`](./SAJ/sunTrioTL/WebdynSunPM/INV_SAJ_sunTrioTL_Generic.csv) | `f7d8fc69aef1826d...` |
@@ -1013,7 +1251,7 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-SMA-016` | Protocol | **STP125-70** | [SMA-Modbus-TI-de-10.pdf](../sources/SMA/STP125-70/SMA-Modbus-TI-de-10.pdf) | `PDF` | *Manufacturer reference* | `1a86423f40bb17fe...` |
 | `SRC-SMA-017` | Protocol | **STP125-70** | [SMA-Modbus-TI-en-10.pdf](../sources/SMA/STP125-70/SMA-Modbus-TI-en-10.pdf) | `PDF` | *Manufacturer reference* | `cd2acca7d960b099...` |
 | `SRC-SMA-018` | Protocol | **STP125-70** | [parameterlist_de.html](../sources/SMA/STP125-70/parameterlist_de.html) | `HTML` | *Manufacturer reference* | `96e2c993a358ad1b...` |
-| `SRC-SMA-019` | Protocol | **STP125-70** | [parameterlist_en.html](../sources/SMA/STP125-70/parameterlist_en.html) | `HTML` | *Manufacturer reference* | `9b31ccd191ce6ca7...` |
+| `SRC-SMA-019` | Protocol | **STP125-70** | [parameterlist_en.html](../sources/SMA/STP125-70/parameterlist_en.html) | `HTML` | [`INV_SMA_STP_125_70_Generic.csv`](./SMA/STP_125_70/WebdynSunPM/INV_SMA_STP_125_70_Generic.csv) | `9b31ccd191ce6ca7...` |
 | `SRC-SMA-020` | Protocol | **STP125-70** | [parameterlist_fr.html](../sources/SMA/STP125-70/parameterlist_fr.html) | `HTML` | *Manufacturer reference* | `baa4ff02bfec280c...` |
 | `SRC-SMA-008` | Protocol | **SUNNY TRIPOWER 125** | [SUNNY TRIPOWER 125.pdf](../sources/SMA/SUNNY%20TRIPOWER%20125.pdf) | `PDF` | [`INV_SMA_Sunny_Boy_Generic.csv`](./SMA/Sunny_Boy/WebdynSunPM/INV_SMA_Sunny_Boy_Generic.csv)<br>[`INV_SMA_Sunny_Central_Generic.csv`](./SMA/SUNNY_CENTRAL/WebdynSunPM/INV_SMA_Sunny_Central_Generic.csv)<br>[`INV_SMA_Sunny_Central_Storage_Generic.csv`](./SMA/Sunny_Central_Storage/WebdynSunPM/INV_SMA_Sunny_Central_Storage_Generic.csv)<br>[`INV_SMA_Sunny_Tripower_Core2_Generic.csv`](./SMA/Sunny_Tripower_Core2/WebdynSunPM/INV_SMA_Sunny_Tripower_Core2_Generic.csv)<br>[`INV_SMA_Sunny_Tripower_SHP_Generic.csv`](./SMA/Sunny_Tripower_SHP/WebdynSunPM/INV_SMA_Sunny_Tripower_SHP_Generic.csv)<br>*(+1 more files)* | `d02c88bce69281cb...` |
 | `SRC-SMA-009` | Protocol | **SUNNY TRIPOWER X60 (STP 50-80 - STP 60-80)** | [SUNNY TRIPOWER X60 (STP 50-80 - STP 60-80).pdf](../sources/SMA/SUNNY%20TRIPOWER%20X60%20%28STP%2050-80%20-%20STP%2060-80%29.pdf) | `PDF` | [`INV_SMA_Sunny_Boy_Generic.csv`](./SMA/Sunny_Boy/WebdynSunPM/INV_SMA_Sunny_Boy_Generic.csv)<br>[`INV_SMA_Sunny_Central_Generic.csv`](./SMA/SUNNY_CENTRAL/WebdynSunPM/INV_SMA_Sunny_Central_Generic.csv)<br>[`INV_SMA_Sunny_Central_Storage_Generic.csv`](./SMA/Sunny_Central_Storage/WebdynSunPM/INV_SMA_Sunny_Central_Storage_Generic.csv)<br>[`INV_SMA_Sunny_Tripower_Core2_Generic.csv`](./SMA/Sunny_Tripower_Core2/WebdynSunPM/INV_SMA_Sunny_Tripower_Core2_Generic.csv)<br>[`INV_SMA_Sunny_Tripower_SHP_Generic.csv`](./SMA/Sunny_Tripower_SHP/WebdynSunPM/INV_SMA_Sunny_Tripower_SHP_Generic.csv)<br>*(+1 more files)* | `a102abf3bd4220ca...` |
@@ -1021,8 +1259,44 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-SMA-011` | Protocol | **WEBBOX_SC-COM-MODBUS-TD-en-16** | [WEBBOX_SC-COM-MODBUS-TD-en-16.pdf](../sources/SMA/WEBBOX_SC-COM-MODBUS-TD-en-16.pdf) | `PDF` | [`COM_SMA_ClusterController_Generic.csv`](./SMA/ClusterController/WebdynSunPM/COM_SMA_ClusterController_Generic.csv)<br>[`COM_SMA_ComGateway_Generic.csv`](./SMA/ComGateway/WebdynSunPM/COM_SMA_ComGateway_Generic.csv)<br>[`COM_SMA_DataManager_M_Generic.csv`](./SMA/DataManager_M/WebdynSunPM/COM_SMA_DataManager_M_Generic.csv)<br>[`INV_SMA_Webbox_Generic.csv`](./SMA/Webbox/WebdynSunPM/INV_SMA_Webbox_Generic.csv) | `23a634b5e12902c0...` |
 | `SRC-SMA-012` | Protocol | **WPM01DC8D_SMA_STPX_S4E** | [WPM01DC8D_SMA_STPX_S4E.csv](../sources/SMA/WPM01DC8D_SMA_STPX_S4E.csv) | `CSV` | [`INV_SMA_Sunny_Tripower_X_Generic.csv`](./SMA/Sunny_Tripower_X/WebdynSunPM/INV_SMA_Sunny_Tripower_X_Generic.csv) | `259dd9b4576239d5...` |
 | `SRC-SMA-013` | Protocol | **parameterlist_fr** | [parameterlist_fr.html](../sources/SMA/parameterlist_fr.html) | `HTML` | *Manufacturer reference* | `f8a2d172a250294f...` |
-| `SRC-SMA-014` | Protocol | **parameterlist_fr_STP50-41** | [parameterlist_fr_STP50-41.html](../sources/SMA/parameterlist_fr_STP50-41.html) | `HTML` | [`INV_SMA_Sunny_Tripower_X_Generic.csv`](./SMA/Sunny_Tripower_X/WebdynSunPM/INV_SMA_Sunny_Tripower_X_Generic.csv) | `5d42a221a5a79f5d...` |
+| `SRC-SMA-014` | Protocol | **parameterlist_fr_STP50-41** | [parameterlist_fr_STP50-41.html](../sources/SMA/parameterlist_fr_STP50-41.html) | `HTML` | [`INV_SMA_STP_50_41_Generic.csv`](./SMA/STP_50_41/WebdynSunPM/INV_SMA_STP_50_41_Generic.csv)<br>[`INV_SMA_Sunny_Tripower_X_Generic.csv`](./SMA/Sunny_Tripower_X/WebdynSunPM/INV_SMA_Sunny_Tripower_X_Generic.csv) | `5d42a221a5a79f5d...` |
 | `SRC-SMA-015` | Protocol | **parameterlist_fr_V3_16_20_R** | [parameterlist_fr_V3_16_20_R.html](../sources/SMA/parameterlist_fr_V3_16_20_R.html) | `HTML` | [`INV_SMA_Sunny_Tripower_X_Generic.csv`](./SMA/Sunny_Tripower_X/WebdynSunPM/INV_SMA_Sunny_Tripower_X_Generic.csv) | `d33b351ea5b058f1...` |
+
+---
+
+## SRegeltechnik
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-SRE-001` | Protocol | **rtm-1-modbus__gb** | [rtm-1-modbus__gb.pdf](../sources/SRegeltechnik/rtm-1-modbus__gb.pdf) | `PDF` | [`SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv`](./SRegeltechnik/S_REGELTECHNIK/WebdynSunPM/SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv)<br>[`SEN_Termasgard_RTM1_Generic.csv`](./Termasgard/RTM1/WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv) | `761a67a6fc3d4c61...` |
+
+---
+
+## Saci
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-SAC-001` | Protocol | **SACI_ENG_M1DL3_RS485_MANUAL** | [SACI_ENG_M1DL3_RS485_MANUAL.pdf](../sources/Saci/SACI_ENG_M1DL3_RS485_MANUAL.pdf) | `PDF` | [`MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv`](./Saci/MDL3-MID_M1DL3T-MID/WebdynSunPM/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv) | `d2cdfa2df46b0b0d...` |
+
+---
+
+## Salicru
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-SAL-001` | Protocol | **IN73901** | [IN73901.pdf](../sources/Salicru/IN73901.pdf) | `PDF` | [`INV_Salicru_EQUINOX2_Generic.csv`](./Salicru/EQUINOX2/WebdynSunPM/INV_Salicru_EQUINOX2_Generic.csv) | `7c09a1ce1c30361c...` |
 
 ---
 
@@ -1045,7 +1319,7 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-SCH-009` | Protocol | **ION9000_Modbus_Map_004.005.000** | [ION9000_Modbus_Map_004.005.000.xlsx](../sources/Schneider/ION9000_Modbus_Map_004.005.000.xlsx) | `XLSX` | [`MET_Schneider_PM5000_IEM3000_Generic.csv`](./Schneider/PM5000_IEM3000/WebdynSunPM/MET_Schneider_PM5000_IEM3000_Generic.csv)<br>[`OTH_Schneider_ION9000_Modbus_Generic.csv`](./Schneider/ION9000_Modbus/WebdynSunPM/OTH_Schneider_ION9000_Modbus_Generic.csv)<br>[`OTH_Schneider_PM8000_Modbus_Generic.csv`](./Schneider/PM8000_Modbus/WebdynSunPM/OTH_Schneider_PM8000_Modbus_Generic.csv) | `fd046c845dc43a11...` |
 | `SRC-SCH-010` | Protocol | **Onduleurs triphasés raccordés au réseau Conext CL Conext CL 20000E Conext CL 25000E** | [Onduleurs triphasés raccordés au réseau Conext CL Conext CL 20000E Conext CL 25000E.pdf](../sources/Schneider/Onduleurs%20triphas%C3%A9s%20raccord%C3%A9s%20au%20r%C3%A9seau%20Conext%20CL%20Conext%20CL%2020000E%20Conext%20CL%2025000E.pdf) | `PDF` | [`INV_Schneider_CONEXT_CORE_Generic.csv`](./Schneider/CONEXT_CORE/WebdynSunPM/INV_Schneider_CONEXT_CORE_Generic.csv)<br>[`INV_Schneider_Conext_CL_Generic.csv`](./Schneider/Conext_CL/WebdynSunPM/INV_Schneider_Conext_CL_Generic.csv) | `1dfc326ac1d66059...` |
 | `SRC-SCH-011` | Protocol | **PM5100_PM5300_PMC Register List** | [PM5100_PM5300_PMC Register List.xls](../sources/Schneider/PM5100_PM5300_PMC%20Register%20List.xls) | `XLS` | [`MET_Schneider_PMC_Generic.csv`](./Schneider/PMC/WebdynSunPM/MET_Schneider_PMC_Generic.csv) | `0f4b9cd06688f3cc...` |
-| `SRC-SCH-012` | Protocol | **PM51xx_PM53xx_PMC Register List_v2011_v2021_R01** | [PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls](../sources/Schneider/PM51xx_PM53xx_PMC%20Register%20List_v2011_v2021_R01.xls) | `XLS` | [`MET_Schneider_PMC_Generic.csv`](./Schneider/PMC/WebdynSunPM/MET_Schneider_PMC_Generic.csv) | `4895b7c5a5caa8fa...` |
+| `SRC-SCH-012` | Protocol | **PM51xx_PM53xx_PMC Register List_v2011_v2021_R01** | [PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls](../sources/Schneider/PM51xx_PM53xx_PMC%20Register%20List_v2011_v2021_R01.xls) | `XLS` | [`MET_Schneider_PM5110_Generic.csv`](./Schneider/PM5110/WebdynSunPM/MET_Schneider_PM5110_Generic.csv)<br>[`MET_Schneider_PM53xx_Generic.csv`](./Schneider/PM53xx/WebdynSunPM/MET_Schneider_PM53xx_Generic.csv) | `4895b7c5a5caa8fa...` |
 | `SRC-SCH-013` | Protocol | **PM5560_PM5563_PM5563RD_ModbusRegisterList_v2.3.0** | [PM5560_PM5563_PM5563RD_ModbusRegisterList_v2.3.0.xlsx](../sources/Schneider/PM5560_PM5563_PM5563RD_ModbusRegisterList_v2.3.0.xlsx) | `XLSX` | [`OTH_Schneider_PM5560_PM5563_Generic.csv`](./Schneider/PM5560_PM5563/WebdynSunPM/OTH_Schneider_PM5560_PM5563_Generic.csv) | `086689adea7d5713...` |
 | `SRC-SCH-014` | Protocol | **PM8000_Modbus_Map** | [PM8000_Modbus_Map.xlsx](../sources/Schneider/PM8000_Modbus_Map.xlsx) | `XLSX` | [`OTH_Schneider_PM8000_Modbus_Generic.csv`](./Schneider/PM8000_Modbus/WebdynSunPM/OTH_Schneider_PM8000_Modbus_Generic.csv) | `e710e03b3885900a...` |
 | `SRC-SCH-015` | Protocol | **Quick_start_Sepam_serie48** | [Quick_start_Sepam_serie48.pdf](../sources/Schneider/Quick_start_Sepam_serie48.pdf) | `PDF` | [`MET_Schneider_SEPAM_S48_Generic.csv`](./Schneider/SEPAM_S48/WebdynSunPM/MET_Schneider_SEPAM_S48_Generic.csv) | `9fe9f1ce87f50d43...` |
@@ -1054,6 +1328,18 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-SCH-018` | Protocol | **TP20170101_Conext-Core-XC-Using-Modbus-App-NoteAP-XC-095** | [TP20170101_Conext-Core-XC-Using-Modbus-App-NoteAP-XC-095.pdf](../sources/Schneider/TP20170101_Conext-Core-XC-Using-Modbus-App-NoteAP-XC-095.pdf) | `PDF` | [`INV_Schneider_CONEXT_CORE_Generic.csv`](./Schneider/CONEXT_CORE/WebdynSunPM/INV_Schneider_CONEXT_CORE_Generic.csv)<br>[`INV_Schneider_Conext_CL_Generic.csv`](./Schneider/Conext_CL/WebdynSunPM/INV_Schneider_Conext_CL_Generic.csv) | `e1a57359fdd4954f...` |
 | `SRC-SCH-019` | Protocol | **ZZ4894_FicheConextRL** | [ZZ4894_FicheConextRL.pdf](../sources/Schneider/ZZ4894_FicheConextRL.pdf) | `PDF` | [`INV_Schneider_CONEXT_CORE_Generic.csv`](./Schneider/CONEXT_CORE/WebdynSunPM/INV_Schneider_CONEXT_CORE_Generic.csv)<br>[`INV_Schneider_Conext_CL_Generic.csv`](./Schneider/Conext_CL/WebdynSunPM/INV_Schneider_Conext_CL_Generic.csv) | `b6128da1340dbdb1...` |
 | `SRC-SCH-020` | Protocol | **iem2050_series_user_manual_table** | [iem2050_series_user_manual_table.pdf](../sources/Schneider/iem2050_series_user_manual_table.pdf) | `PDF` | [`MET_Schneider_IEM2050_Generic.csv`](./Schneider/IEM2050/WebdynSunPM/MET_Schneider_IEM2050_Generic.csv) | `3c7f0cb6621c5fdb...` |
+
+---
+
+## Seven
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-SEV-001` | Protocol | **3S-IS_Irradiance-Sensor_Modbus-Map_v1** | [3S-IS_Irradiance-Sensor_Modbus-Map_v1.pdf](../sources/Seven/3S-IS_Irradiance-Sensor_Modbus-Map_v1.pdf) | `PDF` | [`SEN_Seven_3S-IS_8.0_Generic.csv`](./Seven/3S-IS_8.0/WebdynSunPM/SEN_Seven_3S-IS_8.0_Generic.csv)<br>[`SEN_Seven_3S-IS_8_Generic.csv`](./Seven/3S-IS_8/WebdynSunPM/SEN_Seven_3S-IS_8_Generic.csv)<br>[`SEN_Seven_3S-IS_Generic.csv`](./Seven/3S-IS/WebdynSunPM/SEN_Seven_3S-IS_Generic.csv)<br>[`SEN_Seven_SEVENSENSORSOLUTION_3SIS_Generic.csv`](./Seven/SEVENSENSORSOLUTION_3SIS/WebdynSunPM/SEN_Seven_SEVENSENSORSOLUTION_3SIS_Generic.csv) | `6ed2de5368e2cf3d...` |
 
 ---
 
@@ -1147,15 +1433,15 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-SOC-004` | Protocol | **COUNTIS-P44-P46_QUICK-START-GUIDE_2025-12-11-17-18-18_552772_MULTI_PLURI** | [COUNTIS-P44-P46_QUICK-START-GUIDE_2025-12-11-17-18-18_552772_MULTI_PLURI.pdf](../sources/Socomec/COUNTIS-P44-P46_QUICK-START-GUIDE_2025-12-11-17-18-18_552772_MULTI_PLURI.pdf) | `PDF` | [`MET_Socomec_Countis_E2x_Generic.csv`](./Socomec/Countis_E2x/WebdynSunPM/MET_Socomec_Countis_E2x_Generic.csv)<br>[`MET_Socomec_Countis_E5x_Generic.csv`](./Socomec/Countis_E5x/WebdynSunPM/MET_Socomec_Countis_E5x_Generic.csv)<br>[`MET_Socomec_Countis_P44_Generic.csv`](./Socomec/Countis_P44/WebdynSunPM/MET_Socomec_Countis_P44_Generic.csv) | `99eaf86ac9e941ec...` |
 | `SRC-SOC-005` | Protocol | **Countis_P44_Modbus_Registers** | [Countis_P44_Modbus_Registers.pdf](../sources/Socomec/Countis_P44_Modbus_Registers.pdf) | `PDF` | [`MET_Socomec_Countis_E2x_Generic.csv`](./Socomec/Countis_E2x/WebdynSunPM/MET_Socomec_Countis_E2x_Generic.csv)<br>[`MET_Socomec_Countis_E5x_Generic.csv`](./Socomec/Countis_E5x/WebdynSunPM/MET_Socomec_Countis_E5x_Generic.csv)<br>[`MET_Socomec_Countis_P44_Generic.csv`](./Socomec/Countis_P44/WebdynSunPM/MET_Socomec_Countis_P44_Generic.csv) | `17ef4c3c291694b6...` |
 | `SRC-SOC-006` | Protocol | **DIRIS B-30 - Client** | [DIRIS B-30 - Client.pdf](../sources/Socomec/DIRIS%20B-30%20-%20Client.pdf) | `PDF` | [`MET_Socomec_Diris_A_Generic.csv`](./Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv)<br>[`MET_Socomec_Diris_B_Generic.csv`](./Socomec/Diris_B/WebdynSunPM/MET_Socomec_Diris_B_Generic.csv)<br>[`MET_Socomec_Diris_Digiware_Generic.csv`](./Socomec/Diris_Digiware/WebdynSunPM/MET_Socomec_Diris_Digiware_Generic.csv) | `3be7716124dbd78e...` |
-| `SRC-SOC-007` | Protocol | **DIRIS Digiware I-35 DC** | [DIRIS Digiware I-35 DC.pdf](../sources/Socomec/DIRIS%20Digiware%20I-35%20DC.pdf) | `PDF` | [`MET_Socomec_Diris_A_Generic.csv`](./Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv)<br>[`MET_Socomec_Diris_B_Generic.csv`](./Socomec/Diris_B/WebdynSunPM/MET_Socomec_Diris_B_Generic.csv)<br>[`MET_Socomec_Diris_Digiware_Generic.csv`](./Socomec/Diris_Digiware/WebdynSunPM/MET_Socomec_Diris_Digiware_Generic.csv) | `fdaed02aef615095...` |
+| `SRC-SOC-007` | Protocol | **DIRIS Digiware I-35 DC** | [DIRIS Digiware I-35 DC.pdf](../sources/Socomec/DIRIS%20Digiware%20I-35%20DC.pdf) | `PDF` | [`MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv`](./Socomec/DIRIS_Digiware_I35DC/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv)<br>[`MET_Socomec_Diris_A_Generic.csv`](./Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv)<br>[`MET_Socomec_Diris_B_Generic.csv`](./Socomec/Diris_B/WebdynSunPM/MET_Socomec_Diris_B_Generic.csv)<br>[`MET_Socomec_Diris_Digiware_Generic.csv`](./Socomec/Diris_Digiware/WebdynSunPM/MET_Socomec_Diris_Digiware_Generic.csv) | `fdaed02aef615095...` |
 | `SRC-SOC-008` | Protocol | **DIRIS Digiware U-20 - Client** | [DIRIS Digiware U-20 - Client.pdf](../sources/Socomec/DIRIS%20Digiware%20U-20%20-%20Client.pdf) | `PDF` | [`MET_Socomec_Diris_A_Generic.csv`](./Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv)<br>[`MET_Socomec_Diris_B_Generic.csv`](./Socomec/Diris_B/WebdynSunPM/MET_Socomec_Diris_B_Generic.csv)<br>[`MET_Socomec_Diris_Digiware_Generic.csv`](./Socomec/Diris_Digiware/WebdynSunPM/MET_Socomec_Diris_Digiware_Generic.csv) | `5a2b047472ea7b3d...` |
-| `SRC-SOC-009` | Protocol | **DIRIS-A-10---MULTI-FUNCTION-METERS_COMMUNICATION-TABLE_2023-02_CMT_EN (1)** | [DIRIS-A-10---MULTI-FUNCTION-METERS_COMMUNICATION-TABLE_2023-02_CMT_EN (1).html](../sources/Socomec/DIRIS-A-10---MULTI-FUNCTION-METERS_COMMUNICATION-TABLE_2023-02_CMT_EN%20%281%29.html) | `HTML` | [`MET_Socomec_DIRIS_A20_Generic.csv`](./Socomec/DIRIS_A20/WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv)<br>[`MET_Socomec_DIRIS_A30_Generic.csv`](./Socomec/DIRIS_A30/WebdynSunPM/MET_Socomec_DIRIS_A30_Generic.csv)<br>[`MET_Socomec_DIRIS_A40_Generic.csv`](./Socomec/DIRIS_A40/WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv`](./Socomec/DIRIS_Digiware_I30AC_MID/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv`](./Socomec/DIRIS_Digiware_U31DC/WebdynSunPM/MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv)<br>*(+3 more files)* | `ebe5844f4f7a0fdd...` |
+| `SRC-SOC-009` | Protocol | **DIRIS-A-10---MULTI-FUNCTION-METERS_COMMUNICATION-TABLE_2023-02_CMT_EN (1)** | [DIRIS-A-10---MULTI-FUNCTION-METERS_COMMUNICATION-TABLE_2023-02_CMT_EN (1).html](../sources/Socomec/DIRIS-A-10---MULTI-FUNCTION-METERS_COMMUNICATION-TABLE_2023-02_CMT_EN%20%281%29.html) | `HTML` | [`MET_Socomec_DIRIS_A20_Generic.csv`](./Socomec/DIRIS_A20/WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv)<br>[`MET_Socomec_DIRIS_A30_Generic.csv`](./Socomec/DIRIS_A30/WebdynSunPM/MET_Socomec_DIRIS_A30_Generic.csv)<br>[`MET_Socomec_DIRIS_A40_Generic.csv`](./Socomec/DIRIS_A40/WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv`](./Socomec/DIRIS_Digiware_I30AC_MID/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv`](./Socomec/DIRIS_Digiware_I35DC/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv)<br>*(+4 more files)* | `ebe5844f4f7a0fdd...` |
 | `SRC-SOC-010` | Protocol | **DIRIS-A-40_COMMUNICATION-TABLE_2019-03_CMT_EN** | [DIRIS-A-40_COMMUNICATION-TABLE_2019-03_CMT_EN.html](../sources/Socomec/DIRIS-A-40_COMMUNICATION-TABLE_2019-03_CMT_EN.html) | `HTML` | [`MET_Socomec_DIRIS_A40_Generic.csv`](./Socomec/DIRIS_A40/WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv) | `b4611aa8378664d3...` |
 | `SRC-SOC-011` | Protocol | **DIRIS-A-40_INSTALLATION-AND-OPERATING-MANUAL_2018-01_545802B_FR** | [DIRIS-A-40_INSTALLATION-AND-OPERATING-MANUAL_2018-01_545802B_FR.pdf](../sources/Socomec/DIRIS-A-40_INSTALLATION-AND-OPERATING-MANUAL_2018-01_545802B_FR.pdf) | `PDF` | [`MET_Socomec_Diris_A_Generic.csv`](./Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv)<br>[`MET_Socomec_Diris_B_Generic.csv`](./Socomec/Diris_B/WebdynSunPM/MET_Socomec_Diris_B_Generic.csv)<br>[`MET_Socomec_Diris_Digiware_Generic.csv`](./Socomec/Diris_Digiware/WebdynSunPM/MET_Socomec_Diris_Digiware_Generic.csv) | `014ddc7f185d7d3b...` |
 | `SRC-SOC-012` | Protocol | **DIRIS-A20-HTML_COMMUNICATION-TABLE_2018-01_CMT_EN** | [DIRIS-A20-HTML_COMMUNICATION-TABLE_2018-01_CMT_EN.html](../sources/Socomec/DIRIS-A20-HTML_COMMUNICATION-TABLE_2018-01_CMT_EN.html) | `HTML` | [`MET_Socomec_DIRIS_A20_Generic.csv`](./Socomec/DIRIS_A20/WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv) | `4d72d35c2e9a95ed...` |
 | `SRC-SOC-013` | Protocol | **DIRIS-A30_COMMUNICATION-TABLE_2018-01_CMT_EN** | [DIRIS-A30_COMMUNICATION-TABLE_2018-01_CMT_EN.html](../sources/Socomec/DIRIS-A30_COMMUNICATION-TABLE_2018-01_CMT_EN.html) | `HTML` | [`MET_Socomec_DIRIS_A30_Generic.csv`](./Socomec/DIRIS_A30/WebdynSunPM/MET_Socomec_DIRIS_A30_Generic.csv) | `155f31cb7876b18b...` |
-| `SRC-SOC-014` | Protocol | **DIRIS-B-10-1.5.0_COMMUNICATION-TABLE_2022-05_CMT_EN** | [DIRIS-B-10-1.5.0_COMMUNICATION-TABLE_2022-05_CMT_EN.html](../sources/Socomec/DIRIS-B-10-1.5.0_COMMUNICATION-TABLE_2022-05_CMT_EN.html) | `HTML` | [`MET_Socomec_DIRIS_A20_Generic.csv`](./Socomec/DIRIS_A20/WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv)<br>[`MET_Socomec_DIRIS_A30_Generic.csv`](./Socomec/DIRIS_A30/WebdynSunPM/MET_Socomec_DIRIS_A30_Generic.csv)<br>[`MET_Socomec_DIRIS_A40_Generic.csv`](./Socomec/DIRIS_A40/WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv`](./Socomec/DIRIS_Digiware_I30AC_MID/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv`](./Socomec/DIRIS_Digiware_U31DC/WebdynSunPM/MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv)<br>*(+3 more files)* | `e6efc918509d9b40...` |
-| `SRC-SOC-015` | Protocol | **DIRIS-B-30-1.10.0_COMMUNICATION-TABLE_2022-05_CMT_EN** | [DIRIS-B-30-1.10.0_COMMUNICATION-TABLE_2022-05_CMT_EN.html](../sources/Socomec/DIRIS-B-30-1.10.0_COMMUNICATION-TABLE_2022-05_CMT_EN.html) | `HTML` | [`MET_Socomec_DIRIS_A20_Generic.csv`](./Socomec/DIRIS_A20/WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv)<br>[`MET_Socomec_DIRIS_A30_Generic.csv`](./Socomec/DIRIS_A30/WebdynSunPM/MET_Socomec_DIRIS_A30_Generic.csv)<br>[`MET_Socomec_DIRIS_A40_Generic.csv`](./Socomec/DIRIS_A40/WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv`](./Socomec/DIRIS_Digiware_I30AC_MID/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv`](./Socomec/DIRIS_Digiware_U31DC/WebdynSunPM/MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv)<br>*(+3 more files)* | `eb438976da56e35a...` |
+| `SRC-SOC-014` | Protocol | **DIRIS-B-10-1.5.0_COMMUNICATION-TABLE_2022-05_CMT_EN** | [DIRIS-B-10-1.5.0_COMMUNICATION-TABLE_2022-05_CMT_EN.html](../sources/Socomec/DIRIS-B-10-1.5.0_COMMUNICATION-TABLE_2022-05_CMT_EN.html) | `HTML` | [`MET_Socomec_DIRIS_A20_Generic.csv`](./Socomec/DIRIS_A20/WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv)<br>[`MET_Socomec_DIRIS_A30_Generic.csv`](./Socomec/DIRIS_A30/WebdynSunPM/MET_Socomec_DIRIS_A30_Generic.csv)<br>[`MET_Socomec_DIRIS_A40_Generic.csv`](./Socomec/DIRIS_A40/WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv`](./Socomec/DIRIS_Digiware_I30AC_MID/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv`](./Socomec/DIRIS_Digiware_I35DC/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv)<br>*(+4 more files)* | `e6efc918509d9b40...` |
+| `SRC-SOC-015` | Protocol | **DIRIS-B-30-1.10.0_COMMUNICATION-TABLE_2022-05_CMT_EN** | [DIRIS-B-30-1.10.0_COMMUNICATION-TABLE_2022-05_CMT_EN.html](../sources/Socomec/DIRIS-B-30-1.10.0_COMMUNICATION-TABLE_2022-05_CMT_EN.html) | `HTML` | [`MET_Socomec_DIRIS_A20_Generic.csv`](./Socomec/DIRIS_A20/WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv)<br>[`MET_Socomec_DIRIS_A30_Generic.csv`](./Socomec/DIRIS_A30/WebdynSunPM/MET_Socomec_DIRIS_A30_Generic.csv)<br>[`MET_Socomec_DIRIS_A40_Generic.csv`](./Socomec/DIRIS_A40/WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv`](./Socomec/DIRIS_Digiware_I30AC_MID/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv)<br>[`MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv`](./Socomec/DIRIS_Digiware_I35DC/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv)<br>*(+4 more files)* | `eb438976da56e35a...` |
 | `SRC-SOC-016` | Protocol | **DIRIS-DIGIWARE---SYSTEME-DE-SURVEILLANCE-DE-L_ENERGIE-ELECTRIQUE_BROCHURE_2024-11_DOC0066005FR_FR** | [DIRIS-DIGIWARE---SYSTEME-DE-SURVEILLANCE-DE-L_ENERGIE-ELECTRIQUE_BROCHURE_2024-11_DOC0066005FR_FR.pdf](../sources/Socomec/DIRIS-DIGIWARE---SYSTEME-DE-SURVEILLANCE-DE-L_ENERGIE-ELECTRIQUE_BROCHURE_2024-11_DOC0066005FR_FR.pdf) | `PDF` | [`MET_Socomec_Diris_A_Generic.csv`](./Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv)<br>[`MET_Socomec_Diris_B_Generic.csv`](./Socomec/Diris_B/WebdynSunPM/MET_Socomec_Diris_B_Generic.csv)<br>[`MET_Socomec_Diris_Digiware_Generic.csv`](./Socomec/Diris_Digiware/WebdynSunPM/MET_Socomec_Diris_Digiware_Generic.csv) | `e4fa6b368e24a4dd...` |
 | `SRC-SOC-017` | Protocol | **DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-02_CMT-HTML-CLIENT_EN (1)** | [DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-02_CMT-HTML-CLIENT_EN (1).html](../sources/Socomec/DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-02_CMT-HTML-CLIENT_EN%20%281%29.html) | `HTML` | [`MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv`](./Socomec/DIRIS_Digiware_I30AC_MID/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv) | `d34f2262fd1797bf...` |
 | `SRC-SOC-018` | Protocol | **DIRIS-DIGIWARE-I30-HTML-CLIENT_COMMUNICATION-TABL** | [DIRIS-DIGIWARE-I30-HTML-CLIENT_COMMUNICATION-TABL.pdf](../sources/Socomec/DIRIS-DIGIWARE-I30-HTML-CLIENT_COMMUNICATION-TABL.pdf) | `PDF` | [`MET_Socomec_Diris_A_Generic.csv`](./Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv)<br>[`MET_Socomec_Diris_B_Generic.csv`](./Socomec/Diris_B/WebdynSunPM/MET_Socomec_Diris_B_Generic.csv)<br>[`MET_Socomec_Diris_Digiware_Generic.csv`](./Socomec/Diris_Digiware/WebdynSunPM/MET_Socomec_Diris_Digiware_Generic.csv)<br>[`MET_Socomec_I30_Generic.csv`](./Socomec/I30/WebdynSunPM/MET_Socomec_I30_Generic.csv) | `c6ba55f526f56ae0...` |
@@ -1185,7 +1471,7 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-SOF-003` | Protocol | **SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client** | [SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx](../sources/SofarSolar/SOFAR%20HYD-3PH%20and%20SOFAR%20-G3%20Modbus%20Protocol%202021-10-14_Client.xlsx) | `XLSX` | [`INV_SofarSolar_1-40KTL_Generic.csv`](./SofarSolar/1-40KTL/WebdynSunPM/INV_SofarSolar_1-40KTL_Generic.csv)<br>[`INV_SofarSolar_50-70KTL_Generic.csv`](./SofarSolar/50-70KTL/WebdynSunPM/INV_SofarSolar_50-70KTL_Generic.csv)<br>[`INV_SofarSolar_GENERIC_Generic.csv`](./SofarSolar/GENERIC/WebdynSunPM/INV_SofarSolar_GENERIC_Generic.csv)<br>[`INV_SofarSolar_HYDG3_Generic.csv`](./SofarSolar/HYDG3/WebdynSunPM/INV_SofarSolar_HYDG3_Generic.csv)<br>[`INV_SofarSolar_HYD_G3_Generic.csv`](./SofarSolar/HYD_G3/WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv)<br>*(+4 more files)* | `8aff5b8661f24412...` |
 | `SRC-SOF-004` | Protocol | **SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP** | [SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf](../sources/SofarSolar/SOFAR%20Modbus%20Protocol%20HYD%203...6K-ES%20and%20ME3000-SP.pdf) | `PDF` | [`INV_SofarSolar_1-40KTL_Generic.csv`](./SofarSolar/1-40KTL/WebdynSunPM/INV_SofarSolar_1-40KTL_Generic.csv)<br>[`INV_SofarSolar_50-70KTL_Generic.csv`](./SofarSolar/50-70KTL/WebdynSunPM/INV_SofarSolar_50-70KTL_Generic.csv)<br>[`INV_SofarSolar_GENERIC_Generic.csv`](./SofarSolar/GENERIC/WebdynSunPM/INV_SofarSolar_GENERIC_Generic.csv)<br>[`INV_SofarSolar_HYDG3_Generic.csv`](./SofarSolar/HYDG3/WebdynSunPM/INV_SofarSolar_HYDG3_Generic.csv)<br>[`INV_SofarSolar_HYD_G3_Generic.csv`](./SofarSolar/HYD_G3/WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv)<br>*(+4 more files)* | `2dc56957c66a9c26...` |
 | `SRC-SOF-005` | Protocol | **SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN** | [SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf](../sources/SofarSolar/SOFAR%20Modbus%20Protocol%20HYD%203...6K-ES%20and%20ME3000-SP_V1_07_EN.pdf) | `PDF` | [`INV_SofarSolar_1-40KTL_Generic.csv`](./SofarSolar/1-40KTL/WebdynSunPM/INV_SofarSolar_1-40KTL_Generic.csv)<br>[`INV_SofarSolar_50-70KTL_Generic.csv`](./SofarSolar/50-70KTL/WebdynSunPM/INV_SofarSolar_50-70KTL_Generic.csv)<br>[`INV_SofarSolar_GENERIC_Generic.csv`](./SofarSolar/GENERIC/WebdynSunPM/INV_SofarSolar_GENERIC_Generic.csv)<br>[`INV_SofarSolar_HYDG3_Generic.csv`](./SofarSolar/HYDG3/WebdynSunPM/INV_SofarSolar_HYDG3_Generic.csv)<br>[`INV_SofarSolar_HYD_G3_Generic.csv`](./SofarSolar/HYD_G3/WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv)<br>*(+4 more files)* | `ac93dfa07086ed27...` |
-| `SRC-SOF-006` | Protocol | **SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP** | [SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf](../sources/SofarSolar/SOFAR%20Modbus%20Protocol%20HYD%205...20K-3PH%20and%20HYD3-6K-EP.pdf) | `PDF` | [`INV_SofarSolar_1-40KTL_Generic.csv`](./SofarSolar/1-40KTL/WebdynSunPM/INV_SofarSolar_1-40KTL_Generic.csv)<br>[`INV_SofarSolar_50-70KTL_Generic.csv`](./SofarSolar/50-70KTL/WebdynSunPM/INV_SofarSolar_50-70KTL_Generic.csv)<br>[`INV_SofarSolar_GENERIC_Generic.csv`](./SofarSolar/GENERIC/WebdynSunPM/INV_SofarSolar_GENERIC_Generic.csv)<br>[`INV_SofarSolar_HYDG3_Generic.csv`](./SofarSolar/HYDG3/WebdynSunPM/INV_SofarSolar_HYDG3_Generic.csv)<br>[`INV_SofarSolar_HYD_G3_Generic.csv`](./SofarSolar/HYD_G3/WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv)<br>*(+4 more files)* | `cfcf6ee084ecdb6e...` |
+| `SRC-SOF-006` | Protocol | **SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP** | [SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf](../sources/SofarSolar/SOFAR%20Modbus%20Protocol%20HYD%205...20K-3PH%20and%20HYD3-6K-EP.pdf) | `PDF` | [`INV_Zucchetti_Azzuro-3PH_Generic.csv`](./Zucchetti/Azzuro-3PH/WebdynSunPM/INV_Zucchetti_Azzuro-3PH_Generic.csv)<br>[`INV_Zucchetti_Centro_Sistemi_Generic.csv`](./Zucchetti/Centro_Sistemi/WebdynSunPM/INV_Zucchetti_Centro_Sistemi_Generic.csv) | `cfcf6ee084ecdb6e...` |
 | `SRC-SOF-007` | Protocol | **SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP** | [SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx](../sources/SofarSolar/SOFAR%20Modbus%20Protocol%20HYD%205...20K-3PH%20and%20HYD3-6K-EP.xlsx) | `XLSX` | [`INV_SofarSolar_1-40KTL_Generic.csv`](./SofarSolar/1-40KTL/WebdynSunPM/INV_SofarSolar_1-40KTL_Generic.csv)<br>[`INV_SofarSolar_50-70KTL_Generic.csv`](./SofarSolar/50-70KTL/WebdynSunPM/INV_SofarSolar_50-70KTL_Generic.csv)<br>[`INV_SofarSolar_GENERIC_Generic.csv`](./SofarSolar/GENERIC/WebdynSunPM/INV_SofarSolar_GENERIC_Generic.csv)<br>[`INV_SofarSolar_HYDG3_Generic.csv`](./SofarSolar/HYDG3/WebdynSunPM/INV_SofarSolar_HYDG3_Generic.csv)<br>[`INV_SofarSolar_HYD_G3_Generic.csv`](./SofarSolar/HYD_G3/WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv)<br>*(+4 more files)* | `7393c292b3e6ceff...` |
 | `SRC-SOF-008` | Protocol | **SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622)** | [SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx](../sources/SofarSolar/SOFAR-G3%20External%20Modbus%20Protocol-EN-V1.10%20%2820220622%29.xlsx) | `XLSX` | [`INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv`](./SofarSolar/SOFAR-G3.External.Modbus.Protocol-Engilsh-/WebdynSunPM/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv) | `1c01b8debda26d70...` |
 | `SRC-SOF-009` | Protocol | **SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103** | [SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx](../sources/SofarSolar/SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx) | `XLSX` | [`INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv`](./SofarSolar/SOFAR-G3.External.Modbus.Protocol-Engilsh-/WebdynSunPM/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv) | `618fb0b71e04c0ea...` |
@@ -1201,7 +1487,7 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-SOL-001` | Protocol | **614.00663.02-X3-FORTH-User-Manual** | [614.00663.02-X3-FORTH-User-Manual.pdf](../sources/SolaX/614.00663.02-X3-FORTH-User-Manual.pdf) | `PDF` | [`INV_SolaX_FORTH-MEGA_Generic.csv`](./SolaX/FORTH-MEGA/WebdynSunPM/INV_SolaX_FORTH-MEGA_Generic.csv) | `84e10c019c72f95f...` |
-| `SRC-SOL-002` | Protocol | **SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36** | [SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf](../sources/SolaX/SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf) | `PDF` | [`INV_SolaX_X1-X3_Generic.csv`](./SolaX/X1-X3/WebdynSunPM/INV_SolaX_X1-X3_Generic.csv) | `f5f778d3e1c05569...` |
+| `SRC-SOL-002` | Protocol | **SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36** | [SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf](../sources/SolaX/SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf) | `PDF` | [`INV_SolaX_X1-X3_Generic.csv`](./SolaX/X1-X3/WebdynSunPM/INV_SolaX_X1-X3_Generic.csv)<br>[`INV_SolaX_X1_Hybrid_G4_Generic.csv`](./SolaX/X1_Hybrid_G4/WebdynSunPM/INV_SolaX_X1_Hybrid_G4_Generic.csv)<br>[`INV_SolaX_X3_Hybrid_G4_Generic.csv`](./SolaX/X3_Hybrid_G4/WebdynSunPM/INV_SolaX_X3_Hybrid_G4_Generic.csv) | `f5f778d3e1c05569...` |
 | `SRC-SOL-003` | Protocol | **Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9** | [Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9.pdf](../sources/SolaX/Solax%20MIC-G2%20%26%20PRO-G2%20three%20phase%20inverter%20Modbus-RTU%20comms%20protocol%20V2.9.pdf) | `PDF` | [`INV_SolaX_EMS1000-PRO_Generic.csv`](./SolaX/EMS1000-PRO/WebdynSunPM/INV_SolaX_EMS1000-PRO_Generic.csv)<br>[`INV_SolaX_MICG2-PROG2_Generic.csv`](./SolaX/MICG2-PROG2/WebdynSunPM/INV_SolaX_MICG2-PROG2_Generic.csv) | `f5e832fd3c1a31b1...` |
 | `SRC-SOL-004` | Protocol | **Solax X3-FORTH X3-MEGA Modbus-RTU comms protocol（2022.12.15）** | [Solax X3-FORTH X3-MEGA Modbus-RTU comms protocol（2022.12.15）.pdf](../sources/SolaX/Solax%20X3-FORTH%20X3-MEGA%20Modbus-RTU%20comms%20protocol%EF%BC%882022.12.15%EF%BC%89.pdf) | `PDF` | [`INV_SolaX_FORTH-MEGA_Generic.csv`](./SolaX/FORTH-MEGA/WebdynSunPM/INV_SolaX_FORTH-MEGA_Generic.csv) | `a8e91d435a968490...` |
 
@@ -1221,6 +1507,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## SolarLog
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-SOL-008` | Protocol | **SolarLog_Datasheet_Modbus_TCP_Free_EN** | [SolarLog_Datasheet_Modbus_TCP_Free_EN.pdf](../sources/SolarLog/SolarLog_Datasheet_Modbus_TCP_Free_EN.pdf) | `PDF` | [`MET_SolarLog_SOLARLOG_Generic.csv`](./SolarLog/SOLARLOG/WebdynSunPM/MET_SolarLog_SOLARLOG_Generic.csv) | `e34951162ecfd6cb...` |
+
+---
+
 ## Solis
 - **Standard Protocol**: Modbus RTU (FC 03, 04, 06, 16)
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -1229,11 +1527,11 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-SOL-008` | Protocol | **RS485_MODBUS Solis PV Grid-Connected Inverter** | [RS485_MODBUS Solis PV Grid-Connected Inverter.pdf](../sources/Solis/RS485_MODBUS%C2%A0Solis%20PV%C2%A0Grid-Connected%C2%A0Inverter.pdf) | `PDF` | [`INV_Solis_GENERIC_GridTied_Generic.csv`](./Solis/GENERIC_GridTied/WebdynSunPM/INV_Solis_GENERIC_GridTied_Generic.csv)<br>[`INV_Solis_Inverter_Standard_Generic.csv`](./Solis/Inverter_Standard/WebdynSunPM/INV_Solis_Inverter_Standard_Generic.csv) | `e33c82d8a368edde...` |
-| `SRC-SOL-009` | Protocol | **RS485_Solis_HybridInverters** | [RS485_Solis_HybridInverters.pdf](../sources/Solis/RS485_Solis_HybridInverters.pdf) | `PDF` | *Manufacturer reference* | `1a19b92441fa3047...` |
-| `SRC-SOL-010` | Protocol | **[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol** | [[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf](../sources/Solis/%5BSolis%20Grid-tied%20Inverters%20Latest%20Full%2010.24%5DRS485_MODBUS%20Communication%20Protocol.pdf) | `PDF` | [`INV_Solis_GENERIC_GridTied_Generic.csv`](./Solis/GENERIC_GridTied/WebdynSunPM/INV_Solis_GENERIC_GridTied_Generic.csv) | `e7708cb3fa0b1817...` |
-| `SRC-SOL-011` | Protocol | **[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS** | [[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf](../sources/Solis/%5BWithout%20Control%20Grid-Tied%20EN%202021.5.26%5DRS485_MODBUS.pdf) | `PDF` | [`INV_Solis_GENERIC_GridTied_Generic.csv`](./Solis/GENERIC_GridTied/WebdynSunPM/INV_Solis_GENERIC_GridTied_Generic.csv)<br>[`INV_Solis_Solis_25_66K_Controls.csv`](./Solis/Solis_25_66K_Controls/WebdynSunPM/INV_Solis_Solis_25_66K_Controls.csv) | `1f113c963a065145...` |
-| `SRC-SOL-012` | Protocol | **sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15** | [sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx](../sources/Solis/sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx) | `XLSX` | [`INV_Solis_Solis_25_66K_Controls.csv`](./Solis/Solis_25_66K_Controls/WebdynSunPM/INV_Solis_Solis_25_66K_Controls.csv)<br>[`INV_Solis_Solis_25_66K_SunSpec.csv`](./Solis/Solis_25_66K_SunSpec/WebdynSunPM/INV_Solis_Solis_25_66K_SunSpec.csv) | `d58a97fcd0d0dfe2...` |
+| `SRC-SOL-009` | Protocol | **RS485_MODBUS Solis PV Grid-Connected Inverter** | [RS485_MODBUS Solis PV Grid-Connected Inverter.pdf](../sources/Solis/RS485_MODBUS%C2%A0Solis%20PV%C2%A0Grid-Connected%C2%A0Inverter.pdf) | `PDF` | [`INV_Solis_GENERIC_GridTied_Generic.csv`](./Solis/GENERIC_GridTied/WebdynSunPM/INV_Solis_GENERIC_GridTied_Generic.csv)<br>[`INV_Solis_Inverter_Standard_Generic.csv`](./Solis/Inverter_Standard/WebdynSunPM/INV_Solis_Inverter_Standard_Generic.csv) | `e33c82d8a368edde...` |
+| `SRC-SOL-010` | Protocol | **RS485_Solis_HybridInverters** | [RS485_Solis_HybridInverters.pdf](../sources/Solis/RS485_Solis_HybridInverters.pdf) | `PDF` | [`INV_Solis_RHI_S6_Hybrid_Generic.csv`](./Solis/RHI_S6_Hybrid/WebdynSunPM/INV_Solis_RHI_S6_Hybrid_Generic.csv) | `1a19b92441fa3047...` |
+| `SRC-SOL-011` | Protocol | **[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol** | [[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf](../sources/Solis/%5BSolis%20Grid-tied%20Inverters%20Latest%20Full%2010.24%5DRS485_MODBUS%20Communication%20Protocol.pdf) | `PDF` | [`INV_Autarco_Solis_table2023_Generic.csv`](./Autarco/Solis_table2023/WebdynSunPM/INV_Autarco_Solis_table2023_Generic.csv)<br>[`OTH_Autarco_Modbus_Table_Generic.csv`](./Autarco/Modbus_Table/WebdynSunPM/OTH_Autarco_Modbus_Table_Generic.csv) | `e7708cb3fa0b1817...` |
+| `SRC-SOL-012` | Protocol | **[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS** | [[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf](../sources/Solis/%5BWithout%20Control%20Grid-Tied%20EN%202021.5.26%5DRS485_MODBUS.pdf) | `PDF` | [`INV_Solis_GENERIC_GridTied_Generic.csv`](./Solis/GENERIC_GridTied/WebdynSunPM/INV_Solis_GENERIC_GridTied_Generic.csv)<br>[`INV_Solis_Solis_25_66K_Controls.csv`](./Solis/Solis_25_66K_Controls/WebdynSunPM/INV_Solis_Solis_25_66K_Controls.csv) | `1f113c963a065145...` |
+| `SRC-SOL-013` | Protocol | **sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15** | [sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx](../sources/Solis/sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx) | `XLSX` | [`INV_Solis_Solis_25_66K_Controls.csv`](./Solis/Solis_25_66K_Controls/WebdynSunPM/INV_Solis_Solis_25_66K_Controls.csv)<br>[`INV_Solis_Solis_25_66K_SunSpec.csv`](./Solis/Solis_25_66K_SunSpec/WebdynSunPM/INV_Solis_Solis_25_66K_SunSpec.csv) | `d58a97fcd0d0dfe2...` |
 
 ---
 
@@ -1245,17 +1543,17 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-SOL-013` | Protocol | **AISWEIModbusProtocol - V2.1.11(external)(1)** | [AISWEIModbusProtocol - V2.1.11(external)(1).xlsx](../sources/Solplanet/AISWEIModbusProtocol%20-%20V2.1.11%28external%29%281%29.xlsx) | `XLSX` | [`OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv`](./Solplanet/AISWEIModbusProtocol_-/WebdynSunPM/OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv) | `da71d6332fdddf8f...` |
-| `SRC-SOL-014` | Protocol | **Ailogger modbus TCP user manual V1.2 202404** | [Ailogger modbus TCP user manual V1.2 202404.pdf](../sources/Solplanet/Ailogger%20modbus%20TCP%20user%20manual%20V1.2%20202404.pdf) | `PDF` | [`INV_Solplanet_Ai_Logger_Generic.csv`](./Solplanet/Ai_Logger/WebdynSunPM/INV_Solplanet_Ai_Logger_Generic.csv) | `40a9ba06b5198685...` |
-| `SRC-SOL-015` | Protocol | **MB001_ASW GEN-Modbus-en_V2.1.12** | [MB001_ASW GEN-Modbus-en_V2.1.12.pdf](../sources/Solplanet/MB001_ASW%20GEN-Modbus-en_V2.1.12.pdf) | `PDF` | [`INV_Solplanet_ASW_Series_Generic.csv`](./Solplanet/ASW_Series/WebdynSunPM/INV_Solplanet_ASW_Series_Generic.csv) | `02e779073a950837...` |
-| `SRC-SOL-016` | Protocol | **MB001_ASW GEN-Modbus-en_V2.1.3** | [MB001_ASW GEN-Modbus-en_V2.1.3.pdf](../sources/Solplanet/MB001_ASW%20GEN-Modbus-en_V2.1.3.pdf) | `PDF` | [`INV_Solplanet_ASW_Series_Generic.csv`](./Solplanet/ASW_Series/WebdynSunPM/INV_Solplanet_ASW_Series_Generic.csv) | `8fdda8d34098f248...` |
-| `SRC-SOL-017` | Telemetry | **telemetry** | [solplanet_V1_Addr3_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr3_PM.csv) | `CSV` | *Manufacturer reference* | `d9fa6d14d9a71a71...` |
-| `SRC-SOL-018` | Telemetry | **telemetry** | [solplanet_V1_Addr4_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr4_PM.csv) | `CSV` | *Manufacturer reference* | `d5c445eba5f864ca...` |
-| `SRC-SOL-019` | Telemetry | **telemetry** | [solplanet_V1_Addr5_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr5_PM.csv) | `CSV` | *Manufacturer reference* | `fdc5159a3b611dd8...` |
-| `SRC-SOL-020` | Telemetry | **telemetry** | [solplanet_V1_Addr6_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr6_PM.csv) | `CSV` | *Manufacturer reference* | `e6503c4ecc4ee85f...` |
-| `SRC-SOL-021` | Telemetry | **telemetry** | [solplanet_V1_Addr7_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr7_PM.csv) | `CSV` | *Manufacturer reference* | `e50404cca28850ac...` |
-| `SRC-SOL-022` | Telemetry | **telemetry** | [solplanet_V1_Addr8_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr8_PM.csv) | `CSV` | *Manufacturer reference* | `447690bd7e6b699e...` |
-| `SRC-SOL-023` | Telemetry | **telemetry** | [solplanet_V1_Addr9_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr9_PM.csv) | `CSV` | *Manufacturer reference* | `59476eca753a49f0...` |
+| `SRC-SOL-014` | Protocol | **AISWEIModbusProtocol - V2.1.11(external)(1)** | [AISWEIModbusProtocol - V2.1.11(external)(1).xlsx](../sources/Solplanet/AISWEIModbusProtocol%20-%20V2.1.11%28external%29%281%29.xlsx) | `XLSX` | [`OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv`](./Solplanet/AISWEIModbusProtocol_-/WebdynSunPM/OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv) | `da71d6332fdddf8f...` |
+| `SRC-SOL-015` | Protocol | **Ailogger modbus TCP user manual V1.2 202404** | [Ailogger modbus TCP user manual V1.2 202404.pdf](../sources/Solplanet/Ailogger%20modbus%20TCP%20user%20manual%20V1.2%20202404.pdf) | `PDF` | [`INV_Solplanet_Ai_Logger_Generic.csv`](./Solplanet/Ai_Logger/WebdynSunPM/INV_Solplanet_Ai_Logger_Generic.csv) | `40a9ba06b5198685...` |
+| `SRC-SOL-016` | Protocol | **MB001_ASW GEN-Modbus-en_V2.1.12** | [MB001_ASW GEN-Modbus-en_V2.1.12.pdf](../sources/Solplanet/MB001_ASW%20GEN-Modbus-en_V2.1.12.pdf) | `PDF` | [`INV_Solplanet_ASW_Series_Generic.csv`](./Solplanet/ASW_Series/WebdynSunPM/INV_Solplanet_ASW_Series_Generic.csv) | `02e779073a950837...` |
+| `SRC-SOL-017` | Protocol | **MB001_ASW GEN-Modbus-en_V2.1.3** | [MB001_ASW GEN-Modbus-en_V2.1.3.pdf](../sources/Solplanet/MB001_ASW%20GEN-Modbus-en_V2.1.3.pdf) | `PDF` | [`INV_Solplanet_ASW_Series_Generic.csv`](./Solplanet/ASW_Series/WebdynSunPM/INV_Solplanet_ASW_Series_Generic.csv) | `8fdda8d34098f248...` |
+| `SRC-SOL-018` | Telemetry | **telemetry** | [solplanet_V1_Addr3_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr3_PM.csv) | `CSV` | *Manufacturer reference* | `d9fa6d14d9a71a71...` |
+| `SRC-SOL-019` | Telemetry | **telemetry** | [solplanet_V1_Addr4_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr4_PM.csv) | `CSV` | *Manufacturer reference* | `d5c445eba5f864ca...` |
+| `SRC-SOL-020` | Telemetry | **telemetry** | [solplanet_V1_Addr5_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr5_PM.csv) | `CSV` | *Manufacturer reference* | `fdc5159a3b611dd8...` |
+| `SRC-SOL-021` | Telemetry | **telemetry** | [solplanet_V1_Addr6_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr6_PM.csv) | `CSV` | *Manufacturer reference* | `e6503c4ecc4ee85f...` |
+| `SRC-SOL-022` | Telemetry | **telemetry** | [solplanet_V1_Addr7_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr7_PM.csv) | `CSV` | *Manufacturer reference* | `e50404cca28850ac...` |
+| `SRC-SOL-023` | Telemetry | **telemetry** | [solplanet_V1_Addr8_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr8_PM.csv) | `CSV` | *Manufacturer reference* | `447690bd7e6b699e...` |
+| `SRC-SOL-024` | Telemetry | **telemetry** | [solplanet_V1_Addr9_PM.csv](../sources/Solplanet/telemetry/solplanet_V1_Addr9_PM.csv) | `CSV` | *Manufacturer reference* | `59476eca753a49f0...` |
 
 ---
 
@@ -1271,6 +1569,75 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## SunSpec
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `58` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-SUN-001` | Protocol | **SunSpec_Model_102_Inverter_Split-Phase** | [SunSpec_Model_102_Inverter_Split-Phase.json](../sources/SunSpec/SunSpec_Model_102_Inverter_Split-Phase.json) | `JSON` | [`INV_SunSpec_Inverter_SplitPh_102_Generic.csv`](./SunSpec/Inverter_SplitPh_102/WebdynSunPM/INV_SunSpec_Inverter_SplitPh_102_Generic.csv) | `170e06f58b60d88d...` |
+| `SRC-SUN-002` | Protocol | **SunSpec_Model_111_Inverter_Single_Phase_FLOAT** | [SunSpec_Model_111_Inverter_Single_Phase_FLOAT.json](../sources/SunSpec/SunSpec_Model_111_Inverter_Single_Phase_FLOAT.json) | `JSON` | [`INV_SunSpec_Inverter_Float_1Ph_111_Generic.csv`](./SunSpec/Inverter_Float_1Ph_111/WebdynSunPM/INV_SunSpec_Inverter_Float_1Ph_111_Generic.csv) | `d2cecde6034a9036...` |
+| `SRC-SUN-003` | Protocol | **SunSpec_Model_112_Inverter_Split_Phase_FLOAT** | [SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json](../sources/SunSpec/SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json) | `JSON` | [`INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv`](./SunSpec/Inverter_Float_SplitPh_112/WebdynSunPM/INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv) | `f1dd86e8ab05708f...` |
+| `SRC-SUN-004` | Protocol | **SunSpec_Model_113_Inverter_Three_Phase_FLOAT** | [SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json](../sources/SunSpec/SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json) | `JSON` | [`INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv`](./SunSpec/Inverter_Float_3Ph_113/WebdynSunPM/INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv) | `d66b811a52f97b81...` |
+| `SRC-SUN-005` | Protocol | **SunSpec_Model_120_Nameplate** | [SunSpec_Model_120_Nameplate.json](../sources/SunSpec/SunSpec_Model_120_Nameplate.json) | `JSON` | [`INV_SunSpec_Inverter_MPPT_160_Generic.csv`](./SunSpec/Inverter_MPPT_160/WebdynSunPM/INV_SunSpec_Inverter_MPPT_160_Generic.csv) | `9fef637dfe8ba397...` |
+| `SRC-SUN-006` | Protocol | **SunSpec_Model_121_Basic_Settings** | [SunSpec_Model_121_Basic_Settings.json](../sources/SunSpec/SunSpec_Model_121_Basic_Settings.json) | `JSON` | [`INV_SunSpec_Inverter_Settings_121_Generic.csv`](./SunSpec/Inverter_Settings_121/WebdynSunPM/INV_SunSpec_Inverter_Settings_121_Generic.csv) | `fb85cfcad89093ff...` |
+| `SRC-SUN-007` | Protocol | **SunSpec_Model_122_Measurements_Status** | [SunSpec_Model_122_Measurements_Status.json](../sources/SunSpec/SunSpec_Model_122_Measurements_Status.json) | `JSON` | [`INV_SunSpec_Inverter_Status_122_Generic.csv`](./SunSpec/Inverter_Status_122/WebdynSunPM/INV_SunSpec_Inverter_Status_122_Generic.csv) | `f2b45a4a2ceb3de6...` |
+| `SRC-SUN-008` | Protocol | **SunSpec_Model_123_Immediate_Controls** | [SunSpec_Model_123_Immediate_Controls.json](../sources/SunSpec/SunSpec_Model_123_Immediate_Controls.json) | `JSON` | [`INV_SunSpec_Inverter_Controls_123_Generic.csv`](./SunSpec/Inverter_Controls_123/WebdynSunPM/INV_SunSpec_Inverter_Controls_123_Generic.csv) | `bceda31f15c18403...` |
+| `SRC-SUN-009` | Protocol | **SunSpec_Model_124_Storage** | [SunSpec_Model_124_Storage.json](../sources/SunSpec/SunSpec_Model_124_Storage.json) | `JSON` | [`BAT_SunSpec_Inverter_Storage_124_Generic.csv`](./SunSpec/Inverter_Storage_124/WebdynSunPM/BAT_SunSpec_Inverter_Storage_124_Generic.csv) | `2ff59d8c13569778...` |
+| `SRC-SUN-010` | Protocol | **SunSpec_Model_126_Static_Volt-VAR** | [SunSpec_Model_126_Static_Volt-VAR.json](../sources/SunSpec/SunSpec_Model_126_Static_Volt-VAR.json) | `JSON` | [`INV_SunSpec_Inverter_VoltVar_126_Generic.csv`](./SunSpec/Inverter_VoltVar_126/WebdynSunPM/INV_SunSpec_Inverter_VoltVar_126_Generic.csv) | `ab0186c770187f7f...` |
+| `SRC-SUN-011` | Protocol | **SunSpec_Model_131_Watt-PF** | [SunSpec_Model_131_Watt-PF.json](../sources/SunSpec/SunSpec_Model_131_Watt-PF.json) | `JSON` | [`INV_SunSpec_Inverter_WattPF_131_Generic.csv`](./SunSpec/Inverter_WattPF_131/WebdynSunPM/INV_SunSpec_Inverter_WattPF_131_Generic.csv) | `56f268b52ab0f7f5...` |
+| `SRC-SUN-012` | Protocol | **SunSpec_Model_132_Volt-Watt** | [SunSpec_Model_132_Volt-Watt.json](../sources/SunSpec/SunSpec_Model_132_Volt-Watt.json) | `JSON` | [`INV_SunSpec_Inverter_VoltWatt_132_Generic.csv`](./SunSpec/Inverter_VoltWatt_132/WebdynSunPM/INV_SunSpec_Inverter_VoltWatt_132_Generic.csv) | `1bd3613241899160...` |
+| `SRC-SUN-013` | Protocol | **SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model** | [SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json](../sources/SunSpec/SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json) | `JSON` | [`INV_SunSpec_Inverter_MPPT_160_Generic.csv`](./SunSpec/Inverter_MPPT_160/WebdynSunPM/INV_SunSpec_Inverter_MPPT_160_Generic.csv) | `43934f58ae2de0ae...` |
+| `SRC-SUN-014` | Protocol | **SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter** | [SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter.json](../sources/SunSpec/SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter.json) | `JSON` | [`MET_SunSpec_Meter_1Ph_201_Generic.csv`](./SunSpec/Meter_1Ph_201/WebdynSunPM/MET_SunSpec_Meter_1Ph_201_Generic.csv) | `2a6a16fbfb01a92a...` |
+| `SRC-SUN-015` | Protocol | **SunSpec_Model_202_split_single_phase_ABN_meter** | [SunSpec_Model_202_split_single_phase_ABN_meter.json](../sources/SunSpec/SunSpec_Model_202_split_single_phase_ABN_meter.json) | `JSON` | [`MET_SunSpec_Meter_SplitPh_202_Generic.csv`](./SunSpec/Meter_SplitPh_202/WebdynSunPM/MET_SunSpec_Meter_SplitPh_202_Generic.csv) | `81efe33b403e85ee...` |
+| `SRC-SUN-016` | Protocol | **SunSpec_Model_203_wye-connect_three_phase_abcn_meter** | [SunSpec_Model_203_wye-connect_three_phase_abcn_meter.json](../sources/SunSpec/SunSpec_Model_203_wye-connect_three_phase_abcn_meter.json) | `JSON` | [`MET_SunSpec_Meter_3Ph_Wye_203_Generic.csv`](./SunSpec/Meter_3Ph_Wye_203/WebdynSunPM/MET_SunSpec_Meter_3Ph_Wye_203_Generic.csv) | `0038b9bf820a91e3...` |
+| `SRC-SUN-017` | Protocol | **SunSpec_Model_204_delta-connect_three_phase_abc_meter** | [SunSpec_Model_204_delta-connect_three_phase_abc_meter.json](../sources/SunSpec/SunSpec_Model_204_delta-connect_three_phase_abc_meter.json) | `JSON` | [`MET_SunSpec_Meter_3Ph_Delta_204_Generic.csv`](./SunSpec/Meter_3Ph_Delta_204/WebdynSunPM/MET_SunSpec_Meter_3Ph_Delta_204_Generic.csv) | `d6085dc50b01b150...` |
+| `SRC-SUN-018` | Protocol | **SunSpec_Model_211_single_phase_AN_or_AB_meter** | [SunSpec_Model_211_single_phase_AN_or_AB_meter.json](../sources/SunSpec/SunSpec_Model_211_single_phase_AN_or_AB_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_1Ph_211_Generic.csv`](./SunSpec/Meter_Float_1Ph_211/WebdynSunPM/MET_SunSpec_Meter_Float_1Ph_211_Generic.csv) | `cbdcfc2edb890f40...` |
+| `SRC-SUN-019` | Protocol | **SunSpec_Model_212_split_single_phase_ABN_meter** | [SunSpec_Model_212_split_single_phase_ABN_meter.json](../sources/SunSpec/SunSpec_Model_212_split_single_phase_ABN_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_SplitPh_212_Generic.csv`](./SunSpec/Meter_Float_SplitPh_212/WebdynSunPM/MET_SunSpec_Meter_Float_SplitPh_212_Generic.csv) | `c6eed3a2e0993baa...` |
+| `SRC-SUN-020` | Protocol | **SunSpec_Model_213_wye-connect_three_phase_abcn_meter** | [SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json](../sources/SunSpec/SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv`](./SunSpec/Meter_Float_3Ph_Wye_213/WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv) | `7492f37c4ed60986...` |
+| `SRC-SUN-021` | Protocol | **SunSpec_Model_214_delta-connect_three_phase_abc_meter** | [SunSpec_Model_214_delta-connect_three_phase_abc_meter.json](../sources/SunSpec/SunSpec_Model_214_delta-connect_three_phase_abc_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv`](./SunSpec/Meter_Float_3Ph_Delta_214/WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv) | `47016e3f04dacffd...` |
+| `SRC-SUN-022` | Protocol | **SunSpec_Model_220_Secure_AC_Meter_Selected_Readings** | [SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json](../sources/SunSpec/SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json) | `JSON` | [`MET_SunSpec_Meter_Secure_AC_220_Generic.csv`](./SunSpec/Meter_Secure_AC_220/WebdynSunPM/MET_SunSpec_Meter_Secure_AC_220_Generic.csv) | `519d8a137f907467...` |
+| `SRC-SUN-023` | Protocol | **SunSpec_Model_302_Irradiance_Model** | [SunSpec_Model_302_Irradiance_Model.json](../sources/SunSpec/SunSpec_Model_302_Irradiance_Model.json) | `JSON` | [`SEN_SunSpec_Irradiance_302_Generic.csv`](./SunSpec/Irradiance_302/WebdynSunPM/SEN_SunSpec_Irradiance_302_Generic.csv) | `b06c2eaadd6562e2...` |
+| `SRC-SUN-024` | Protocol | **SunSpec_Model_303_Back_of_Module_Temperature_Model** | [SunSpec_Model_303_Back_of_Module_Temperature_Model.json](../sources/SunSpec/SunSpec_Model_303_Back_of_Module_Temperature_Model.json) | `JSON` | [`SEN_SunSpec_ModuleTemp_303_Generic.csv`](./SunSpec/ModuleTemp_303/WebdynSunPM/SEN_SunSpec_ModuleTemp_303_Generic.csv) | `d2ec5427bf42c51c...` |
+| `SRC-SUN-025` | Protocol | **SunSpec_Model_304_Inclinometer_Model** | [SunSpec_Model_304_Inclinometer_Model.json](../sources/SunSpec/SunSpec_Model_304_Inclinometer_Model.json) | `JSON` | [`SEN_SunSpec_Inclinometer_304_Generic.csv`](./SunSpec/Inclinometer_304/WebdynSunPM/SEN_SunSpec_Inclinometer_304_Generic.csv) | `76a4a6aef6e19591...` |
+| `SRC-SUN-026` | Protocol | **SunSpec_Model_305_GPS** | [SunSpec_Model_305_GPS.json](../sources/SunSpec/SunSpec_Model_305_GPS.json) | `JSON` | [`SEN_SunSpec_GPS_Location_305_Generic.csv`](./SunSpec/GPS_Location_305/WebdynSunPM/SEN_SunSpec_GPS_Location_305_Generic.csv) | `9d521bbb2501fc51...` |
+| `SRC-SUN-027` | Protocol | **SunSpec_Model_306_Reference_Point_Model** | [SunSpec_Model_306_Reference_Point_Model.json](../sources/SunSpec/SunSpec_Model_306_Reference_Point_Model.json) | `JSON` | [`SEN_SunSpec_Reference_Point_306_Generic.csv`](./SunSpec/Reference_Point_306/WebdynSunPM/SEN_SunSpec_Reference_Point_306_Generic.csv) | `280d54314aaea2d3...` |
+| `SRC-SUN-028` | Protocol | **SunSpec_Model_307_Base_Met** | [SunSpec_Model_307_Base_Met.json](../sources/SunSpec/SunSpec_Model_307_Base_Met.json) | `JSON` | [`SEN_SunSpec_Meteo_Station_307_Generic.csv`](./SunSpec/Meteo_Station_307/WebdynSunPM/SEN_SunSpec_Meteo_Station_307_Generic.csv) | `8c45550445e35395...` |
+| `SRC-SUN-029` | Protocol | **SunSpec_Model_308_Mini_Met_Model** | [SunSpec_Model_308_Mini_Met_Model.json](../sources/SunSpec/SunSpec_Model_308_Mini_Met_Model.json) | `JSON` | [`SEN_SunSpec_Mini_Meteo_308_Generic.csv`](./SunSpec/Mini_Meteo_308/WebdynSunPM/SEN_SunSpec_Mini_Meteo_308_Generic.csv) | `55358dc26a1b46b4...` |
+| `SRC-SUN-030` | Protocol | **SunSpec_Model_401_String_Combiner_Current** | [SunSpec_Model_401_String_Combiner_Current.json](../sources/SunSpec/SunSpec_Model_401_String_Combiner_Current.json) | `JSON` | [`OTH_SunSpec_StringCombiner_401_Generic.csv`](./SunSpec/StringCombiner_401/WebdynSunPM/OTH_SunSpec_StringCombiner_401_Generic.csv) | `c3466a01b8e36306...` |
+| `SRC-SUN-031` | Protocol | **SunSpec_Model_402_String_Combiner_Advanced** | [SunSpec_Model_402_String_Combiner_Advanced.json](../sources/SunSpec/SunSpec_Model_402_String_Combiner_Advanced.json) | `JSON` | [`OTH_SunSpec_StringCombiner_402_Generic.csv`](./SunSpec/StringCombiner_402/WebdynSunPM/OTH_SunSpec_StringCombiner_402_Generic.csv) | `651fdd4684d0b3d6...` |
+| `SRC-SUN-032` | Protocol | **SunSpec_Model_403_String_Combiner_Current** | [SunSpec_Model_403_String_Combiner_Current.json](../sources/SunSpec/SunSpec_Model_403_String_Combiner_Current.json) | `JSON` | [`OTH_SunSpec_StringCombiner_Adv_403_Generic.csv`](./SunSpec/StringCombiner_Adv_403/WebdynSunPM/OTH_SunSpec_StringCombiner_Adv_403_Generic.csv) | `72ca777f8085ba4f...` |
+| `SRC-SUN-033` | Protocol | **SunSpec_Model_404_String_Combiner_Advanced** | [SunSpec_Model_404_String_Combiner_Advanced.json](../sources/SunSpec/SunSpec_Model_404_String_Combiner_Advanced.json) | `JSON` | [`OTH_SunSpec_StringCombiner_Adv_404_Generic.csv`](./SunSpec/StringCombiner_Adv_404/WebdynSunPM/OTH_SunSpec_StringCombiner_Adv_404_Generic.csv) | `8df1187f15bc6ceb...` |
+| `SRC-SUN-034` | Protocol | **SunSpec_Model_501_Solar_Module** | [SunSpec_Model_501_Solar_Module.json](../sources/SunSpec/SunSpec_Model_501_Solar_Module.json) | `JSON` | [`OTH_SunSpec_SolarModule_501_Generic.csv`](./SunSpec/SolarModule_501/WebdynSunPM/OTH_SunSpec_SolarModule_501_Generic.csv) | `91e9654808867e53...` |
+| `SRC-SUN-035` | Protocol | **SunSpec_Model_502_Solar_Module** | [SunSpec_Model_502_Solar_Module.json](../sources/SunSpec/SunSpec_Model_502_Solar_Module.json) | `JSON` | [`OTH_SunSpec_SolarModule_502_Generic.csv`](./SunSpec/SolarModule_502/WebdynSunPM/OTH_SunSpec_SolarModule_502_Generic.csv) | `7e418e5abc65b0bf...` |
+| `SRC-SUN-036` | Protocol | **SunSpec_Model_601_Tracker_Controller_DRAFT_2** | [SunSpec_Model_601_Tracker_Controller_DRAFT_2.json](../sources/SunSpec/SunSpec_Model_601_Tracker_Controller_DRAFT_2.json) | `JSON` | [`OTH_SunSpec_Tracker_Controller_601_Generic.csv`](./SunSpec/Tracker_Controller_601/WebdynSunPM/OTH_SunSpec_Tracker_Controller_601_Generic.csv) | `04621852475ab772...` |
+| `SRC-SUN-037` | Protocol | **SunSpec_Model_701_DER_AC_Measurement** | [SunSpec_Model_701_DER_AC_Measurement.json](../sources/SunSpec/SunSpec_Model_701_DER_AC_Measurement.json) | `JSON` | [`BAT_SunSpec_DER_700_Storage_713_Generic.csv`](./SunSpec/DER_700_Storage_713/WebdynSunPM/BAT_SunSpec_DER_700_Storage_713_Generic.csv)<br>[`INV_SunSpec_DER_700_Core_Generic.csv`](./SunSpec/DER_700_Core/WebdynSunPM/INV_SunSpec_DER_700_Core_Generic.csv)<br>[`INV_SunSpec_DER_700_EnterService_703_Generic.csv`](./SunSpec/DER_700_EnterService_703/WebdynSunPM/INV_SunSpec_DER_700_EnterService_703_Generic.csv)<br>[`INV_SunSpec_DER_700_FreqDroop_711_Generic.csv`](./SunSpec/DER_700_FreqDroop_711/WebdynSunPM/INV_SunSpec_DER_700_FreqDroop_711_Generic.csv)<br>[`INV_SunSpec_DER_700_TripHF_710_Generic.csv`](./SunSpec/DER_700_TripHF_710/WebdynSunPM/INV_SunSpec_DER_700_TripHF_710_Generic.csv)<br>*(+6 more files)* | `0ef1c1968241e9ac...` |
+| `SRC-SUN-038` | Protocol | **SunSpec_Model_702_DER_Capacity** | [SunSpec_Model_702_DER_Capacity.json](../sources/SunSpec/SunSpec_Model_702_DER_Capacity.json) | `JSON` | [`INV_SunSpec_DER_700_Core_Generic.csv`](./SunSpec/DER_700_Core/WebdynSunPM/INV_SunSpec_DER_700_Core_Generic.csv) | `30aee97da4ae71a9...` |
+| `SRC-SUN-039` | Protocol | **SunSpec_Model_703_Enter_Service** | [SunSpec_Model_703_Enter_Service.json](../sources/SunSpec/SunSpec_Model_703_Enter_Service.json) | `JSON` | [`INV_SunSpec_DER_700_EnterService_703_Generic.csv`](./SunSpec/DER_700_EnterService_703/WebdynSunPM/INV_SunSpec_DER_700_EnterService_703_Generic.csv) | `96c01118a8fc2629...` |
+| `SRC-SUN-040` | Protocol | **SunSpec_Model_704_DER_AC_Controls** | [SunSpec_Model_704_DER_AC_Controls.json](../sources/SunSpec/SunSpec_Model_704_DER_AC_Controls.json) | `JSON` | [`INV_SunSpec_DER_700_Controls_Generic.csv`](./SunSpec/DER_700_Controls/WebdynSunPM/INV_SunSpec_DER_700_Controls_Generic.csv) | `3600babfeec08fa1...` |
+| `SRC-SUN-041` | Protocol | **SunSpec_Model_705_DER_Volt-Var** | [SunSpec_Model_705_DER_Volt-Var.json](../sources/SunSpec/SunSpec_Model_705_DER_Volt-Var.json) | `JSON` | [`INV_SunSpec_DER_700_VoltVar_705_Generic.csv`](./SunSpec/DER_700_VoltVar_705/WebdynSunPM/INV_SunSpec_DER_700_VoltVar_705_Generic.csv) | `407f01cac4d8fb38...` |
+| `SRC-SUN-042` | Protocol | **SunSpec_Model_706_DER_Volt-Watt** | [SunSpec_Model_706_DER_Volt-Watt.json](../sources/SunSpec/SunSpec_Model_706_DER_Volt-Watt.json) | `JSON` | [`INV_SunSpec_DER_700_VoltWatt_706_Generic.csv`](./SunSpec/DER_700_VoltWatt_706/WebdynSunPM/INV_SunSpec_DER_700_VoltWatt_706_Generic.csv) | `1c34043e21cbf11c...` |
+| `SRC-SUN-043` | Protocol | **SunSpec_Model_707_DER_Trip_LV** | [SunSpec_Model_707_DER_Trip_LV.json](../sources/SunSpec/SunSpec_Model_707_DER_Trip_LV.json) | `JSON` | [`INV_SunSpec_DER_700_TripLV_707_Generic.csv`](./SunSpec/DER_700_TripLV_707/WebdynSunPM/INV_SunSpec_DER_700_TripLV_707_Generic.csv) | `45e4ac69e847ef67...` |
+| `SRC-SUN-044` | Protocol | **SunSpec_Model_708_DER_Trip_HV** | [SunSpec_Model_708_DER_Trip_HV.json](../sources/SunSpec/SunSpec_Model_708_DER_Trip_HV.json) | `JSON` | [`INV_SunSpec_DER_700_TripHV_708_Generic.csv`](./SunSpec/DER_700_TripHV_708/WebdynSunPM/INV_SunSpec_DER_700_TripHV_708_Generic.csv) | `e362e6b9f68b5301...` |
+| `SRC-SUN-045` | Protocol | **SunSpec_Model_709_DER_Trip_LF** | [SunSpec_Model_709_DER_Trip_LF.json](../sources/SunSpec/SunSpec_Model_709_DER_Trip_LF.json) | `JSON` | [`INV_SunSpec_DER_700_TripLF_709_Generic.csv`](./SunSpec/DER_700_TripLF_709/WebdynSunPM/INV_SunSpec_DER_700_TripLF_709_Generic.csv) | `1a9c78b171972631...` |
+| `SRC-SUN-046` | Protocol | **SunSpec_Model_710_DER_Trip_HF** | [SunSpec_Model_710_DER_Trip_HF.json](../sources/SunSpec/SunSpec_Model_710_DER_Trip_HF.json) | `JSON` | [`INV_SunSpec_DER_700_TripHF_710_Generic.csv`](./SunSpec/DER_700_TripHF_710/WebdynSunPM/INV_SunSpec_DER_700_TripHF_710_Generic.csv) | `c71ae5fd67d5a7e6...` |
+| `SRC-SUN-047` | Protocol | **SunSpec_Model_711_DER_Frequency_Droop** | [SunSpec_Model_711_DER_Frequency_Droop.json](../sources/SunSpec/SunSpec_Model_711_DER_Frequency_Droop.json) | `JSON` | [`INV_SunSpec_DER_700_FreqDroop_711_Generic.csv`](./SunSpec/DER_700_FreqDroop_711/WebdynSunPM/INV_SunSpec_DER_700_FreqDroop_711_Generic.csv) | `0b7c476837eb2f14...` |
+| `SRC-SUN-048` | Protocol | **SunSpec_Model_712_DER_Watt-Var** | [SunSpec_Model_712_DER_Watt-Var.json](../sources/SunSpec/SunSpec_Model_712_DER_Watt-Var.json) | `JSON` | [`INV_SunSpec_DER_700_WattVar_712_Generic.csv`](./SunSpec/DER_700_WattVar_712/WebdynSunPM/INV_SunSpec_DER_700_WattVar_712_Generic.csv) | `6a9f321801653865...` |
+| `SRC-SUN-049` | Protocol | **SunSpec_Model_713_DER_Storage_Capacity** | [SunSpec_Model_713_DER_Storage_Capacity.json](../sources/SunSpec/SunSpec_Model_713_DER_Storage_Capacity.json) | `JSON` | [`BAT_SunSpec_DER_700_Storage_713_Generic.csv`](./SunSpec/DER_700_Storage_713/WebdynSunPM/BAT_SunSpec_DER_700_Storage_713_Generic.csv) | `1d3e0d06ee10b02c...` |
+| `SRC-SUN-050` | Protocol | **SunSpec_Model_714_DER_DC_Measurement** | [SunSpec_Model_714_DER_DC_Measurement.json](../sources/SunSpec/SunSpec_Model_714_DER_DC_Measurement.json) | `JSON` | [`INV_SunSpec_DER_700_Controls_Generic.csv`](./SunSpec/DER_700_Controls/WebdynSunPM/INV_SunSpec_DER_700_Controls_Generic.csv) | `4e0357b1091c6c83...` |
+| `SRC-SUN-051` | Protocol | **SunSpec_Model_802_Battery_Base_Model** | [SunSpec_Model_802_Battery_Base_Model.json](../sources/SunSpec/SunSpec_Model_802_Battery_Base_Model.json) | `JSON` | [`BAT_SunSpec_Storage_Base_802_Generic.csv`](./SunSpec/Storage_Base_802/WebdynSunPM/BAT_SunSpec_Storage_Base_802_Generic.csv) | `e0e216bc2abf1421...` |
+| `SRC-SUN-052` | Protocol | **SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model** | [SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json](../sources/SunSpec/SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json) | `JSON` | [`BAT_SunSpec_LiIon_Bank_803_Generic.csv`](./SunSpec/LiIon_Bank_803/WebdynSunPM/BAT_SunSpec_LiIon_Bank_803_Generic.csv) | `e9dd7d111f204643...` |
+| `SRC-SUN-053` | Protocol | **SunSpec_Model_804_Lithium-Ion_String_Model** | [SunSpec_Model_804_Lithium-Ion_String_Model.json](../sources/SunSpec/SunSpec_Model_804_Lithium-Ion_String_Model.json) | `JSON` | [`BAT_SunSpec_LiIon_String_804_Generic.csv`](./SunSpec/LiIon_String_804/WebdynSunPM/BAT_SunSpec_LiIon_String_804_Generic.csv) | `e652388431c500c4...` |
+| `SRC-SUN-054` | Protocol | **SunSpec_Model_805_Lithium-Ion_Module_Model** | [SunSpec_Model_805_Lithium-Ion_Module_Model.json](../sources/SunSpec/SunSpec_Model_805_Lithium-Ion_Module_Model.json) | `JSON` | [`BAT_SunSpec_LiIon_Module_805_Generic.csv`](./SunSpec/LiIon_Module_805/WebdynSunPM/BAT_SunSpec_LiIon_Module_805_Generic.csv) | `de750cecc158b4e3...` |
+| `SRC-SUN-055` | Protocol | **SunSpec_Model_806_Flow_Battery_Model** | [SunSpec_Model_806_Flow_Battery_Model.json](../sources/SunSpec/SunSpec_Model_806_Flow_Battery_Model.json) | `JSON` | [`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv) | `716e5b025441c580...` |
+| `SRC-SUN-056` | Protocol | **SunSpec_Model_807_Flow_Battery_String_Model** | [SunSpec_Model_807_Flow_Battery_String_Model.json](../sources/SunSpec/SunSpec_Model_807_Flow_Battery_String_Model.json) | `JSON` | [`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv) | `14632837b3c07518...` |
+| `SRC-SUN-057` | Protocol | **SunSpec_Model_808_Flow_Battery_Module_Model** | [SunSpec_Model_808_Flow_Battery_Module_Model.json](../sources/SunSpec/SunSpec_Model_808_Flow_Battery_Module_Model.json) | `JSON` | [`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv)<br>[`BAT_SunSpec_LiIon_Module_805_Generic.csv`](./SunSpec/LiIon_Module_805/WebdynSunPM/BAT_SunSpec_LiIon_Module_805_Generic.csv)<br>[`OTH_SunSpec_SolarModule_501_Generic.csv`](./SunSpec/SolarModule_501/WebdynSunPM/OTH_SunSpec_SolarModule_501_Generic.csv)<br>[`OTH_SunSpec_SolarModule_502_Generic.csv`](./SunSpec/SolarModule_502/WebdynSunPM/OTH_SunSpec_SolarModule_502_Generic.csv)<br>[`SEN_SunSpec_ModuleTemp_303_Generic.csv`](./SunSpec/ModuleTemp_303/WebdynSunPM/SEN_SunSpec_ModuleTemp_303_Generic.csv) | `1634e31932599f2c...` |
+| `SRC-SUN-058` | Protocol | **SunSpec_Model_809_Flow_Battery_Stack_Model** | [SunSpec_Model_809_Flow_Battery_Stack_Model.json](../sources/SunSpec/SunSpec_Model_809_Flow_Battery_Stack_Model.json) | `JSON` | [`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv) | `ebb66445b747cc05...` |
+
+---
+
 ## Sungrow
 - **Standard Protocol**: Modbus RTU / TCP (FC 03, 04, 06, 16)
 - **Baudrate & Framing**: 9600 bps / TCP 502 | 8 data bits, None parity, 1 stop bit
@@ -1279,14 +1646,14 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-SUN-001` | Protocol | **Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN** | [Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf](../sources/Sungrow/Modbus%20Protocol%20for%20PV%20Combiner%20Box%20with%2024%20Inputs%20V1.7.0.2-2017.10.23%20EN.pdf) | `PDF` | [`INV_Sungrow_PVCombinerBox_Generic.csv`](./Sungrow/PVCombinerBox/WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv) | `33893c6e8ce64914...` |
-| `SRC-SUN-002` | Protocol | **TI_20210113_Logger_Communication Protocol_V1.0.2.5_EN** | [TI_20210113_Logger_Communication Protocol_V1.0.2.5_EN.pdf](../sources/Sungrow/TI_20210113_Logger_Communication%20Protocol_V1.0.2.5_EN.pdf) | `PDF` | [`COM_Sungrow_Logger1000_3000_Generic.csv`](./Sungrow/Logger1000_3000/WebdynSunPM/COM_Sungrow_Logger1000_3000_Generic.csv) | `1285718eef85bb0d...` |
-| `SRC-SUN-003` | Protocol | **TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN** | [TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN.pdf](../sources/Sungrow/TI_20240929_Communication%20Protocol%20of%20Residential%20%26%20Commercial%20PV%20Grid-Connected%20Inverters_V1.1.73_EN.pdf) | `PDF` | [`INV_Sungrow_SG_Series_Generic.csv`](./Sungrow/SG_Series/WebdynSunPM/INV_Sungrow_SG_Series_Generic.csv) | `0d179bc361f315cc...` |
-| `SRC-SUN-004` | Protocol | **TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN** | [TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx](../sources/Sungrow/TI_20241202_EMS300CP_IEC104%26Modbus%20Communication%20Protocol%EF%BC%88P014%20software%20version%EF%BC%89_CN%26EN.xlsx) | `XLSX` | [`COM_Sungrow_EMS300CP_Generic.csv`](./Sungrow/EMS300CP/WebdynSunPM/COM_Sungrow_EMS300CP_Generic.csv) | `5e49ef0ec02f248d...` |
-| `SRC-SUN-005` | Protocol | **TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN** | [TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf](../sources/Sungrow/TI_20250620_Communication%20Protocol%20of%20Residential%20Hybrid%20Inverter_V1.1.9_EN.pdf) | `PDF` | *Manufacturer reference* | `db6092da65a92f6b...` |
-| `SRC-SUN-006` | Protocol | **TI_20251013_LC300_IEC104 Communication Protocol_V9_EN** | [TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx](../sources/Sungrow/TI_20251013_LC300_IEC104%20Communication%20Protocol_V9_EN.xlsx) | `XLSX` | [`BAT_Sungrow_LC3000_Generic.csv`](./Sungrow/LC3000/WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv)<br>[`COM_Sungrow_LC300_Generic.csv`](./Sungrow/LC300/WebdynSunPM/COM_Sungrow_LC300_Generic.csv)<br>[`COM_Sungrow_TI_20251013_Generic.csv`](./Sungrow/TI_20251013/WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv) | `2b48b8628879ebfa...` |
-| `SRC-SUN-007` | Protocol | **TI_20251013_LC300_Modbus Communication Protocol_V8_EN** | [TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx](../sources/Sungrow/TI_20251013_LC300_Modbus%20Communication%20Protocol_V8_EN.xlsx) | `XLSX` | [`BAT_Sungrow_LC3000_Generic.csv`](./Sungrow/LC3000/WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv)<br>[`COM_Sungrow_LC300_Generic.csv`](./Sungrow/LC300/WebdynSunPM/COM_Sungrow_LC300_Generic.csv)<br>[`COM_Sungrow_TI_20251013_Generic.csv`](./Sungrow/TI_20251013/WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv) | `0dce735215336f75...` |
-| `SRC-SUN-008` | Protocol | **Value work state alarms** | [Value work state alarms.xlsx](../sources/Sungrow/Value%20work%20state%20alarms.xlsx) | `XLSX` | [`INV_Sungrow_WORK_MODBUS_Generic.csv`](./Sungrow/WORK_MODBUS/WebdynSunPM/INV_Sungrow_WORK_MODBUS_Generic.csv) | `c91918dcfaefcbde...` |
+| `SRC-SUN-059` | Protocol | **Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN** | [Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf](../sources/Sungrow/Modbus%20Protocol%20for%20PV%20Combiner%20Box%20with%2024%20Inputs%20V1.7.0.2-2017.10.23%20EN.pdf) | `PDF` | [`INV_Sungrow_PVCombinerBox_Generic.csv`](./Sungrow/PVCombinerBox/WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv) | `33893c6e8ce64914...` |
+| `SRC-SUN-060` | Protocol | **TI_20210113_Logger_Communication Protocol_V1.0.2.5_EN** | [TI_20210113_Logger_Communication Protocol_V1.0.2.5_EN.pdf](../sources/Sungrow/TI_20210113_Logger_Communication%20Protocol_V1.0.2.5_EN.pdf) | `PDF` | [`COM_Sungrow_Logger1000_3000_Generic.csv`](./Sungrow/Logger1000_3000/WebdynSunPM/COM_Sungrow_Logger1000_3000_Generic.csv) | `1285718eef85bb0d...` |
+| `SRC-SUN-061` | Protocol | **TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN** | [TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN.pdf](../sources/Sungrow/TI_20240929_Communication%20Protocol%20of%20Residential%20%26%20Commercial%20PV%20Grid-Connected%20Inverters_V1.1.73_EN.pdf) | `PDF` | [`INV_Sungrow_SG_Series_Generic.csv`](./Sungrow/SG_Series/WebdynSunPM/INV_Sungrow_SG_Series_Generic.csv) | `0d179bc361f315cc...` |
+| `SRC-SUN-062` | Protocol | **TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN** | [TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx](../sources/Sungrow/TI_20241202_EMS300CP_IEC104%26Modbus%20Communication%20Protocol%EF%BC%88P014%20software%20version%EF%BC%89_CN%26EN.xlsx) | `XLSX` | [`COM_Sungrow_EMS300CP_Generic.csv`](./Sungrow/EMS300CP/WebdynSunPM/COM_Sungrow_EMS300CP_Generic.csv) | `5e49ef0ec02f248d...` |
+| `SRC-SUN-063` | Protocol | **TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN** | [TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf](../sources/Sungrow/TI_20250620_Communication%20Protocol%20of%20Residential%20Hybrid%20Inverter_V1.1.9_EN.pdf) | `PDF` | [`INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv`](./Sungrow/SH_Hybrid_V1.1.9/WebdynSunPM/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv) | `db6092da65a92f6b...` |
+| `SRC-SUN-064` | Protocol | **TI_20251013_LC300_IEC104 Communication Protocol_V9_EN** | [TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx](../sources/Sungrow/TI_20251013_LC300_IEC104%20Communication%20Protocol_V9_EN.xlsx) | `XLSX` | [`BAT_Sungrow_LC3000_Generic.csv`](./Sungrow/LC3000/WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv)<br>[`COM_Sungrow_LC300_Generic.csv`](./Sungrow/LC300/WebdynSunPM/COM_Sungrow_LC300_Generic.csv)<br>[`COM_Sungrow_TI_20251013_Generic.csv`](./Sungrow/TI_20251013/WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv) | `2b48b8628879ebfa...` |
+| `SRC-SUN-065` | Protocol | **TI_20251013_LC300_Modbus Communication Protocol_V8_EN** | [TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx](../sources/Sungrow/TI_20251013_LC300_Modbus%20Communication%20Protocol_V8_EN.xlsx) | `XLSX` | [`BAT_Sungrow_LC3000_Generic.csv`](./Sungrow/LC3000/WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv)<br>[`COM_Sungrow_LC300_Generic.csv`](./Sungrow/LC300/WebdynSunPM/COM_Sungrow_LC300_Generic.csv)<br>[`COM_Sungrow_TI_20251013_Generic.csv`](./Sungrow/TI_20251013/WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv) | `0dce735215336f75...` |
+| `SRC-SUN-066` | Protocol | **Value work state alarms** | [Value work state alarms.xlsx](../sources/Sungrow/Value%20work%20state%20alarms.xlsx) | `XLSX` | [`INV_Sungrow_WORK_MODBUS_Generic.csv`](./Sungrow/WORK_MODBUS/WebdynSunPM/INV_Sungrow_WORK_MODBUS_Generic.csv) | `c91918dcfaefcbde...` |
 
 ---
 
@@ -1319,14 +1686,56 @@ Every production definition follows the five Apollo quality standards:
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
 - **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `4` source(s)
+- **Indexed Documents**: `21` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-TEL-001` | Protocol | **Teltonika_RUT241_Monitoring_via_Modbus** | [Teltonika_RUT241_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT241_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT241_Generic.csv`](./Teltonika/RUT241/WebdynSunPM/COM_Teltonika_RUT241_Generic.csv) | `4dcbd3319e158444...` |
-| `SRC-TEL-002` | Protocol | **Teltonika_RUT956_Monitoring_via_Modbus** | [Teltonika_RUT956_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT956_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT956_Generic.csv`](./Teltonika/RUT956/WebdynSunPM/COM_Teltonika_RUT956_Generic.csv) | `e2c02830f823c7fc...` |
-| `SRC-TEL-003` | Protocol | **Teltonika_RUTX11_Monitoring_via_Modbus** | [Teltonika_RUTX11_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUTX11_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUTX11_Generic.csv`](./Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv) | `04153dc7a8033c5c...` |
-| `SRC-TEL-004` | Protocol | **Teltonika_TRB145_Monitoring_via_Modbus** | [Teltonika_TRB145_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_TRB145_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_TRB145_Generic.csv`](./Teltonika/TRB145/WebdynSunPM/COM_Teltonika_TRB145_Generic.csv) | `2ea6577659928955...` |
+| `SRC-TEL-001` | Protocol | **Teltonika_RUT200_Monitoring_via_Modbus** | [Teltonika_RUT200_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT200_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT200_Generic.csv`](./Teltonika/RUT200/WebdynSunPM/COM_Teltonika_RUT200_Generic.csv) | `798f7a35b8317e01...` |
+| `SRC-TEL-002` | Protocol | **Teltonika_RUT240_Monitoring_via_Modbus** | [Teltonika_RUT240_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT240_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT240_Generic.csv`](./Teltonika/RUT240/WebdynSunPM/COM_Teltonika_RUT240_Generic.csv) | `70fbdf547d10ddbb...` |
+| `SRC-TEL-003` | Protocol | **Teltonika_RUT241_Monitoring_via_Modbus** | [Teltonika_RUT241_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT241_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT241_Generic.csv`](./Teltonika/RUT241/WebdynSunPM/COM_Teltonika_RUT241_Generic.csv) | `4dcbd3319e158444...` |
+| `SRC-TEL-004` | Protocol | **Teltonika_RUT300_Monitoring_via_Modbus** | [Teltonika_RUT300_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT300_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT300_Generic.csv`](./Teltonika/RUT300/WebdynSunPM/COM_Teltonika_RUT300_Generic.csv) | `b77110002f725b4e...` |
+| `SRC-TEL-005` | Protocol | **Teltonika_RUT360_Monitoring_via_Modbus** | [Teltonika_RUT360_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT360_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT360_Generic.csv`](./Teltonika/RUT360/WebdynSunPM/COM_Teltonika_RUT360_Generic.csv) | `a7e89e272078d4d0...` |
+| `SRC-TEL-006` | Protocol | **Teltonika_RUT901_Monitoring_via_Modbus** | [Teltonika_RUT901_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT901_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT901_Generic.csv`](./Teltonika/RUT901/WebdynSunPM/COM_Teltonika_RUT901_Generic.csv) | `2d940603bb943c88...` |
+| `SRC-TEL-007` | Protocol | **Teltonika_RUT906_Monitoring_via_Modbus** | [Teltonika_RUT906_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT906_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT906_Generic.csv`](./Teltonika/RUT906/WebdynSunPM/COM_Teltonika_RUT906_Generic.csv) | `1f4959f5913ce65f...` |
+| `SRC-TEL-008` | Protocol | **Teltonika_RUT950_Monitoring_via_Modbus** | [Teltonika_RUT950_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT950_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT950_Generic.csv`](./Teltonika/RUT950/WebdynSunPM/COM_Teltonika_RUT950_Generic.csv) | `7c8f739a6ef7962d...` |
+| `SRC-TEL-009` | Protocol | **Teltonika_RUT955_Monitoring_via_Modbus** | [Teltonika_RUT955_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT955_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT955_Generic.csv`](./Teltonika/RUT955/WebdynSunPM/COM_Teltonika_RUT955_Generic.csv) | `b2e95fd7c5ce5a0f...` |
+| `SRC-TEL-010` | Protocol | **Teltonika_RUT956_Monitoring_via_Modbus** | [Teltonika_RUT956_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT956_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT956_Generic.csv`](./Teltonika/RUT956/WebdynSunPM/COM_Teltonika_RUT956_Generic.csv) | `e2c02830f823c7fc...` |
+| `SRC-TEL-011` | Protocol | **Teltonika_RUTX09_Monitoring_via_Modbus** | [Teltonika_RUTX09_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUTX09_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUTX09_Generic.csv`](./Teltonika/RUTX09/WebdynSunPM/COM_Teltonika_RUTX09_Generic.csv) | `5e6b006292d4c0b0...` |
+| `SRC-TEL-012` | Protocol | **Teltonika_RUTX10_Monitoring_via_Modbus** | [Teltonika_RUTX10_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUTX10_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUTX10_Generic.csv`](./Teltonika/RUTX10/WebdynSunPM/COM_Teltonika_RUTX10_Generic.csv) | `649e637ecda1027e...` |
+| `SRC-TEL-013` | Protocol | **Teltonika_RUTX11_Monitoring_via_Modbus** | [Teltonika_RUTX11_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUTX11_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUTX11_Generic.csv`](./Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv) | `04153dc7a8033c5c...` |
+| `SRC-TEL-014` | Protocol | **Teltonika_RUTX12_Monitoring_via_Modbus** | [Teltonika_RUTX12_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUTX12_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUTX12_Generic.csv`](./Teltonika/RUTX12/WebdynSunPM/COM_Teltonika_RUTX12_Generic.csv) | `cea1cf8e2d406987...` |
+| `SRC-TEL-015` | Protocol | **Teltonika_RUTX14_Monitoring_via_Modbus** | [Teltonika_RUTX14_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUTX14_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUTX14_Generic.csv`](./Teltonika/RUTX14/WebdynSunPM/COM_Teltonika_RUTX14_Generic.csv) | `956a51ae6f98362e...` |
+| `SRC-TEL-016` | Protocol | **Teltonika_RUTX50_Monitoring_via_Modbus** | [Teltonika_RUTX50_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUTX50_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUTX50_Generic.csv`](./Teltonika/RUTX50/WebdynSunPM/COM_Teltonika_RUTX50_Generic.csv) | `4c4457578b2b2aac...` |
+| `SRC-TEL-017` | Protocol | **Teltonika_TRB140_Monitoring_via_Modbus** | [Teltonika_TRB140_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_TRB140_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_TRB140_Generic.csv`](./Teltonika/TRB140/WebdynSunPM/COM_Teltonika_TRB140_Generic.csv) | `a00322737d2b1833...` |
+| `SRC-TEL-018` | Protocol | **Teltonika_TRB141_Monitoring_via_Modbus** | [Teltonika_TRB141_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_TRB141_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_TRB141_Generic.csv`](./Teltonika/TRB141/WebdynSunPM/COM_Teltonika_TRB141_Generic.csv) | `80ac88bb97746b64...` |
+| `SRC-TEL-019` | Protocol | **Teltonika_TRB142_Monitoring_via_Modbus** | [Teltonika_TRB142_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_TRB142_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_TRB142_Generic.csv`](./Teltonika/TRB142/WebdynSunPM/COM_Teltonika_TRB142_Generic.csv) | `e2c84926eb9832a7...` |
+| `SRC-TEL-020` | Protocol | **Teltonika_TRB145_Monitoring_via_Modbus** | [Teltonika_TRB145_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_TRB145_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_TRB145_Generic.csv`](./Teltonika/TRB145/WebdynSunPM/COM_Teltonika_TRB145_Generic.csv) | `2ea6577659928955...` |
+| `SRC-TEL-021` | Protocol | **Teltonika_TRB245_Monitoring_via_Modbus** | [Teltonika_TRB245_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_TRB245_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_TRB245_Generic.csv`](./Teltonika/TRB245/WebdynSunPM/COM_Teltonika_TRB245_Generic.csv) | `2b5d411bee960431...` |
+
+---
+
+## Thermokon
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-THE-001` | Protocol | **Specification_USE-RS485_Modbus_RevO** | [Specification_USE-RS485_Modbus_RevO.pdf](../sources/Thermokon/Specification_USE-RS485_Modbus_RevO.pdf) | `PDF` | [`SEN_Thermokon_AGS55_Generic.csv`](./Thermokon/AGS55/WebdynSunPM/SEN_Thermokon_AGS55_Generic.csv) | `956bcb6feee49c10...` |
+
+---
+
+## Thies
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `2` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-THI-001` | Protocol | **4.3352.x0.400-401_wind_transmitter_firstclass-advanced-x_eng** | [4.3352.x0.400-401_wind_transmitter_firstclass-advanced-x_eng.pdf](../sources/Thies/4.3352.x0.400-401_wind_transmitter_firstclass-advanced-x_eng.pdf) | `PDF` | [`SEN_Thies_Wind_Transmitter_Generic.csv`](./Thies/Wind_Transmitter/WebdynSunPM/SEN_Thies_Wind_Transmitter_Generic.csv) | `1a0f38d54c345d04...` |
+| `SRC-THI-002` | Protocol | **4.92xx.x0.xxx_clima_sensor_us_e** | [4.92xx.x0.xxx_clima_sensor_us_e.pdf](../sources/Thies/4.92xx.x0.xxx_clima_sensor_us_e.pdf) | `PDF` | [`SEN_Thies_CLIMA_Generic.csv`](./Thies/CLIMA/WebdynSunPM/SEN_Thies_CLIMA_Generic.csv) | `544a0f640ea959ad...` |
 
 ---
 
@@ -1385,6 +1794,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Wago
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-WAG-001` | Protocol | **WAGO_750-362_Modbus_TCP_G4_Manual** | [WAGO_750-362_Modbus_TCP_G4_Manual.pdf](../sources/Wago/WAGO_750-362_Modbus_TCP_G4_Manual.pdf) | `PDF` | [`OTH_Wago_750_362_Generic.csv`](./Wago/750_362/WebdynSunPM/OTH_Wago_750_362_Generic.csv) | `680a1f688cbe21e6...` |
+
+---
+
 ## Waveshare
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -1413,6 +1834,19 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Weidmuller
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `2` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-WEI-001` | Protocol | **2576780000_00_02-2018_MAN_EM_610_EN** | [2576780000_00_02-2018_MAN_EM_610_EN.pdf](../sources/Weidmuller/2576780000_00_02-2018_MAN_EM_610_EN.pdf) | `PDF` | [`MET_Weidmuller_610_Generic.csv`](./Weidmuller/610/WebdynSunPM/MET_Weidmuller_610_Generic.csv) | `ee5fa017d9ce1ece...` |
+| `SRC-WEI-002` | Protocol | **Manual_Transclinic_16i_16i_1k5_L_16i_1k5_H_ES_FR_IT_PT** | [Manual_Transclinic_16i_16i_1k5_L_16i_1k5_H_ES_FR_IT_PT.pdf](../sources/Weidmuller/Manual_Transclinic_16i_16i_1k5_L_16i_1k5_H_ES_FR_IT_PT.pdf) | `PDF` | [`OTH_Weidmuller_Transclinic_Generic.csv`](./Weidmuller/Transclinic/WebdynSunPM/OTH_Weidmuller_Transclinic_Generic.csv) | `c19a248bd9c009e8...` |
+
+---
+
 ## X7
 - **Standard Protocol**: Modbus TCP (FC 03, 04, 06, 16)
 - **Baudrate & Framing**: TCP Port 502 | Modbus TCP encapsulation
@@ -1434,6 +1868,19 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-YAS-001` | Protocol | **docr-070999-a_solectria_xgi_1000_modbus_map** | [docr-070999-a_solectria_xgi_1000_modbus_map.pdf](../sources/YaskawaSolectria/docr-070999-a_solectria_xgi_1000_modbus_map.pdf) | `PDF` | [`INV_YaskawaSolectria_XGI_1000_Generic.csv`](./YaskawaSolectria/XGI_1000/WebdynSunPM/INV_YaskawaSolectria_XGI_1000_Generic.csv) | `62c4fd843914316d...` |
+
+---
+
+## Zelec
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `2` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-ZEL-001` | Protocol | **notice-compteur-em3100purs-not015401fr** | [notice-compteur-em3100purs-not015401fr.pdf](../sources/Zelec/notice-compteur-em3100purs-not015401fr.pdf) | `PDF` | [`MET_Zelec_EM3100PURSM_Generic.csv`](./Zelec/EM3100PURSM/WebdynSunPM/MET_Zelec_EM3100PURSM_Generic.csv) | `23575c66c5f535b6...` |
+| `SRC-ZEL-002` | Protocol | **notice-compteur-em35tcpurs-not015502fr** | [notice-compteur-em35tcpurs-not015502fr.pdf](../sources/Zelec/notice-compteur-em35tcpurs-not015502fr.pdf) | `PDF` | [`MET_Zelec_EM35TCPURS_Generic.csv`](./Zelec/EM35TCPURS/WebdynSunPM/MET_Zelec_EM35TCPURS_Generic.csv) | `e3d5f78286046dc1...` |
 
 ---
 
@@ -1463,4 +1910,50 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-GO--002` | Protocol | **go-eController_modbus-en** | [go-eController_modbus-en.md](../sources/go-e/go-eController_modbus-en.md) | `MD` | [`MET_go-e_go_eController_Generic.csv`](./go-e/go_eController/WebdynSunPM/MET_go-e_go_eController_Generic.csv) | `291a66cdf7859615...` |
 
 ---
+
+## Legacy & Restricted-Source Vendors (Unlinked Historical Catalog)
+
+The following production manufacturers represent legacy site-specific profiles, customer-proprietary OEM tables, or vendor-portal/NDA-restricted protocols where no freely redistributable official Modbus manual is publicly available for local archival.
+
+- **Total unlinked legacy/restricted vendors**: `37`
+
+| Manufacturer | Classification | Production Ranges | Reason / Provenance Status |
+|---|---|---|---|
+| **Alan** | `site_specific_legacy` | `india_Alan` | Legacy site-specific Indian field profile (Req 1..75); no public vendor Modbus manual. |
+| **AlroSolar** | `proprietary_oem_protocol` | `Alro`, `Alro_PCS`, `BMS_Definition`, `EMS_Definition`, `PCS_Definition` | Private customer BESS/EMS/PCS register tables; no publicly distributed manufacturer manual. |
+| **Anexo** | `site_specific_legacy` | `METER` | Legacy site-specific meter mapping; no public manufacturer Modbus specification. |
+| **AnswerDrives** | `proprietary_oem_protocol` | `2009_WebdynSunPM`, `Inverter`, `Solargate` | Legacy Answer Drives / Ansaldo Solargate inverter (2009); protocol restricted to commissioning tools. |
+| **Atersa** | `defunct_or_unreachable_source` | `DATASOLMET` | Official Datasol MET manual server (atersa.shop) resets connections; no clean public PDF mirror. |
+| **BlueSun** | `proprietary_oem_protocol` | `Hybrid_Inverter` | OEM hybrid inverter protocol (0x3100); no open public register specification on bluesunpv.com. |
+| **Bonfiglioli** | `portal_or_support_restricted` | `Generic`, `Scada_Parameters`, `inverter` | RPS/Active indirect index-parameter Modbus guide (0xF01) distributed via Bonfiglioli support only. |
+| **ChauvinArnoux** | `portal_or_support_restricted` | `ULYS-TT_M`, `ULYS_FLEX`, `Ulys_TT-M` | ULYS FLEX / TT-M Modbus register map (MPIC001950) restricted to Chauvin Arnoux Energy support. |
+| **EcoAdapt** | `portal_or_support_restricted` | `MODBUS_PowerElec6`, `POWERELEC_6` | Power-Elec 6 Modbus TCP register list supplied only on integrator request via Eco-Adapt. |
+| **EDMI** | `portal_or_support_restricted` | `Mk6` | EDMI Mk6/Mk6E Modbus address map (Base 9000) gated behind EDMI partner/support channels. |
+| **Gamesa** | `proprietary_oem_protocol` | `Inverter100KW` | Legacy Gamesa E-100 utility central inverter; proprietary SCADA register table. |
+| **Generic** | `generic_baseline` | `Generic`, `One`, `modbus_meter`, `star` | Vendor-neutral SunSpec / generic Modbus fallback baselines, not bound to one OEM document. |
+| **Hitachi** | `portal_or_support_restricted` | `50_40` | Hitachi Hi-Rel Hiverter PV inverter Modbus register list distributed under NDA/support request. |
+| **Hopewind** | `portal_or_support_restricted` | `Generic` | Hopewind inverter Modbus communication protocol gated behind support.hopewind.com login. |
+| **Inaccess** | `proprietary_oem_protocol` | `MODBUS_Inaccess` | Site-specific Inaccess SCADA telemetry map (pvpgroup001); proprietary plant integrator config. |
+| **Intelec** | `site_specific_legacy` | `annunciator_Annunciator` | Legacy industrial annunciator profile; no publicly published Modbus register document. |
+| **INVT** | `portal_or_support_restricted` | `Generic`, `ModbusRTU_INVT` | INVT Solar RS485 Modbus protocol PDF (0x3811) gated behind installer support / Scribd. |
+| **Monichek** | `site_specific_legacy` | `CombinerBox` | Legacy localized combiner box profile; no public manufacturer Modbus manual. |
+| **Nidec** | `proprietary_oem_protocol` | `Solargate` | Nidec/Ansaldo Solargate utility inverter protocol supplied only via Nidec Conversion support. |
+| **OG** | `proprietary_oem_protocol` | `NHEOBOX_OG` | NHEOBOX proprietary energy gateway register mapping; no public Modbus specification. |
+| **PowerElectronics** | `portal_or_support_restricted` | `Freesun_INV`, `Freesun_MODBUS`, `Freesun_POWER` | Freesun HEC/HEM/PCS Modbus register maps restricted to Power Electronics customer portal. |
+| **Riello** | `portal_or_support_restricted` | `AROS` | Riello/Aros Sirio inverter Modbus register map (ModCOM PV) gated in installer portal. |
+| **Robestec** | `proprietary_oem_protocol` | `BESS`, `SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1` | Private customer BESS/EMS Modbus TCP integration tables; no public OEM manual. |
+| **Salgueirinha** | `site_specific_legacy` | `Modbus_Registers` | Site-specific photovoltaic plant Modbus register table; no public manufacturer document. |
+| **Satcon** | `defunct_or_unreachable_source` | `Generic`, `PowerGate` | Defunct inverter OEM (Satcon); historical PM00488-R3 mirror returns HTTP 404. |
+| **Secure** | `portal_or_support_restricted` | `Elite_440-` | Secure Meters Elite 440 Modbus register mapping (BGX501-729) gated behind vendor support. |
+| **SESAutomation** | `proprietary_oem_protocol` | `WT-485-PRO` | WT-485-PRO pyranometer register map not publicly hosted on manufacturer website. |
+| **Siebert** | `non_modbus_public_doc` | `XC4XX` | Public XC410 manual (BAL XC410 EN.pdf) documents SolarDisplayConfigurator only, without Modbus register map. |
+| **Sineng** | `portal_or_support_restricted` | `HYBRID`, `central_New` | Sineng Electric SN/SP Modbus RTU protocol PDFs restricted to authorized installers. |
+| **SLEnergy** | `proprietary_oem_protocol` | `Battery`, `Conso`, `DG`, `Generator`, `Grid` *(+6 more)* | OEM customer/site EMS, PCS, and BMS register tables; no public manufacturer manual. |
+| **SNEF** | `site_specific_legacy` | `Modbus` | Integrator/project-specific inverter Modbus profile; no public OEM documentation. |
+| **Socorel** | `proprietary_oem_protocol` | `LINKY`, `Table_modbus` | French integrator Linky/teleinfo Modbus gateway profile; no public specification PDF. |
+| **Tata** | `proprietary_oem_protocol` | `Generic` | Tata Power white-labeled site inverter profile; OEM-specific Modbus map not publicly released. |
+| **TMEIC** | `portal_or_support_restricted` | `PVL_L1000E` | TMEIC SOLAR WARE (4GBG0941/4GBG1011) Modbus mapping guides restricted to project customers. |
+| **Trackso** | `proprietary_oem_protocol` | `SOZ03` | TrackSo SOZ03 irradiance & cell temperature sensor profile; no public Modbus register PDF. |
+| **Waaree** | `site_specific_legacy` | `new` | Legacy Waaree site inverter profile; no public manufacturer Modbus manual. |
+| **ZeverSolar** | `proprietary_oem_protocol` | `MODBUS_ZeverSolar`, `Modbus`, `ZeverSolar` | Zeversolar/ZeverCom uses proprietary Eversolar binary protocol; no public Modbus register PDF. |
 

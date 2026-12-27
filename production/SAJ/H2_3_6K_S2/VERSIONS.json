@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SAJ",
+  "range": "H2_3_6K_S2",
+  "updated_at": "2026-12-25T14:19:26+00:00",
+  "sources": [
+    {
+      "filename": "H2-3~6K-S2 single phase communication protocol -2022.12.02-EN.pdf",
+      "size_bytes": 1460670,
+      "sha256": "5a07485335e123aa1d6a3ca0ab958eee47deb558c6b18c1f8eb87953d760771b"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SAJ_H2_3_6K_S2_Generic.csv": {
+      "file": "WebdynSunPM/INV_SAJ_H2_3_6K_S2_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c21147eb89d90d66707d5a0ec34cca7816d3355377de5b7a07787ee1f8f768a9",
+      "size_bytes": 36858,
+      "register_count": 407,
+      "updated_at": "2026-12-25T14:19:26+00:00",
+      "sources": [
+        "H2-3~6K-S2 single phase communication protocol -2022.12.02-EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c21147eb89d90d66707d5a0ec34cca7816d3355377de5b7a07787ee1f8f768a9",
+          "size_bytes": 36858,
+          "register_count": 407,
+          "updated_at": "2026-12-25T14:19:26+00:00",
+          "sources": [
+            "H2-3~6K-S2 single phase communication protocol -2022.12.02-EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SAJ_H2_3_6K_S2_Generic.ini": {
+      "file": "WebdynSun/INV_SAJ_H2_3_6K_S2_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8e9183088f8e90b26d9ebf395930e7e1db3058feed356d2399062d9ba54797b5",
+      "size_bytes": 25940,
+      "register_count": 407,
+      "updated_at": "2026-12-25T14:19:26+00:00",
+      "sources": [
+        "H2-3~6K-S2 single phase communication protocol -2022.12.02-EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8e9183088f8e90b26d9ebf395930e7e1db3058feed356d2399062d9ba54797b5",
+          "size_bytes": 25940,
+          "register_count": 407,
+          "updated_at": "2026-12-25T14:19:26+00:00",
+          "sources": [
+            "H2-3~6K-S2 single phase communication protocol -2022.12.02-EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

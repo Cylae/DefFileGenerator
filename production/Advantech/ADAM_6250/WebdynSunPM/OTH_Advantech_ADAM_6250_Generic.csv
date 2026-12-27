@@ -1,0 +1,95 @@
+Modbus;Other;Advantech;ADAM-6250 15-ch Digital I/O;;;;;;;
+1;1;0_0_1;BITS;;DI Value Ch0;di_value_ch0;1.000000;0.000000;;4
+2;1;1_0_1;BITS;;DI Value Ch1;di_value_ch1;1.000000;0.000000;;4
+3;1;2_0_1;BITS;;DI Value Ch2;di_value_ch2;1.000000;0.000000;;4
+4;1;3_0_1;BITS;;DI Value Ch3;di_value_ch3;1.000000;0.000000;;4
+5;1;4_0_1;BITS;;DI Value Ch4;di_value_ch4;1.000000;0.000000;;4
+6;1;5_0_1;BITS;;DI Value Ch5;di_value_ch5;1.000000;0.000000;;4
+7;1;6_0_1;BITS;;DI Value Ch6;di_value_ch6;1.000000;0.000000;;4
+8;1;7_0_1;BITS;;DI Value Ch7;di_value_ch7;1.000000;0.000000;;4
+9;1;16_0_1;BITS;;DO Value Ch0;do_value_ch0;1.000000;0.000000;;1
+10;1;17_0_1;BITS;;DO Value Ch1;do_value_ch1;1.000000;0.000000;;1
+11;1;18_0_1;BITS;;DO Value Ch2;do_value_ch2;1.000000;0.000000;;1
+12;1;19_0_1;BITS;;DO Value Ch3;do_value_ch3;1.000000;0.000000;;1
+13;1;20_0_1;BITS;;DO Value Ch4;do_value_ch4;1.000000;0.000000;;1
+14;1;21_0_1;BITS;;DO Value Ch5;do_value_ch5;1.000000;0.000000;;1
+15;1;22_0_1;BITS;;DO Value Ch6;do_value_ch6;1.000000;0.000000;;1
+16;1;32_0_1;BITS;;Counter Start/Stop Ch0;counter_startstop_ch0;1.000000;0.000000;;1
+17;1;33_0_1;BITS;;Counter Start/Stop Ch1;counter_startstop_ch1;1.000000;0.000000;;1
+18;1;34_0_1;BITS;;Counter Start/Stop Ch2;counter_startstop_ch2;1.000000;0.000000;;1
+19;1;35_0_1;BITS;;Counter Start/Stop Ch3;counter_startstop_ch3;1.000000;0.000000;;1
+20;1;36_0_1;BITS;;Counter Start/Stop Ch4;counter_startstop_ch4;1.000000;0.000000;;1
+21;1;37_0_1;BITS;;Counter Start/Stop Ch5;counter_startstop_ch5;1.000000;0.000000;;1
+22;1;38_0_1;BITS;;Counter Start/Stop Ch6;counter_startstop_ch6;1.000000;0.000000;;1
+23;1;39_0_1;BITS;;Counter Start/Stop Ch7;counter_startstop_ch7;1.000000;0.000000;;1
+24;1;40_0_1;BITS;;Clear Counter Ch0;clear_counter_ch0;1.000000;0.000000;;1
+25;1;41_0_1;BITS;;Clear Counter Ch1;clear_counter_ch1;1.000000;0.000000;;1
+26;1;42_0_1;BITS;;Clear Counter Ch2;clear_counter_ch2;1.000000;0.000000;;1
+27;1;43_0_1;BITS;;Clear Counter Ch3;clear_counter_ch3;1.000000;0.000000;;1
+28;1;44_0_1;BITS;;Clear Counter Ch4;clear_counter_ch4;1.000000;0.000000;;1
+29;1;45_0_1;BITS;;Clear Counter Ch5;clear_counter_ch5;1.000000;0.000000;;1
+30;1;46_0_1;BITS;;Clear Counter Ch6;clear_counter_ch6;1.000000;0.000000;;1
+31;1;47_0_1;BITS;;Clear Counter Ch7;clear_counter_ch7;1.000000;0.000000;;1
+32;1;48_0_1;BITS;;Clear Overflow Ch0;clear_overflow_ch0;1.000000;0.000000;;1
+33;1;49_0_1;BITS;;Clear Overflow Ch1;clear_overflow_ch1;1.000000;0.000000;;1
+34;1;50_0_1;BITS;;Clear Overflow Ch2;clear_overflow_ch2;1.000000;0.000000;;1
+35;1;51_0_1;BITS;;Clear Overflow Ch3;clear_overflow_ch3;1.000000;0.000000;;1
+36;1;52_0_1;BITS;;Clear Overflow Ch4;clear_overflow_ch4;1.000000;0.000000;;1
+37;1;53_0_1;BITS;;Clear Overflow Ch5;clear_overflow_ch5;1.000000;0.000000;;1
+38;1;54_0_1;BITS;;Clear Overflow Ch6;clear_overflow_ch6;1.000000;0.000000;;1
+39;1;55_0_1;BITS;;Clear Overflow Ch7;clear_overflow_ch7;1.000000;0.000000;;1
+40;1;56_0_1;BITS;;DI Latch Status Ch0;di_latch_status_ch0;1.000000;0.000000;;4
+41;1;57_0_1;BITS;;DI Latch Status Ch1;di_latch_status_ch1;1.000000;0.000000;;4
+42;1;58_0_1;BITS;;DI Latch Status Ch2;di_latch_status_ch2;1.000000;0.000000;;4
+43;1;59_0_1;BITS;;DI Latch Status Ch3;di_latch_status_ch3;1.000000;0.000000;;4
+44;1;60_0_1;BITS;;DI Latch Status Ch4;di_latch_status_ch4;1.000000;0.000000;;4
+45;1;61_0_1;BITS;;DI Latch Status Ch5;di_latch_status_ch5;1.000000;0.000000;;4
+46;1;62_0_1;BITS;;DI Latch Status Ch6;di_latch_status_ch6;1.000000;0.000000;;4
+47;1;63_0_1;BITS;;DI Latch Status Ch7;di_latch_status_ch7;1.000000;0.000000;;4
+48;1;300_0_1;BITS;;Clear GCL Counter Ch0;clear_gcl_counter_ch0;1.000000;0.000000;;1
+49;1;301_0_1;BITS;;Clear GCL Counter Ch1;clear_gcl_counter_ch1;1.000000;0.000000;;1
+50;1;302_0_1;BITS;;Clear GCL Counter Ch2;clear_gcl_counter_ch2;1.000000;0.000000;;1
+51;1;303_0_1;BITS;;Clear GCL Counter Ch3;clear_gcl_counter_ch3;1.000000;0.000000;;1
+52;1;304_0_1;BITS;;Clear GCL Counter Ch4;clear_gcl_counter_ch4;1.000000;0.000000;;1
+53;1;305_0_1;BITS;;Clear GCL Counter Ch5;clear_gcl_counter_ch5;1.000000;0.000000;;1
+54;1;306_0_1;BITS;;Clear GCL Counter Ch6;clear_gcl_counter_ch6;1.000000;0.000000;;1
+55;1;307_0_1;BITS;;Clear GCL Counter Ch7;clear_gcl_counter_ch7;1.000000;0.000000;;1
+56;3;0;U32;;Counter/Frequency Value Ch0;FREQ;1.000000;0.000000;;4
+57;3;2;U32;;Counter/Frequency Value Ch1;counterfrequency_value_ch1;1.000000;0.000000;;4
+58;3;4;U32;;Counter/Frequency Value Ch2;counterfrequency_value_ch2;1.000000;0.000000;;4
+59;3;6;U32;;Counter/Frequency Value Ch3;counterfrequency_value_ch3;1.000000;0.000000;;4
+60;3;8;U32;;Counter/Frequency Value Ch4;counterfrequency_value_ch4;1.000000;0.000000;;4
+61;3;10;U32;;Counter/Frequency Value Ch5;counterfrequency_value_ch5;1.000000;0.000000;;4
+62;3;12;U32;;Counter/Frequency Value Ch6;counterfrequency_value_ch6;1.000000;0.000000;;4
+63;3;14;U32;;Counter/Frequency Value Ch7;counterfrequency_value_ch7;1.000000;0.000000;;4
+64;3;16;U32;;Pulse Output Low Level Width Ch0;pulse_output_low_level_width_ch0;1.000000;0.000000;;1
+65;3;18;U32;;Pulse Output Low Level Width Ch1;pulse_output_low_level_width_ch1;1.000000;0.000000;;1
+66;3;20;U32;;Pulse Output Low Level Width Ch2;pulse_output_low_level_width_ch2;1.000000;0.000000;;1
+67;3;22;U32;;Pulse Output Low Level Width Ch3;pulse_output_low_level_width_ch3;1.000000;0.000000;;1
+68;3;24;U32;;Pulse Output Low Level Width Ch4;pulse_output_low_level_width_ch4;1.000000;0.000000;;1
+69;3;26;U32;;Pulse Output Low Level Width Ch5;pulse_output_low_level_width_ch5;1.000000;0.000000;;1
+70;3;28;U32;;Pulse Output Low Level Width Ch6;pulse_output_low_level_width_ch6;1.000000;0.000000;;1
+71;3;30;U32;;Pulse Output High Level Width Ch0;pulse_output_high_level_width_ch0;1.000000;0.000000;;1
+72;3;32;U32;;Pulse Output High Level Width Ch1;pulse_output_high_level_width_ch1;1.000000;0.000000;;1
+73;3;34;U32;;Pulse Output High Level Width Ch2;pulse_output_high_level_width_ch2;1.000000;0.000000;;1
+74;3;36;U32;;Pulse Output High Level Width Ch3;pulse_output_high_level_width_ch3;1.000000;0.000000;;1
+75;3;38;U32;;Pulse Output High Level Width Ch4;pulse_output_high_level_width_ch4;1.000000;0.000000;;1
+76;3;40;U32;;Pulse Output High Level Width Ch5;pulse_output_high_level_width_ch5;1.000000;0.000000;;1
+77;3;42;U32;;Pulse Output High Level Width Ch6;pulse_output_high_level_width_ch6;1.000000;0.000000;;1
+78;3;44;U32;;Set Absolute Pulse Ch0;set_absolute_pulse_ch0;1.000000;0.000000;;1
+79;3;46;U32;;Set Absolute Pulse Ch1;set_absolute_pulse_ch1;1.000000;0.000000;;1
+80;3;48;U32;;Set Absolute Pulse Ch2;set_absolute_pulse_ch2;1.000000;0.000000;;1
+81;3;50;U32;;Set Absolute Pulse Ch3;set_absolute_pulse_ch3;1.000000;0.000000;;1
+82;3;52;U32;;Set Absolute Pulse Ch4;set_absolute_pulse_ch4;1.000000;0.000000;;1
+83;3;54;U32;;Set Absolute Pulse Ch5;set_absolute_pulse_ch5;1.000000;0.000000;;1
+84;3;56;U32;;Set Absolute Pulse Ch6;set_absolute_pulse_ch6;1.000000;0.000000;;1
+85;3;58;U32;;Set Incremental Pulse Ch0;set_incremental_pulse_ch0;1.000000;0.000000;;1
+86;3;60;U32;;Set Incremental Pulse Ch1;set_incremental_pulse_ch1;1.000000;0.000000;;1
+87;3;62;U32;;Set Incremental Pulse Ch2;set_incremental_pulse_ch2;1.000000;0.000000;;1
+88;3;64;U32;;Set Incremental Pulse Ch3;set_incremental_pulse_ch3;1.000000;0.000000;;1
+89;3;66;U32;;Set Incremental Pulse Ch4;set_incremental_pulse_ch4;1.000000;0.000000;;1
+90;3;68;U32;;Set Incremental Pulse Ch5;set_incremental_pulse_ch5;1.000000;0.000000;;1
+91;3;70;U32;;Set Incremental Pulse Ch6;set_incremental_pulse_ch6;1.000000;0.000000;;1
+92;3;300;U16;;All DI Value;all_di_value;1.000000;0.000000;;4
+93;3;302;U16;;All DO Value;all_do_value;1.000000;0.000000;;4
+94;3;304;U16;;GCL Internal Flag Value;gcl_internal_flag_value;1.000000;0.000000;;4

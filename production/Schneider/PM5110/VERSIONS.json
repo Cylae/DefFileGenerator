@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "PM5110",
+  "updated_at": "2026-12-25T14:25:13+00:00",
+  "sources": [
+    {
+      "filename": "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls",
+      "size_bytes": 902656,
+      "sha256": "4895b7c5a5caa8fab38c3acd71fb88aee750985eb1349b23cdf2d1ff20fff621"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Schneider_PM5110_Generic.csv": {
+      "file": "WebdynSunPM/MET_Schneider_PM5110_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "7e348be109b430957925ed584f56bec1b793592ba68eb766045d036df786ffb2",
+      "size_bytes": 234230,
+      "register_count": 1935,
+      "updated_at": "2026-12-25T14:25:13+00:00",
+      "sources": [
+        "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6e2f1dcac0c4f937af99fa69b5ff4bf2f6aac36a390b0f6c73cd5672f54fafb0",
+          "size_bytes": 152984,
+          "register_count": 1935,
+          "updated_at": "2026-12-25T14:25:04+00:00",
+          "sources": [
+            "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "7e348be109b430957925ed584f56bec1b793592ba68eb766045d036df786ffb2",
+          "size_bytes": 234230,
+          "register_count": 1935,
+          "updated_at": "2026-12-25T14:25:13+00:00",
+          "sources": [
+            "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Schneider_PM5110_Generic.ini": {
+      "file": "WebdynSun/MET_Schneider_PM5110_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "cae85b49aa5412bf622cb42f4faf20d8f7999838b4467c7a34a34aefc53eeebf",
+      "size_bytes": 152930,
+      "register_count": 1818,
+      "updated_at": "2026-12-25T14:25:13+00:00",
+      "sources": [
+        "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5a947c193d1cbb5088777a7bd7febc5d50b79cebfcc007c5f40a0bd0b1b2f5d6",
+          "size_bytes": 110432,
+          "register_count": 1818,
+          "updated_at": "2026-12-25T14:25:04+00:00",
+          "sources": [
+            "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "cae85b49aa5412bf622cb42f4faf20d8f7999838b4467c7a34a34aefc53eeebf",
+          "size_bytes": 152930,
+          "register_count": 1818,
+          "updated_at": "2026-12-25T14:25:13+00:00",
+          "sources": [
+            "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+          ]
+        }
+      ]
+    }
+  }
+}

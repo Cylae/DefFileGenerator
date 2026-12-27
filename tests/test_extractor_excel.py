@@ -207,7 +207,7 @@ class TestExtractorModuleCli(unittest.TestCase):
         self.assertTrue(os.path.exists(out))
 
     def test_extractor_cli_unsupported_ext_exits_1(self):
-        p = os.path.join(self.tmpdir.name, "file.docx")
+        p = os.path.join(self.tmpdir.name, "file.unsupported")
         with open(p, "w") as f:
             f.write("dummy")
         from unittest.mock import patch

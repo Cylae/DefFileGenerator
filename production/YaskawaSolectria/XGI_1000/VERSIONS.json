@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "YaskawaSolectria",
   "range": "XGI_1000",
-  "updated_at": "2026-12-15T05:05:38+00:00",
+  "updated_at": "2026-12-25T13:23:35+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_YaskawaSolectria_XGI_1000_Generic.csv": {
       "file": "WebdynSunPM/INV_YaskawaSolectria_XGI_1000_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.3",
-      "sha256": "f5bb92d4b1ad64d778bed0b317c7ef1054d3430705bec4c72506c9fc34f62f9a",
-      "size_bytes": 22733,
-      "register_count": 349,
-      "updated_at": "2026-12-15T05:05:38+00:00",
+      "version": "1.0.4",
+      "sha256": "2ca2d282834a725e70d704a23f54a0e89eb4f3e9e5b0a7a294631b7d4dbc9315",
+      "size_bytes": 17403,
+      "register_count": 250,
+      "updated_at": "2026-12-25T13:23:35+00:00",
       "sources": [],
       "history": [
         {
@@ -46,17 +46,25 @@
           "register_count": 349,
           "updated_at": "2026-12-15T05:05:38+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "2ca2d282834a725e70d704a23f54a0e89eb4f3e9e5b0a7a294631b7d4dbc9315",
+          "size_bytes": 17403,
+          "register_count": 250,
+          "updated_at": "2026-12-25T13:23:35+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_YaskawaSolectria_XGI_1000_Generic.ini": {
       "file": "WebdynSun/INV_YaskawaSolectria_XGI_1000_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "754a7a2d7029fc9ec708ba8677a6d0a0a755d226e1e7b8b0fc20263b7edacf9c",
-      "size_bytes": 23215,
-      "register_count": 345,
-      "updated_at": "2026-12-15T05:05:38+00:00",
+      "version": "1.0.2",
+      "sha256": "2da7dfa06c113f7ecaf0a2b828a97d69e685ac1876eac092d31f12dd81513b9e",
+      "size_bytes": 13135,
+      "register_count": 246,
+      "updated_at": "2026-12-25T13:23:35+00:00",
       "sources": [],
       "history": [
         {
@@ -73,6 +81,14 @@
           "size_bytes": 23215,
           "register_count": 345,
           "updated_at": "2026-12-15T05:05:38+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "2da7dfa06c113f7ecaf0a2b828a97d69e685ac1876eac092d31f12dd81513b9e",
+          "size_bytes": 13135,
+          "register_count": 246,
+          "updated_at": "2026-12-25T13:23:35+00:00",
           "sources": []
         }
       ]

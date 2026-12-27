@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Meter_Float_3Ph_Wye_213",
+  "updated_at": "2026-12-25T14:28:18+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json",
+      "size_bytes": 19487,
+      "sha256": "7492f37c4ed60986e1a1a11201a8458e93ed454ca090941187e02cb0b4874dcf"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv": {
+      "file": "WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dd1d8d67b41b5e2bd59b0c57c9df8b5a843043ac57cbd9e5d84406e0abc36185",
+      "size_bytes": 7073,
+      "register_count": 72,
+      "updated_at": "2026-12-25T14:28:18+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dd1d8d67b41b5e2bd59b0c57c9df8b5a843043ac57cbd9e5d84406e0abc36185",
+          "size_bytes": 7073,
+          "register_count": 72,
+          "updated_at": "2026-12-25T14:28:18+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.ini": {
+      "file": "WebdynSun/MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "df58c6cdf9e4e7737d92ff2fe7d943569c148bb0480671c0158d9a44f57ea268",
+      "size_bytes": 4637,
+      "register_count": 72,
+      "updated_at": "2026-12-25T14:28:18+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "df58c6cdf9e4e7737d92ff2fe7d943569c148bb0480671c0158d9a44f57ea268",
+          "size_bytes": 4637,
+          "register_count": 72,
+          "updated_at": "2026-12-25T14:28:18+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+Modbus;Other;Wago;750-362 FC Modbus TCP G4;;;;;;;
+1;3;512;U16;;Physical Output Word %QW0;physical_output_word_qw0;1.000000;0.000000;;1
+2;3;513;U16;;Physical Output Word %QW1;physical_output_word_qw1;1.000000;0.000000;;1
+3;3;514;U16;;Physical Output Word %QW2;physical_output_word_qw2;1.000000;0.000000;;1
+4;3;515;U16;;Physical Output Word %QW3;physical_output_word_qw3;1.000000;0.000000;;1
+5;3;516;U16;;Physical Output Word %QW4;physical_output_word_qw4;1.000000;0.000000;;1
+6;3;517;U16;;Physical Output Word %QW5;physical_output_word_qw5;1.000000;0.000000;;1
+7;3;518;U16;;Physical Output Word %QW6;physical_output_word_qw6;1.000000;0.000000;;1
+8;3;519;U16;;Physical Output Word %QW7;physical_output_word_qw7;1.000000;0.000000;;1
+9;3;4096;U16;;Watchdog Time (WS_TIME);watchdog_time_ws_time;0.100000;0.000000;s;1
+10;3;4097;U16;;Watchdog Function Coding Mask FC1-FC16 (WDFCM_1_16);watchdog_function_coding_mask_fc1fc16_wdfcm_1_16;1.000000;0.000000;;1
+11;3;4098;U16;;Watchdog Function Coding Mask FC17-FC32 (WDFCM_17_32);watchdog_function_coding_mask_fc17fc32_wdfcm_17_32;1.000000;0.000000;;1
+12;3;4099;U16;;Watchdog Trigger (WD_TRIGGER);watchdog_trigger_wd_trigger;1.000000;0.000000;;1
+13;3;4100;U16;;Minimum Current Watchdog Trigger Time (WD_AC_TRG_TIME);minimum_current_watchdog_trigger_time_wd_ac_trg_time;1.000000;0.000000;;4
+14;3;4101;U16;;Stop Watchdog Mask (WD_AC_STOP_MASK);stop_watchdog_mask_wd_ac_stop_mask;1.000000;0.000000;;1
+15;3;4102;U16;;Watchdog Running Status (WD_RUNNING);watchdog_running_status_wd_running;1.000000;0.000000;;9
+16;3;4103;U16;;Restart Watchdog (WD_RESTART);restart_watchdog_wd_restart;1.000000;0.000000;;1
+17;3;4104;U16;;Simple Stop Watchdog (WD_AC_STOP_SIMPLE);simple_stop_watchdog_wd_ac_stop_simple;1.000000;0.000000;;1
+18;3;4105;U16;;Close Modbus Socket After Watchdog Timeout;close_modbus_socket_after_watchdog_timeout;1.000000;0.000000;;1
+19;3;4106;U16;;Watchdog Type Standard/Alternative;watchdog_type_standardalternative;1.000000;0.000000;;1
+20;3;4107;U16;;Save Watchdog Parameters;save_watchdog_parameters;1.000000;0.000000;;1
+21;3;4128;U16;;LED Error Code (LedErrCode);FAULT_CODE;1.000000;0.000000;;9
+22;3;4129;U16;;LED Error Argument (LedErrArg);led_error_argument_lederrarg;1.000000;0.000000;;9
+23;3;4130;U16;;Analog Output Process Image Length (CnfLen.AnalogOut);analog_output_process_image_length_cnflenanalogout;1.000000;0.000000;;4
+24;3;4131;U16;;Analog Input Process Image Length (CnfLen.AnalogInp);analog_input_process_image_length_cnflenanaloginp;1.000000;0.000000;;4
+25;3;4132;U16;;Digital Output Process Image Length (CnfLen.DigitalOut);digital_output_process_image_length_cnflendigitalout;1.000000;0.000000;;4
+26;3;4133;U16;;Digital Input Process Image Length (CnfLen.DigitalInp);digital_input_process_image_length_cnflendigitalinp;1.000000;0.000000;;4
+27;3;4137;U16;;MODBUS TCP Statistics Base;modbus_tcp_statistics_base;1.000000;0.000000;;1
+28;3;4138;U16;;MODBUS TCP Active Connections;modbus_tcp_active_connections;1.000000;0.000000;;4
+29;3;4139;U16;;Local Bus Reset Command;local_bus_reset_command;1.000000;0.000000;;1
+30;3;4144;U16;;MODBUS TCP Idle Timeout;modbus_tcp_idle_timeout;0.100000;0.000000;s;1
+31;3;4145;MAC;;Controller MAC-ID;controller_macid;1.000000;0.000000;;4
+32;3;4151;U16;;Modbus Response Delay Time;modbus_response_delay_time;1.000000;0.000000;ms;1
+33;3;4152;U16;;Configuration of Modbus TOS;configuration_of_modbus_tos;1.000000;0.000000;;1
+34;3;4176;U16;;Connected I/O Module Diagnosis;connected_io_module_diagnosis;1.000000;0.000000;;9
+35;3;8192;U16;;Constant Zero (GP_ZERO);constant_zero_gp_zero;1.000000;0.000000;;4
+36;3;8193;U16;;Constant Ones (GP_ONES);constant_ones_gp_ones;1.000000;0.000000;;4
+37;3;8194;U16;;Endianness Test Constant 0x1234 (GP_1234);endianness_test_constant_0x1234_gp_1234;1.000000;0.000000;;4
+38;3;8195;U16;;Bit Mask 0xAAAA (GP_AAAA);bit_mask_0xaaaa_gp_aaaa;1.000000;0.000000;;4
+39;3;8196;U16;;Bit Mask 0x5555 (GP_5555);bit_mask_0x5555_gp_5555;1.000000;0.000000;;4
+40;3;8197;I16;;Maximum Positive Constant (GP_MAX_POS);maximum_positive_constant_gp_max_pos;1.000000;0.000000;;4
+41;3;8198;I16;;Maximum Negative Constant (GP_MAX_NEG);maximum_negative_constant_gp_max_neg;1.000000;0.000000;;4
+42;3;8199;I16;;Half Positive Constant (GP_HALF_POS);half_positive_constant_gp_half_pos;1.000000;0.000000;;4
+43;3;8200;I16;;Half Negative Constant (GP_HALF_NEG);half_negative_constant_gp_half_neg;1.000000;0.000000;;4
+44;3;8208;U16;;Firmware Revision Index (INFO_REVISION);firmware_revision_index_info_revision;1.000000;0.000000;;4
+45;3;8209;U16;;WAGO Series Code (INFO_SERIES);wago_series_code_info_series;1.000000;0.000000;;4
+46;3;8210;U16;;WAGO Order Number (INFO_ITEM);wago_order_number_info_item;1.000000;0.000000;;4
+47;3;8211;U16;;Firmware Major Revision (INFO_MAJOR);firmware_major_revision_info_major;1.000000;0.000000;;4
+48;3;8212;U16;;Firmware Minor Revision (INFO_MINOR);firmware_minor_revision_info_minor;1.000000;0.000000;;4
+49;3;8224;U16;;Controller Information Code (INFO_DESCRIPTION);controller_information_code_info_description;1.000000;0.000000;;4
+50;3;8225;U16;;Firmware Build Time Code;firmware_build_time_code;1.000000;0.000000;;4
+51;3;8226;U16;;Firmware Build Date Code (INFO_DATE);firmware_build_date_code_info_date;1.000000;0.000000;;4
+52;3;8227;U16;;Firmware Loader Info;firmware_loader_info;1.000000;0.000000;;4
+53;3;8240;U16;;Connected I/O Modules 1-64;connected_io_modules_164;1.000000;0.000000;;4
+54;3;8241;U16;;Connected I/O Modules 65-128;connected_io_modules_65128;1.000000;0.000000;;4
+55;3;8242;U16;;Connected I/O Modules 129-192;connected_io_modules_129192;1.000000;0.000000;;4
+56;3;8243;U16;;Connected I/O Modules 193-255;connected_io_modules_193255;1.000000;0.000000;;4
+57;3;8245;U16;;Process Image Settings Table 0 Reg 3;process_image_settings_table_0_reg_3;1.000000;0.000000;;1
+58;3;8246;U16;;Fieldbus Coupler Diagnostics;fieldbus_coupler_diagnostics;1.000000;0.000000;;9
+59;3;8256;U16;;Software Reset Command;software_reset_command;1.000000;0.000000;;1
+60;3;8259;U16;;Factory Settings Restore Command;factory_settings_restore_command;1.000000;0.000000;;1
+61;4;0;U16;;Physical Input Word %IW0;physical_input_word_iw0;1.000000;0.000000;;4
+62;4;1;U16;;Physical Input Word %IW1;physical_input_word_iw1;1.000000;0.000000;;4
+63;4;2;U16;;Physical Input Word %IW2;physical_input_word_iw2;1.000000;0.000000;;4
+64;4;3;U16;;Physical Input Word %IW3;physical_input_word_iw3;1.000000;0.000000;;4
+65;4;4;U16;;Physical Input Word %IW4;physical_input_word_iw4;1.000000;0.000000;;4
+66;4;5;U16;;Physical Input Word %IW5;physical_input_word_iw5;1.000000;0.000000;;4
+67;4;6;U16;;Physical Input Word %IW6;physical_input_word_iw6;1.000000;0.000000;;4
+68;4;7;U16;;Physical Input Word %IW7;physical_input_word_iw7;1.000000;0.000000;;4

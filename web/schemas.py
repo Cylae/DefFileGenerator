@@ -40,7 +40,31 @@ class ConvertResponse(BaseModel):
     ini_content: str | None = None
     ini_filename: str | None = None
     ini_stats: dict[str, Any] | None = None
+    packing_breakdown: dict[str, Any] | None = None
     loopback: dict[str, Any] | None = None
+    exported_targets: dict[str, list[dict[str, Any]]] = Field(default_factory=dict)
+
+
+class BatchConvertItemResponse(BaseModel):
+    filename: str
+    success: bool
+    is_valid: bool = False
+    output_filename: str | None = None
+    register_count: int = 0
+    extracted_count: int = 0
+    csv_content: str = ""
+    ini_content: str | None = None
+    ini_filename: str | None = None
+    scorecard: dict[str, Any] | None = None
+    error: str | None = None
+
+
+class BatchConvertResponse(BaseModel):
+    success: bool
+    total_files: int
+    succeeded: int
+    failed: int
+    results: list[BatchConvertItemResponse] = Field(default_factory=list)
 
 
 class InspectResponse(BaseModel):
@@ -56,6 +80,8 @@ class InspectResponse(BaseModel):
     header: dict[str, str] = Field(default_factory=dict)
     registers: list[dict[str, Any]] = Field(default_factory=list)
     csv_content: str = ""
+    scorecard: dict[str, Any] | None = None
+    packing_breakdown: dict[str, Any] | None = None
 
 
 class WiringPlateItem(BaseModel):
@@ -95,6 +121,7 @@ class CompanionIniResponse(BaseModel):
     variables: list[dict[str, str]] = Field(default_factory=list)
     omitted_64bit_registers: list[dict[str, str]] = Field(default_factory=list)
     raw_preview: str = ""
+    packing_breakdown: dict[str, Any] | None = None
 
 
 class RegisterEditItem(BaseModel):
@@ -131,6 +158,8 @@ class RevalidateDefinitionResponse(BaseModel):
     pillars: dict[str, bool] = Field(default_factory=dict)
     csv_content: str
     preview: list[dict[str, Any]] = Field(default_factory=list)
+    scorecard: dict[str, Any] | None = None
+    packing_breakdown: dict[str, Any] | None = None
 
 
 class SunSpecTargetItem(BaseModel):
@@ -165,6 +194,8 @@ class SunSpecGenerateResponse(BaseModel):
     issues: list[str] = Field(default_factory=list)
     csv_content: str
     preview: list[dict[str, Any]] = Field(default_factory=list)
+    scorecard: dict[str, Any] | None = None
+    packing_breakdown: dict[str, Any] | None = None
 
 
 class ValidateResponse(BaseModel):
@@ -331,19 +362,117 @@ class SourcesVerifyResponse(BaseModel):
     passed: bool
 
 
+class DefinitionDiffRequest(BaseModel):
+    left_source: LibrarySource | None = None
+    left_filename: str | None = None
+    left_relative_path: str | None = None
+    left_csv: str | None = None
+    right_source: LibrarySource | None = None
+    right_filename: str | None = None
+    right_relative_path: str | None = None
+    right_csv: str | None = None
+
+
+class DefinitionDiffResponse(BaseModel):
+    success: bool
+    left_label: str
+    right_label: str
+    summary: dict[str, int] = Field(default_factory=dict)
+    header_changed: bool = False
+    old_header: str = ""
+    new_header: str = ""
+    added_registers: list[dict[str, Any]] = Field(default_factory=list)
+    removed_registers: list[dict[str, Any]] = Field(default_factory=list)
+    modified_registers: list[dict[str, Any]] = Field(default_factory=list)
+    line_diff: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class CatalogQualityEntry(BaseModel):
+    filename: str
+    relative_path: str
+    source: str
+    manufacturer: str
+    model: str
+    prefix: str
+    register_count: int
+    score: int
+    grade: str
+    dimensions: dict[str, int] = Field(default_factory=dict)
+    tag_coverage_pct: float = 0.0
+    canonical_tag_pct: float = 0.0
+    ini_packing_efficiency_pct: float | None = None
+
+
+class CatalogQualityResponse(BaseModel):
+    success: bool
+    catalog_dir: str
+    total_definitions: int
+    average_score: float
+    average_tag_coverage_pct: float
+    grade_distribution: dict[str, int] = Field(default_factory=dict)
+    entries: list[CatalogQualityEntry] = Field(default_factory=list)
+
+
+class LabFaultSpec(BaseModel):
+    mode: str = "none"
+    fc: StrictInt | None = None
+    address: StrictInt | None = None
+    unit_id: StrictInt | None = None
+    trigger_on_call: StrictInt = 1
+    repeat: StrictInt | None = 1
+    delay_s: StrictFloat | StrictInt = 0.1
+
+
+class LabSimulateRequest(BaseModel):
+    source: LibrarySource | None = None
+    filename: str | None = None
+    relative_path: str | None = None
+    csv_content: str | None = None
+    unit_id: StrictInt = 1
+    max_registers: StrictInt = 100
+    verify_ini: bool = True
+    fault: LabFaultSpec | None = None
+
+
+class LabSimulateResponse(BaseModel):
+    success: bool
+    passed: bool
+    label: str
+    host: str = "127.0.0.1"
+    port: int = 0
+    unit_id: int = 1
+    csv_signals_verified: int = 0
+    ini_signals_verified: int = 0
+    skipped_non_numeric: int = 0
+    skipped_count: int = 0
+    mismatches: list[str] = Field(default_factory=list)
+    fault_mode: str = "none"
+    fault_events: list[dict[str, Any]] = Field(default_factory=list)
+    sample_values: dict[str, Any] = Field(default_factory=dict)
+
+
 __all__ = [
     "AuditResponse",
+    "BatchConvertItemResponse",
+    "BatchConvertResponse",
     "CatalogEntryItem",
+    "CatalogQualityEntry",
+    "CatalogQualityResponse",
     "CatalogSearchResponse",
     "CatalogVerifyIssueItem",
     "CatalogVerifyResponse",
     "CommitRequest",
     "CompanionIniResponse",
     "ConvertResponse",
+    "DefinitionDiffRequest",
+    "DefinitionDiffResponse",
     "DiscoveryLookupRequest",
     "DiscoveryResponse",
     "HealthResponse",
     "InspectResponse",
+    "LabFaultSpec",
+    "LabSimulateRequest",
+    "LabSimulateResponse",
     "LibraryItem",
     "LibrarySource",
     "PillarsResponse",

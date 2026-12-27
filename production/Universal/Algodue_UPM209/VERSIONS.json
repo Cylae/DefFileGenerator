@@ -3,7 +3,14 @@
   "manufacturer": "Universal",
   "range": "Algodue_UPM209",
   "updated_at": "2026-12-23T04:41:24+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "UPM209_User-manual-Ed2111.pdf",
+      "relative_path": "sources/Algodue/UPM209_User-manual-Ed2111.pdf",
+      "size_bytes": 10795909,
+      "sha256": "a9f5e09e007758d0ea9c771b07ded92d26199890e44d4d168294499dac0f885d"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Universal_Algodue_UPM209_Generic.csv": {
       "file": "WebdynSunPM/MET_Universal_Algodue_UPM209_Generic.csv",

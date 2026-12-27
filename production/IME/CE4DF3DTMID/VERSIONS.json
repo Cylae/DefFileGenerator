@@ -3,7 +3,14 @@
   "manufacturer": "IME",
   "range": "CE4DF3DTMID",
   "updated_at": "2026-11-26T09:20:58+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "PR_CE4DF3DTCL1FR.pdf",
+      "relative_path": "sources/IME/PR_CE4DF3DTCL1FR.pdf",
+      "size_bytes": 301929,
+      "sha256": "297f303a604187e67b8469af761843f0b1c9603d90bfcd222a75f5deccc0a51b"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_IME_CE4DF3DTMID_Generic.csv": {
       "file": "WebdynSunPM/MET_IME_CE4DF3DTMID_Generic.csv",

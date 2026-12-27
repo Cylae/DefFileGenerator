@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "LiIon_Bank_803",
+  "updated_at": "2026-12-25T14:28:24+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json",
+      "size_bytes": 30919,
+      "sha256": "e9dd7d111f204643da475bcfb1e2e0b60121a907927221ccfc12f98defb35433"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_SunSpec_LiIon_Bank_803_Generic.csv": {
+      "file": "WebdynSunPM/BAT_SunSpec_LiIon_Bank_803_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f642a08c557f849d2a871e7fbc0671aff49c8729f7da9aa719af53cf5cba0862",
+      "size_bytes": 9099,
+      "register_count": 84,
+      "updated_at": "2026-12-25T14:28:24+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f642a08c557f849d2a871e7fbc0671aff49c8729f7da9aa719af53cf5cba0862",
+          "size_bytes": 9099,
+          "register_count": 84,
+          "updated_at": "2026-12-25T14:28:24+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_SunSpec_LiIon_Bank_803_Generic.ini": {
+      "file": "WebdynSun/BAT_SunSpec_LiIon_Bank_803_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "77cf375a8e578103920a7cb1d0b031906ca0750c21661916f3b245caa8a310c4",
+      "size_bytes": 5684,
+      "register_count": 84,
+      "updated_at": "2026-12-25T14:28:24+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "77cf375a8e578103920a7cb1d0b031906ca0750c21661916f3b245caa8a310c4",
+          "size_bytes": 5684,
+          "register_count": 84,
+          "updated_at": "2026-12-25T14:28:24+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

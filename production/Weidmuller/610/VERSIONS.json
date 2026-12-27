@@ -3,7 +3,14 @@
   "manufacturer": "Weidmuller",
   "range": "610",
   "updated_at": "2026-12-08T15:08:39+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "2576780000_00_02-2018_MAN_EM_610_EN.pdf",
+      "relative_path": "sources/Weidmuller/2576780000_00_02-2018_MAN_EM_610_EN.pdf",
+      "size_bytes": 5635094,
+      "sha256": "ee5fa017d9ce1eced1aa1850d249e024c1754161e05b84c0703ade49f840e348"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Weidmuller_610_Generic.csv": {
       "file": "WebdynSunPM/MET_Weidmuller_610_Generic.csv",

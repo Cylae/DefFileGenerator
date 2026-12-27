@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Huawei",
   "range": "60-HV",
-  "updated_at": "2026-12-08T15:08:35+00:00",
+  "updated_at": "2026-12-25T13:23:52+00:00",
   "sources": [
     {
       "filename": "SUN2000HA (60KTL-HV) MODBUS Interface Definitions.pdf",
@@ -14,11 +14,11 @@
     "WebdynSunPM/OTH_Huawei_60-HV_Generic.csv": {
       "file": "WebdynSunPM/OTH_Huawei_60-HV_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "73975ce5ac474b61f3a0e6f695769c05616409bbbe2058044deffdee2bf9a28d",
-      "size_bytes": 20876,
-      "register_count": 326,
-      "updated_at": "2026-12-08T15:08:35+00:00",
+      "version": "1.0.3",
+      "sha256": "ba2f951154d356da8cfda0def2578c887c46fc9f5a60108f52eeaf3f587b0297",
+      "size_bytes": 20583,
+      "register_count": 321,
+      "updated_at": "2026-12-25T13:23:52+00:00",
       "sources": [],
       "history": [
         {
@@ -36,17 +36,33 @@
           "register_count": 326,
           "updated_at": "2026-12-08T15:08:35+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "b06207f118bd6701face60e0b340beec0c1e6da60ad55a2d7a1427f80d35ec49",
+          "size_bytes": 20584,
+          "register_count": 321,
+          "updated_at": "2026-12-25T13:22:15+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "ba2f951154d356da8cfda0def2578c887c46fc9f5a60108f52eeaf3f587b0297",
+          "size_bytes": 20583,
+          "register_count": 321,
+          "updated_at": "2026-12-25T13:23:52+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/OTH_Huawei_60-HV_Generic.ini": {
       "file": "WebdynSun/OTH_Huawei_60-HV_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "5ca398dec21c9969abca82a58f51ded041ad07cb25ddbda70c96afef748a5064",
-      "size_bytes": 15582,
-      "register_count": 326,
-      "updated_at": "2026-12-08T15:08:35+00:00",
+      "version": "1.0.2",
+      "sha256": "f897b2434548fa8277793f5e1924ef2c488bbc325de29cda21b79e2d29f090e7",
+      "size_bytes": 15443,
+      "register_count": 321,
+      "updated_at": "2026-12-25T13:22:15+00:00",
       "sources": [],
       "history": [
         {
@@ -63,6 +79,14 @@
           "size_bytes": 15582,
           "register_count": 326,
           "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "f897b2434548fa8277793f5e1924ef2c488bbc325de29cda21b79e2d29f090e7",
+          "size_bytes": 15443,
+          "register_count": 321,
+          "updated_at": "2026-12-25T13:22:15+00:00",
           "sources": []
         }
       ]

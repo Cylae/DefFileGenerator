@@ -24,6 +24,7 @@ from web.schemas import (
     WiringPlatesCatalogResponse,
     WiringRangeResponse,
 )
+from web.services import documents as _documents
 from web.services.hooks import app_override as _app_override
 from web.services.library_cache import (
     _ensure_library_path_contained,
@@ -498,6 +499,7 @@ def _build_companion_ini_response(file_path: Path) -> CompanionIniResponse:
         variables=variables_rows[:250],
         omitted_64bit_registers=omitted_64[:100],
         raw_preview="\n".join(preview_lines),
+        packing_breakdown=_documents.parse_ini_packing_breakdown(raw_text),
     )
 
 

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kstar",
+  "range": "KSG_1_60K",
+  "updated_at": "2026-12-25T14:18:41+00:00",
+  "sources": [
+    {
+      "filename": "KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf",
+      "size_bytes": 193649,
+      "sha256": "96dd4162f60f15bd28e11df6e32e9579da7468d668f07333bf71efc53356efc6"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Kstar_KSG_1_60K_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kstar_KSG_1_60K_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "68e2e9e31a37b36a87900709068f1ef7afebfb934762b3c725236ae5d21991e4",
+      "size_bytes": 4449,
+      "register_count": 58,
+      "updated_at": "2026-12-25T14:18:41+00:00",
+      "sources": [
+        "KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "68e2e9e31a37b36a87900709068f1ef7afebfb934762b3c725236ae5d21991e4",
+          "size_bytes": 4449,
+          "register_count": 58,
+          "updated_at": "2026-12-25T14:18:41+00:00",
+          "sources": [
+            "KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Kstar_KSG_1_60K_Generic.ini": {
+      "file": "WebdynSun/INV_Kstar_KSG_1_60K_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8d9cfa9cc8b59da210fa7b90f541a405801e2f17c0b7cd4ca32b31be4334c906",
+      "size_bytes": 3290,
+      "register_count": 58,
+      "updated_at": "2026-12-25T14:18:41+00:00",
+      "sources": [
+        "KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8d9cfa9cc8b59da210fa7b90f541a405801e2f17c0b7cd4ca32b31be4334c906",
+          "size_bytes": 3290,
+          "register_count": 58,
+          "updated_at": "2026-12-25T14:18:41+00:00",
+          "sources": [
+            "KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

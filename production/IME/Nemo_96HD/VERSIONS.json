@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "IME",
+  "range": "Nemo_96HD",
+  "updated_at": "2026-12-25T14:16:56+00:00",
+  "sources": [
+    {
+      "filename": "NEMO96HD_Protokoll.pdf",
+      "size_bytes": 770129,
+      "sha256": "11e0f08b6221dd90683aa52e3c51125c1baab1ba0bfa90fc0602b80bd36036ce"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_IME_Nemo_96HD_Generic.csv": {
+      "file": "WebdynSunPM/MET_IME_Nemo_96HD_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "70e0d5fc49caa89eb01622656c73405904fde55431e5a8da9d89c9727f4cc6ab",
+      "size_bytes": 9972,
+      "register_count": 117,
+      "updated_at": "2026-12-25T14:16:55+00:00",
+      "sources": [
+        "NEMO96HD_Protokoll.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "70e0d5fc49caa89eb01622656c73405904fde55431e5a8da9d89c9727f4cc6ab",
+          "size_bytes": 9972,
+          "register_count": 117,
+          "updated_at": "2026-12-25T14:16:55+00:00",
+          "sources": [
+            "NEMO96HD_Protokoll.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_IME_Nemo_96HD_Generic.ini": {
+      "file": "WebdynSun/MET_IME_Nemo_96HD_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "85d7fcb8ddef71e6e9f0390c21de5331391a24d73474df3046ac55e10041a167",
+      "size_bytes": 6471,
+      "register_count": 117,
+      "updated_at": "2026-12-25T14:16:56+00:00",
+      "sources": [
+        "NEMO96HD_Protokoll.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "85d7fcb8ddef71e6e9f0390c21de5331391a24d73474df3046ac55e10041a167",
+          "size_bytes": 6471,
+          "register_count": 117,
+          "updated_at": "2026-12-25T14:16:56+00:00",
+          "sources": [
+            "NEMO96HD_Protokoll.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

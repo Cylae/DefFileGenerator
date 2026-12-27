@@ -3,7 +3,14 @@
   "manufacturer": "Zelec",
   "range": "EM3100PURSM",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "notice-compteur-em3100purs-not015401fr.pdf",
+      "relative_path": "sources/Zelec/notice-compteur-em3100purs-not015401fr.pdf",
+      "size_bytes": 232170,
+      "sha256": "23575c66c5f535b61b06a0c45c8e7234311ebec0f1f4ca4dd1eb17b9e035df49"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Zelec_EM3100PURSM_Generic.csv": {
       "file": "WebdynSunPM/MET_Zelec_EM3100PURSM_Generic.csv",

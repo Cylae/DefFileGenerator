@@ -1,0 +1,126 @@
+Modbus;Sensor;Advantech;ADAM-6217 8-ch Analog Input;;;;;;;
+1;1;100_0_1;BITS;;Reset Historical Max AI Ch0;reset_historical_max_ai_ch0;1.000000;0.000000;;1
+2;1;101_0_1;BITS;;Reset Historical Max AI Ch1;reset_historical_max_ai_ch1;1.000000;0.000000;;1
+3;1;102_0_1;BITS;;Reset Historical Max AI Ch2;reset_historical_max_ai_ch2;1.000000;0.000000;;1
+4;1;103_0_1;BITS;;Reset Historical Max AI Ch3;reset_historical_max_ai_ch3;1.000000;0.000000;;1
+5;1;104_0_1;BITS;;Reset Historical Max AI Ch4;reset_historical_max_ai_ch4;1.000000;0.000000;;1
+6;1;105_0_1;BITS;;Reset Historical Max AI Ch5;reset_historical_max_ai_ch5;1.000000;0.000000;;1
+7;1;106_0_1;BITS;;Reset Historical Max AI Ch6;reset_historical_max_ai_ch6;1.000000;0.000000;;1
+8;1;107_0_1;BITS;;Reset Historical Max AI Ch7;reset_historical_max_ai_ch7;1.000000;0.000000;;1
+9;1;108_0_1;BITS;;Reset Historical Max AI Average Ch0-7;reset_historical_max_ai_average_ch07;1.000000;0.000000;;1
+10;1;110_0_1;BITS;;Reset Historical Min AI Ch0;reset_historical_min_ai_ch0;1.000000;0.000000;;1
+11;1;111_0_1;BITS;;Reset Historical Min AI Ch1;reset_historical_min_ai_ch1;1.000000;0.000000;;1
+12;1;112_0_1;BITS;;Reset Historical Min AI Ch2;reset_historical_min_ai_ch2;1.000000;0.000000;;1
+13;1;113_0_1;BITS;;Reset Historical Min AI Ch3;reset_historical_min_ai_ch3;1.000000;0.000000;;1
+14;1;114_0_1;BITS;;Reset Historical Min AI Ch4;reset_historical_min_ai_ch4;1.000000;0.000000;;1
+15;1;115_0_1;BITS;;Reset Historical Min AI Ch5;reset_historical_min_ai_ch5;1.000000;0.000000;;1
+16;1;116_0_1;BITS;;Reset Historical Min AI Ch6;reset_historical_min_ai_ch6;1.000000;0.000000;;1
+17;1;117_0_1;BITS;;Reset Historical Min AI Ch7;reset_historical_min_ai_ch7;1.000000;0.000000;;1
+18;1;118_0_1;BITS;;Reset Historical Min AI Average Ch0-7;reset_historical_min_ai_average_ch07;1.000000;0.000000;;1
+19;1;120_0_1;BITS;;Open-Circuit Flag (Burnout) AI Ch0;opencircuit_flag_burnout_ai_ch0;1.000000;0.000000;;9
+20;1;121_0_1;BITS;;Open-Circuit Flag (Burnout) AI Ch1;opencircuit_flag_burnout_ai_ch1;1.000000;0.000000;;9
+21;1;122_0_1;BITS;;Open-Circuit Flag (Burnout) AI Ch2;opencircuit_flag_burnout_ai_ch2;1.000000;0.000000;;9
+22;1;123_0_1;BITS;;Open-Circuit Flag (Burnout) AI Ch3;opencircuit_flag_burnout_ai_ch3;1.000000;0.000000;;9
+23;1;124_0_1;BITS;;Open-Circuit Flag (Burnout) AI Ch4;opencircuit_flag_burnout_ai_ch4;1.000000;0.000000;;9
+24;1;125_0_1;BITS;;Open-Circuit Flag (Burnout) AI Ch5;opencircuit_flag_burnout_ai_ch5;1.000000;0.000000;;9
+25;1;126_0_1;BITS;;Open-Circuit Flag (Burnout) AI Ch6;opencircuit_flag_burnout_ai_ch6;1.000000;0.000000;;9
+26;1;127_0_1;BITS;;Open-Circuit Flag (Burnout) AI Ch7;opencircuit_flag_burnout_ai_ch7;1.000000;0.000000;;9
+27;1;130_0_1;BITS;;High Alarm Flag AI Ch0;high_alarm_flag_ai_ch0;1.000000;0.000000;;9
+28;1;131_0_1;BITS;;High Alarm Flag AI Ch1;high_alarm_flag_ai_ch1;1.000000;0.000000;;9
+29;1;132_0_1;BITS;;High Alarm Flag AI Ch2;high_alarm_flag_ai_ch2;1.000000;0.000000;;9
+30;1;133_0_1;BITS;;High Alarm Flag AI Ch3;high_alarm_flag_ai_ch3;1.000000;0.000000;;9
+31;1;134_0_1;BITS;;High Alarm Flag AI Ch4;high_alarm_flag_ai_ch4;1.000000;0.000000;;9
+32;1;135_0_1;BITS;;High Alarm Flag AI Ch5;high_alarm_flag_ai_ch5;1.000000;0.000000;;9
+33;1;136_0_1;BITS;;High Alarm Flag AI Ch6;high_alarm_flag_ai_ch6;1.000000;0.000000;;9
+34;1;137_0_1;BITS;;High Alarm Flag AI Ch7;high_alarm_flag_ai_ch7;1.000000;0.000000;;9
+35;1;138_0_1;BITS;;High Alarm Flag Average Ch0-7;high_alarm_flag_average_ch07;1.000000;0.000000;;9
+36;1;140_0_1;BITS;;Low Alarm Flag AI Ch0;low_alarm_flag_ai_ch0;1.000000;0.000000;;9
+37;1;141_0_1;BITS;;Low Alarm Flag AI Ch1;low_alarm_flag_ai_ch1;1.000000;0.000000;;9
+38;1;142_0_1;BITS;;Low Alarm Flag AI Ch2;low_alarm_flag_ai_ch2;1.000000;0.000000;;9
+39;1;143_0_1;BITS;;Low Alarm Flag AI Ch3;low_alarm_flag_ai_ch3;1.000000;0.000000;;9
+40;1;144_0_1;BITS;;Low Alarm Flag AI Ch4;low_alarm_flag_ai_ch4;1.000000;0.000000;;9
+41;1;145_0_1;BITS;;Low Alarm Flag AI Ch5;low_alarm_flag_ai_ch5;1.000000;0.000000;;9
+42;1;146_0_1;BITS;;Low Alarm Flag AI Ch6;low_alarm_flag_ai_ch6;1.000000;0.000000;;9
+43;1;147_0_1;BITS;;Low Alarm Flag AI Ch7;low_alarm_flag_ai_ch7;1.000000;0.000000;;9
+44;1;148_0_1;BITS;;Low Alarm Flag Average Ch0-7;low_alarm_flag_average_ch07;1.000000;0.000000;;9
+45;1;300_0_1;BITS;;Clear GCL Counter Ch0;clear_gcl_counter_ch0;1.000000;0.000000;;1
+46;1;301_0_1;BITS;;Clear GCL Counter Ch1;clear_gcl_counter_ch1;1.000000;0.000000;;1
+47;1;302_0_1;BITS;;Clear GCL Counter Ch2;clear_gcl_counter_ch2;1.000000;0.000000;;1
+48;1;303_0_1;BITS;;Clear GCL Counter Ch3;clear_gcl_counter_ch3;1.000000;0.000000;;1
+49;1;304_0_1;BITS;;Clear GCL Counter Ch4;clear_gcl_counter_ch4;1.000000;0.000000;;1
+50;1;305_0_1;BITS;;Clear GCL Counter Ch5;clear_gcl_counter_ch5;1.000000;0.000000;;1
+51;1;306_0_1;BITS;;Clear GCL Counter Ch6;clear_gcl_counter_ch6;1.000000;0.000000;;1
+52;1;307_0_1;BITS;;Clear GCL Counter Ch7;clear_gcl_counter_ch7;1.000000;0.000000;;1
+53;3;0;U16;;AI Value Ch0;ai_value_ch0;1.000000;0.000000;;4
+54;3;1;U16;;AI Value Ch1;ai_value_ch1;1.000000;0.000000;;4
+55;3;2;U16;;AI Value Ch2;ai_value_ch2;1.000000;0.000000;;4
+56;3;3;U16;;AI Value Ch3;ai_value_ch3;1.000000;0.000000;;4
+57;3;4;U16;;AI Value Ch4;ai_value_ch4;1.000000;0.000000;;4
+58;3;5;U16;;AI Value Ch5;ai_value_ch5;1.000000;0.000000;;4
+59;3;6;U16;;AI Value Ch6;ai_value_ch6;1.000000;0.000000;;4
+60;3;7;U16;;AI Value Ch7;ai_value_ch7;1.000000;0.000000;;4
+61;3;8;U16;;AI Value Average Ch0-7;ai_value_average_ch07;1.000000;0.000000;;4
+62;3;10;U16;;Historical Max AI Value Ch0;historical_max_ai_value_ch0;1.000000;0.000000;;4
+63;3;11;U16;;Historical Max AI Value Ch1;historical_max_ai_value_ch1;1.000000;0.000000;;4
+64;3;12;U16;;Historical Max AI Value Ch2;historical_max_ai_value_ch2;1.000000;0.000000;;4
+65;3;13;U16;;Historical Max AI Value Ch3;historical_max_ai_value_ch3;1.000000;0.000000;;4
+66;3;14;U16;;Historical Max AI Value Ch4;historical_max_ai_value_ch4;1.000000;0.000000;;4
+67;3;15;U16;;Historical Max AI Value Ch5;historical_max_ai_value_ch5;1.000000;0.000000;;4
+68;3;16;U16;;Historical Max AI Value Ch6;historical_max_ai_value_ch6;1.000000;0.000000;;4
+69;3;17;U16;;Historical Max AI Value Ch7;historical_max_ai_value_ch7;1.000000;0.000000;;4
+70;3;18;U16;;Historical Max AI Value Average Ch0-7;historical_max_ai_value_average_ch07;1.000000;0.000000;;4
+71;3;20;U16;;Historical Min AI Value Ch0;historical_min_ai_value_ch0;1.000000;0.000000;;4
+72;3;21;U16;;Historical Min AI Value Ch1;historical_min_ai_value_ch1;1.000000;0.000000;;4
+73;3;22;U16;;Historical Min AI Value Ch2;historical_min_ai_value_ch2;1.000000;0.000000;;4
+74;3;23;U16;;Historical Min AI Value Ch3;historical_min_ai_value_ch3;1.000000;0.000000;;4
+75;3;24;U16;;Historical Min AI Value Ch4;historical_min_ai_value_ch4;1.000000;0.000000;;4
+76;3;25;U16;;Historical Min AI Value Ch5;historical_min_ai_value_ch5;1.000000;0.000000;;4
+77;3;26;U16;;Historical Min AI Value Ch6;historical_min_ai_value_ch6;1.000000;0.000000;;4
+78;3;27;U16;;Historical Min AI Value Ch7;historical_min_ai_value_ch7;1.000000;0.000000;;4
+79;3;28;U16;;Historical Min AI Value Average Ch0-7;historical_min_ai_value_average_ch07;1.000000;0.000000;;4
+80;3;30;F32;;AI Floating Value (IEEE754) Ch0;ai_floating_value_ieee754_ch0;1.000000;0.000000;;4
+81;3;32;F32;;AI Floating Value (IEEE754) Ch1;ai_floating_value_ieee754_ch1;1.000000;0.000000;;4
+82;3;34;F32;;AI Floating Value (IEEE754) Ch2;ai_floating_value_ieee754_ch2;1.000000;0.000000;;4
+83;3;36;F32;;AI Floating Value (IEEE754) Ch3;ai_floating_value_ieee754_ch3;1.000000;0.000000;;4
+84;3;38;F32;;AI Floating Value (IEEE754) Ch4;ai_floating_value_ieee754_ch4;1.000000;0.000000;;4
+85;3;40;F32;;AI Floating Value (IEEE754) Ch5;ai_floating_value_ieee754_ch5;1.000000;0.000000;;4
+86;3;42;F32;;AI Floating Value (IEEE754) Ch6;ai_floating_value_ieee754_ch6;1.000000;0.000000;;4
+87;3;44;F32;;AI Floating Value (IEEE754) Ch7;ai_floating_value_ieee754_ch7;1.000000;0.000000;;4
+88;3;46;F32;;AI Floating Value Average Ch0-7 (IEEE754);ai_floating_value_average_ch07_ieee754;1.000000;0.000000;;4
+89;3;50;F32;;Historical Max AI Floating Value Ch0 (IEEE754);historical_max_ai_floating_value_ch0_ieee754;1.000000;0.000000;;4
+90;3;52;F32;;Historical Max AI Floating Value Ch1 (IEEE754);historical_max_ai_floating_value_ch1_ieee754;1.000000;0.000000;;4
+91;3;54;F32;;Historical Max AI Floating Value Ch2 (IEEE754);historical_max_ai_floating_value_ch2_ieee754;1.000000;0.000000;;4
+92;3;56;F32;;Historical Max AI Floating Value Ch3 (IEEE754);historical_max_ai_floating_value_ch3_ieee754;1.000000;0.000000;;4
+93;3;58;F32;;Historical Max AI Floating Value Ch4 (IEEE754);historical_max_ai_floating_value_ch4_ieee754;1.000000;0.000000;;4
+94;3;60;F32;;Historical Max AI Floating Value Ch5 (IEEE754);historical_max_ai_floating_value_ch5_ieee754;1.000000;0.000000;;4
+95;3;62;F32;;Historical Max AI Floating Value Ch6 (IEEE754);historical_max_ai_floating_value_ch6_ieee754;1.000000;0.000000;;4
+96;3;64;F32;;Historical Max AI Floating Value Ch7 (IEEE754);historical_max_ai_floating_value_ch7_ieee754;1.000000;0.000000;;4
+97;3;66;F32;;Historical Max AI Floating Value Average Ch0-7 (IEEE754);historical_max_ai_floating_value_average_ch07_ieee754;1.000000;0.000000;;4
+98;3;70;F32;;Historical Min AI Floating Value Ch0 (IEEE754);historical_min_ai_floating_value_ch0_ieee754;1.000000;0.000000;;4
+99;3;72;F32;;Historical Min AI Floating Value Ch1 (IEEE754);historical_min_ai_floating_value_ch1_ieee754;1.000000;0.000000;;4
+100;3;74;F32;;Historical Min AI Floating Value Ch2 (IEEE754);historical_min_ai_floating_value_ch2_ieee754;1.000000;0.000000;;4
+101;3;76;F32;;Historical Min AI Floating Value Ch3 (IEEE754);historical_min_ai_floating_value_ch3_ieee754;1.000000;0.000000;;4
+102;3;78;F32;;Historical Min AI Floating Value Ch4 (IEEE754);historical_min_ai_floating_value_ch4_ieee754;1.000000;0.000000;;4
+103;3;80;F32;;Historical Min AI Floating Value Ch5 (IEEE754);historical_min_ai_floating_value_ch5_ieee754;1.000000;0.000000;;4
+104;3;82;F32;;Historical Min AI Floating Value Ch6 (IEEE754);historical_min_ai_floating_value_ch6_ieee754;1.000000;0.000000;;4
+105;3;84;F32;;Historical Min AI Floating Value Ch7 (IEEE754);historical_min_ai_floating_value_ch7_ieee754;1.000000;0.000000;;4
+106;3;86;F32;;Historical Min AI Floating Value Average Ch0-7 (IEEE754);historical_min_ai_floating_value_average_ch07_ieee754;1.000000;0.000000;;4
+107;3;100;U32;;AI Status Ch0;ai_status_ch0;1.000000;0.000000;;9
+108;3;102;U32;;AI Status Ch1;ai_status_ch1;1.000000;0.000000;;9
+109;3;104;U32;;AI Status Ch2;ai_status_ch2;1.000000;0.000000;;9
+110;3;106;U32;;AI Status Ch3;ai_status_ch3;1.000000;0.000000;;9
+111;3;108;U32;;AI Status Ch4;ai_status_ch4;1.000000;0.000000;;9
+112;3;110;U32;;AI Status Ch5;ai_status_ch5;1.000000;0.000000;;9
+113;3;112;U32;;AI Status Ch6;ai_status_ch6;1.000000;0.000000;;9
+114;3;114;U32;;AI Status Ch7;ai_status_ch7;1.000000;0.000000;;9
+115;3;200;U16;;Type Code Ch0;type_code_ch0;1.000000;0.000000;;4
+116;3;201;U16;;Type Code Ch1;type_code_ch1;1.000000;0.000000;;4
+117;3;202;U16;;Type Code Ch2;type_code_ch2;1.000000;0.000000;;4
+118;3;203;U16;;Type Code Ch3;type_code_ch3;1.000000;0.000000;;4
+119;3;204;U16;;Type Code Ch4;type_code_ch4;1.000000;0.000000;;4
+120;3;205;U16;;Type Code Ch5;type_code_ch5;1.000000;0.000000;;4
+121;3;206;U16;;Type Code Ch6;type_code_ch6;1.000000;0.000000;;4
+122;3;207;U16;;Type Code Ch7;type_code_ch7;1.000000;0.000000;;4
+123;3;208;U16;;Type Code Average Ch0-7;type_code_average_ch07;1.000000;0.000000;;4
+124;3;220;U16;;All AI Channel Enable;all_ai_channel_enable;1.000000;0.000000;;4
+125;3;304;U16;;GCL Internal Flag Value;gcl_internal_flag_value;1.000000;0.000000;;4

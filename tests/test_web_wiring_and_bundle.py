@@ -118,6 +118,22 @@ def test_library_companion_ini_endpoint_parses_tables_for_production_entry() -> 
     assert data["variables"][0]["varName"] == "Device MAC"
     assert "Modbus_RequestsTables={" in data["raw_preview"]
     assert "Modbus_VariablesTables={" in data["raw_preview"]
+    assert data["packing_breakdown"] is not None
+    assert data["packing_breakdown"]["request_count"] == data["request_count"]
+    assert data["packing_breakdown"]["variable_count"] == data["variable_count"]
+
+    abb_resp = client.get(
+        "/api/library/MET_ABB_B21_B23_B24_Generic.csv/companion-ini",
+        params={
+            "source": "production",
+            "relative_path": "ABB/B21_B23_B24/WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv",
+        },
+    )
+    assert abb_resp.status_code == 200
+    abb_data = abb_resp.json()
+    assert abb_data["packing_breakdown"] is not None
+    assert abb_data["packing_breakdown"]["used_words"] == 155
+    assert abb_data["packing_breakdown"]["packing_efficiency_pct"] == 100.0
 
 
 def test_library_bundle_endpoint_returns_complete_safe_zip() -> None:

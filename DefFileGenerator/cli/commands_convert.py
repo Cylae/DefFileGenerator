@@ -24,12 +24,18 @@ from DefFileGenerator.def_gen import (
     peek_generator,
     run_generator,
 )
-from DefFileGenerator.extractor import Extractor, is_delimited_text
+from DefFileGenerator.extractor import (
+    SUPPORTED_EXTRACT_EXTENSIONS,
+    ExtractionError,
+    Extractor,
+    is_delimited_text,
+)
 from DefFileGenerator.io_utils import (
     OutputPaths,
     _atomic_replace,
     iter_definition_csvs,
     paths_refer_to_same_file,
+    staged_bytes_output,
     staged_text_output,
     version_ledger_path,
 )
@@ -67,10 +73,10 @@ def _perform_extraction(
         sys.exit(1)
 
     ext = os.path.splitext(input_file)[1].lower()
-    if ext not in ALLOWED_EXTENSIONS:
-        logging.error(
-            f"Unsupported file type: {ext}. Supported formats are: .pdf, .xlsx, .xls, .xlsm, .xltx, .xltm, .csv, .tsv, .txt, .xml, .json"
-        )
+    supported_exts = ALLOWED_EXTENSIONS or SUPPORTED_EXTRACT_EXTENSIONS
+    if ext not in supported_exts:
+        supported_fmt = ", ".join(sorted(supported_exts))
+        logging.error(f"Unsupported file type: {ext}. Supported formats are: {supported_fmt}")
         sys.exit(1)
 
     mapping = {}
@@ -94,32 +100,35 @@ def _perform_extraction(
     )
     pages = getattr(args, "pages", None)
     sheet = getattr(args, "sheet", None)
+    enable_ocr = bool(getattr(args, "ocr", False))
 
-    if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
-        raw_data = extractor.extract_from_excel(input_file, sheet)
-    elif ext == ".pdf":
-        raw_data = extractor.extract_from_pdf(input_file, pages)
-    elif ext in {".csv", ".txt", ".tsv"}:
-        raw_data = extractor.extract_from_csv(input_file)
-    elif ext == ".xml":
-        raw_data = extractor.extract_from_xml(input_file)
-    elif ext == ".json":
-        raw_data = extractor.extract_from_json(input_file)
-    else:
-        logging.error(f"Unsupported file type: {ext}")
+    try:
+        raw_data = extractor.extract_file(
+            input_file,
+            sheet_name=sheet,
+            pages=pages,
+            enable_ocr=enable_ocr,
+        )
+        has_data, raw_peeked = peek_generator(raw_data)
+    except ExtractionError as exc:
+        logging.error(f"{exc}")
         sys.exit(1)
 
-    has_data, raw_peeked = peek_generator(raw_data)
     if not has_data:
         logging.error("No data extracted.")
         sys.exit(1)
 
-    mapped_gen = extractor.map_and_clean(
-        raw_peeked,
-        address_offset,
-        canonical_tags=getattr(args, "canonical_tags", False),
-    )
-    has_regs, mapped_peeked = peek_generator(mapped_gen)
+    try:
+        mapped_gen = extractor.map_and_clean(
+            raw_peeked,
+            address_offset,
+            canonical_tags=getattr(args, "canonical_tags", False),
+        )
+        has_regs, mapped_peeked = peek_generator(mapped_gen)
+    except ExtractionError as exc:
+        logging.error(f"{exc}")
+        sys.exit(1)
+
     if not has_regs:
         logging.error("No registers extracted.")
         sys.exit(1)
@@ -332,6 +341,71 @@ def generate_command(
         publish_sunspec()
 
 
+def _parse_export_targets(raw_targets: Any) -> tuple[str, ...]:
+    if not raw_targets:
+        return ()
+    from DefFileGenerator.core.backends.base import BackendRegistry
+
+    registry = BackendRegistry.default()
+    parsed: list[str] = []
+    for item in raw_targets:
+        for part in str(item).split(","):
+            token = part.strip()
+            if not token:
+                continue
+            resolved = registry.resolve_name(token)
+            if resolved not in parsed:
+                parsed.append(resolved)
+    return tuple(parsed)
+
+
+def _write_backend_artifacts(
+    csv_path: str | Path,
+    targets: tuple[str, ...],
+    export_dir: str | Path,
+    *,
+    force: bool = False,
+    input_file: str | None = None,
+    encoding: str = "utf-8",
+) -> None:
+    if not targets:
+        return
+    from DefFileGenerator.core.backends.base import BackendContext, BackendRegistry
+    from DefFileGenerator.core.ir import ir_from_csv_text
+
+    csv_p = Path(csv_path)
+    enc_norm = (encoding or "utf-8").strip().lower().replace("_", "-")
+    read_enc = "utf-8-sig" if enc_norm in {"utf-8", "utf8"} else encoding
+    with open(csv_p, encoding=read_enc, newline="") as fp:
+        csv_text = fp.read()
+    ir = ir_from_csv_text(csv_text)
+    registry = BackendRegistry.default()
+    ctx = BackendContext(csv_content=csv_text, filename_stem=csv_p.stem)
+    results = registry.export_many(ir, targets, context=ctx)
+    out_dir = Path(export_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for target_name, res in results.items():
+        if not res.success:
+            raise ValueError(f"Export target {target_name!r} failed: {res.diagnostics}")
+        for art in res.artifacts:
+            safe_name = Path(art.filename).name
+            if not safe_name:
+                continue
+            dest = out_dir / safe_name
+            _guard_source_output(input_file, str(dest))
+            if paths_refer_to_same_file(str(dest), str(csv_p)):
+                continue
+            if dest.exists() and not force:
+                logging.error(f"Output file '{dest}' already exists. Use --force to overwrite.")
+                sys.exit(1)
+            if isinstance(art.content, bytes):
+                with staged_bytes_output(str(dest)) as bfp:
+                    bfp.write(art.content)
+            else:
+                with staged_text_output(str(dest), encoding=art.encoding) as tfp:
+                    tfp.write(art.content)
+
+
 def run_command(
     args: argparse.Namespace,
     *,
@@ -410,9 +484,16 @@ def run_command(
         logging.error("Definition generation failed.")
         sys.exit(1)
 
+    out_encoding = getattr(args, "encoding", "utf-8") or "utf-8"
     if output_file and not getattr(args, "no_validate", False) and not template:
         generator = Generator()
-        if generator.validate_csv(output_file, strict=True):
+        is_utf8 = out_encoding.strip().lower().replace("_", "-") in {"utf-8", "utf8"}
+        valid_out = (
+            generator.validate_csv(output_file, strict=True)
+            if is_utf8
+            else generator.validate_csv(output_file, strict=True, encoding=out_encoding)
+        )
+        if valid_out:
             logging.info("Post-generation validation passed.")
             report_path = getattr(args, "report", None)
             if report_path:
@@ -426,6 +507,23 @@ def run_command(
 
     if publish_sunspec:
         publish_sunspec()
+
+    raw_targets = getattr(args, "export_targets", None)
+    if output_file and not template and raw_targets:
+        try:
+            targets = _parse_export_targets(raw_targets)
+            exp_dir = getattr(args, "export_dir", None) or str(Path(output_file).parent)
+            _write_backend_artifacts(
+                output_file,
+                targets,
+                exp_dir,
+                force=getattr(args, "force", False),
+                input_file=input_file,
+                encoding=out_encoding,
+            )
+        except ValueError as exc:
+            logging.error(f"Multi-target export failed: {exc}")
+            sys.exit(1)
 
 
 def _convert_single_doc(
@@ -475,18 +573,9 @@ def _convert_single_doc(
     generator = Generator()
 
     try:
-        if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
-            raw_data = extractor.extract_from_excel(str(doc))
-        elif ext == ".pdf":
-            raw_data = extractor.extract_from_pdf(str(doc))
-        elif ext in {".csv", ".txt", ".tsv"}:
-            raw_data = extractor.extract_from_csv(str(doc))
-        elif ext == ".xml":
-            raw_data = extractor.extract_from_xml(str(doc))
-        elif ext == ".json":
-            raw_data = extractor.extract_from_json(str(doc))
-        else:
+        if ext not in ALLOWED_EXTENSIONS:
             return False, doc.name, None, f"Unsupported file extension: {ext}"
+        raw_data = extractor.extract_file(str(doc))
 
         has_data, peeked = peek_generator(raw_data)
         if not has_data:
@@ -854,6 +943,15 @@ def compile_command(args: argparse.Namespace) -> None:
             logging.error(f"Error reading mapping file: {exc}")
             sys.exit(1)
 
+    try:
+        export_targets = _parse_export_targets(getattr(args, "export_targets", None))
+    except ValueError as exc:
+        logging.error(f"Invalid export target: {exc}")
+        sys.exit(1)
+
+    export_dir_arg = getattr(args, "export_dir", None)
+    export_dir = export_dir_arg or (str(Path(output_csv).parent) if export_targets else None)
+
     options = CompileOptions(
         manufacturer=m_name,
         model=m_model,
@@ -873,6 +971,7 @@ def compile_command(args: argparse.Namespace) -> None:
         encoding=getattr(args, "encoding", "utf-8"),
         sheet_name=getattr(args, "sheet", None),
         pages=getattr(args, "pages", None),
+        enable_ocr=bool(getattr(args, "ocr", False)),
         mapping=mapping,
         emit_classic_ini=bool(output_ini),
         ini_split_64bit=not getattr(args, "no_split_64bit", False),
@@ -880,13 +979,32 @@ def compile_command(args: argparse.Namespace) -> None:
         ini_max_gap=getattr(args, "ini_max_gap", 4),
         ini_max_read_regs=getattr(args, "ini_max_read_regs", 64),
         verify_loopback=getattr(args, "verify_loopback", False),
+        export_targets=export_targets,
+        include_pdf=getattr(args, "include_pdf", False),
     )
 
     try:
         res = DefinitionCompiler().compile_file(
-            input_file, options, output_csv=output_csv, output_ini=output_ini
+            input_file,
+            options,
+            output_csv=output_csv,
+            output_ini=output_ini,
+            export_dir=export_dir,
+            overwrite=bool(getattr(args, "force", False)),
+            _protected_paths=(mapping_path,) if mapping_path else (),
         )
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, ExtractionError) as exc:
+        if isinstance(exc, ExtractionError) and exc.code:
+            diag_events = getattr(args, "events", None)
+            if diag_events is not None:
+                diag_events.append(
+                    {
+                        "line": 0,
+                        "code": exc.code,
+                        "field": "input_file",
+                        "message": str(exc),
+                    }
+                )
         logging.error(f"Compilation failed: {exc}")
         sys.exit(1)
 

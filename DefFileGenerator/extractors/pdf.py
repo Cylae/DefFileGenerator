@@ -8,7 +8,7 @@ import logging
 import os
 import re
 import sys
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from typing import Any
 
 from .columns import (
@@ -23,9 +23,13 @@ from .columns import (
     RE_FIRST_ADDR_CANDIDATE,
     RE_HEX_OR_DEC,
     _section_register_type,
+    apply_footnotes_to_row,
+    extract_footnote_definitions,
     infer_table_columns,
     is_secondary_header_row,
+    section_register_type_from_heading,
 )
+from .ocr import OCRBackend, get_ocr_backend, ocr_tables_to_row_dicts
 from .security import (
     HAS_PDFPLUMBER,
     MAX_PDF_PAGES,
@@ -162,12 +166,66 @@ def _extract_borderless_text_table(target_pages: Sequence[Any]) -> list[dict[str
     return text_rows
 
 
+def _find_address_col_index(headers: Sequence[str]) -> int | None:
+    addr_aliases = {p.casefold() for p in COLUMN_MAPPING["Address"]}
+    addr_clean_aliases = {RE_CLEAN_WHITESPACE.sub("", p) for p in addr_aliases}
+    for idx, h in enumerate(headers):
+        h_low = h.casefold().strip()
+        h_clean = RE_CLEAN_WHITESPACE.sub("", h_low)
+        if not h_low:
+            continue
+        if h_low in addr_aliases or h_clean in addr_clean_aliases:
+            return idx
+    for idx, h in enumerate(headers):
+        h_low = h.casefold().strip()
+        if (
+            any(p in h_low for p in ("address", "addr", "adresse", "register", "registre"))
+            and not any(ind in h_low for ind in NAME_INDICATOR_TERMS)
+            and not any(t in h_low for t in NON_ADDRESS_COLUMN_TERMS)
+        ):
+            return idx
+    return None
+
+
+def _matches_last_headers_signature(
+    table: list[list[Any]],
+    last_headers: list[str],
+    *,
+    start_row: int = 0,
+) -> bool:
+    """Verify that a headerless continuation table matches the column signature of last_headers."""
+    if not last_headers or not table or start_row >= len(table):
+        return False
+    cols_count = len(table[start_row])
+    if cols_count != len(last_headers):
+        return False
+    addr_idx = _find_address_col_index(last_headers)
+    if addr_idx is None:
+        return True
+    candidate_indices = [i for i in (addr_idx, addr_idx - 1, addr_idx + 1) if 0 <= i < cols_count]
+    for row in table[start_row : start_row + 6]:
+        for c_i in candidate_indices:
+            if c_i >= len(row) or not row[c_i]:
+                continue
+            cleaned = RE_CLEAN_WHITESPACE.sub("", str(row[c_i]).strip())
+            if cleaned and (
+                RE_FIRST_ADDR_CANDIDATE.match(cleaned)
+                or RE_HEX_OR_DEC.match(cleaned)
+                or RE_ADDR_RANGE.match(cleaned)
+            ):
+                return True
+    return False
+
+
 def extract_from_pdf(
     filepath: str,
     pages: int | list[int | str] | str | None = None,
     *,
     has_pdfplumber: bool | None = None,
     pdfplumber_mod: Any = None,
+    enable_ocr: bool = False,
+    ocr_backend: OCRBackend | None = None,
+    report_fn: Callable[[int, str, str, str], None] | None = None,
 ) -> Iterator[Iterator[dict[str, Any]]]:
     """
     Extracts register tables from a PDF document.
@@ -206,13 +264,16 @@ def extract_from_pdf(
         )
         yielded_tables = 0
         try:
-            pdf_stream = io.BytesIO(_read_document_data(filepath))
+            pdf_bytes = _read_document_data(filepath)
+            pdf_stream = io.BytesIO(pdf_bytes)
             with plumber.open(pdf_stream) as pdf:
                 target_pages = []
+                selected_page_numbers: list[int] = []
                 if len(pdf.pages) > max_pdf_pages:
                     raise ExtractionError(f"PDF page limit of {max_pdf_pages} exceeded.")
                 if pages is None:
-                    target_pages = pdf.pages
+                    target_pages = list(pdf.pages)
+                    selected_page_numbers = list(range(1, len(pdf.pages) + 1))
                 else:
                     raw_requested = pages if isinstance(pages, list) else [pages]
                     requested: list[str | int] = []
@@ -247,6 +308,7 @@ def extract_from_pdf(
                             idx = int(p) - 1
                             if 0 <= idx < len(pdf.pages):
                                 target_pages.append(pdf.pages[idx])
+                                selected_page_numbers.append(idx + 1)
                             else:
                                 logging.warning(f"Page {p} is out of range (1-{len(pdf.pages)})")
                         except (ValueError, TypeError):
@@ -254,19 +316,29 @@ def extract_from_pdf(
 
                 last_headers: list[str] | None = None
                 current_page_reg_type: str | None = None
+                all_footnotes: dict[str, str] = {}
+                total_text_chars = 0
+                saw_text_probe = False
 
                 for page in target_pages:
                     page_headings: list[str] = []
                     extract_text_fn = getattr(page, "extract_text", None)
                     if callable(extract_text_fn):
-                        page_text = extract_text_fn() or ""
-                        for line in page_text.splitlines():
-                            sline = line.strip()
-                            if sline and len(sline) <= 100:
-                                sec_fc = _section_register_type(sline)
-                                if sec_fc:
-                                    page_headings.append(sec_fc)
-                                    current_page_reg_type = sec_fc
+                        raw_page_text = extract_text_fn()
+                        if isinstance(raw_page_text, str):
+                            saw_text_probe = True
+                            total_text_chars += len(raw_page_text.strip())
+                            page_lines = raw_page_text.splitlines()
+                            page_notes = extract_footnote_definitions(page_lines)
+                            for k, v in page_notes.items():
+                                all_footnotes[k] = v
+                            for line in page_lines:
+                                sline = line.strip()
+                                if sline and len(sline) <= 100:
+                                    sec_fc = _section_register_type(sline)
+                                    if sec_fc:
+                                        page_headings.append(sec_fc)
+                                        current_page_reg_type = sec_fc
 
                     tables = page.extract_tables()
                     if not tables:
@@ -356,8 +428,25 @@ def extract_from_pdf(
                         def table_generator(
                             current_table: list[list[Any]] = table,
                             inherited_fc: str | None = table_reg_type,
+                            footnotes_items: tuple[tuple[str, str], ...] = tuple(
+                                all_footnotes.items()
+                            ),
                         ) -> Iterator[dict[str, Any]]:
-                            nonlocal last_headers
+                            nonlocal last_headers, current_page_reg_type
+                            footnotes_snapshot = dict(footnotes_items)
+
+                            # Trim uniform trailing empty column if it causes a 1-col mismatch on continuations.
+                            if (
+                                last_headers
+                                and current_table
+                                and len(current_table[0]) == len(last_headers) + 1
+                                and all(
+                                    len(r) == len(last_headers) + 1
+                                    and not (r[-1] and str(r[-1]).strip())
+                                    for r in current_table
+                                )
+                            ):
+                                current_table = [r[:-1] for r in current_table]
 
                             # Scan first 8 rows to find the first candidate address
                             first_addr_idx = None
@@ -405,6 +494,20 @@ def extract_from_pdf(
                                         best_idx = idx
 
                             cols_count = len(current_table[0])
+                            continuation_banner_fc: str | None = None
+                            continuation_start = 0
+                            if best_score < 2 and first_addr_idx == 1 and len(current_table) >= 2:
+                                pre_cells = [
+                                    str(c).strip() for c in current_table[0] if c and str(c).strip()
+                                ]
+                                pre_unique = list(dict.fromkeys(pre_cells))
+                                if len(pre_unique) <= 2:
+                                    pre_fc = section_register_type_from_heading(
+                                        " ".join(pre_unique)
+                                    )
+                                    if pre_fc:
+                                        continuation_banner_fc = pre_fc
+                                        continuation_start = 1
 
                             if best_score >= 2:
                                 header_end = (
@@ -431,10 +534,16 @@ def extract_from_pdf(
                             elif (
                                 last_headers
                                 and len(last_headers) == cols_count
-                                and first_addr_idx == 0
+                                and first_addr_idx in {0, continuation_start}
+                                and _matches_last_headers_signature(
+                                    current_table, last_headers, start_row=continuation_start
+                                )
                             ):
                                 combined_headers = list(last_headers)
-                                data_rows = current_table
+                                data_rows = current_table[continuation_start:]
+                                if continuation_banner_fc:
+                                    inherited_fc = continuation_banner_fc
+                                    current_page_reg_type = continuation_banner_fc
                             else:
                                 inferred = infer_table_columns(current_table)
                                 if inferred:
@@ -512,9 +621,22 @@ def extract_from_pdf(
 
                             current_active_headers = list(unique_headers)
                             reg_aliases = tuple(COLUMN_MAPPING["RegisterType"])
+                            active_fc = inherited_fc
                             for row in data_rows:
                                 if not any(row):
                                     continue
+                                row_non_empty = [
+                                    str(c).strip() for c in row if c and str(c).strip()
+                                ]
+                                row_unique = list(dict.fromkeys(row_non_empty))
+                                if len(row_unique) == 1 and not RE_FIRST_ADDR_CANDIDATE.fullmatch(
+                                    RE_CLEAN_WHITESPACE.sub("", row_unique[0])
+                                ):
+                                    banner_fc = section_register_type_from_heading(row_unique[0])
+                                    if banner_fc:
+                                        active_fc = banner_fc
+                                        current_page_reg_type = banner_fc
+                                        continue
                                 if is_secondary_header_row(row):
                                     new_headers = [
                                         str(h).replace("\n", " ").strip() if h is not None else ""
@@ -661,7 +783,7 @@ def extract_from_pdf(
                                         )
 
                                 if any(v.strip() for v in row_dict.values() if v):
-                                    if inherited_fc:
+                                    if active_fc:
                                         if not any(
                                             (
                                                 k.lower().strip() in reg_aliases
@@ -677,7 +799,9 @@ def extract_from_pdf(
                                             and str(v).strip()
                                             for k, v in row_dict.items()
                                         ):
-                                            row_dict["RegisterType"] = inherited_fc
+                                            row_dict["RegisterType"] = active_fc
+                                    if footnotes_snapshot:
+                                        apply_footnotes_to_row(row_dict, footnotes_snapshot)
                                     yield row_dict
 
                         yielded_tables += 1
@@ -687,6 +811,9 @@ def extract_from_pdf(
                 if yielded_tables == 0:
                     text_rows = _extract_borderless_text_table(target_pages)
                     if text_rows:
+                        if all_footnotes:
+                            for tr in text_rows:
+                                apply_footnotes_to_row(tr, all_footnotes)
 
                         def text_table_generator(
                             rows: list[dict[str, Any]] = text_rows,
@@ -695,6 +822,55 @@ def extract_from_pdf(
 
                         yielded_tables += 1
                         yield text_table_generator()
+
+                # Scanned raster PDF gate: 0 extractable tables/text on valid PDF pages.
+                if (
+                    yielded_tables == 0
+                    and target_pages
+                    and saw_text_probe
+                    and total_text_chars < 20
+                ):
+                    if enable_ocr or ocr_backend is not None:
+                        backend = ocr_backend if ocr_backend is not None else get_ocr_backend()
+                        if backend is None or not backend.is_available():
+                            msg = (
+                                "E_PDF_SCANNED_OCR_REQUIRED: Scanned PDF has no extractable text or "
+                                "tables and no OCR backend is available (install '.[ocr]')."
+                            )
+                            if report_fn is not None:
+                                report_fn(1, "E_PDF_SCANNED_OCR_REQUIRED", "PDF", msg)
+                            raise ExtractionError(msg, code="E_PDF_SCANNED_OCR_REQUIRED")
+
+                        ocr_tables = backend.extract_ocr_tables(
+                            pdf_bytes, pages=selected_page_numbers
+                        )
+                        ocr_row_tables = ocr_tables_to_row_dicts(ocr_tables)
+                        if not ocr_row_tables:
+                            msg = (
+                                "E_PDF_SCANNED_OCR_REQUIRED: OCR backend extracted no register "
+                                "tables from scanned PDF."
+                            )
+                            if report_fn is not None:
+                                report_fn(1, "E_PDF_SCANNED_OCR_REQUIRED", "PDF", msg)
+                            raise ExtractionError(msg, code="E_PDF_SCANNED_OCR_REQUIRED")
+
+                        for ocr_rows in ocr_row_tables:
+
+                            def ocr_table_generator(
+                                rows: list[dict[str, Any]] = ocr_rows,
+                            ) -> Iterator[dict[str, Any]]:
+                                yield from rows
+
+                            yielded_tables += 1
+                            yield ocr_table_generator()
+                    else:
+                        msg = (
+                            "E_PDF_SCANNED_OCR_REQUIRED: PDF contains no extractable text or "
+                            "vector tables (scanned raster PDF); enable OCR or install '.[ocr]'."
+                        )
+                        if report_fn is not None:
+                            report_fn(1, "E_PDF_SCANNED_OCR_REQUIRED", "PDF", msg)
+                        raise ExtractionError(msg, code="E_PDF_SCANNED_OCR_REQUIRED")
 
         except ExtractionError:
             raise

@@ -1,0 +1,33 @@
+Modbus;Other;SunSpec;SunSpec String Combiner Advanced (1+403);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 403 ID;sunspec_model_403_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 403 Length;sunspec_model_403_length;1.000000;0.000000;;4
+11;3;40072;I16;;DCA_SF (DCA_SF);dca_sf_dca_sf;1.000000;0.000000;;4
+12;3;40073;I16;;DCAhr_SF (DCAhr_SF);dcahr_sf_dcahr_sf;1.000000;0.000000;;4
+13;3;40074;I16;;DCV_SF (DCV_SF);dcv_sf_dcv_sf;1.000000;0.000000;;4
+14;3;40075;U16;;Rating (DCAMax);rating_dcamax;1.000000;0.000000;A;4
+15;3;40077;U32;;Event (Evt);event_evt;1.000000;0.000000;;9
+16;3;40079;U32;;Vendor Event (EvtVnd);vendor_event_evtvnd;1.000000;0.000000;;9
+17;3;40081;I16;;Amps (DCA);amps_dca;1.000000;0.000000;A;4
+18;3;40082;U32;;Amp-hours (DCAhr);amphours_dcahr;1.000000;0.000000;Ah;4
+19;3;40084;I16;;Voltage (DCV);U_DC;1.000000;0.000000;V;4
+20;3;40085;I16;;Temp (Tmp);TEMP_CELL;1.000000;0.000000;C;4
+21;3;40086;I16;;InDCA_SF (InDCA_SF);indca_sf_indca_sf;1.000000;0.000000;;4
+22;3;40087;I16;;InDCAhr_SF (InDCAhr_SF);indcahr_sf_indcahr_sf;1.000000;0.000000;;4
+23;3;40088;U16;;string[1] ID (InID);string1_id_inid;1.000000;0.000000;;4
+24;3;40089;U32;;string[1] Input Event (InEvt);string1_input_event_inevt;1.000000;0.000000;;9
+25;3;40091;U32;;string[1] Input Event Vendor (InEvtVnd);string1_input_event_vendor_inevtvnd;1.000000;0.000000;;9
+26;3;40093;I16;;string[1] Amps (InDCA);string1_amps_indca;1.000000;0.000000;A;4
+27;3;40094;U32;;string[1] Amp-hours (InDCAhr);string1_amphours_indcahr;1.000000;0.000000;Ah;4
+28;3;40096;U16;;string[2] ID (InID);string2_id_inid;1.000000;0.000000;;4
+29;3;40097;U32;;string[2] Input Event (InEvt);string2_input_event_inevt;1.000000;0.000000;;9
+30;3;40099;U32;;string[2] Input Event Vendor (InEvtVnd);string2_input_event_vendor_inevtvnd;1.000000;0.000000;;9
+31;3;40101;I16;;string[2] Amps (InDCA);string2_amps_indca;1.000000;0.000000;A;4
+32;3;40102;U32;;string[2] Amp-hours (InDCAhr);string2_amphours_indcahr;1.000000;0.000000;Ah;4

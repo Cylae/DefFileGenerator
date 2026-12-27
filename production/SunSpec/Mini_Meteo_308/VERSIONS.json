@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Mini_Meteo_308",
+  "updated_at": "2026-12-25T14:28:21+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_308_Mini_Met_Model.json",
+      "size_bytes": 1716,
+      "sha256": "55358dc26a1b46b4226b68e9f9418a64aded3092ddfd15ee406de08239f507e6"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_SunSpec_Mini_Meteo_308_Generic.csv": {
+      "file": "WebdynSunPM/SEN_SunSpec_Mini_Meteo_308_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7301e9f85b7298b42b26ee0766771b45d9c1bf8d304c6392efe72bbca22d8819",
+      "size_bytes": 1045,
+      "register_count": 14,
+      "updated_at": "2026-12-25T14:28:21+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_308_Mini_Met_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7301e9f85b7298b42b26ee0766771b45d9c1bf8d304c6392efe72bbca22d8819",
+          "size_bytes": 1045,
+          "register_count": 14,
+          "updated_at": "2026-12-25T14:28:21+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_308_Mini_Met_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_SunSpec_Mini_Meteo_308_Generic.ini": {
+      "file": "WebdynSun/SEN_SunSpec_Mini_Meteo_308_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "218217a3283ec53cd11c57838765a671eaf608f8b0a8d0f4aa5fe500060cccca",
+      "size_bytes": 1073,
+      "register_count": 14,
+      "updated_at": "2026-12-25T14:28:21+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_308_Mini_Met_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "218217a3283ec53cd11c57838765a671eaf608f8b0a8d0f4aa5fe500060cccca",
+          "size_bytes": 1073,
+          "register_count": 14,
+          "updated_at": "2026-12-25T14:28:21+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_308_Mini_Met_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -3,8 +3,8 @@
 Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/Sungrow/`](./) à sa documentation constructeur officielle archivée.
 
 - **Équipementier** : `Sungrow`
-- **Gammes / modèles** : `18`
-- **Définitions WebdynSunPM (`.csv`)** : `18`
+- **Gammes / modèles** : `19`
+- **Définitions WebdynSunPM (`.csv`)** : `19`
 - **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
 - **Archive des sources** : [`sources/Sungrow/README_DOC.md`](../../sources/Sungrow/README_DOC.md)
 
@@ -24,6 +24,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 | **PVCombinerBox** | `INV` | `64` | [`INV_Sungrow_PVCombinerBox_Generic.csv`](./PVCombinerBox/WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv) | [`INV_Sungrow_PVCombinerBox_Generic.ini`](./PVCombinerBox/WebdynSun/INV_Sungrow_PVCombinerBox_Generic.ini) | [Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf](../../sources/Sungrow/Modbus%20Protocol%20for%20PV%20Combiner%20Box%20with%2024%20Inputs%20V1.7.0.2-2017.10.23%20EN.pdf) | `33893c6e8ce6...` | Archive locale vérifiée |
 | **RTU_PM** | `INV` | `75` | [`INV_Sungrow_RTU_PM_Generic.csv`](./RTU_PM/WebdynSunPM/INV_Sungrow_RTU_PM_Generic.csv) | [`INV_Sungrow_RTU_PM_Generic.ini`](./RTU_PM/WebdynSun/INV_Sungrow_RTU_PM_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
 | **SG_Series** | `INV` | `200` | [`INV_Sungrow_SG_Series_Generic.csv`](./SG_Series/WebdynSunPM/INV_Sungrow_SG_Series_Generic.csv) | [`INV_Sungrow_SG_Series_Generic.ini`](./SG_Series/WebdynSun/INV_Sungrow_SG_Series_Generic.ini) | [TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN.pdf](../../sources/Sungrow/TI_20240929_Communication%20Protocol%20of%20Residential%20%26%20Commercial%20PV%20Grid-Connected%20Inverters_V1.1.73_EN.pdf) | `0d179bc361f3...` | Archive locale vérifiée |
+| **SH_Hybrid_V1.1.9** | `INV` | `162` | [`INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv`](./SH_Hybrid_V1.1.9/WebdynSunPM/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv) | [`INV_Sungrow_SH_Hybrid_V1.1.9_Generic.ini`](./SH_Hybrid_V1.1.9/WebdynSun/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.ini) | [TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf](../../sources/Sungrow/TI_20250620_Communication%20Protocol%20of%20Residential%20Hybrid%20Inverter_V1.1.9_EN.pdf) | `db6092da65a9...` | Archive locale vérifiée |
 | **short** | `INV` | `173` | [`INV_Sungrow_short_Generic.csv`](./short/WebdynSunPM/INV_Sungrow_short_Generic.csv) | [`INV_Sungrow_short_Generic.ini`](./short/WebdynSun/INV_Sungrow_short_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
 | **TI_20251013** | `COM` | `1634` | [`COM_Sungrow_TI_20251013_Generic.csv`](./TI_20251013/WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv) | [`COM_Sungrow_TI_20251013_Generic.ini`](./TI_20251013/WebdynSun/COM_Sungrow_TI_20251013_Generic.ini) | [TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx](../../sources/Sungrow/TI_20251013_LC300_IEC104%20Communication%20Protocol_V9_EN.xlsx)<br>[TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx](../../sources/Sungrow/TI_20251013_LC300_Modbus%20Communication%20Protocol_V8_EN.xlsx) | `2b48b8628879...`<br>`0dce73521533...` | Archive locale vérifiée |
 | **Updated** | `INV` | `70` | [`INV_Sungrow_Updated_Generic.csv`](./Updated/WebdynSunPM/INV_Sungrow_Updated_Generic.csv) | [`INV_Sungrow_Updated_Generic.ini`](./Updated/WebdynSun/INV_Sungrow_Updated_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

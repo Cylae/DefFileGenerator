@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Inverter_VoltVar_126",
+  "updated_at": "2026-12-25T17:45:48+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_103_Inverter_ThreePhase.json",
+      "size_bytes": 14165,
+      "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+    },
+    {
+      "filename": "SunSpec_Model_126_Static_Volt-VAR.json",
+      "size_bytes": 21827,
+      "sha256": "ab0186c770187f7fe75dfe786a14b798eb8af66e4aba09e0e6944ba9db19e657"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_Inverter_VoltVar_126_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_Inverter_VoltVar_126_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e7f423d2051170b5f29ee653412d3793729d7ecd293f9f177673e3b7be5ba375",
+      "size_bytes": 12309,
+      "register_count": 159,
+      "updated_at": "2026-12-25T17:45:48+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_103_Inverter_ThreePhase.json",
+        "SunSpec_Model_126_Static_Volt-VAR.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e7f423d2051170b5f29ee653412d3793729d7ecd293f9f177673e3b7be5ba375",
+          "size_bytes": 12309,
+          "register_count": 159,
+          "updated_at": "2026-12-25T17:45:48+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_103_Inverter_ThreePhase.json",
+            "SunSpec_Model_126_Static_Volt-VAR.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_Inverter_VoltVar_126_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_Inverter_VoltVar_126_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "130bb1f031c748ea5e7d931a796a5990a6aab040d926a4d61657932ee4c488e3",
+      "size_bytes": 10477,
+      "register_count": 159,
+      "updated_at": "2026-12-25T17:45:48+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_103_Inverter_ThreePhase.json",
+        "SunSpec_Model_126_Static_Volt-VAR.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "130bb1f031c748ea5e7d931a796a5990a6aab040d926a4d61657932ee4c488e3",
+          "size_bytes": 10477,
+          "register_count": 159,
+          "updated_at": "2026-12-25T17:45:48+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_103_Inverter_ThreePhase.json",
+            "SunSpec_Model_126_Static_Volt-VAR.json"
+          ]
+        }
+      ]
+    }
+  }
+}

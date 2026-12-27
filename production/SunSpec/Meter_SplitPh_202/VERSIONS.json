@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Meter_SplitPh_202",
+  "updated_at": "2026-12-25T14:28:15+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_202_split_single_phase_ABN_meter.json",
+      "size_bytes": 23098,
+      "sha256": "81efe33b403e85eeb77dddf3b482c21ad8631d1967115383a783491d6143ebd2"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_SunSpec_Meter_SplitPh_202_Generic.csv": {
+      "file": "WebdynSunPM/MET_SunSpec_Meter_SplitPh_202_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "27258843ba0418bc9e9bd067db78edb15e8ac6c1ee4a7fa012b7cf365be745fb",
+      "size_bytes": 7739,
+      "register_count": 82,
+      "updated_at": "2026-12-25T14:28:15+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_202_split_single_phase_ABN_meter.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "27258843ba0418bc9e9bd067db78edb15e8ac6c1ee4a7fa012b7cf365be745fb",
+          "size_bytes": 7739,
+          "register_count": 82,
+          "updated_at": "2026-12-25T14:28:15+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_202_split_single_phase_ABN_meter.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_SunSpec_Meter_SplitPh_202_Generic.ini": {
+      "file": "WebdynSun/MET_SunSpec_Meter_SplitPh_202_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "83eb636b484f8a5257ff43d0d94386439356c7d489ef57b047bcc954aafe83ea",
+      "size_bytes": 4999,
+      "register_count": 82,
+      "updated_at": "2026-12-25T14:28:15+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_202_split_single_phase_ABN_meter.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "83eb636b484f8a5257ff43d0d94386439356c7d489ef57b047bcc954aafe83ea",
+          "size_bytes": 4999,
+          "register_count": 82,
+          "updated_at": "2026-12-25T14:28:15+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_202_split_single_phase_ABN_meter.json"
+          ]
+        }
+      ]
+    }
+  }
+}

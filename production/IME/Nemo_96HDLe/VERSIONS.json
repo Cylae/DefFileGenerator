@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "IME",
+  "range": "Nemo_96HDLe",
+  "updated_at": "2026-12-25T14:16:57+00:00",
+  "sources": [
+    {
+      "filename": "PR139FR.pdf",
+      "size_bytes": 110242,
+      "sha256": "0435382818290ecc80bdd81621e706f94ffda46c87ef2655961eca20638a2b58"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_IME_Nemo_96HDLe_Generic.csv": {
+      "file": "WebdynSunPM/MET_IME_Nemo_96HDLe_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ef906566434730ab71a871b3c67911bbfc21bb979c1bf93b559bbead982fa263",
+      "size_bytes": 18419,
+      "register_count": 193,
+      "updated_at": "2026-12-25T14:16:57+00:00",
+      "sources": [
+        "PR139FR.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ef906566434730ab71a871b3c67911bbfc21bb979c1bf93b559bbead982fa263",
+          "size_bytes": 18419,
+          "register_count": 193,
+          "updated_at": "2026-12-25T14:16:57+00:00",
+          "sources": [
+            "PR139FR.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_IME_Nemo_96HDLe_Generic.ini": {
+      "file": "WebdynSun/MET_IME_Nemo_96HDLe_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "057d72e90a7510b6093718d11f1a7b7603dec39c8f20d56b3ff78c642e2773bc",
+      "size_bytes": 12023,
+      "register_count": 193,
+      "updated_at": "2026-12-25T14:16:57+00:00",
+      "sources": [
+        "PR139FR.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "057d72e90a7510b6093718d11f1a7b7603dec39c8f20d56b3ff78c642e2773bc",
+          "size_bytes": 12023,
+          "register_count": 193,
+          "updated_at": "2026-12-25T14:16:57+00:00",
+          "sources": [
+            "PR139FR.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

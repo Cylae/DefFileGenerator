@@ -1,0 +1,174 @@
+Modbus;Meter;Bender;ISOMETER iso685;;;;;;;
+1;3;1296_32;STRING;;Device model;MODEL;1.000000;0.000000;;4
+2;3;1312_32;STRING;;Article Number;article_number;1.000000;0.000000;;4
+3;3;1328_32;STRING;;Serial Number;SERIAL;1.000000;0.000000;;4
+4;3;1344_32;STRING;;Manufacturer;MANUFACTURER;1.000000;0.000000;;4
+5;3;1392;U16;;D-Number of Interface;dnumber_of_interface;1.000000;0.000000;;4
+6;3;1393;U16;;Software-Version interface;softwareversion_interface;1.000000;0.000000;;4
+7;3;1400;U16;;D-Number measuring technique;dnumber_measuring_technique;1.000000;0.000000;;4
+8;3;1401;U16;;Software version measuring technique;software_version_measuring_technique;1.000000;0.000000;;4
+9;3;1408;U16;;D-Number FP200;dnumber_fp200;1.000000;0.000000;;4
+10;3;1409;U16;;Software version FP200;software_version_fp200;1.000000;0.000000;;4
+11;3;4112;U16;;Channel Number(1);channel_number1;1.000000;0.000000;;4
+12;3;4113;F32;;Insulation value;R_ISO;1.000000;0.000000;Ω;4
+13;3;4115;U16;;Test and alarm status;test_and_alarm_status;1.000000;0.000000;;9
+14;3;4116;U16;;Range and unit;range_and_unit;1.000000;0.000000;;4
+15;3;4128;U16;;Channel Number(2);channel_number2;1.000000;0.000000;;4
+16;3;4129;F32;;Insulation value (Ch2);insulation_value_ch2;1.000000;0.000000;Ω;4
+17;3;4144;U16;;Channel Number(3);channel_number3;1.000000;0.000000;;4
+18;3;4145;F32;;Leakage capacitance;leakage_capacitance;1.000000;0.000000;F;4
+19;3;4160;U16;;Channel Number(4);channel_number4;1.000000;0.000000;;4
+20;3;4161;F32;;Voltage L1-L2;U_AC_L1L2;1.000000;0.000000;V;4
+21;3;4176;U16;;Channel Number(5);channel_number5;1.000000;0.000000;;4
+22;3;4177;F32;;Voltage L1-L3;U_AC_1;1.000000;0.000000;V;4
+23;3;4192;U16;;Channel Number(6);channel_number6;1.000000;0.000000;;4
+24;3;4193;F32;;Voltage L2-L3;U_AC_L2L3;1.000000;0.000000;V;4
+25;3;4208;U16;;Channel Number(7);channel_number7;1.000000;0.000000;;4
+26;3;4209;F32;;Voltage L1-PE;voltage_l1pe;1.000000;0.000000;V;4
+27;3;4224;U16;;Channel Number(8);channel_number8;1.000000;0.000000;;4
+28;3;4225;F32;;Voltage L2-PE;U_AC_2;1.000000;0.000000;;4
+29;3;4240;U16;;Channel Number(9);channel_number9;1.000000;0.000000;;4
+30;3;4241;F32;;Voltage L3-PE;U_AC_3;1.000000;0.000000;;4
+31;3;4256;U16;;Channel Number(10);channel_number10;1.000000;0.000000;;4
+32;3;4257;F32;;System frequency;FREQ;1.000000;0.000000;Hz;4
+33;3;4272;U16;;Channel Number(11);channel_number11;1.000000;0.000000;;4
+34;3;4273;F32;;System connection;system_connection;1.000000;0.000000;;4
+35;3;4288;U16;;Channel Number(12);channel_number12;1.000000;0.000000;;4
+36;3;4289;F32;;Connection to earth;connection_to_earth;1.000000;0.000000;;4
+37;3;4304;U16;;Channel Number(13);channel_number13;1.000000;0.000000;;4
+38;3;4305;F32;;Device error;device_error;1.000000;0.000000;;9
+39;3;4320;U16;;Channel Number(14);channel_number14;1.000000;0.000000;;4
+40;3;4321;F32;;Device inactive;device_inactive;1.000000;0.000000;;4
+41;3;4336;U16;;Channel Number(15);channel_number15;1.000000;0.000000;;4
+42;3;4337;F32;;DC Offset;dc_offset;1.000000;0.000000;;4
+43;3;4352;U16;;Channel Number(16);channel_number16;1.000000;0.000000;;4
+44;3;4353;F32;;Quality of the measurement;quality_of_the_measurement;1.000000;0.000000;%;4
+45;3;4368;U16;;Channel Number(17);channel_number17;1.000000;0.000000;;4
+46;3;4369;F32;;Minimum insulation value;minimum_insulation_value;1.000000;0.000000;Ω;4
+47;3;4384;U16;;Channel Number(18);channel_number18;1.000000;0.000000;;4
+48;3;4385;F32;;Symmetric alarm;symmetric_alarm;1.000000;0.000000;%;9
+49;3;4400;U16;;Channel Number(19);channel_number19;1.000000;0.000000;;4
+50;3;4401;F32;;DC minus alarm;dc_minus_alarm;1.000000;0.000000;;9
+51;3;4416;U16;;Channel Number(20);channel_number20;1.000000;0.000000;;4
+52;3;4417;F32;;DC plus alarm;dc_plus_alarm;1.000000;0.000000;;9
+53;3;4432;U16;;Channel Number(21);channel_number21;1.000000;0.000000;;4
+54;3;4433;F32;;ISOnet device timeout;isonet_device_timeout;1.000000;0.000000;;4
+55;3;4448;U16;;Channel Number(22);channel_number22;1.000000;0.000000;;4
+56;3;4449;F32;;Incomplete Number of ISO- net devices;incomplete_number_of_iso_net_devices;1.000000;0.000000;;4
+57;3;4464;U16;;Channel Number(23);channel_number23;1.000000;0.000000;;4
+58;3;4465;F32;;General ISOnet error;general_isonet_error;1.000000;0.000000;;9
+59;3;4480;U16;;Channel Number(24);channel_number24;1.000000;0.000000;V;4
+60;3;4481;F32;;DC shift to earth;dc_shift_to_earth;1.000000;0.000000;;4
+61;3;4496;U16;;Channel Number(25);channel_number25;1.000000;0.000000;;4
+62;3;4497;F32;;Number of active EDS channels;number_of_active_eds_channels;1.000000;0.000000;;4
+63;3;4512;U16;;Channel Number(26);channel_number26;1.000000;0.000000;;4
+64;3;4513;F32;;Number of EDS alarms;number_of_eds_alarms;1.000000;0.000000;;9
+65;3;4528;U16;;Channel Number(27);channel_number27;1.000000;0.000000;;4
+66;3;4529;F32;;Number of RCM alarms;number_of_rcm_alarms;1.000000;0.000000;;9
+67;3;8192;F32;;Insulation vaue (Overview);insulation_vaue_overview;1.000000;0.000000;Ω;4
+68;3;8194;F32;;Minimum Insulation value (Overview);minimum_insulation_value_overview;1.000000;0.000000;Ω;4
+69;3;8196;F32;;Insulation capacitance (Overview);insulation_capacitance_overview;1.000000;0.000000;F;4
+70;3;8198;F32;;Voltage L1-L2 (Overview);voltage_l1l2_overview;1.000000;0.000000;V;4
+71;3;8200;F32;;Voltage L1-L3 (Overview);voltage_l1l3_overview;1.000000;0.000000;V;4
+72;3;8202;F32;;Voltage L2-L3 (Overview);voltage_l2l3_overview;1.000000;0.000000;V;4
+73;3;8204;F32;;Voltage L1-PE (Overview);voltage_l1pe_overview;1.000000;0.000000;V;4
+74;3;8206;F32;;Voltage L2-PE (Overview);voltage_l2pe_overview;1.000000;0.000000;V;4
+75;3;8208;F32;;Voltage L3-PE (Overview);voltage_l3pe_overview;1.000000;0.000000;V;4
+76;3;8210;F32;;System frequency (Overview);system_frequency_overview;1.000000;0.000000;Hz;4
+77;3;8212;F32;;System connection (Overview);system_connection_overview;1.000000;0.000000;;4
+78;3;8214;F32;;Connection to earth (Overview);connection_to_earth_overview;1.000000;0.000000;;4
+79;3;8216;F32;;Device error (Overview);device_error_overview;1.000000;0.000000;;9
+80;3;8218;F32;;Device inactive (Overview);device_inactive_overview;1.000000;0.000000;;4
+81;3;8220;F32;;DC Offset (Overview);dc_offset_overview;1.000000;0.000000;%;4
+82;3;8222;F32;;Quality of measured value (Overview);quality_of_measured_value_overview;1.000000;0.000000;%;4
+83;3;8230;F32;;Duration of measuring pulse (Overview);duration_of_measuring_pulse_overview;1.000000;0.000000;%;4
+84;3;8232;F32;;Voltage DC-PE;U_DC;1.000000;0.000000;V;4
+85;3;8234;F32;;IL pos;il_pos;1.000000;0.000000;A;4
+86;3;8236;F32;;IL neg;il_neg;1.000000;0.000000;A;4
+87;3;8240;F32;;PGH start condition;pgh_start_condition;1.000000;0.000000;;4
+88;3;8448;U32;;I/O Status;io_status;1.000000;0.000000;;9
+89;3;8450;U16;;Device Status Bitfield;device_status_bitfield;1.000000;0.000000;;9
+90;3;12286;IP;;Actual IP Address;actual_ip_address;1.000000;0.000000;;4
+91;3;12288;U16;;DHCP on/off;dhcp_onoff;1.000000;0.000000;;1
+92;3;12289;IP;;IP Address;ip_address;1.000000;0.000000;;1
+93;3;12291;IP;;Standard Gateway;standard_gateway;1.000000;0.000000;;1
+94;3;12293;U16;;Subnet mask;subnet_mask;1.000000;0.000000;;1
+95;3;12294;U16;;Modbus TCP on/off;modbus_tcp_onoff;1.000000;0.000000;;1
+96;3;12295;U16;;Writing to registers on/off;writing_to_registers_onoff;1.000000;0.000000;;1
+97;3;12296;U16;;ISOnet;isonet;1.000000;0.000000;;1
+98;3;12297;U16;;Number of ISOnet [Bytes] subscribers via BCOM;number_of_isonet_bytes_subscribers_via_bcom;1.000000;0.000000;;1
+99;3;12298_16;STRING;;BCOM system name;bcom_system_name;1.000000;0.000000;;1
+100;3;12306;U16;;BCOM subsystem address;bcom_subsystem_address;1.000000;0.000000;;1
+101;3;12307;F32;;Device address;UNIT_ID;1.000000;0.000000;;1
+102;3;12310;U16;;Repeat interval;repeat_interval;1.000000;0.000000;s;1
+103;3;12313;U32;;DNS server IP;dns_server_ip;1.000000;0.000000;;1
+104;3;12315_32;STRING;;DNS domain;dns_domain;1.000000;0.000000;;1
+105;3;12444;F32;;Time zone;time_zone;1.000000;0.000000;h;1
+106;3;12446;U16;;NTP on/off;ntp_onoff;1.000000;0.000000;;1
+107;3;12447;U32;;NTP server IP;ntp_server_ip;1.000000;0.000000;;1
+108;3;12449;U16;;Date format;date_format;1.000000;0.000000;;1
+109;3;12450;U16;;Summertime;summertime;1.000000;0.000000;;1
+110;3;12451;U16;;Time format;time_format;1.000000;0.000000;;1
+111;3;12452;U16;;BS bus address;bs_bus_address;1.000000;0.000000;;1
+112;3;12453;U16;;Digital Input 1 Function;digital_input_1_function;1.000000;0.000000;;1
+113;3;12454;U16;;Digital Input 1 Mode;digital_input_1_mode;1.000000;0.000000;;1
+114;3;12455;F32;;Digital Input 1 T(on);digital_input_1_ton;1.000000;0.000000;s;1
+115;3;12457;F32;;Digital Input 1 T(off);digital_input_1_toff;1.000000;0.000000;s;1
+116;3;12459;U16;;Digital Input 2 Function;digital_input_2_function;1.000000;0.000000;;1
+117;3;12460;U16;;Digital Input 2 Mode;digital_input_2_mode;1.000000;0.000000;;1
+118;3;12461;F32;;Digital Input 2 T(on);digital_input_2_ton;1.000000;0.000000;s;1
+119;3;12463;F32;;Digital Input 2 T(off);digital_input_2_toff;1.000000;0.000000;s;1
+120;3;12465;U16;;Digital Input 3 Function;digital_input_3_function;1.000000;0.000000;;1
+121;3;12466;U16;;Digital Input 3 Mode;digital_input_3_mode;1.000000;0.000000;;1
+122;3;12467;F32;;Digital Input 3 T(on);digital_input_3_ton;1.000000;0.000000;s;1
+123;3;12469;F32;;Digital Input 3 T(off);digital_input_3_toff;1.000000;0.000000;s;1
+124;3;12471;U16;;Digital Output 1 Function 1;digital_output_1_function_1;1.000000;0.000000;;1
+125;3;12472;U16;;Digital Output 1 Function 2;digital_output_1_function_2;1.000000;0.000000;;1
+126;3;12473;U16;;Digital Output 1 Function 3;digital_output_1_function_3;1.000000;0.000000;;1
+127;3;12474;U16;;Digital Output 1 Mode;digital_output_1_mode;1.000000;0.000000;;1
+128;3;12475;U16;;Digital Output 1 Test;digital_output_1_test;1.000000;0.000000;;1
+129;3;12476;U16;;Digital Output 2 Function 1;digital_output_2_function_1;1.000000;0.000000;;1
+130;3;12477;U16;;Digital Output 2 Function 2;digital_output_2_function_2;1.000000;0.000000;;1
+131;3;12478;U16;;Digital Output 2 Function 3;digital_output_2_function_3;1.000000;0.000000;;1
+132;3;12479;U16;;Digital Output 2 Mode;digital_output_2_mode;1.000000;0.000000;;1
+133;3;12480;U16;;Digital Output 2 Test;digital_output_2_test;1.000000;0.000000;;1
+134;3;12481;U16;;Analogue Output Function;analogue_output_function;1.000000;0.000000;;1
+135;3;12482;U16;;Analogue Output Mode;analogue_output_mode;1.000000;0.000000;;1
+136;3;12483;U16;;Analogue Output Midscale;analogue_output_midscale;1.000000;0.000000;;1
+137;3;12484;U16;;Analogue Output Test;analogue_output_test;1.000000;0.000000;;1
+138;3;12485;U16;;Summer Function 1;summer_function_1;1.000000;0.000000;;1
+139;3;12486;U16;;Summer Function 2;summer_function_2;1.000000;0.000000;;1
+140;3;12487;U16;;Summer Function 3;summer_function_3;1.000000;0.000000;;1
+141;3;12488;U16;;Summer Test;summer_test;1.000000;0.000000;;1
+142;3;12489;U16;;Relay 1 Test;relay_1_test;1.000000;0.000000;;1
+143;3;12490;U16;;Relay 1 Mode;relay_1_mode;1.000000;0.000000;;1
+144;3;12491;U16;;Relay 1 Function 1;relay_1_function_1;1.000000;0.000000;;1
+145;3;12492;U16;;Relay 1 Function 2;relay_1_function_2;1.000000;0.000000;;1
+146;3;12493;U16;;Relay 1 Function 3;relay_1_function_3;1.000000;0.000000;;1
+147;3;12494;U16;;Relay 2 Test;relay_2_test;1.000000;0.000000;;1
+148;3;12495;U16;;Relay 2 Mode;relay_2_mode;1.000000;0.000000;;1
+149;3;12496;U16;;Relay 2 Function 1;relay_2_function_1;1.000000;0.000000;;1
+150;3;12497;U16;;Relay 2 Function 2;relay_2_function_2;1.000000;0.000000;;1
+151;3;12498;U16;;Relay 2 Function 3;relay_2_function_3;1.000000;0.000000;;1
+152;3;12499;U32;;Response value 1;response_value_1;1.000000;0.000000;Ω;1
+153;3;12501;U32;;Response value 2;response_value_2;1.000000;0.000000;Ω;1
+154;3;12503;U16;;Type of mains supply system;type_of_mains_supply_system;1.000000;0.000000;;1
+155;3;12504;U16;;Profiles;profiles;1.000000;0.000000;;1
+156;3;12505;U16;;Coupling monitoring;coupling_monitoring;1.000000;0.000000;;1
+157;3;12506;U16;;Coupling devices;coupling_devices;1.000000;0.000000;;1
+158;3;12507;U16;;Fault memory;fault_memory;1.000000;0.000000;;1
+159;3;12508;U16;;Start-up delay;startup_delay;1.000000;0.000000;s;1
+160;3;12509;U16;;Activate/deactivate device;activatedeactivate_device;1.000000;0.000000;;1
+161;3;12510;U16;;DC Alarm;dc_alarm;1.000000;0.000000;V;1
+162;3;12511;U16;;DC Alarm on/off;dc_alarm_onoff;1.000000;0.000000;;1
+163;3;12512;U16;;EDS current;eds_current;1.000000;0.000000;;1
+164;3;12513;U16;;EDS mode;eds_mode;1.000000;0.000000;;1
+165;3;12514;U16;;Portable EDS (yes/no);portable_eds_yesno;1.000000;0.000000;;1
+166;3;12528;U16;;RS-485 protocol;rs485_protocol;1.000000;0.000000;;1
+167;3;12533;U16;;isoData mode;isodata_mode;1.000000;0.000000;;1
+168;3;12534;U16;;ISOsync;isosync;1.000000;0.000000;;1
+169;3;18435;U16;;Test;test;1.000000;0.000000;;1
+170;3;18436;U16;;Reset;reset;1.000000;0.000000;;1
+171;3;18689;U16;;Start initial measurement;start_initial_measurement;1.000000;0.000000;;1
+172;3;18690;U16;;EDS start;eds_start;1.000000;0.000000;;1
+173;3;18691;U16;;EDS stop;eds_stop;1.000000;0.000000;;1

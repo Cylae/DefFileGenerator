@@ -1,0 +1,103 @@
+Modbus;Inverter;SunSpec;SunSpec DER 700 Controls & DC Ports (1+704+714);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 704 ID;sunspec_model_704_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 704 Length;sunspec_model_704_length;1.000000;0.000000;;4
+11;3;40072;U16;;Power Factor Enable (W Inj) Enable (PFWInjEna);PF;1.000000;0.000000;;1
+12;3;40073;U16;;Power Factor Reversion Enable (W Inj) (PFWInjEnaRvrt);power_factor_reversion_enable_w_inj_pfwinjenarvrt;1.000000;0.000000;;1
+13;3;40074;U32;;PF Reversion Time (W Inj) (PFWInjRvrtTms);pf_reversion_time_w_inj_pfwinjrvrttms;1.000000;0.000000;s;1
+14;3;40076;U32;;PF Reversion Time Rem (W Inj) (PFWInjRvrtRem);pf_reversion_time_rem_w_inj_pfwinjrvrtrem;1.000000;0.000000;s;4
+15;3;40078;U16;;Power Factor Enable (W Abs) Enable (PFWAbsEna);power_factor_enable_w_abs_enable_pfwabsena;1.000000;0.000000;;1
+16;3;40079;U16;;Power Factor Reversion Enable (W Abs) (PFWAbsEnaRvrt);power_factor_reversion_enable_w_abs_pfwabsenarvrt;1.000000;0.000000;;1
+17;3;40080;U32;;PF Reversion Time (W Abs) (PFWAbsRvrtTms);pf_reversion_time_w_abs_pfwabsrvrttms;1.000000;0.000000;s;1
+18;3;40082;U32;;PF Reversion Time Rem (W Abs) (PFWAbsRvrtRem);pf_reversion_time_rem_w_abs_pfwabsrvrtrem;1.000000;0.000000;s;4
+19;3;40084;U16;;Limit Max Power Pct Enable (WMaxLimPctEna);CMD_P_ENA;1.000000;0.000000;;1
+20;3;40085;U16;;Limit Max Power Pct Setpoint (WMaxLimPct);CMD_P_AC_SET_PERCENT;1.000000;0.000000;%;1
+21;3;40086;U16;;Reversion Limit Max Power Pct (WMaxLimPctRvrt);reversion_limit_max_power_pct_wmaxlimpctrvrt;1.000000;0.000000;%;1
+22;3;40087;U16;;Reversion Limit Max Power Pct Enable (WMaxLimPctEnaRvrt);reversion_limit_max_power_pct_enable_wmaxlimpctenarvrt;1.000000;0.000000;;1
+23;3;40088;U32;;Limit Max Power Pct Reversion Time (WMaxLimPctRvrtTms);limit_max_power_pct_reversion_time_wmaxlimpctrvrttms;1.000000;0.000000;s;1
+24;3;40090;U32;;Limit Max Power Pct Rev Time Rem (WMaxLimPctRvrtRem);limit_max_power_pct_rev_time_rem_wmaxlimpctrvrtrem;1.000000;0.000000;s;4
+25;3;40092;U16;;Set Active Power Enable (WSetEna);set_active_power_enable_wsetena;1.000000;0.000000;;1
+26;3;40093;U16;;Set Active Power Mode (WSetMod);set_active_power_mode_wsetmod;1.000000;0.000000;;1
+27;3;40094;I32;;Active Power Setpoint (W) (WSet);CMD_P_AC_SET_ABS;1.000000;0.000000;W;1
+28;3;40096;I32;;Reversion Active Power (W) (WSetRvrt);P_AC;1.000000;0.000000;W;1
+29;3;40098;I16;;Active Power Setpoint (Pct) (WSetPct);active_power_setpoint_pct_wsetpct;1.000000;0.000000;%;1
+30;3;40099;I16;;Reversion Active Power (Pct) (WSetPctRvrt);reversion_active_power_pct_wsetpctrvrt;1.000000;0.000000;%;1
+31;3;40100;U16;;Reversion Active Power Enable (WSetEnaRvrt);reversion_active_power_enable_wsetenarvrt;1.000000;0.000000;;1
+32;3;40101;U32;;Active Power Reversion Time (WSetRvrtTms);active_power_reversion_time_wsetrvrttms;1.000000;0.000000;s;1
+33;3;40103;U32;;Active Power Rev Time Rem (WSetRvrtRem);active_power_rev_time_rem_wsetrvrtrem;1.000000;0.000000;s;4
+34;3;40105;U16;;Set Reactive Power Enable (VarSetEna);CMD_Q_ENA;1.000000;0.000000;;1
+35;3;40106;U16;;Set Reactive Power Mode (VarSetMod);Q_AC;1.000000;0.000000;;1
+36;3;40107;U16;;Reactive Power Priority (VarSetPri);reactive_power_priority_varsetpri;1.000000;0.000000;;1
+37;3;40108;I32;;Reactive Power Setpoint (Vars) (VarSet);reactive_power_setpoint_vars_varset;1.000000;0.000000;var;1
+38;3;40110;I32;;Reversion Reactive Power (Vars) (VarSetRvrt);reversion_reactive_power_vars_varsetrvrt;1.000000;0.000000;var;1
+39;3;40112;I16;;Reactive Power Setpoint (Pct) (VarSetPct);CMD_Q_AC_SET_PERCENT;1.000000;0.000000;%;1
+40;3;40113;I16;;Reversion Reactive Power (Pct) (VarSetPctRvrt);reversion_reactive_power_pct_varsetpctrvrt;1.000000;0.000000;%;1
+41;3;40114;U16;;Reversion Reactive Power Enable (VarSetEnaRvrt);reversion_reactive_power_enable_varsetenarvrt;1.000000;0.000000;;1
+42;3;40115;U32;;Reactive Power Reversion Time (VarSetRvrtTms);reactive_power_reversion_time_varsetrvrttms;1.000000;0.000000;s;1
+43;3;40117;U32;;Reactive Power Rev Time Rem (VarSetRvrtRem);reactive_power_rev_time_rem_varsetrvrtrem;1.000000;0.000000;s;4
+44;3;40119;U16;;Normal Ramp Rate (WRmp);normal_ramp_rate_wrmp;1.000000;0.000000;'%Max/Sec;1
+45;3;40120;U16;;Normal Ramp Rate Reference (WRmpRef);normal_ramp_rate_reference_wrmpref;1.000000;0.000000;;1
+46;3;40121;U16;;Reactive Power Ramp Rate (VarRmp);reactive_power_ramp_rate_varrmp;1.000000;0.000000;'%Max/Sec;1
+47;3;40122;U16;;Anti-Islanding Enable (AntiIslEna);antiislanding_enable_antiislena;1.000000;0.000000;;1
+48;3;40123;I16;;Power Factor Scale Factor (PF_SF);power_factor_scale_factor_pf_sf;1.000000;0.000000;;4
+49;3;40124;I16;;Limit Max Power Scale Factor (WMaxLimPct_SF);limit_max_power_scale_factor_wmaxlimpct_sf;1.000000;0.000000;;4
+50;3;40125;I16;;Active Power Scale Factor (WSet_SF);active_power_scale_factor_wset_sf;1.000000;0.000000;;4
+51;3;40126;I16;;Active Power Pct Scale Factor (WSetPct_SF);active_power_pct_scale_factor_wsetpct_sf;1.000000;0.000000;;4
+52;3;40127;I16;;Reactive Power Scale Factor (VarSet_SF);reactive_power_scale_factor_varset_sf;1.000000;0.000000;;4
+53;3;40128;I16;;Reactive Power Pct Scale Factor (VarSetPct_SF);reactive_power_pct_scale_factor_varsetpct_sf;1.000000;0.000000;;4
+54;3;40129;U16;;PFWInj[1] Power Factor (W Inj) (PF);pfwinj1_power_factor_w_inj_pf;1.000000;0.000000;;1
+55;3;40130;U16;;PFWInj[1] Power Factor Excitation (W Inj) (Ext);pfwinj1_power_factor_excitation_w_inj_ext;1.000000;0.000000;;1
+56;3;40131;U16;;PFWInj[2] Power Factor (W Inj) (PF);pfwinj2_power_factor_w_inj_pf;1.000000;0.000000;;1
+57;3;40132;U16;;PFWInj[2] Power Factor Excitation (W Inj) (Ext);pfwinj2_power_factor_excitation_w_inj_ext;1.000000;0.000000;;1
+58;3;40133;U16;;PFWInjRvrt[1] Reversion Power Factor (W Inj) (PF);pfwinjrvrt1_reversion_power_factor_w_inj_pf;1.000000;0.000000;;1
+59;3;40134;U16;;PFWInjRvrt[1] Reversion PF Excitation (W Inj) (Ext);pfwinjrvrt1_reversion_pf_excitation_w_inj_ext;1.000000;0.000000;;1
+60;3;40135;U16;;PFWInjRvrt[2] Reversion Power Factor (W Inj) (PF);pfwinjrvrt2_reversion_power_factor_w_inj_pf;1.000000;0.000000;;1
+61;3;40136;U16;;PFWInjRvrt[2] Reversion PF Excitation (W Inj) (Ext);pfwinjrvrt2_reversion_pf_excitation_w_inj_ext;1.000000;0.000000;;1
+62;3;40137;U16;;PFWAbs[1] Power Factor (W Abs) (PF);pfwabs1_power_factor_w_abs_pf;1.000000;0.000000;;1
+63;3;40138;U16;;PFWAbs[1] Power Factor Excitation (W Abs) (Ext);pfwabs1_power_factor_excitation_w_abs_ext;1.000000;0.000000;;1
+64;3;40139;U16;;PFWAbs[2] Power Factor (W Abs) (PF);pfwabs2_power_factor_w_abs_pf;1.000000;0.000000;;1
+65;3;40140;U16;;PFWAbs[2] Power Factor Excitation (W Abs) (Ext);pfwabs2_power_factor_excitation_w_abs_ext;1.000000;0.000000;;1
+66;3;40141;U16;;PFWAbsRvrt[1] Reversion Power Factor (W Abs) (PF);pfwabsrvrt1_reversion_power_factor_w_abs_pf;1.000000;0.000000;;1
+67;3;40142;U16;;PFWAbsRvrt[1] Reversion PF Excitation (W Abs) (Ext);pfwabsrvrt1_reversion_pf_excitation_w_abs_ext;1.000000;0.000000;;1
+68;3;40143;U16;;PFWAbsRvrt[2] Reversion Power Factor (W Abs) (PF);pfwabsrvrt2_reversion_power_factor_w_abs_pf;1.000000;0.000000;;1
+69;3;40144;U16;;PFWAbsRvrt[2] Reversion PF Excitation (W Abs) (Ext);pfwabsrvrt2_reversion_pf_excitation_w_abs_ext;1.000000;0.000000;;1
+70;3;40145;U16;;SunSpec Model 714 ID;sunspec_model_714_id;1.000000;0.000000;;4
+71;3;40146;U16;;SunSpec Model 714 Length;sunspec_model_714_length;1.000000;0.000000;;4
+72;3;40147;U32;;Port Alarms (PrtAlrms);port_alarms_prtalrms;1.000000;0.000000;;4
+73;3;40149;U16;;Number Of Ports (NPrt);number_of_ports_nprt;1.000000;0.000000;;4
+74;3;40150;I16;;DC Current (DCA);I_DC;1.000000;0.000000;A;4
+75;3;40151;I16;;DC Power (DCW);P_DC;1.000000;0.000000;W;4
+76;3;40152;U64;;DC Energy Injected (DCWhInj);E_EXP;1.000000;0.000000;Wh;4
+77;3;40156;U64;;DC Energy Absorbed (DCWhAbs);dc_energy_absorbed_dcwhabs;1.000000;0.000000;Wh;4
+78;3;40160;I16;;DC Current Scale Factor (DCA_SF);dc_current_scale_factor_dca_sf;1.000000;0.000000;;4
+79;3;40161;I16;;DC Voltage Scale Factor (DCV_SF);dc_voltage_scale_factor_dcv_sf;1.000000;0.000000;;4
+80;3;40162;I16;;DC Power Scale Factor (DCW_SF);dc_power_scale_factor_dcw_sf;1.000000;0.000000;;4
+81;3;40163;I16;;DC Energy Scale Factor (DCWH_SF);dc_energy_scale_factor_dcwh_sf;1.000000;0.000000;;4
+82;3;40164;I16;;Temperature Scale Factor (Tmp_SF);temperature_scale_factor_tmp_sf;1.000000;0.000000;;4
+83;3;40165;U16;;Prt[1] Port Type (PrtTyp);prt1_port_type_prttyp;1.000000;0.000000;;4
+84;3;40166_16;STRING;;Prt[1] Port ID String (IDStr);prt1_port_id_string_idstr;1.000000;0.000000;;4
+85;3;40174;I16;;Prt[1] DC Current (DCA);prt1_dc_current_dca;1.000000;0.000000;A;4
+86;3;40175;U16;;Prt[1] DC Voltage (DCV);U_DC;1.000000;0.000000;V;4
+87;3;40176;I16;;Prt[1] DC Power (DCW);prt1_dc_power_dcw;1.000000;0.000000;W;4
+88;3;40177;U64;;Prt[1] DC Energy Injected (DCWhInj);prt1_dc_energy_injected_dcwhinj;1.000000;0.000000;Wh;4
+89;3;40181;U64;;Prt[1] DC Energy Absorbed (DCWhAbs);prt1_dc_energy_absorbed_dcwhabs;1.000000;0.000000;Wh;4
+90;3;40185;I16;;Prt[1] DC Port Temperature (Tmp);prt1_dc_port_temperature_tmp;1.000000;0.000000;C;4
+91;3;40186;U16;;Prt[1] DC Port Status (DCSta);prt1_dc_port_status_dcsta;1.000000;0.000000;;9
+92;3;40187;U32;;Prt[1] DC Port Alarm (DCAlrm);prt1_dc_port_alarm_dcalrm;1.000000;0.000000;;4
+93;3;40189;U16;;Prt[2] Port Type (PrtTyp);prt2_port_type_prttyp;1.000000;0.000000;;4
+94;3;40190_16;STRING;;Prt[2] Port ID String (IDStr);prt2_port_id_string_idstr;1.000000;0.000000;;4
+95;3;40198;I16;;Prt[2] DC Current (DCA);prt2_dc_current_dca;1.000000;0.000000;A;4
+96;3;40199;U16;;Prt[2] DC Voltage (DCV);prt2_dc_voltage_dcv;1.000000;0.000000;V;4
+97;3;40200;I16;;Prt[2] DC Power (DCW);prt2_dc_power_dcw;1.000000;0.000000;W;4
+98;3;40201;U64;;Prt[2] DC Energy Injected (DCWhInj);prt2_dc_energy_injected_dcwhinj;1.000000;0.000000;Wh;4
+99;3;40205;U64;;Prt[2] DC Energy Absorbed (DCWhAbs);prt2_dc_energy_absorbed_dcwhabs;1.000000;0.000000;Wh;4
+100;3;40209;I16;;Prt[2] DC Port Temperature (Tmp);prt2_dc_port_temperature_tmp;1.000000;0.000000;C;4
+101;3;40210;U16;;Prt[2] DC Port Status (DCSta);prt2_dc_port_status_dcsta;1.000000;0.000000;;9
+102;3;40211;U32;;Prt[2] DC Port Alarm (DCAlrm);prt2_dc_port_alarm_dcalrm;1.000000;0.000000;;4

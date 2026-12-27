@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Inclinometer_304",
+  "updated_at": "2026-12-25T17:45:51+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_304_Inclinometer_Model.json",
+      "size_bytes": 2018,
+      "sha256": "76a4a6aef6e19591157471562eb17089352afe8d07777094dc8addac89228d7c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_SunSpec_Inclinometer_304_Generic.csv": {
+      "file": "WebdynSunPM/SEN_SunSpec_Inclinometer_304_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dd63793eff7d6b0487e688cd084865aa2a998329e8d123bc9c6375969d9c1660",
+      "size_bytes": 1246,
+      "register_count": 16,
+      "updated_at": "2026-12-25T17:45:51+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_304_Inclinometer_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dd63793eff7d6b0487e688cd084865aa2a998329e8d123bc9c6375969d9c1660",
+          "size_bytes": 1246,
+          "register_count": 16,
+          "updated_at": "2026-12-25T17:45:51+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_304_Inclinometer_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_SunSpec_Inclinometer_304_Generic.ini": {
+      "file": "WebdynSun/SEN_SunSpec_Inclinometer_304_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9a54b31358b7333997b3adf5b6acfcb8e5a130d098e7a569bffbea4c07809cd4",
+      "size_bytes": 1185,
+      "register_count": 16,
+      "updated_at": "2026-12-25T17:45:51+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_304_Inclinometer_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9a54b31358b7333997b3adf5b6acfcb8e5a130d098e7a569bffbea4c07809cd4",
+          "size_bytes": 1185,
+          "register_count": 16,
+          "updated_at": "2026-12-25T17:45:51+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_304_Inclinometer_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

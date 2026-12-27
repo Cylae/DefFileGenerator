@@ -1,0 +1,107 @@
+Modbus;Other;Advantech;ADAM-6251 16-ch Digital Input;;;;;;;
+1;1;0_0_1;BITS;;DI Value Ch0;di_value_ch0;1.000000;0.000000;;4
+2;1;1_0_1;BITS;;DI Value Ch1;di_value_ch1;1.000000;0.000000;;4
+3;1;2_0_1;BITS;;DI Value Ch2;di_value_ch2;1.000000;0.000000;;4
+4;1;3_0_1;BITS;;DI Value Ch3;di_value_ch3;1.000000;0.000000;;4
+5;1;4_0_1;BITS;;DI Value Ch4;di_value_ch4;1.000000;0.000000;;4
+6;1;5_0_1;BITS;;DI Value Ch5;di_value_ch5;1.000000;0.000000;;4
+7;1;6_0_1;BITS;;DI Value Ch6;di_value_ch6;1.000000;0.000000;;4
+8;1;7_0_1;BITS;;DI Value Ch7;di_value_ch7;1.000000;0.000000;;4
+9;1;8_0_1;BITS;;DI Value Ch8;di_value_ch8;1.000000;0.000000;;4
+10;1;9_0_1;BITS;;DI Value Ch9;di_value_ch9;1.000000;0.000000;;4
+11;1;10_0_1;BITS;;DI Value Ch10;di_value_ch10;1.000000;0.000000;;4
+12;1;11_0_1;BITS;;DI Value Ch11;di_value_ch11;1.000000;0.000000;;4
+13;1;12_0_1;BITS;;DI Value Ch12;di_value_ch12;1.000000;0.000000;;4
+14;1;13_0_1;BITS;;DI Value Ch13;di_value_ch13;1.000000;0.000000;;4
+15;1;14_0_1;BITS;;DI Value Ch14;di_value_ch14;1.000000;0.000000;;4
+16;1;15_0_1;BITS;;DI Value Ch15;di_value_ch15;1.000000;0.000000;;4
+17;1;32_0_1;BITS;;Counter Start/Stop Ch0;counter_startstop_ch0;1.000000;0.000000;;1
+18;1;33_0_1;BITS;;Counter Start/Stop Ch1;counter_startstop_ch1;1.000000;0.000000;;1
+19;1;34_0_1;BITS;;Counter Start/Stop Ch2;counter_startstop_ch2;1.000000;0.000000;;1
+20;1;35_0_1;BITS;;Counter Start/Stop Ch3;counter_startstop_ch3;1.000000;0.000000;;1
+21;1;36_0_1;BITS;;Counter Start/Stop Ch4;counter_startstop_ch4;1.000000;0.000000;;1
+22;1;37_0_1;BITS;;Counter Start/Stop Ch5;counter_startstop_ch5;1.000000;0.000000;;1
+23;1;38_0_1;BITS;;Counter Start/Stop Ch6;counter_startstop_ch6;1.000000;0.000000;;1
+24;1;39_0_1;BITS;;Counter Start/Stop Ch7;counter_startstop_ch7;1.000000;0.000000;;1
+25;1;40_0_1;BITS;;Counter Start/Stop Ch8;counter_startstop_ch8;1.000000;0.000000;;1
+26;1;41_0_1;BITS;;Counter Start/Stop Ch9;counter_startstop_ch9;1.000000;0.000000;;1
+27;1;42_0_1;BITS;;Counter Start/Stop Ch10;counter_startstop_ch10;1.000000;0.000000;;1
+28;1;43_0_1;BITS;;Counter Start/Stop Ch11;counter_startstop_ch11;1.000000;0.000000;;1
+29;1;44_0_1;BITS;;Counter Start/Stop Ch12;counter_startstop_ch12;1.000000;0.000000;;1
+30;1;45_0_1;BITS;;Counter Start/Stop Ch13;counter_startstop_ch13;1.000000;0.000000;;1
+31;1;46_0_1;BITS;;Counter Start/Stop Ch14;counter_startstop_ch14;1.000000;0.000000;;1
+32;1;47_0_1;BITS;;Counter Start/Stop Ch15;counter_startstop_ch15;1.000000;0.000000;;1
+33;1;48_0_1;BITS;;Clear Counter Ch0;clear_counter_ch0;1.000000;0.000000;;1
+34;1;49_0_1;BITS;;Clear Counter Ch1;clear_counter_ch1;1.000000;0.000000;;1
+35;1;50_0_1;BITS;;Clear Counter Ch2;clear_counter_ch2;1.000000;0.000000;;1
+36;1;51_0_1;BITS;;Clear Counter Ch3;clear_counter_ch3;1.000000;0.000000;;1
+37;1;52_0_1;BITS;;Clear Counter Ch4;clear_counter_ch4;1.000000;0.000000;;1
+38;1;53_0_1;BITS;;Clear Counter Ch5;clear_counter_ch5;1.000000;0.000000;;1
+39;1;54_0_1;BITS;;Clear Counter Ch6;clear_counter_ch6;1.000000;0.000000;;1
+40;1;55_0_1;BITS;;Clear Counter Ch7;clear_counter_ch7;1.000000;0.000000;;1
+41;1;56_0_1;BITS;;Clear Counter Ch8;clear_counter_ch8;1.000000;0.000000;;1
+42;1;57_0_1;BITS;;Clear Counter Ch9;clear_counter_ch9;1.000000;0.000000;;1
+43;1;58_0_1;BITS;;Clear Counter Ch10;clear_counter_ch10;1.000000;0.000000;;1
+44;1;59_0_1;BITS;;Clear Counter Ch11;clear_counter_ch11;1.000000;0.000000;;1
+45;1;60_0_1;BITS;;Clear Counter Ch12;clear_counter_ch12;1.000000;0.000000;;1
+46;1;61_0_1;BITS;;Clear Counter Ch13;clear_counter_ch13;1.000000;0.000000;;1
+47;1;62_0_1;BITS;;Clear Counter Ch14;clear_counter_ch14;1.000000;0.000000;;1
+48;1;63_0_1;BITS;;Clear Counter Ch15;clear_counter_ch15;1.000000;0.000000;;1
+49;1;64_0_1;BITS;;Clear Overflow Ch0;clear_overflow_ch0;1.000000;0.000000;;1
+50;1;65_0_1;BITS;;Clear Overflow Ch1;clear_overflow_ch1;1.000000;0.000000;;1
+51;1;66_0_1;BITS;;Clear Overflow Ch2;clear_overflow_ch2;1.000000;0.000000;;1
+52;1;67_0_1;BITS;;Clear Overflow Ch3;clear_overflow_ch3;1.000000;0.000000;;1
+53;1;68_0_1;BITS;;Clear Overflow Ch4;clear_overflow_ch4;1.000000;0.000000;;1
+54;1;69_0_1;BITS;;Clear Overflow Ch5;clear_overflow_ch5;1.000000;0.000000;;1
+55;1;70_0_1;BITS;;Clear Overflow Ch6;clear_overflow_ch6;1.000000;0.000000;;1
+56;1;71_0_1;BITS;;Clear Overflow Ch7;clear_overflow_ch7;1.000000;0.000000;;1
+57;1;72_0_1;BITS;;Clear Overflow Ch8;clear_overflow_ch8;1.000000;0.000000;;1
+58;1;73_0_1;BITS;;Clear Overflow Ch9;clear_overflow_ch9;1.000000;0.000000;;1
+59;1;74_0_1;BITS;;Clear Overflow Ch10;clear_overflow_ch10;1.000000;0.000000;;1
+60;1;75_0_1;BITS;;Clear Overflow Ch11;clear_overflow_ch11;1.000000;0.000000;;1
+61;1;76_0_1;BITS;;Clear Overflow Ch12;clear_overflow_ch12;1.000000;0.000000;;1
+62;1;77_0_1;BITS;;Clear Overflow Ch13;clear_overflow_ch13;1.000000;0.000000;;1
+63;1;78_0_1;BITS;;Clear Overflow Ch14;clear_overflow_ch14;1.000000;0.000000;;1
+64;1;79_0_1;BITS;;Clear Overflow Ch15;clear_overflow_ch15;1.000000;0.000000;;1
+65;1;80_0_1;BITS;;DI Latch Status Ch0;di_latch_status_ch0;1.000000;0.000000;;4
+66;1;81_0_1;BITS;;DI Latch Status Ch1;di_latch_status_ch1;1.000000;0.000000;;4
+67;1;82_0_1;BITS;;DI Latch Status Ch2;di_latch_status_ch2;1.000000;0.000000;;4
+68;1;83_0_1;BITS;;DI Latch Status Ch3;di_latch_status_ch3;1.000000;0.000000;;4
+69;1;84_0_1;BITS;;DI Latch Status Ch4;di_latch_status_ch4;1.000000;0.000000;;4
+70;1;85_0_1;BITS;;DI Latch Status Ch5;di_latch_status_ch5;1.000000;0.000000;;4
+71;1;86_0_1;BITS;;DI Latch Status Ch6;di_latch_status_ch6;1.000000;0.000000;;4
+72;1;87_0_1;BITS;;DI Latch Status Ch7;di_latch_status_ch7;1.000000;0.000000;;4
+73;1;88_0_1;BITS;;DI Latch Status Ch8;di_latch_status_ch8;1.000000;0.000000;;4
+74;1;89_0_1;BITS;;DI Latch Status Ch9;di_latch_status_ch9;1.000000;0.000000;;4
+75;1;90_0_1;BITS;;DI Latch Status Ch10;di_latch_status_ch10;1.000000;0.000000;;4
+76;1;91_0_1;BITS;;DI Latch Status Ch11;di_latch_status_ch11;1.000000;0.000000;;4
+77;1;92_0_1;BITS;;DI Latch Status Ch12;di_latch_status_ch12;1.000000;0.000000;;4
+78;1;93_0_1;BITS;;DI Latch Status Ch13;di_latch_status_ch13;1.000000;0.000000;;4
+79;1;94_0_1;BITS;;DI Latch Status Ch14;di_latch_status_ch14;1.000000;0.000000;;4
+80;1;95_0_1;BITS;;DI Latch Status Ch15;di_latch_status_ch15;1.000000;0.000000;;4
+81;1;300_0_1;BITS;;Clear GCL Counter Ch0;clear_gcl_counter_ch0;1.000000;0.000000;;1
+82;1;301_0_1;BITS;;Clear GCL Counter Ch1;clear_gcl_counter_ch1;1.000000;0.000000;;1
+83;1;302_0_1;BITS;;Clear GCL Counter Ch2;clear_gcl_counter_ch2;1.000000;0.000000;;1
+84;1;303_0_1;BITS;;Clear GCL Counter Ch3;clear_gcl_counter_ch3;1.000000;0.000000;;1
+85;1;304_0_1;BITS;;Clear GCL Counter Ch4;clear_gcl_counter_ch4;1.000000;0.000000;;1
+86;1;305_0_1;BITS;;Clear GCL Counter Ch5;clear_gcl_counter_ch5;1.000000;0.000000;;1
+87;1;306_0_1;BITS;;Clear GCL Counter Ch6;clear_gcl_counter_ch6;1.000000;0.000000;;1
+88;1;307_0_1;BITS;;Clear GCL Counter Ch7;clear_gcl_counter_ch7;1.000000;0.000000;;1
+89;3;0;U32;;Counter/Frequency Value Ch0;FREQ;1.000000;0.000000;;4
+90;3;2;U32;;Counter/Frequency Value Ch1;counterfrequency_value_ch1;1.000000;0.000000;;4
+91;3;4;U32;;Counter/Frequency Value Ch2;counterfrequency_value_ch2;1.000000;0.000000;;4
+92;3;6;U32;;Counter/Frequency Value Ch3;counterfrequency_value_ch3;1.000000;0.000000;;4
+93;3;8;U32;;Counter/Frequency Value Ch4;counterfrequency_value_ch4;1.000000;0.000000;;4
+94;3;10;U32;;Counter/Frequency Value Ch5;counterfrequency_value_ch5;1.000000;0.000000;;4
+95;3;12;U32;;Counter/Frequency Value Ch6;counterfrequency_value_ch6;1.000000;0.000000;;4
+96;3;14;U32;;Counter/Frequency Value Ch7;counterfrequency_value_ch7;1.000000;0.000000;;4
+97;3;16;U32;;Counter/Frequency Value Ch8;counterfrequency_value_ch8;1.000000;0.000000;;4
+98;3;18;U32;;Counter/Frequency Value Ch9;counterfrequency_value_ch9;1.000000;0.000000;;4
+99;3;20;U32;;Counter/Frequency Value Ch10;counterfrequency_value_ch10;1.000000;0.000000;;4
+100;3;22;U32;;Counter/Frequency Value Ch11;counterfrequency_value_ch11;1.000000;0.000000;;4
+101;3;24;U32;;Counter/Frequency Value Ch12;counterfrequency_value_ch12;1.000000;0.000000;;4
+102;3;26;U32;;Counter/Frequency Value Ch13;counterfrequency_value_ch13;1.000000;0.000000;;4
+103;3;28;U32;;Counter/Frequency Value Ch14;counterfrequency_value_ch14;1.000000;0.000000;;4
+104;3;30;U32;;Counter/Frequency Value Ch15;counterfrequency_value_ch15;1.000000;0.000000;;4
+105;3;300;U16;;All DI Value;all_di_value;1.000000;0.000000;;4
+106;3;304;U16;;GCL Internal Flag Value;gcl_internal_flag_value;1.000000;0.000000;;4

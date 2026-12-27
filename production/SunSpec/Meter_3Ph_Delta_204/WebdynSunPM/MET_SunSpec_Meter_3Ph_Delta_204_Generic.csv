@@ -1,0 +1,83 @@
+Modbus;Meter;SunSpec;SunSpec Meter ThreePhase Delta (1+204);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 204 ID;sunspec_model_204_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 204 Length;sunspec_model_204_length;1.000000;0.000000;;4
+11;3;40072;I16;;Amps (A);I_AC;1.000000;0.000000;A;4
+12;3;40073;I16;;Amps PhaseA (AphA);I_AC_1;1.000000;0.000000;A;4
+13;3;40074;I16;;Amps PhaseB (AphB);I_AC_2;1.000000;0.000000;A;4
+14;3;40075;I16;;Amps PhaseC (AphC);I_AC_3;1.000000;0.000000;A;4
+15;3;40076;I16;;A_SF (A_SF);a_sf_a_sf;1.000000;0.000000;;4
+16;3;40077;I16;;Voltage LN (PhV);voltage_ln_phv;1.000000;0.000000;V;4
+17;3;40078;I16;;Phase Voltage AN (PhVphA);U_AC_1;1.000000;0.000000;V;4
+18;3;40079;I16;;Phase Voltage BN (PhVphB);U_AC_2;1.000000;0.000000;V;4
+19;3;40080;I16;;Phase Voltage CN (PhVphC);U_AC_3;1.000000;0.000000;V;4
+20;3;40081;I16;;Voltage LL (PPV);voltage_ll_ppv;1.000000;0.000000;V;4
+21;3;40082;I16;;Phase Voltage AB (PhVphAB);U_AC_L1L2;1.000000;0.000000;V;4
+22;3;40083;I16;;Phase Voltage BC (PhVphBC);U_AC_L2L3;1.000000;0.000000;V;4
+23;3;40084;I16;;Phase Voltage CA (PhVphCA);U_AC_L3L1;1.000000;0.000000;V;4
+24;3;40085;I16;;V_SF (V_SF);v_sf_v_sf;1.000000;0.000000;;4
+25;3;40086;I16;;Hz (Hz);FREQ;1.000000;0.000000;Hz;4
+26;3;40087;I16;;Hz_SF (Hz_SF);hz_sf_hz_sf;1.000000;0.000000;;4
+27;3;40088;I16;;Watts (W);P_AC;1.000000;0.000000;W;4
+28;3;40089;I16;;Watts phase A (WphA);watts_phase_a_wpha;1.000000;0.000000;W;4
+29;3;40090;I16;;Watts phase B (WphB);watts_phase_b_wphb;1.000000;0.000000;W;4
+30;3;40091;I16;;Watts phase C (WphC);watts_phase_c_wphc;1.000000;0.000000;W;4
+31;3;40092;I16;;W_SF (W_SF);w_sf_w_sf;1.000000;0.000000;;4
+32;3;40093;I16;;VA (VA);S_AC;1.000000;0.000000;VA;4
+33;3;40094;I16;;VA phase A (VAphA);va_phase_a_vapha;1.000000;0.000000;VA;4
+34;3;40095;I16;;VA phase B (VAphB);va_phase_b_vaphb;1.000000;0.000000;VA;4
+35;3;40096;I16;;VA phase C (VAphC);va_phase_c_vaphc;1.000000;0.000000;VA;4
+36;3;40097;I16;;VA_SF (VA_SF);va_sf_va_sf;1.000000;0.000000;;4
+37;3;40098;I16;;VAR (VAR);Q_AC;1.000000;0.000000;var;4
+38;3;40099;I16;;VAR phase A (VARphA);var_phase_a_varpha;1.000000;0.000000;var;4
+39;3;40100;I16;;VAR phase B (VARphB);var_phase_b_varphb;1.000000;0.000000;var;4
+40;3;40101;I16;;VAR phase C (VARphC);var_phase_c_varphc;1.000000;0.000000;var;4
+41;3;40102;I16;;VAR_SF (VAR_SF);var_sf_var_sf;1.000000;0.000000;;4
+42;3;40103;I16;;PF (PF);PF;1.000000;0.000000;%;4
+43;3;40104;I16;;PF phase A (PFphA);pf_phase_a_pfpha;1.000000;0.000000;%;4
+44;3;40105;I16;;PF phase B (PFphB);pf_phase_b_pfphb;1.000000;0.000000;%;4
+45;3;40106;I16;;PF phase C (PFphC);pf_phase_c_pfphc;1.000000;0.000000;%;4
+46;3;40107;I16;;PF_SF (PF_SF);pf_sf_pf_sf;1.000000;0.000000;;4
+47;3;40108;U32;;Total Watt-hours Exported (TotWhExp);E_EXP;1.000000;0.000000;Wh;4
+48;3;40110;U32;;Total Watt-hours Exported phase A (TotWhExpPhA);E_TOT_1;1.000000;0.000000;Wh;4
+49;3;40112;U32;;Total Watt-hours Exported phase B (TotWhExpPhB);E_TOT_2;1.000000;0.000000;Wh;4
+50;3;40114;U32;;Total Watt-hours Exported phase C (TotWhExpPhC);E_TOT_3;1.000000;0.000000;Wh;4
+51;3;40116;U32;;Total Watt-hours Imported (TotWhImp);E_IMP;1.000000;0.000000;Wh;4
+52;3;40118;U32;;Total Watt-hours Imported phase A (TotWhImpPhA);total_watthours_imported_phase_a_totwhimppha;1.000000;0.000000;Wh;4
+53;3;40120;U32;;Total Watt-hours Imported phase B (TotWhImpPhB);total_watthours_imported_phase_b_totwhimpphb;1.000000;0.000000;Wh;4
+54;3;40122;U32;;Total Watt-hours Imported phase C (TotWhImpPhC);total_watthours_imported_phase_c_totwhimpphc;1.000000;0.000000;Wh;4
+55;3;40124;I16;;TotWh_SF (TotWh_SF);totwh_sf_totwh_sf;1.000000;0.000000;;4
+56;3;40125;U32;;Total VA-hours Exported (TotVAhExp);total_vahours_exported_totvahexp;1.000000;0.000000;VAh;4
+57;3;40127;U32;;Total VA-hours Exported phase A (TotVAhExpPhA);total_vahours_exported_phase_a_totvahexppha;1.000000;0.000000;VAh;4
+58;3;40129;U32;;Total VA-hours Exported phase B (TotVAhExpPhB);total_vahours_exported_phase_b_totvahexpphb;1.000000;0.000000;VAh;4
+59;3;40131;U32;;Total VA-hours Exported phase C (TotVAhExpPhC);total_vahours_exported_phase_c_totvahexpphc;1.000000;0.000000;VAh;4
+60;3;40133;U32;;Total VA-hours Imported (TotVAhImp);total_vahours_imported_totvahimp;1.000000;0.000000;VAh;4
+61;3;40135;U32;;Total VA-hours Imported phase A (TotVAhImpPhA);total_vahours_imported_phase_a_totvahimppha;1.000000;0.000000;VAh;4
+62;3;40137;U32;;Total VA-hours Imported phase B (TotVAhImpPhB);total_vahours_imported_phase_b_totvahimpphb;1.000000;0.000000;VAh;4
+63;3;40139;U32;;Total VA-hours Imported phase C (TotVAhImpPhC);total_vahours_imported_phase_c_totvahimpphc;1.000000;0.000000;VAh;4
+64;3;40141;I16;;TotVAh_SF (TotVAh_SF);totvah_sf_totvah_sf;1.000000;0.000000;;4
+65;3;40142;U32;;Total VAR-hours Imported Q1 (TotVArhImpQ1);total_varhours_imported_q1_totvarhimpq1;1.000000;0.000000;varh;4
+66;3;40144;U32;;Total VAr-hours Imported Q1 phase A (TotVArhImpQ1PhA);total_varhours_imported_q1_phase_a_totvarhimpq1pha;1.000000;0.000000;varh;4
+67;3;40146;U32;;Total VAr-hours Imported Q1 phase B (TotVArhImpQ1PhB);total_varhours_imported_q1_phase_b_totvarhimpq1phb;1.000000;0.000000;varh;4
+68;3;40148;U32;;Total VAr-hours Imported Q1 phase C (TotVArhImpQ1PhC);total_varhours_imported_q1_phase_c_totvarhimpq1phc;1.000000;0.000000;varh;4
+69;3;40150;U32;;Total VAr-hours Imported Q2 (TotVArhImpQ2);total_varhours_imported_q2_totvarhimpq2;1.000000;0.000000;varh;4
+70;3;40152;U32;;Total VAr-hours Imported Q2 phase A (TotVArhImpQ2PhA);total_varhours_imported_q2_phase_a_totvarhimpq2pha;1.000000;0.000000;varh;4
+71;3;40154;U32;;Total VAr-hours Imported Q2 phase B (TotVArhImpQ2PhB);total_varhours_imported_q2_phase_b_totvarhimpq2phb;1.000000;0.000000;varh;4
+72;3;40156;U32;;Total VAr-hours Imported Q2 phase C (TotVArhImpQ2PhC);total_varhours_imported_q2_phase_c_totvarhimpq2phc;1.000000;0.000000;varh;4
+73;3;40158;U32;;Total VAr-hours Exported Q3 (TotVArhExpQ3);total_varhours_exported_q3_totvarhexpq3;1.000000;0.000000;varh;4
+74;3;40160;U32;;Total VAr-hours Exported Q3 phase A (TotVArhExpQ3PhA);total_varhours_exported_q3_phase_a_totvarhexpq3pha;1.000000;0.000000;varh;4
+75;3;40162;U32;;Total VAr-hours Exported Q3 phase B (TotVArhExpQ3PhB);total_varhours_exported_q3_phase_b_totvarhexpq3phb;1.000000;0.000000;varh;4
+76;3;40164;U32;;Total VAr-hours Exported Q3 phase C (TotVArhExpQ3PhC);total_varhours_exported_q3_phase_c_totvarhexpq3phc;1.000000;0.000000;varh;4
+77;3;40166;U32;;Total VAr-hours Exported Q4 (TotVArhExpQ4);total_varhours_exported_q4_totvarhexpq4;1.000000;0.000000;varh;4
+78;3;40168;U32;;Total VAr-hours Exported Q4 Imported phase A (TotVArhExpQ4PhA);total_varhours_exported_q4_imported_phase_a_totvarhexpq4pha;1.000000;0.000000;varh;4
+79;3;40170;U32;;Total VAr-hours Exported Q4 Imported phase B (TotVArhExpQ4PhB);total_varhours_exported_q4_imported_phase_b_totvarhexpq4phb;1.000000;0.000000;varh;4
+80;3;40172;U32;;Total VAr-hours Exported Q4 Imported phase C (TotVArhExpQ4PhC);total_varhours_exported_q4_imported_phase_c_totvarhexpq4phc;1.000000;0.000000;varh;4
+81;3;40174;I16;;TotVArh_SF (TotVArh_SF);totvarh_sf_totvarh_sf;1.000000;0.000000;;4
+82;3;40175;U32;;Events (Evt);events_evt;1.000000;0.000000;;9

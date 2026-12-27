@@ -16,12 +16,10 @@ from functools import partial
 from pathlib import Path
 from typing import Any
 
-from DefFileGenerator.extractor import is_delimited_text
+from DefFileGenerator.extractor import SUPPORTED_EXTRACT_EXTENSIONS, is_delimited_text
 from DefFileGenerator.report_generator import generate_directory_technical_report
 
-ALLOWED_EXTENSIONS: frozenset[str] = frozenset(
-    {".pdf", ".xlsx", ".xls", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
-)
+ALLOWED_EXTENSIONS: frozenset[str] = SUPPORTED_EXTRACT_EXTENSIONS
 
 # Optional hook for tests/callers to override the lazy DefFileGenerator.main import.
 batch_process_file: Callable[..., dict[str, Any]] | None = None

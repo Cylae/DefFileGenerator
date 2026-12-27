@@ -150,7 +150,7 @@ Modbus;Inverter;SMA;Webbox Generic;;;;;;;
 149;3;30837;U32;;Active power target value W P-WSpt;;1.000000;0.000000;W;4
 150;3;30839;U32;;Active power target value % P-WNom;;1.000000;0.000000;%;4
 151;3;30841;U32;;AC voltages average Vac;U_AC_L1L2;0.010000;0.000000;V;4
-152;3;30843;I32;;Battery current A TotBatCur;I_BAT;0.001000;0.000000;A;4
+152;3;30843;I32;;Battery current A TotBatCur;I_DC;0.001000;0.000000;A;4
 153;3;30845;U32;;Current battery charge status %;SOC;1.000000;0.000000;%;4
 154;3;30847;U32;;Current battery capacity %;SOH;1.000000;0.000000;%;4
 155;3;30849;I32;;Battery temperature Degree Celsius BatTmp;TEMP_BAT;0.100000;0.000000;°C;4
@@ -196,7 +196,7 @@ Modbus;Inverter;SMA;Webbox Generic;;;;;;;
 195;3;31301;I32;;PV string current group 4;;0.001000;0.000000;A;4
 196;3;31307;I32;;PV string current group 5;;0.001000;0.000000;A;4
 197;3;31313;I32;;PV string current group 6;;0.001000;0.000000;A;4
-198;3;31791;U32;;Number of DC current units CTNoOf;I_DC;1.000000;0.000000;;4
+198;3;31791;U32;;Number of DC current units CTNoOf;;1.000000;0.000000;;4
 199;3;31793;I32;;StringCurrent 1;;0.001000;0.000000;A;4
 200;3;31795;I32;;StringCurrent 2;;0.001000;0.000000;A;4
 201;3;31797;I32;;StringCurrent 3;;0.001000;0.000000;A;4

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Eastron",
+  "range": "SDM630MCT",
+  "updated_at": "2026-12-25T17:44:32+00:00",
+  "sources": [
+    {
+      "filename": "Eastron_SDM630MCT_Modbus_Protocol_V1.7.pdf",
+      "size_bytes": 577716,
+      "sha256": "3f48bbb3bd7ffc55707fe2f6c4b7d0022b14379b111880a4457d117e74f38281"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Eastron_SDM630MCT_Generic.csv": {
+      "file": "WebdynSunPM/MET_Eastron_SDM630MCT_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e62e79b4fe8e02e62ffdc22b20d72c243036ecca7957b1f2ba5f2e54947d0a7a",
+      "size_bytes": 8549,
+      "register_count": 112,
+      "updated_at": "2026-12-25T17:44:32+00:00",
+      "sources": [
+        "Eastron_SDM630MCT_Modbus_Protocol_V1.7.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e62e79b4fe8e02e62ffdc22b20d72c243036ecca7957b1f2ba5f2e54947d0a7a",
+          "size_bytes": 8549,
+          "register_count": 112,
+          "updated_at": "2026-12-25T17:44:32+00:00",
+          "sources": [
+            "Eastron_SDM630MCT_Modbus_Protocol_V1.7.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Eastron_SDM630MCT_Generic.ini": {
+      "file": "WebdynSun/MET_Eastron_SDM630MCT_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "eda47a1d1462c3f5f9071d7e54f12af2d5b4c695a863ce9bd3c534aaffd82b5d",
+      "size_bytes": 6307,
+      "register_count": 112,
+      "updated_at": "2026-12-25T17:44:32+00:00",
+      "sources": [
+        "Eastron_SDM630MCT_Modbus_Protocol_V1.7.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "eda47a1d1462c3f5f9071d7e54f12af2d5b4c695a863ce9bd3c534aaffd82b5d",
+          "size_bytes": 6307,
+          "register_count": 112,
+          "updated_at": "2026-12-25T17:44:32+00:00",
+          "sources": [
+            "Eastron_SDM630MCT_Modbus_Protocol_V1.7.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

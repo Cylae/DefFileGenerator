@@ -3,7 +3,14 @@
   "manufacturer": "Thies",
   "range": "Wind_Transmitter",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "4.3352.x0.400-401_wind_transmitter_firstclass-advanced-x_eng.pdf",
+      "relative_path": "sources/Thies/4.3352.x0.400-401_wind_transmitter_firstclass-advanced-x_eng.pdf",
+      "size_bytes": 4487783,
+      "sha256": "1a0f38d54c345d04396c1f903be798aca663883336f603673d8286465b72f287"
+    }
+  ],
   "files": {
     "WebdynSunPM/SEN_Thies_Wind_Transmitter_Generic.csv": {
       "file": "WebdynSunPM/SEN_Thies_Wind_Transmitter_Generic.csv",

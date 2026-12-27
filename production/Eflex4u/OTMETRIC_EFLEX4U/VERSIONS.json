@@ -3,7 +3,14 @@
   "manufacturer": "Eflex4u",
   "range": "OTMETRIC_EFLEX4U",
   "updated_at": "2026-12-08T15:09:11+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Mapping-Modbus-eFLEX-4U.pdf",
+      "relative_path": "sources/Eflex4u/Mapping-Modbus-eFLEX-4U.pdf",
+      "size_bytes": 1785417,
+      "sha256": "c0f23c98ccad982edc53c4e4cbd49136802399f04c3f24ea5b003f69bb8eef6d"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv": {
       "file": "WebdynSunPM/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv",

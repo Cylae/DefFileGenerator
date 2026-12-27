@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "LiIon_String_804",
+  "updated_at": "2026-12-25T14:28:25+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_804_Lithium-Ion_String_Model.json",
+      "size_bytes": 28376,
+      "sha256": "e652388431c500c45849c96018aaa7694183c8aeff1dc2c440d1b548edeca9f0"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_SunSpec_LiIon_String_804_Generic.csv": {
+      "file": "WebdynSunPM/BAT_SunSpec_LiIon_String_804_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4fc616dd43b00d58bc322c5d42c60450532c9e6c3b9700834bd5a2c1f59991d8",
+      "size_bytes": 8065,
+      "register_count": 71,
+      "updated_at": "2026-12-25T14:28:25+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_804_Lithium-Ion_String_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4fc616dd43b00d58bc322c5d42c60450532c9e6c3b9700834bd5a2c1f59991d8",
+          "size_bytes": 8065,
+          "register_count": 71,
+          "updated_at": "2026-12-25T14:28:25+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_804_Lithium-Ion_String_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_SunSpec_LiIon_String_804_Generic.ini": {
+      "file": "WebdynSun/BAT_SunSpec_LiIon_String_804_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a4278b50d68742b365ea0b54ba7109bec4e6a14cd7403eaf4af61877978826ac",
+      "size_bytes": 5069,
+      "register_count": 71,
+      "updated_at": "2026-12-25T14:28:25+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_804_Lithium-Ion_String_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a4278b50d68742b365ea0b54ba7109bec4e6a14cd7403eaf4af61877978826ac",
+          "size_bytes": 5069,
+          "register_count": 71,
+          "updated_at": "2026-12-25T14:28:25+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_804_Lithium-Ion_String_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

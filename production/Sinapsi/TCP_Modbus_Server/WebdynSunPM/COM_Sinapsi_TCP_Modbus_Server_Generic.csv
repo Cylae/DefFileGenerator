@@ -1,35 +1,56 @@
 Modbus;Logger;Sinapsi;TCP_Modbus_Server;;;;;;;
-1;3;1;F32;;6000d;v_6000d;1.000000;0.000000;;1
-2;3;3;F32;;6002d;v_6002d;1.000000;0.000000;;1
-3;3;0;F32;;6004d;v_6004d;1.000000;0.000000;;1
-4;3;1;F32;;6020d;v_6020d;1.000000;0.000000;;1
-5;3;3;F32;;6022d;v_6022d;1.000000;0.000000;;1
-6;3;0;F32;;6024d;v_6024d;1.000000;0.000000;;1
-7;3;1;F32;;38000d;v_38000d;1.000000;0.000000;;1
-8;3;3;F32;;38002d;v_38002d;1.000000;0.000000;;1
-9;3;0;F32;;38004d;v_38004d;1.000000;0.000000;;1
-10;3;0;F32;;43000d;v_43000d;1.000000;0.000000;;1
-11;3;0;F32;;43002d;v_43002d;1.000000;0.000000;;1
-12;3;0;F32;;43020d;v_43020d;1.000000;0.000000;;1
-13;3;0;F32;;43022d;v_43022d;1.000000;0.000000;;1
-14;3;0;F32;;43600d;v_43600d;1.000000;0.000000;;1
-15;3;0;F32;;43602d;v_43602d;1.000000;0.000000;;1
-16;3;1;F32;;44000d;v_44000d;1.000000;0.000000;;1
-17;3;1;F32;;44020d;v_44020d;1.000000;0.000000;;1
-18;3;1;F32;;44660d;v_44660d;1.000000;0.000000;;1
-19;3;1;F32;;44680d;v_44680d;1.000000;0.000000;;1
-20;3;1;F32;;45320d;v_45320d;1.000000;0.000000;;1
-21;3;1;F32;;45340d;v_45340d;1.000000;0.000000;;1
-22;3;1;F32;;45980d;v_45980d;1.000000;0.000000;;1
-23;3;1;F32;;46000d;v_46000d;1.000000;0.000000;;1
-24;3;1;F32;;46640d;v_46640d;1.000000;0.000000;;1
-25;3;1;F32;;46660d;v_46660d;1.000000;0.000000;;1
-26;3;1;F32;;47300d;v_47300d;1.000000;0.000000;;1
-27;3;0;U32;;Booleano;booleano;1.000000;0.000000;;1
-28;3;1;U32;;Unsigned 8bit;unsigned_8bit;1.000000;0.000000;;1
-29;3;2;U32;;Signed 8bit;signed_8bit;1.000000;0.000000;;1
-30;3;3;U32;;Unsigned 16bit;unsigned_16bit;1.000000;0.000000;;1
-31;3;4;U32;;Signed 16bit;signed_16bit;1.000000;0.000000;;1
-32;3;5;U32;;Unsigned 32bit;unsigned_32bit;1.000000;0.000000;;1
-33;3;6;U32;;Signed 32bit;signed_32bit;1.000000;0.000000;;1
-34;3;7;F32;;Float 16bit;float_16bit;1.000000;0.000000;;1
+1;3;100;F32;;Vac L1 Inverter N.1;U_AC_1;1.000000;0.000000;V;4
+2;3;102;F32;;Vac L2 Inverter N.1;U_AC_2;1.000000;0.000000;V;4
+3;3;104;F32;;Vac L3 Inverter N.1;U_AC_3;1.000000;0.000000;V;4
+4;3;106;F32;;Iac L1 Inverter N.1;I_AC_1;1.000000;0.000000;A;4
+5;3;108;F32;;Iac L2 Inverter N.1;I_AC_2;1.000000;0.000000;A;4
+6;3;110;F32;;Iac L3 Inverter N.1;I_AC_3;1.000000;0.000000;A;4
+7;3;112;F32;;Pac L1 Inverter N.1;P_AC_1;1.000000;0.000000;W;4
+8;3;114;F32;;Pac L2 Inverter N.1;P_AC_2;1.000000;0.000000;W;4
+9;3;116;F32;;Pac L3 Inverter N.1;P_AC_3;1.000000;0.000000;W;4
+10;3;118;F32;;Vdc Inverter N.1;U_DC;1.000000;0.000000;V;4
+11;3;120;F32;;Idc Inverter N.1;I_DC;1.000000;0.000000;A;4
+12;3;122;F32;;Pdc Inverter N.1;P_DC;1.000000;0.000000;W;4
+13;3;124;F32;;Energia Prodotta Inverter N.1;E_TOT;1.000000;0.000000;kWh;4
+14;3;126;U32;;Stato Inverter reg 1-2 N.1;STATE;1.000000;0.000000;;4
+15;3;128;U32;;Stato Inverter reg 3-4 N.1;stato_inverter_reg_34_n1;1.000000;0.000000;;4
+16;3;130;U32;;Timestamp inverter N.1;timestamp_inverter_n1;1.000000;0.000000;s;4
+17;3;6000;F32;;Vdc stringa N.1;U_DC_STRING_1;1.000000;0.000000;V;4
+18;3;6002;F32;;Idc stringa N.1;I_DC_STRING_1;1.000000;0.000000;A;4
+19;3;6004;F32;;Pdc stringa N.1;pdc_stringa_n1;1.000000;0.000000;W;4
+20;3;6006;U32;;Stato stringa N.1;stato_stringa_n1;1.000000;0.000000;;4
+21;3;6020;F32;;Vdc stringa N.2;U_DC_STRING_2;1.000000;0.000000;V;4
+22;3;6022;F32;;Idc stringa N.2;I_DC_STRING_2;1.000000;0.000000;A;4
+23;3;6024;F32;;Pdc stringa N.2;pdc_stringa_n2;1.000000;0.000000;W;4
+24;3;6026;U32;;Stato stringa N.2;stato_stringa_n2;1.000000;0.000000;;4
+25;3;38000;F32;;Vdc stringa N.1600;vdc_stringa_n1600;1.000000;0.000000;V;4
+26;3;38002;F32;;Idc stringa N.1600;idc_stringa_n1600;1.000000;0.000000;A;4
+27;3;38004;F32;;Pdc stringa N.1600;pdc_stringa_n1600;1.000000;0.000000;W;4
+28;3;38006;U32;;Stato stringa N.1600;stato_stringa_n1600;1.000000;0.000000;;4
+29;3;40000;F32;;Potenza contatore energia N.1;P_AC;1.000000;0.000000;W;4
+30;3;40002;F32;;Energia contatore energia N.1;energia_contatore_energia_n1;1.000000;0.000000;kWh;4
+31;3;40004;F32;;AC voltage Line 1 - Line 2;U_AC_L1L2;1.000000;0.000000;V;4
+32;3;40006;F32;;AC voltage Line 2 - Line 3;U_AC_L2L3;1.000000;0.000000;V;4
+33;3;40008;F32;;AC voltage Line 3 - Line 1;U_AC_L3L1;1.000000;0.000000;V;4
+34;3;40010;F32;;AC current phase 1 contatore N.1;ac_current_phase_1_contatore_n1;1.000000;0.000000;A;4
+35;3;40012;F32;;AC current phase 2 contatore N.1;ac_current_phase_2_contatore_n1;1.000000;0.000000;A;4
+36;3;40014;F32;;AC current phase 3 contatore N.1;ac_current_phase_3_contatore_n1;1.000000;0.000000;A;4
+37;3;43000;F32;;Potenza contatore energia N.1 (old);potenza_contatore_energia_n1_old;1.000000;0.000000;W;4
+38;3;43002;F32;;Energia contatore energia N.1 (old);energia_contatore_energia_n1_old;1.000000;0.000000;kWh;4
+39;3;43020;F32;;Potenza contatore energia N.2 (old);potenza_contatore_energia_n2_old;1.000000;0.000000;W;4
+40;3;43022;F32;;Energia contatore energia N.2 (old);energia_contatore_energia_n2_old;1.000000;0.000000;kWh;4
+41;3;43600;F32;;Potenza contatore energia N.30 (old);potenza_contatore_energia_n30_old;1.000000;0.000000;W;4
+42;3;43602;F32;;Energia contatore energia N.30 (old);energia_contatore_energia_n30_old;1.000000;0.000000;kWh;4
+43;3;44000;F32;;Valore Piranometro di riferimento;IRRADIANCE;1.000000;0.000000;W/m²;4
+44;3;44020;F32;;Valore sensore temperatura esterna N.1;TEMP_AMB;1.000000;0.000000;C;4
+45;3;44660;F32;;Valore sensore temperatura esterna N.32;valore_sensore_temperatura_esterna_n32;1.000000;0.000000;C;4
+46;3;44680;F32;;Valore sensore temperatura quadro N.1;TEMP_INT;1.000000;0.000000;C;4
+47;3;45320;F32;;Valore sensore temperatura quadro N.32;valore_sensore_temperatura_quadro_n32;1.000000;0.000000;C;4
+48;3;45340;F32;;Valore sensore temperatura celle N.1;TEMP_MOD;1.000000;0.000000;C;4
+49;3;45980;F32;;Valore sensore temperatura celle N.32;valore_sensore_temperatura_celle_n32;1.000000;0.000000;C;4
+50;3;46000;F32;;Valore sensore velocita vento N.1;WIND_SPEED;1.000000;0.000000;m/s;4
+51;3;46640;F32;;Valore sensore velocita vento N.32;valore_sensore_velocita_vento_n32;1.000000;0.000000;m/s;4
+52;3;46660;F32;;Valore sensore direzione vento N.1;WIND_DIR;1.000000;0.000000;deg;4
+53;3;47300;F32;;Valore sensore direzione vento N.32;valore_sensore_direzione_vento_n32;1.000000;0.000000;deg;4
+54;3;47400;F32;;Valore sensore pressione atmosferica;valore_sensore_pressione_atmosferica;1.000000;0.000000;bar;4
+55;3;47500;F32;;Valore sensore pioggia;valore_sensore_pioggia;1.000000;0.000000;;4

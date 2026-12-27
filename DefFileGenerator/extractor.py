@@ -27,11 +27,15 @@ if not __package__:
 from DefFileGenerator.def_gen import Generator as Generator
 from DefFileGenerator.def_gen import peek_generator as peek_generator
 from DefFileGenerator.extractors import columns as _columns
+from DefFileGenerator.extractors import docx as _docx
 from DefFileGenerator.extractors import excel as _excel
+from DefFileGenerator.extractors import html as _html
 from DefFileGenerator.extractors import mapper as _mapper
+from DefFileGenerator.extractors import markdown as _markdown
 from DefFileGenerator.extractors import pdf as _pdf
 from DefFileGenerator.extractors import security as _security
 from DefFileGenerator.extractors import structured as _structured
+from DefFileGenerator.extractors import yaml_sunspec as _yaml_sunspec
 from DefFileGenerator.extractors.columns import (
     COLUMN_MAPPING as _DEFAULT_COLUMN_MAPPING,
 )
@@ -83,6 +87,30 @@ from DefFileGenerator.extractors.columns import (
 from DefFileGenerator.extractors.columns import (
     _section_register_type as _section_register_type,
 )
+from DefFileGenerator.extractors.ocr import (
+    OCRBackend as OCRBackend,
+)
+from DefFileGenerator.extractors.ocr import (
+    OCRTableResult as OCRTableResult,
+)
+from DefFileGenerator.extractors.ocr import (
+    PytesseractOCRBackend as PytesseractOCRBackend,
+)
+from DefFileGenerator.extractors.ocr import (
+    RapidOCRBackend as RapidOCRBackend,
+)
+from DefFileGenerator.extractors.ocr import (
+    get_ocr_backend as get_ocr_backend,
+)
+from DefFileGenerator.extractors.ocr import (
+    list_ocr_backends as list_ocr_backends,
+)
+from DefFileGenerator.extractors.ocr import (
+    register_ocr_backend as register_ocr_backend,
+)
+from DefFileGenerator.extractors.ocr import (
+    unregister_ocr_backend as unregister_ocr_backend,
+)
 from DefFileGenerator.extractors.security import (
     ET as ET,
 )
@@ -121,6 +149,9 @@ from DefFileGenerator.extractors.security import (
 )
 from DefFileGenerator.extractors.security import (
     SECURITY_EXCEPTIONS as SECURITY_EXCEPTIONS,
+)
+from DefFileGenerator.extractors.security import (
+    SUPPORTED_EXTRACT_EXTENSIONS as SUPPORTED_EXTRACT_EXTENSIONS,
 )
 from DefFileGenerator.extractors.security import (
     XML_PARSE_ERRORS as XML_PARSE_ERRORS,
@@ -283,6 +314,9 @@ class Extractor:
         self,
         filepath: str,
         pages: int | list[int | str] | str | None = None,
+        *,
+        enable_ocr: bool = False,
+        ocr_backend: OCRBackend | None = None,
     ) -> Iterator[Iterator[dict[str, Any]]]:
         """Extract bounded register tables from a PDF document."""
         return _pdf.extract_from_pdf(
@@ -290,6 +324,9 @@ class Extractor:
             pages,
             has_pdfplumber=HAS_PDFPLUMBER,
             pdfplumber_mod=pdfplumber,
+            enable_ocr=enable_ocr,
+            ocr_backend=ocr_backend,
+            report_fn=self._report,
         )
 
     def extract_from_csv(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
@@ -309,8 +346,71 @@ class Extractor:
         )
 
     def extract_from_json(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
-        """Extract register rows from a structured Modbus JSON file."""
+        """Extract register rows from a structured Modbus or SunSpec JSON file."""
         return _structured.extract_from_json(filepath)
+
+    def extract_from_markdown(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract register tables from a Markdown (.md) document."""
+        return _markdown.extract_from_markdown(filepath)
+
+    def extract_from_html(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract register tables from an HTML (.html / .htm) document."""
+        return _html.extract_from_html(filepath)
+
+    def extract_from_docx(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract register tables from a Word (.docx) OOXML document."""
+        return _docx.extract_from_docx(
+            filepath,
+            has_defusedxml=HAS_DEFUSEDXML,
+            et_mod=ET,
+        )
+
+    def extract_from_yaml(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract register tables from a YAML (.yaml / .yml) document."""
+        return _yaml_sunspec.extract_from_yaml(filepath)
+
+    def extract_from_sunspec_json(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract register rows from an official SunSpec model_<id>.json file."""
+        return _yaml_sunspec.extract_from_sunspec_json(filepath)
+
+    def extract_file(
+        self,
+        filepath: str | os.PathLike[str],
+        *,
+        sheet_name: str | None = None,
+        pages: int | list[int | str] | str | None = None,
+        enable_ocr: bool = False,
+        ocr_backend: OCRBackend | None = None,
+    ) -> Iterator[Iterator[dict[str, Any]]]:
+        """Canonical dispatch facade extracting register tables across all supported formats."""
+        path_str = os.fspath(filepath)
+        ext = os.path.splitext(path_str)[1].lower()
+        if ext in {".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"}:
+            return self.extract_from_excel(path_str, sheet_name=sheet_name)
+        if ext == ".pdf":
+            if enable_ocr or ocr_backend is not None:
+                return self.extract_from_pdf(
+                    path_str, pages, enable_ocr=enable_ocr, ocr_backend=ocr_backend
+                )
+            return self.extract_from_pdf(path_str, pages)
+        if ext in {".csv", ".tsv", ".txt"}:
+            return self.extract_from_csv(path_str)
+        if ext == ".xml":
+            return self.extract_from_xml(path_str)
+        if ext == ".json":
+            return self.extract_from_json(path_str)
+        if ext == ".md":
+            return self.extract_from_markdown(path_str)
+        if ext in {".html", ".htm"}:
+            return self.extract_from_html(path_str)
+        if ext == ".docx":
+            return self.extract_from_docx(path_str)
+        if ext in {".yaml", ".yml"}:
+            return self.extract_from_yaml(path_str)
+        raise ExtractionError(
+            f"Unsupported extraction extension: {ext!r}",
+            code="UNSUPPORTED_EXTENSION",
+        )
 
     def _normalize_scaling(self, row: dict[str, Any], line: int) -> None:
         _columns.normalize_scaling(row, line, report_fn=self._report)
@@ -321,6 +421,7 @@ class Extractor:
         address_offset: int = 0,
         *,
         canonical_tags: bool = False,
+        expand_bitfields: bool = False,
     ) -> Iterator[dict[str, Any]]:
         """Map extracted tables to canonical Webdyn fields and normalize register rows."""
         return _mapper.map_and_clean(
@@ -332,6 +433,7 @@ class Extractor:
             fuzzy_score_fn=self._fuzzy_header_score,
             normalize_scaling_fn=self._normalize_scaling,
             canonical_tags=canonical_tags,
+            expand_bitfields=expand_bitfields,
         )
 
 
@@ -340,12 +442,18 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
     parser = argparse.ArgumentParser(description="Extract register information from documentation.")
     parser.add_argument(
-        "input_file", help="Path to input document (PDF, Excel, CSV, TSV, delimited TXT, XML, JSON)"
+        "input_file",
+        help="Path to input document (PDF, Excel, CSV, TSV, delimited TXT, XML, JSON, MD, HTML, DOCX, YAML)",
     )
     parser.add_argument("-o", "--output", help="Output simplified CSV destination")
     parser.add_argument("--mapping", help="Path to JSON column mapping file")
     parser.add_argument("--sheet", help="Target Excel sheet name")
     parser.add_argument("--pages", help="Target PDF page numbers (e.g. 1,2,5-8)")
+    parser.add_argument(
+        "--enable-ocr",
+        action="store_true",
+        help="Enable optional OCR fallback for scanned raster PDFs",
+    )
     parser.add_argument(
         "--address-offset",
         type=int,
@@ -368,21 +476,15 @@ def main() -> None:
         mapping = loaded_mapping
     extractor = Extractor(mapping)
     ext = os.path.splitext(args.input_file)[1].lower()
-    pages = args.pages
-
-    if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
-        raw = extractor.extract_from_excel(args.input_file, args.sheet)
-    elif ext == ".pdf":
-        raw = extractor.extract_from_pdf(args.input_file, pages)
-    elif ext in {".csv", ".txt", ".tsv"}:
-        raw = extractor.extract_from_csv(args.input_file)
-    elif ext == ".json":
-        raw = extractor.extract_from_json(args.input_file)
-    elif ext == ".xml":
-        raw = extractor.extract_from_xml(args.input_file)
-    else:
+    if ext not in SUPPORTED_EXTRACT_EXTENSIONS:
         logging.error(f"Unsupported extension: {ext}")
         sys.exit(1)
+    raw = extractor.extract_file(
+        args.input_file,
+        sheet_name=args.sheet,
+        pages=args.pages,
+        enable_ocr=args.enable_ocr,
+    )
 
     mapped = list(extractor.map_and_clean(raw, args.address_offset))
 

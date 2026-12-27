@@ -3,7 +3,14 @@
   "manufacturer": "Lacecal",
   "range": "ITR2_0",
   "updated_at": "2026-11-26T09:20:59+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Lacecal-ITR-2.0-manual.pdf",
+      "relative_path": "sources/Lacecal/Lacecal-ITR-2.0-manual.pdf",
+      "size_bytes": 3083709,
+      "sha256": "927717dd17c563c832cfb7078acee7506128224bb99bec1bf949b1b0795c81c8"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Lacecal_ITR2_0_Generic.csv": {
       "file": "WebdynSunPM/MET_Lacecal_ITR2_0_Generic.csv",

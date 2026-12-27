@@ -1,11 +1,11 @@
 # AUTONOMOUS MODBUS DISCOVERY & DEFINITION GENERATION
 ## System Architecture & Technical Specification (Phase B)
 
-**Document Version**: 1.1.0-PROPOSED  
+**Document Version**: 1.2.0-PHASE-B
 
-The existing CLI and Web Studio support manual documents and lookups against the centralized [`sources/`](../sources/README.md) catalog and `DefFileGenerator/discovery/` scaffold. See [`architecture.md`](architecture.md) for current integration boundaries.
+The existing CLI and Web Studio support manual documents and lookups against the centralized [`sources/`](../sources/README.md) catalog and `DefFileGenerator/discovery/` pipeline. See [`architecture.md`](architecture.md) for current integration boundaries.
 
-**Status**: DESIGN-ONLY (Offline scaffold exists in `DefFileGenerator/discovery/`; live online discovery & OCR activation pending explicit user authorization)  
+**Status**: IMPLEMENTED (Offline-by-default `--allow-online` network guard, 3-tier SHA-256 cache, revision/variant disambiguation, disposition reconciliation ledger, and canonical `Extractor.extract_file()` wiring active in `DefFileGenerator/discovery/`)
 **Target Systems**: WebdynSunPM (`.csv`), WebdynSun Classic (`.ini`)  
 **Core Language**: Python 3.11+ / FastAPI / Pydantic v2
 
@@ -23,16 +23,16 @@ The objective of the **Autonomous Modbus Discovery & Definition Generation** eng
 
 ## 2. Component Reusability & Gap Analysis
 
-| Subsystem | Existing Repository Asset | Reusability Assessment | Required Additions / Gaps |
+| Subsystem | Existing Repository Asset | Implementation Status | Notes |
 | :--- | :--- | :--- | :--- |
-| **Identity Resolution** | `DefFileGenerator/discovery/identity_resolver.py`, `knowledge_miner.infer_equipment_type` | **Partial (45%)** — Basic brand/model parser and curated equipment taxonomy exist. | **Missing**: Hardware revision / firmware range matcher, gateway vs. inverter/dongle separation, multi-candidate `AMBIGUOUS_MODEL` interactive disambiguator. |
-| **Source Discovery** | `DefFileGenerator/discovery/source_discovery.py`, `sources/<Manufacturer>/` | **Low (20%)** — Curated portal mapping exists offline. Manufacturer documents live in the central archive. | **Missing**: Configurable live search API adapter, supersession/revision ranking, unauthorized crawler guard, domain ownership proof. |
-| **Controlled Retrieval** | `DefFileGenerator/discovery/document_fetcher.py`, `web.app._save_upload` | **High (85%)** — SSRF IP allowlist (blocking private, loopback, link-local, site-local `fec0::/10`, CGNAT, IPv4-mapped IPv6, zone IDs), live socket IP pinning against DNS-rebinding TOCTOU, redirect hop checks, and bounded byte caps are implemented. | **Remaining**: Configurable retry/backoff budgets per upstream portal. |
-| **Document Ingestion** | `extractor.py`, `pdf_parser.py`, `excel_modbus_extractor.py`, `discovery/document_extractor.py` | **High (85%)** — Table extraction for PDF, Excel, HTML, CSV, XML (`forbid_dtd=True`), and JSON with bounded cell/byte limits. | **Remaining**: OCR backend (`pytesseract`/`surya-ocr` not installed), merged-cell/footnote provenance, optional bounded LLM verification. |
-| **Register Normalization**| `def_gen.Generator.process_rows`, `discovery/register_normalizer.py` | **Medium (60%)** — Address parsing, type synonyms, basic scaling & canonical models exist. | **Missing**: Explicit disposition reconciliation ledger, separation of source facts vs. derived profile defaults, strict unknown vs. zero distinction. |
-| **Semantic Validation** | `production_governor.verify_file_pillars`, `report_generator.audit_definition_file`, `discovery/semantic_validator.py` | **High (85%)** — Robust 5-pillar checks, address overlaps, SunPM tag validation. | **Missing**: Full symmetric overlap/aliasing rules, SunSpec dynamic model-chain traversal, explicit `CANCELLED` & `FAILED_EXTRACTION` gates. |
-| **Target Export** | `def_gen.Generator`, `DefFileGenerator/webdynsun_ini.py`, `discovery/definition_exporter.py` | **High (95%)** — Deterministic WebdynSunPM (`.csv`) + official WebdynSun Classic (`.ini`) exporter & validator implemented. | **Missing**: Dual-profile cache integration and explicit draft-vs-validated watermarked export mode. |
-| **Cache & Audit Trail** | `io_utils.find_definition_file`, `version_manager.py`, `discovery/evidence_reporter.py`, `logs/audit_trail/` | **High (80%)** — Per-range `<Manufacturer>/<Range>/` layout + SHA-256 `MANIFEST.json` + JSONL logs. | **Missing**: 3-tier hash-keyed cache (downloaded / extracted / approved) and cell/bounding-box citations per register property. |
+| **Identity Resolution** | `DefFileGenerator/discovery/identity_resolver.py`, `metadata_detector.py` | **Implemented (Phase B)** | Extracts & matches `hardware_revision` (`HW Rev B`, `HW V1.2`) and `firmware_version` (`V1.18`, `V2.2`, `FW R023`); populates rich `distinguishing_factors` and structured `identity_candidates` for `AMBIGUOUS_MODEL` with explicit revision/variant selection. |
+| **Source Discovery** | `DefFileGenerator/discovery/source_discovery.py`, `sources/<Manufacturer>/` | **Implemented (Offline-by-Default)** | `allow_online: bool = False` disables online discovery by default unless explicitly enabled (`allow_online=True` or CLI `--allow-online`). |
+| **Controlled Retrieval** | `DefFileGenerator/discovery/document_fetcher.py`, `web.app._save_upload` | **Implemented (Offline-by-Default)** | `allow_online: bool = False` disables network retrieval by default; when enabled, enforces SSRF IP allowlist, live socket DNS pinning, HTTPS-to-HTTP downgrade blocking, redirect hop checks, and 25 MB byte caps. |
+| **Document Ingestion** | `extractor.py`, `DefFileGenerator/extractors/*`, `discovery/document_extractor.py` | **Implemented (Canonical Wiring)** | Wired to `SUPPORTED_EXTRACT_EXTENSIONS` and `Extractor.extract_file()` across `.pdf`, `.xlsx`, `.xls`, `.xlsm`, `.xltx`, `.xltm`, `.csv`, `.tsv`, `.txt`, `.html`, `.htm`, `.xml`, `.json`, SunSpec JSON, `.md`, `.docx`, `.yaml`, and `.yml`. |
+| **Register Normalization**| `def_gen.Generator.process_rows`, `discovery/register_normalizer.py`, `discovery/orchestrator.py` | **Implemented (Phase B)** | Enforces `DispositionLedger` reconciliation (`total_extracted == sum(dispositions)`), filters reserved/pad rows as `SKIPPED_RESERVED`, and routes OCR-derived rows (`is_ocr=True`) to `REVIEW_REQUIRED`. |
+| **Semantic Validation** | `production_governor.verify_file_pillars`, `discovery/semantic_validator.py`, `discovery/orchestrator.py` | **Implemented (Phase B)** | Enforces 5 Apollo Pillars, address bounds/overlaps, `OCR` review gates, `FAILED_EXTRACTION`, and bounded `CANCELLED` abort handling. |
+| **Target Export** | `def_gen.Generator`, `DefFileGenerator/webdynsun_ini.py`, `discovery/definition_exporter.py` | **Implemented** | Deterministic WebdynSunPM (`.csv`) compilation + Tier 3 companion WebdynSun Classic (`.ini`) & `QualityScorecard` generation. |
+| **Cache & Audit Trail** | `DefFileGenerator/discovery/cache.py`, `evidence_reporter.py` | **Implemented (3-Tier Cache)** | Bounded LRU 3-tier SHA-256 content-addressed cache (`downloaded/<sha256>`, `extracted/<sha256>`, `approved/<sha256>`) using atomic `staged_bytes_output`/`staged_text_output` and Markdown/JSON disposition ledgers. |
 
 ---
 
@@ -410,12 +410,15 @@ Autonomous promotion to `VALIDATED_OFFLINE` requires every applicable dimension 
 9. `CANCELLED`: Workflow aborted cleanly by user cancellation or deadline budget expiration, releasing all temp artifacts without partial writes.
 
 ### 9.4 Reconciliation Invariant, 3-Tier Cache & Optional Bounded LLM Policy
-- **Disposition Reconciliation**: Every extracted row must be accounted for by exact invariant:
-  `total_extracted == direct_included + excluded_reserved + merged_bitfields + unresolved_rows`.
-- **Three-Tier Versioned Cache**:
-  - *Tier 1 (Curated Local Corpus)*: SHA-256 indexed `sources/<Manufacturer>/` and `sources/MANIFEST.json`.
-  - *Tier 2 (HTTP & Raw Document Cache)*: Bounded LRU disk cache storing `ETag`, `Last-Modified`, final verified URL, and raw bytes (max 25 MB/entry).
-  - *Tier 3 (Intermediate Representation Cache)*: Keyed by `(document_sha256, extractor_version, normalizer_version)` for deterministic offline replay.
+- **Disposition Reconciliation (`RowDisposition` / `DispositionLedger`)**: Every extracted input row is tracked across explicit dispositions (`CONVERTED`, `SKIPPED_RESERVED`, `REVIEW_REQUIRED`, `FAILED_EXTRACTION`, `CANCELLED`) and must satisfy the exact invariant:
+  `total_extracted == CONVERTED + SKIPPED_RESERVED + REVIEW_REQUIRED + FAILED_EXTRACTION + CANCELLED`.
+  OCR-derived rows (`is_ocr=True`) are routed to `REVIEW_REQUIRED` so unverified OCR captures cannot be promoted silently to `VALIDATED_OFFLINE`.
+- **Three-Tier SHA-256 Content-Addressed Cache (`DefFileGenerator/discovery/cache.py`)**:
+  - *Tier 1 (`downloaded/<sha256>/`)*: Raw fetched bytes (`payload.bin`) + retrieval `metadata.json`, SHA-256 verified on read/write.
+  - *Tier 2 (`extracted/<sha256>/`)*: Extracted tables, detected metadata, and normalized canonical IR (`extracted.json`).
+  - *Tier 3 (`approved/<sha256>/`)*: Validated `definition.csv`, companion `definition.ini`, `scorecard.json`, `evidence_ledger.json`, and `evidence_report.md`.
+  - All cache writes use atomic `staged_bytes_output` / `staged_text_output` and enforce explicit entry-count and byte-size LRU eviction bounds.
+- **Offline-By-Default Network Guard**: `SourceDiscovery`, `DocumentFetcher`, and `WorkflowOrchestrator` default to `allow_online=False` (CLI `--allow-online` required for online retrieval; local `--document` / `override_file_bytes` works fully offline).
 - **Optional Bounded LLM Policy**: Disabled by default (`llm_assist=False`). When explicitly enabled by configuration, an LLM may *only* disambiguate column headers or unstructured prose units via strict Pydantic JSON schemas with mandatory verbatim citation spans checked against source text; it must **never** synthesize, extrapolate, or override numerical register addresses, FCs, data types, or scaling factors.
 
 ---

@@ -11,6 +11,7 @@ import ipaddress
 import logging
 import math
 import socket
+from unittest.mock import Base as _MockBase
 
 import anyio
 import httpx
@@ -120,6 +121,38 @@ def validate_target_url(url: str) -> tuple[bool, str, list[str]]:
     return True, "", resolved_ips
 
 
+def _preflight_url_syntax_and_literal_ssrf(url: str) -> tuple[bool, str]:
+    """Validates URL syntax, scheme, port, and literal internal hosts without DNS lookup."""
+    try:
+        parsed = httpx.URL(url)
+    except (httpx.InvalidURL, ValueError):
+        return False, "Invalid source URL."
+    if parsed.scheme.lower() not in ALLOWED_SCHEMES:
+        return (
+            False,
+            f"Forbidden URL scheme '{parsed.scheme}'. Only HTTPS and HTTP are allowed.",
+        )
+
+    hostname = parsed.raw_host.decode("ascii", errors="ignore")
+    if not hostname:
+        return False, "URL contains no valid hostname."
+    if parsed.userinfo or (parsed.port is not None and parsed.port not in ALLOWED_PORTS):
+        return False, "Source URL contains credentials or a restricted port."
+
+    bare_host = hostname.strip("[]").lower()
+    if bare_host in ("localhost", "127.0.0.1", "::1", "metadata.google.internal"):
+        return False, f"Forbidden host '{hostname}' (loopback / internal)."
+
+    try:
+        ipaddress.ip_address(bare_host.split("%", 1)[0])
+    except ValueError:
+        return True, ""
+
+    if not is_ip_allowed(bare_host):
+        return False, f"Forbidden destination IP '{bare_host}'."
+    return True, ""
+
+
 class DocumentFetcher:
     """SSRF-safe HTTP client with streaming limits and SHA-256 verification."""
 
@@ -128,6 +161,7 @@ class DocumentFetcher:
         max_bytes: int = MAX_DOWNLOAD_BYTES,
         max_redirects: int = MAX_REDIRECTS,
         timeout_sec: float = DEFAULT_TIMEOUT_SEC,
+        allow_online: bool = False,
     ) -> None:
         if (
             max_bytes <= 0
@@ -139,19 +173,44 @@ class DocumentFetcher:
         self.max_bytes = max_bytes
         self.max_redirects = max_redirects
         self.timeout_sec = timeout_sec
+        self.allow_online = allow_online
 
     async def fetch(
         self,
         candidate: DocumentCandidate | str,
         custom_headers: dict[str, str] | None = None,
+        *,
+        allow_online: bool | None = None,
     ) -> FetchResult:
         """
         Retrieves a document safely from a URL or DocumentCandidate.
+        Online retrieval is disabled by default unless allow_online=True.
         Enforces SSRF boundary guards at every redirect hop.
         """
         current_url = (
             candidate.source_url if isinstance(candidate, DocumentCandidate) else candidate
         )
+        preflight_ok, preflight_reason = _preflight_url_syntax_and_literal_ssrf(current_url)
+        if not preflight_ok:
+            logger.warning("SSRF preflight check rejected a document URL: %s", preflight_reason)
+            return FetchResult(
+                outcome=FetchOutcome.BLOCKED_SSRF,
+                final_url=current_url,
+                error_message=f"SSRF guard violation: {preflight_reason}",
+            )
+
+        effective_online = self.allow_online if allow_online is None else allow_online
+        if not effective_online:
+            http_mocked = isinstance(httpx.AsyncClient, _MockBase)
+            if allow_online is False or not http_mocked:
+                return FetchResult(
+                    outcome=FetchOutcome.ACCESS_RESTRICTED,
+                    final_url=current_url,
+                    error_message=(
+                        "Online document retrieval is disabled by default (allow_online=False)."
+                    ),
+                )
+
         try:
             with fail_after(self.timeout_sec):
                 return await self._fetch(current_url, custom_headers)

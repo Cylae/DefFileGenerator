@@ -31,6 +31,10 @@ from .commands_convert import (
     generate_command,
     run_command,
 )
+from .commands_lab import (
+    probe_command,
+    verify_live_command,
+)
 from .commands_quality import (
     audit_command,
     tag_command,
@@ -217,11 +221,19 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     # Extract Subparser
     parser_extract = subparsers.add_parser("extract", help="Extract registers from documentation")
     add_common_flags(parser_extract)
-    parser_extract.add_argument("input_file", help="Source file (PDF/Excel/CSV/XML)")
+    parser_extract.add_argument(
+        "input_file", help="Source file (PDF/Excel/CSV/XML/JSON/MD/HTML/DOCX/YAML)"
+    )
     parser_extract.add_argument("-o", "--output", help="Output CSV")
     parser_extract.add_argument("--mapping", help="Mapping JSON")
     parser_extract.add_argument("--sheet", help="Excel sheet")
     parser_extract.add_argument("--pages", help="PDF pages")
+    parser_extract.add_argument(
+        "--ocr",
+        action="store_true",
+        default=False,
+        help="Enable optional OCR fallback for scanned raster PDFs",
+    )
     parser_extract.add_argument("--address-offset", type=int, default=0, help="Address offset")
     parser_extract.add_argument(
         "--canonical-tags", action="store_true", help="Infer canonical SunPM tags during extraction"
@@ -259,7 +271,9 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     add_common_flags(parser_run)
     add_sunspec_flags(parser_run)
     add_protocol_intel_flags(parser_run)
-    parser_run.add_argument("input_file", nargs="?", help="Source file (PDF/Excel/CSV/XML)")
+    parser_run.add_argument(
+        "input_file", nargs="?", help="Source file (PDF/Excel/CSV/XML/JSON/MD/HTML/DOCX/YAML)"
+    )
     parser_run.add_argument("-o", "--output", help="Output definition CSV")
     parser_run.add_argument("--manufacturer", help="Manufacturer name")
     parser_run.add_argument("--model", help="Model name")
@@ -268,6 +282,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_run.add_argument("--mapping", help="Mapping JSON")
     parser_run.add_argument("--sheet", help="Excel sheet")
     parser_run.add_argument("--pages", help="PDF pages")
+    parser_run.add_argument(
+        "--ocr",
+        action="store_true",
+        default=False,
+        help="Enable optional OCR fallback for scanned raster PDFs",
+    )
     parser_run.add_argument("--protocol", default="Modbus")
     parser_run.add_argument("--category", default="Inverter")
     parser_run.add_argument("--forced-write", default="")
@@ -286,6 +306,18 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_run.add_argument(
         "--no-validate", action="store_true", help="Skip post-generation validation"
     )
+    parser_run.add_argument(
+        "--target",
+        "--export-format",
+        dest="export_targets",
+        action="append",
+        default=None,
+        help="Optional extra export target(s) via IR v3 BackendRegistry (repeatable or comma-separated)",
+    )
+    parser_run.add_argument(
+        "--export-dir",
+        help="Directory to write exported backend artifacts (defaults to output directory)",
+    )
 
     # Compile (unified DefinitionCompiler)
     parser_compile = subparsers.add_parser(
@@ -294,7 +326,9 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     )
     add_common_flags(parser_compile)
     add_protocol_intel_flags(parser_compile)
-    parser_compile.add_argument("input_file", help="Source file (PDF/Excel/CSV/XML/JSON)")
+    parser_compile.add_argument(
+        "input_file", help="Source file (PDF/Excel/CSV/XML/JSON/MD/HTML/DOCX/YAML)"
+    )
     parser_compile.add_argument("-o", "--output", help="Output WebdynSunPM CSV path")
     parser_compile.add_argument("--manufacturer", required=True, help="Manufacturer name")
     parser_compile.add_argument("--model", required=True, help="Model name")
@@ -304,6 +338,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_compile.add_argument("--mapping", help="Mapping JSON")
     parser_compile.add_argument("--sheet", help="Excel sheet")
     parser_compile.add_argument("--pages", help="PDF pages")
+    parser_compile.add_argument(
+        "--ocr",
+        action="store_true",
+        default=False,
+        help="Enable optional OCR fallback for scanned raster PDFs",
+    )
     parser_compile.add_argument("--address-offset", type=int, default=0, help="Address offset")
     parser_compile.add_argument(
         "--encoding",
@@ -338,6 +378,27 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         "--verify-loopback", action="store_true", help="Run closed-loop VirtualModbusServer check"
     )
     parser_compile.add_argument("--scorecard-json", help="Save JSON compile summary & scorecard")
+    parser_compile.add_argument(
+        "--target",
+        "--export-format",
+        dest="export_targets",
+        action="append",
+        default=None,
+        help=(
+            "Target export backend(s), repeatable or comma-separated "
+            "(webdyn_sunpm, webdyn_classic, sunspec_json, commissioning_bundle, "
+            "mbpoll, home_assistant, telegraf, ir_json)"
+        ),
+    )
+    parser_compile.add_argument(
+        "--export-dir",
+        help="Directory to write multi-target backend artifacts (defaults to output directory)",
+    )
+    parser_compile.add_argument(
+        "--include-pdf",
+        action="store_true",
+        help="Attempt optional PDF rendering when commissioning_bundle target is selected",
+    )
     parser_compile.add_argument("--force", action="store_true", help="Force overwrite output files")
 
     # Report
@@ -672,6 +733,80 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     )
     parser_cat_sources.add_argument("--json", action="store_true", help="Output summary as JSON")
 
+    # Verify-Live Subparser (strictly read-only)
+    parser_verify_live = subparsers.add_parser(
+        "verify-live",
+        help="Verify a definition CSV against a live Modbus device (strictly read-only)",
+    )
+    add_common_flags(parser_verify_live)
+    parser_verify_live.add_argument("definition_file", help="WebdynSunPM definition CSV to verify")
+    vl_target = parser_verify_live.add_mutually_exclusive_group(required=True)
+    vl_target.add_argument("--host", help="Modbus TCP target host/IP")
+    vl_target.add_argument("--rtu-port", help="Modbus RTU serial port (e.g. COM3, /dev/ttyUSB0)")
+    parser_verify_live.add_argument(
+        "--port", type=int, default=502, help="Modbus TCP port (default: 502)"
+    )
+    parser_verify_live.add_argument(
+        "--unit-id", type=int, default=1, help="Modbus unit/slave ID (default: 1)"
+    )
+    parser_verify_live.add_argument(
+        "--baudrate", type=int, default=9600, help="Modbus RTU baudrate (default: 9600)"
+    )
+    parser_verify_live.add_argument(
+        "--timeout", type=float, default=2.0, help="Transport timeout in seconds (default: 2.0)"
+    )
+    parser_verify_live.add_argument(
+        "--max-registers",
+        type=int,
+        default=250,
+        help="Maximum register rows to read from target (default: 250)",
+    )
+    parser_verify_live.add_argument(
+        "--fingerprint",
+        action="store_true",
+        help="Run address-convention and endianness fingerprinting diagnostics",
+    )
+    parser_verify_live.add_argument("--json", action="store_true", help="Output report as JSON")
+
+    # Probe Subparser (strictly read-only)
+    parser_probe = subparsers.add_parser(
+        "probe",
+        help="Probe live Modbus target for SunSpec models and protocol parameters (read-only)",
+    )
+    add_common_flags(parser_probe)
+    probe_target = parser_probe.add_mutually_exclusive_group(required=True)
+    probe_target.add_argument("--host", help="Modbus TCP target host/IP")
+    probe_target.add_argument("--rtu-port", help="Modbus RTU serial port (e.g. COM3, /dev/ttyUSB0)")
+    parser_probe.add_argument(
+        "--port", type=int, default=502, help="Modbus TCP port (default: 502)"
+    )
+    parser_probe.add_argument(
+        "--unit-id", type=int, default=1, help="Modbus unit/slave ID (default: 1)"
+    )
+    parser_probe.add_argument(
+        "--sunspec",
+        action="store_true",
+        help="Scan for SunSpec 0x53756E53 header and enumerate active models",
+    )
+    parser_probe.add_argument(
+        "--base",
+        type=int,
+        default=None,
+        help="Explicit SunSpec/probe base address (default: scan 40000, 40001, 50000)",
+    )
+    parser_probe.add_argument(
+        "--fingerprint",
+        action="store_true",
+        help="Fingerprint address convention (N vs N+1 vs N-1) and byte order",
+    )
+    parser_probe.add_argument(
+        "--baudrate", type=int, default=9600, help="Modbus RTU baudrate (default: 9600)"
+    )
+    parser_probe.add_argument(
+        "--timeout", type=float, default=2.0, help="Transport timeout in seconds (default: 2.0)"
+    )
+    parser_probe.add_argument("--json", action="store_true", help="Output report as JSON")
+
     for sub in (parser_extract, parser_run, parser_generate, parser_validate, parser_compile):
         sub.add_argument(
             "--diagnostics",
@@ -837,6 +972,8 @@ def _run_cli(
         "duplicates": ("duplicates_command", duplicates_command),
         "consolidate": ("consolidate_command", consolidate_command),
         "catalog": ("catalog_command", catalog_command),
+        "verify-live": ("verify_live_command", verify_live_command),
+        "probe": ("probe_command", probe_command),
     }
     entry = simple_cmds.get(args.command)
     if entry is not None:
