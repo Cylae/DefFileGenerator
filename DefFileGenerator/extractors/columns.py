@@ -215,7 +215,7 @@ _REGISTER_TYPES = {
 }
 _SECTION_CODE = re.compile(
     r"\b(?:function\s+code|code\s+fonction|\bfc\b|\bfc(?=\d))\s*(?:[:=]\s*)?"
-    r"(0x(?:0[1-6f]|1[056])|0?[1-6]|1[056])\b",
+    r"(0x(?:0[1-6f]|10)|0?[1-6]|1[056])\b",
     re.IGNORECASE,
 )
 _SECTION_LABEL = re.compile(
@@ -742,6 +742,8 @@ def normalize_scaling(
         _report(line, "NOT_APPLICABLE", "Gain", "No gain specified for this register")
         row["Gain"] = ""
     values: dict[str, float] = {}
+    parsed_expression = False
+    expression_offset = 0.0
     for field in ("Gain", "Offset", "ScaleFactor", "Factor"):
         raw = row.get(field)
         if raw is None or not str(raw).strip():
@@ -756,19 +758,8 @@ def normalize_scaling(
                 if parsed_expr is not None:
                     expr_gain, expr_offset = parsed_expr
                     values["Factor"] = expr_gain
-                    if field == "ScaleFactor":
-                        row["ScaleFactor"] = "0"
-                    if expr_offset != 0.0:
-                        existing_off = str(row.get("Offset") or "").strip()
-                        if not existing_off:
-                            row["Offset"] = str(expr_offset)
-                            values["Offset"] = expr_offset
-                        else:
-                            base_off = Generator._parse_numeric(existing_off, default=math.nan)
-                            if math.isfinite(base_off):
-                                combined_off = base_off + expr_offset
-                                row["Offset"] = str(combined_off)
-                                values["Offset"] = combined_off
+                    parsed_expression = True
+                    expression_offset += expr_offset
                     _report(
                         line,
                         "SCALING_EXPR_PARSED",
@@ -790,6 +781,16 @@ def normalize_scaling(
             _report(line, "INVALID_SCALING", field, str(exc))
             raise ExtractionError(f"Invalid {field} at row {line}") from exc
         values[field] = parsed
+
+    # Validate every original field before an expression can replace its value.
+    if parsed_expression and "ScaleFactor" in row:
+        row["ScaleFactor"] = "0"
+    if expression_offset:
+        combined_offset = values.get("Offset", 0.0) + expression_offset
+        if not math.isfinite(combined_offset):
+            _report(line, "INVALID_SCALING", "Offset", "Non-finite combined offset")
+            raise ExtractionError(f"Invalid Offset at row {line}")
+        row["Offset"] = str(combined_offset)
 
     if "Factor" in values:
         row["Factor"] = str(values["Factor"])

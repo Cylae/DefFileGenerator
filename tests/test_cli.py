@@ -188,6 +188,8 @@ class TestCliEntryPoints(unittest.TestCase):
         with patch.object(sys, "argv", test_args), contextlib.redirect_stdout(buf):
             main()
         self.assertTrue(os.path.exists(self.csv_file))
+        self.assertIn("Test1", buf.getvalue())
+        self.assertIn("100", buf.getvalue())
 
     def test_def_file_gen_main_run_empty_extraction(self):
         from DefFileGenerator.main import main

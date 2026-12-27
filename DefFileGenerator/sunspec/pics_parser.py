@@ -159,13 +159,15 @@ class PICSParser:
 
         doc = PICSDocument(file_path=file_path)
 
+        from DefFileGenerator.extractors.security import ExtractionError
+
         try:
             raw_bytes = _read_excel_data(str(file_path))
             _check_excel_archive(raw_bytes)
             wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), data_only=True, read_only=True)
+        except ExtractionError:
+            raise
         except Exception as e:
-            if type(e).__name__ == "ExtractionError":
-                raise
             logger.warning(f"Could not open workbook {file_path}: {e}")
             return doc
 
