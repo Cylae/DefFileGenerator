@@ -163,6 +163,15 @@ class BatchModbusParser:
             summary["duration_seconds"] = round(time.monotonic() - start_time, 3)
             return summary
 
+        # Report failures belong in the batch summary. Reject a directory
+        # before dispatching workers or publishing any definitions.
+        if report_path and Path(report_path).is_dir():
+            reason = "The report path points to a directory."
+            summary["failures"] = 1
+            summary["errors"].append({"name": str(report_path), "error": reason})
+            summary["duration_seconds"] = round(time.monotonic() - start_time, 3)
+            return summary
+
         from DefFileGenerator.io_utils import staged_text_output
         from DefFileGenerator.main import _batch_destinations
 

@@ -9,9 +9,10 @@ import logging
 import os
 import sys
 from collections.abc import Callable
+from pathlib import Path
 
 from DefFileGenerator._version import __version__
-from DefFileGenerator.io_utils import staged_text_output, version_ledger_path
+from DefFileGenerator.io_utils import OutputPaths, staged_text_output, version_ledger_path
 
 from .commands_catalog import (
     catalog_command,
@@ -41,7 +42,7 @@ from .commands_quality import (
     train_command,
     validate_command,
 )
-from .metadata import _get_default_output, _guard_source_output, setup_logging
+from .metadata import _get_default_output, setup_logging
 
 
 def _build_arg_parser() -> argparse.ArgumentParser:
@@ -135,7 +136,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         p.add_argument(
             "--canonicalize-units",
             action="store_true",
-            help="Normalize engineering unit spellings (e.g. degC -> °C, ohm -> Ω)",
+            help="Normalize engineering unit spellings (e.g. watts -> W)",
         )
         p.add_argument(
             "--extract-units-from-name",
@@ -833,34 +834,21 @@ def _dispatch_diagnostic_command(
         dest = _get_default_output(args.manufacturer, args.model)
     report = getattr(args, "report", None)
     diag_path = getattr(args, "diagnostics", None)
-    if (
-        dest
-        and args.command in {"run", "generate", "compile"}
-        and not getattr(args, "template", False)
-    ):
-        ledger = version_ledger_path(dest)
-        if ledger:
-            for path in (
-                input_file,
-                getattr(args, "mapping", None),
-                dest,
-                report,
-                diag_path,
-            ):
-                _guard_source_output(path, str(ledger))
-    for source in (input_file, getattr(args, "mapping", None)):
-        for target in (dest, report, diag_path):
-            _guard_source_output(source, target)
-    _guard_source_output(dest, report)
-    _guard_source_output(dest, diag_path)
-    _guard_source_output(report, diag_path)
-    for aux in (getattr(args, "emit_ini", None), getattr(args, "scorecard_json", None)):
-        _guard_source_output(aux, diag_path)
+    ini = getattr(args, "emit_ini", None)
+    reserved = OutputPaths(Path(p) for p in (input_file, getattr(args, "mapping", None)) if p)
+    for target in (dest, ini, report, diag_path, getattr(args, "scorecard_json", None)):
+        reserved.reserve(target)
+    if args.command in {"run", "generate", "compile"} and not getattr(args, "template", False):
+        # Both Webdyn formats may update the same range ledger.
+        for ledger in {version_ledger_path(p) for p in (dest, ini) if p}:
+            reserved.reserve(ledger)
     if not diag_path:
         handler(args)
         return
     if os.path.exists(diag_path) and not getattr(args, "force", False):
         raise ValueError("Diagnostics destination already exists")
+    from DefFileGenerator.core.compiler import OutputCollisionError
+
     args.events = []
     success = False
     failure: BaseException | None = None
@@ -869,6 +857,9 @@ def _dispatch_diagnostic_command(
         try:
             handler(args)
             success = True
+        except OutputCollisionError:
+            # A backend artifact can itself be the requested diagnostics path.
+            raise
         except SystemExit as exc:
             if exc.code in (0, None):
                 success = True

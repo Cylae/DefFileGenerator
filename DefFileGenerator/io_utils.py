@@ -5,6 +5,7 @@ import fnmatch
 import io
 import os
 import shutil
+import stat
 import tempfile
 import threading
 import time
@@ -158,27 +159,49 @@ class OutputPaths:
     """Reserve distinct outputs against source names, links and concurrent jobs."""
 
     def __init__(self, sources: Iterable[Path] = ()) -> None:
-        self._names: set[str] = set()
+        self._files: set[Path] = set()
+        self._directories: set[Path] = set()
         self._identities: set[tuple[int, int]] = set()
         self._lock = threading.Lock()
         for path in sources:
             self._record(path, output=False)
 
     def _record(self, path: Path, *, output: bool) -> None:
-        resolved = os.path.normcase(os.fspath(path.resolve()))
+        resolved = path.resolve()
         try:
             info = path.stat()
+        except NotADirectoryError as exc:
+            raise ValueError(f"Destination parent is not a directory: {path}") from exc
         except FileNotFoundError:
-            identity = None
+            info = None
+
+        if output:
+            if info is not None and not stat.S_ISREG(info.st_mode):
+                raise ValueError(f"Expected a regular output file: {path}")
+            if (
+                resolved in self._files
+                or resolved in self._directories
+                or not self._files.isdisjoint(resolved.parents)
+                or (info is not None and (info.st_dev, info.st_ino) in self._identities)
+            ):
+                raise ValueError(f"Ambiguous destination: {path}")
+            if info is None:
+                # Windows can report a missing file even when an ancestor is a file.
+                for parent in path.parents:
+                    if parent.exists() or parent.is_symlink():
+                        if not parent.is_dir():
+                            raise ValueError(f"Destination parent is not a directory: {parent}")
+                        break
+
+        # Remember both roles so a future file cannot double as another file's
+        # directory, regardless of reservation order or whether it exists yet.
+        self._directories.update(resolved.parents)
+        if info is not None and stat.S_ISDIR(info.st_mode):
+            self._directories.add(resolved)
         else:
-            identity = (info.st_dev, info.st_ino)
-        if output and (
-            resolved in self._names or (identity is not None and identity in self._identities)
-        ):
-            raise ValueError(f"Ambiguous destination: {path}")
-        self._names.add(resolved)
-        if identity is not None:
-            self._identities.add(identity)
+            self._files.add(resolved)
+        if info is not None:
+            self._identities.add((info.st_dev, info.st_ino))
 
     def reserve(self, path: str | Path | None) -> None:
         if path:

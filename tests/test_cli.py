@@ -443,3 +443,211 @@ def test_cli_validate_rejects_non_canonical_type_and_bom(tmp_path):
     with pytest.raises(SystemExit) as exc:
         main(["validate", str(bad_csv)])
     assert exc.value.code != 0
+
+
+@pytest.mark.parametrize("command", ["run", "generate", "compile"])
+def test_conversion_help_works_on_legacy_console(command, monkeypatch):
+    import io
+
+    from DefFileGenerator.main import main
+
+    stream = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", stream)
+    with pytest.raises(SystemExit) as result:
+        main([command, "--help"])
+    assert result.value.code == 0
+    stream.seek(0)
+    assert "--canonicalize-units" in stream.read()
+
+
+@pytest.mark.parametrize("option", ["--scorecard-json", "--diagnostics", "--emit-ini", "-o"])
+def test_compile_reserves_both_implicit_ledgers(tmp_path, option):
+    from DefFileGenerator.main import main
+
+    source = tmp_path / "input.csv"
+    source.write_text("Address,Name,Type\n1,Current,U16\n", encoding="utf-8")
+    outputs = {
+        "-o": tmp_path / "A/WebdynSunPM/out.csv",
+        "--emit-ini": tmp_path / "B/WebdynSun/out.ini",
+    }
+    ledger = tmp_path / ("B" if option in ("--diagnostics", "-o") else "A") / "VERSIONS.json"
+    ledger.parent.mkdir()
+    ledger.write_bytes(b"{}")
+    outputs[option] = ledger
+    args = ["compile", str(source), "--manufacturer", "Lab", "--model", "Meter", "--force"]
+    for flag, path in outputs.items():
+        args.extend([flag, str(path)])
+    with pytest.raises(SystemExit) as result:
+        main(args)
+    assert result.value.code == 1
+    assert ledger.read_bytes() == b"{}"
+    assert all(not path.exists() for path in outputs.values() if path != ledger)
+
+
+@pytest.mark.parametrize(
+    ("command", "conflict"),
+    [
+        ("run", "--diagnostics"),
+        ("run", "--report"),
+        ("run", "--mapping"),
+        ("compile", "--diagnostics"),
+        ("compile", "--scorecard-json"),
+        ("compile", "--emit-ini"),
+    ],
+)
+def test_backend_preflight_preserves_outputs_even_with_force(tmp_path, command, conflict):
+    from DefFileGenerator.main import main
+
+    source = tmp_path / "input.csv"
+    source.write_text("Address,Name,Type\n1,Current,U16\n", encoding="utf-8")
+    primary = tmp_path / "out.csv"
+    primary.write_bytes(b"previous")
+    artifact = tmp_path / "out_ir_v3.json"
+    artifact.write_bytes(b"{}")
+    alias = tmp_path / "alias.json"
+    alias.hardlink_to(artifact)
+    args = [
+        command,
+        str(source),
+        "--manufacturer",
+        "Lab",
+        "--model",
+        "Meter",
+        "--force",
+        "-o",
+        str(primary),
+        "--target",
+        "telegraf,ir_json",
+        conflict,
+        str(alias),
+    ]
+    with pytest.raises(SystemExit) as result:
+        main(args)
+    assert result.value.code == 1
+    assert alias.samefile(artifact)
+    assert artifact.read_bytes() == b"{}"
+    assert primary.read_bytes() == b"previous"
+    assert not (tmp_path / "out_telegraf.toml").exists()
+
+
+def test_compile_webdyn_targets_share_native_outputs_and_ledger(tmp_path):
+    import json
+
+    from DefFileGenerator.main import main
+
+    source = tmp_path / "input.csv"
+    source.write_text("Address,Name,Type\n1,Current,U16\n", encoding="utf-8")
+    folder = tmp_path / "Lab/Meter"
+    output = folder / "WebdynSunPM/out.csv"
+    ini = folder / "WebdynSun/out.ini"
+    main(
+        [
+            "compile",
+            str(source),
+            "--manufacturer",
+            "Lab",
+            "--model",
+            "Meter",
+            "-o",
+            str(output),
+            "--emit-ini",
+            str(ini),
+            "--target",
+            "webdyn_sunpm,ir_json",
+        ]
+    )
+    assert output.read_bytes().startswith(b"Modbus;")
+    assert ini.read_bytes().startswith(b"Modbus_RequestsTables={")
+    assert json.loads((folder / "VERSIONS.json").read_bytes())["schema_version"] == "1.0"
+    assert json.loads(output.with_name("out_ir_v3.json").read_bytes())["registers"]
+
+
+@pytest.mark.parametrize("command", ["run", "compile"])
+@pytest.mark.parametrize(
+    "conflict", ["artifact_dir", "export_file", "primary", "future_primary", "valid"]
+)
+def test_backend_preflight_checks_directory_layout(tmp_path, command, conflict):
+    from DefFileGenerator.main import main
+
+    source = tmp_path / "input.csv"
+    source.write_text("Address,Name,Type,Action\n10,Current,U16,4\n", encoding="utf-8")
+    primary = tmp_path / "out.csv"
+    if conflict != "future_primary":
+        primary.write_bytes(b"old")
+    exports = tmp_path / "exports"
+    if conflict == "artifact_dir":
+        (exports / "out_ir_v3.json").mkdir(parents=True)
+    elif conflict == "export_file":
+        exports.write_bytes(b"old exports")
+        exports = exports / "nested"
+    elif conflict in ("primary", "future_primary"):
+        exports = primary
+    args = [
+        command,
+        str(source),
+        "-o",
+        str(primary),
+        "--manufacturer",
+        "Example",
+        "--model",
+        "Meter",
+        "--target",
+        "telegraf,ir_json",
+        "--export-dir",
+        str(exports),
+        "--force",
+    ]
+    if conflict == "valid":
+        main(args)
+        assert primary.read_bytes().startswith(b"Modbus;")
+        assert (exports / "out_telegraf.toml").is_file()
+        assert (exports / "out_ir_v3.json").is_file()
+        return
+    with pytest.raises(SystemExit) as result:
+        main(args)
+    assert result.value.code == 1
+    if conflict == "future_primary":
+        assert not primary.exists()
+    else:
+        assert primary.read_bytes() == b"old"
+    assert not (exports / "out_telegraf.toml").exists()
+
+
+@pytest.mark.parametrize("conflict", ["directory", "ancestor", "descendant"])
+def test_compile_rejects_conflicting_auxiliary_directories(tmp_path, conflict):
+    from DefFileGenerator.main import main
+
+    source = tmp_path / "input.csv"
+    source.write_text("Address,Name,Type\n1,Current,U16\n", encoding="utf-8")
+    primary = tmp_path / "out.csv"
+    primary.write_bytes(b"old")
+    ini = tmp_path / "out.ini"
+    score = tmp_path / "score.json"
+    if conflict == "directory":
+        score.mkdir()
+    elif conflict == "ancestor":
+        ini = score / ini.name
+    else:
+        score = ini / score.name
+    with pytest.raises(SystemExit) as result:
+        main(
+            [
+                "compile",
+                str(source),
+                "-o",
+                str(primary),
+                "--force",
+                "--manufacturer",
+                "Example",
+                "--model",
+                "Meter",
+                "--emit-ini",
+                str(ini),
+                "--scorecard-json",
+                str(score),
+            ]
+        )
+    assert result.value.code == 1
+    assert primary.read_bytes() == b"old"
+    assert not ini.exists()
+    assert not score.is_file()

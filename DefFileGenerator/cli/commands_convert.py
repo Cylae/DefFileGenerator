@@ -33,9 +33,9 @@ from DefFileGenerator.extractor import (
 from DefFileGenerator.io_utils import (
     OutputPaths,
     _atomic_replace,
+    atomic_copy_file,
     iter_definition_csvs,
     paths_refer_to_same_file,
-    staged_bytes_output,
     staged_text_output,
     version_ledger_path,
 )
@@ -245,7 +245,9 @@ def _plan_sunspec(
     return publish
 
 
-def _conversion_sunspec(args: argparse.Namespace, output: str | None) -> Callable[[], None] | None:
+def _conversion_sunspec(
+    args: argparse.Namespace, output: str | None, *, reserved: OutputPaths | None = None
+) -> Callable[[], None] | None:
     if getattr(args, "template", False):
         return None
     return _plan_sunspec(
@@ -258,6 +260,7 @@ def _conversion_sunspec(args: argparse.Namespace, output: str | None) -> Callabl
         base=getattr(args, "sunspec_base", None),
         ports=getattr(args, "sunspec_ports", None),
         force=getattr(args, "force", False),
+        reserved=reserved,
         protected=(
             getattr(args, "mapping", None),
             getattr(args, "report", None),
@@ -356,51 +359,59 @@ def _parse_export_targets(raw_targets: Any) -> tuple[str, ...]:
     return tuple(parsed)
 
 
-def _write_backend_artifacts(
-    csv_path: str | Path,
-    targets: tuple[str, ...],
-    export_dir: str | Path,
-    *,
-    force: bool = False,
-    input_file: str | None = None,
-    encoding: str = "utf-8",
-) -> None:
-    if not targets:
-        return
-    from DefFileGenerator.core.backends.base import BackendContext, BackendRegistry
-    from DefFileGenerator.core.ir import ir_from_csv_text
+def _run_with_exports(
+    args: argparse.Namespace,
+    config: GeneratorConfig,
+    gen_fn: Callable[..., Any],
+    mapped_data: Iterator[dict[str, Any]] | None,
+    output: str,
+) -> Callable[[], None] | None:
+    """Stage generation until every requested backend has reserved its outputs."""
+    from dataclasses import replace
 
-    csv_p = Path(csv_path)
-    enc_norm = (encoding or "utf-8").strip().lower().replace("_", "-")
-    read_enc = "utf-8-sig" if enc_norm in {"utf-8", "utf8"} else encoding
-    with open(csv_p, encoding=read_enc, newline="") as fp:
-        csv_text = fp.read()
-    ir = ir_from_csv_text(csv_text)
-    registry = BackendRegistry.default()
-    ctx = BackendContext(csv_content=csv_text, filename_stem=csv_p.stem)
-    results = registry.export_many(ir, targets, context=ctx)
-    out_dir = Path(export_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for target_name, res in results.items():
-        if not res.success:
-            raise ValueError(f"Export target {target_name!r} failed: {res.diagnostics}")
-        for art in res.artifacts:
-            safe_name = Path(art.filename).name
-            if not safe_name:
-                continue
-            dest = out_dir / safe_name
-            _guard_source_output(input_file, str(dest))
-            if paths_refer_to_same_file(str(dest), str(csv_p)):
-                continue
-            if dest.exists() and not force:
-                logging.error(f"Output file '{dest}' already exists. Use --force to overwrite.")
-                sys.exit(1)
-            if isinstance(art.content, bytes):
-                with staged_bytes_output(str(dest)) as bfp:
-                    bfp.write(art.content)
-            else:
-                with staged_text_output(str(dest), encoding=art.encoding) as tfp:
-                    tfp.write(art.content)
+    from DefFileGenerator.core.backends.base import BackendContext, BackendRegistry
+    from DefFileGenerator.core.compiler import plan_backend_writes, publish_backend_writes
+    from DefFileGenerator.core.ir import ir_from_csv_text
+    from DefFileGenerator.versioning import sync_versioning_for_output
+
+    csv_path = Path(output)
+    targets = _parse_export_targets(args.export_targets)
+    reserved = OutputPaths(
+        Path(p)
+        for p in (
+            args.input_file,
+            getattr(args, "mapping", None),
+            getattr(args, "report", None),
+            getattr(args, "diagnostics", None),
+        )
+        if p
+    )
+    reserved.reserve(csv_path)
+    reserved.reserve(version_ledger_path(csv_path))
+    publish_sunspec = _conversion_sunspec(args, output, reserved=reserved)
+    with tempfile.TemporaryDirectory(prefix="dfg_run_") as stage:
+        candidate = Path(stage) / "definition.csv"
+        if gen_fn(replace(config, output=str(candidate)), input_data=mapped_data) is False:
+            raise ValueError("Definition generation failed.")
+        with candidate.open(encoding=config.encoding, newline="") as stream:
+            csv_text = stream.read()
+        ir = ir_from_csv_text(csv_text)
+        ctx = BackendContext(csv_content=csv_text, filename_stem=csv_path.stem)
+        results = BackendRegistry.default().export_many(ir, targets, context=ctx)
+        for name, result in results.items():
+            if not result.success:
+                raise ValueError(f"Export target {name!r} failed: {result.diagnostics}")
+        writes = plan_backend_writes(
+            results,
+            Path(getattr(args, "export_dir", None) or csv_path.parent),
+            reserved,
+            target_csv=csv_path,
+            overwrite=getattr(args, "force", False),
+        )
+        atomic_copy_file(candidate, csv_path)
+        sync_versioning_for_output(csv_path)
+        publish_backend_writes(writes)
+    return publish_sunspec
 
 
 def run_command(
@@ -476,10 +487,13 @@ def run_command(
         canonicalize_units=getattr(args, "canonicalize_units", False),
         extract_units_from_name=getattr(args, "extract_units_from_name", False),
     )
-    publish_sunspec = _conversion_sunspec(args, output_file)
-    if gen_fn(config, input_data=mapped_data) is False:
-        logging.error("Definition generation failed.")
-        sys.exit(1)
+    if output_file and not template and getattr(args, "export_targets", None):
+        publish_sunspec = _run_with_exports(args, config, gen_fn, mapped_data, output_file)
+    else:
+        publish_sunspec = _conversion_sunspec(args, output_file)
+        if gen_fn(config, input_data=mapped_data) is False:
+            logging.error("Definition generation failed.")
+            sys.exit(1)
 
     out_encoding = getattr(args, "encoding", "utf-8") or "utf-8"
     if output_file and not getattr(args, "no_validate", False) and not template:
@@ -504,23 +518,6 @@ def run_command(
 
     if publish_sunspec:
         publish_sunspec()
-
-    raw_targets = getattr(args, "export_targets", None)
-    if output_file and not template and raw_targets:
-        try:
-            targets = _parse_export_targets(raw_targets)
-            exp_dir = getattr(args, "export_dir", None) or str(Path(output_file).parent)
-            _write_backend_artifacts(
-                output_file,
-                targets,
-                exp_dir,
-                force=getattr(args, "force", False),
-                input_file=input_file,
-                encoding=out_encoding,
-            )
-        except ValueError as exc:
-            logging.error(f"Multi-target export failed: {exc}")
-            sys.exit(1)
 
 
 def _convert_single_doc(
@@ -898,7 +895,11 @@ def batch_command(
 
 def compile_command(args: argparse.Namespace) -> None:
     """Subcommand handler for 'compile': unified extraction, protocol-intel, INI packing, scorecard & loopback."""
-    from DefFileGenerator.core.compiler import CompileOptions, DefinitionCompiler
+    from DefFileGenerator.core.compiler import (
+        CompileOptions,
+        DefinitionCompiler,
+        OutputCollisionError,
+    )
 
     input_file = getattr(args, "input_file", None)
     if not input_file or not os.path.exists(input_file):
@@ -988,8 +989,14 @@ def compile_command(args: argparse.Namespace) -> None:
             output_ini=output_ini,
             export_dir=export_dir,
             overwrite=bool(getattr(args, "force", False)),
-            _protected_paths=(mapping_path,) if mapping_path else (),
+            _protected_paths=tuple(
+                path
+                for path in (mapping_path, scorecard_json, getattr(args, "diagnostics", None))
+                if path
+            ),
         )
+    except OutputCollisionError:
+        raise
     except (OSError, ValueError, ExtractionError) as exc:
         if isinstance(exc, ExtractionError) and exc.code:
             diag_events = getattr(args, "events", None)

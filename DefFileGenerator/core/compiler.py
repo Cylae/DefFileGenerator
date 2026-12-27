@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.core.backends.base import (
+    BackendArtifact,
     BackendContext,
     BackendRegistry,
     BackendResult,
@@ -30,6 +31,7 @@ from DefFileGenerator.core.protocol_intel import (
 )
 from DefFileGenerator.core.sanitization import parse_numeric
 from DefFileGenerator.io_utils import (
+    OutputPaths,
     paths_refer_to_same_file,
     staged_bytes_output,
     staged_text_output,
@@ -281,6 +283,55 @@ class CompileResult:
         }
 
 
+class OutputCollisionError(ValueError):
+    """Output paths overlap, so even publishing diagnostics could destroy data."""
+
+
+def plan_backend_writes(
+    results: Mapping[str, BackendResult],
+    export_dir: Path,
+    reserved: OutputPaths,
+    *,
+    target_csv: Path | None,
+    target_ini: Path | None = None,
+    overwrite: bool,
+) -> list[tuple[Path, BackendArtifact]]:
+    """Check all actual artifact names before publishing the first output."""
+    native = {"webdyn_sunpm": target_csv, "webdyn_classic": target_ini}
+    writes: list[tuple[Path, BackendArtifact]] = []
+    for name, result in results.items():
+        for art in result.artifacts:
+            dest = export_dir / Path(art.filename).name
+            # A native backend can reuse its own primary file, but a separate
+            # hard link would stop referring to it after atomic replacement.
+            primary = native.get(name)
+            if primary is not None and dest.absolute() == primary.absolute():
+                continue
+            try:
+                reserved.reserve(dest)
+            except ValueError as exc:
+                raise OutputCollisionError(
+                    f"Output path {dest} must differ from source document and other outputs."
+                ) from exc
+            if not overwrite and dest.exists():
+                raise FileExistsError(
+                    f"Output file '{dest}' already exists. Use --force to overwrite."
+                )
+            writes.append((dest, art))
+    return writes
+
+
+def publish_backend_writes(writes: Iterable[tuple[Path, BackendArtifact]]) -> None:
+    for dest, art in writes:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if isinstance(art.content, bytes):
+            with staged_bytes_output(str(dest)) as binary:
+                binary.write(art.content)
+        else:
+            with staged_text_output(str(dest), encoding=art.encoding) as stream:
+                stream.write(art.content)
+
+
 class DefinitionCompiler:
     """Unified compiler orchestrating IR v3, tagging, INI packing, scoring, loopback, and backends."""
 
@@ -357,13 +408,13 @@ class DefinitionCompiler:
         target_csv = Path(output_csv) if output_csv is not None else None
         target_ini = Path(output_ini) if output_ini is not None else None
         target_export_dir = Path(export_dir) if export_dir is not None else None
-        protected_list = [Path(p) for p in _protected_paths if p is not None]
-        for dest in (target_csv, target_ini):
-            if dest is None:
-                continue
-            for prot in protected_list:
-                if paths_refer_to_same_file(str(dest), str(prot)):
-                    raise ValueError(f"Output path {dest} must differ from source document.")
+        reserved = OutputPaths(Path(p) for p in _protected_paths)
+        outputs = [dest for dest in (target_csv, target_ini) if dest is not None]
+        # Sibling WebdynSun and WebdynSunPM folders intentionally share a ledger.
+        for ledger in {version_ledger_path(dest) for dest in outputs}:
+            reserved.reserve(ledger)
+        for dest in outputs:
+            reserved.reserve(dest)
             if not overwrite and dest.exists():
                 raise FileExistsError(
                     f"Output file '{dest}' already exists. Use --force to overwrite."
@@ -607,32 +658,18 @@ class DefinitionCompiler:
             if overall_success:
                 from DefFileGenerator.versioning import sync_versioning_for_output
 
-                export_writes: list[tuple[Path, str | bytes, str]] = []
-                if target_export_dir is not None and exported_targets:
-                    for b_res in exported_targets.values():
-                        for art in b_res.artifacts:
-                            safe_name = Path(art.filename).name
-                            if not safe_name:
-                                continue
-                            dest_path = target_export_dir / safe_name
-                            if target_csv is not None and paths_refer_to_same_file(
-                                str(dest_path), str(target_csv)
-                            ):
-                                continue
-                            if target_ini is not None and paths_refer_to_same_file(
-                                str(dest_path), str(target_ini)
-                            ):
-                                continue
-                            for prot in protected_list:
-                                if paths_refer_to_same_file(str(dest_path), str(prot)):
-                                    raise ValueError(
-                                        f"Output path {dest_path} must differ from source document."
-                                    )
-                            if not overwrite and dest_path.exists():
-                                raise FileExistsError(
-                                    f"Output file '{dest_path}' already exists. Use --force to overwrite."
-                                )
-                            export_writes.append((dest_path, art.content, art.encoding))
+                export_writes = (
+                    plan_backend_writes(
+                        exported_targets,
+                        target_export_dir,
+                        reserved,
+                        target_csv=target_csv,
+                        target_ini=target_ini,
+                        overwrite=overwrite,
+                    )
+                    if target_export_dir is not None
+                    else []
+                )
 
                 if target_csv is not None:
                     target_csv.parent.mkdir(parents=True, exist_ok=True)
@@ -644,15 +681,7 @@ class DefinitionCompiler:
                     with staged_text_output(str(target_ini), encoding="utf-8") as fp:
                         fp.write(ini_content)
                     sync_versioning_for_output(target_ini)
-                if target_export_dir is not None and export_writes:
-                    target_export_dir.mkdir(parents=True, exist_ok=True)
-                    for dest_path, content, art_encoding in export_writes:
-                        if isinstance(content, bytes):
-                            with staged_bytes_output(str(dest_path)) as bfp:
-                                bfp.write(content)
-                        else:
-                            with staged_text_output(str(dest_path), encoding=art_encoding) as tfp:
-                                tfp.write(content)
+                publish_backend_writes(export_writes)
 
         return CompileResult(
             success=overall_success,
