@@ -1,7 +1,7 @@
 {
   "phase": "IN_PROGRESS",
   "branch": "fix/dev-validation",
-  "commit": "0552b89e",
+  "commit": "ea89be96",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -46,8 +46,21 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Check Classic verification and split64 preview in the web lab.",
+  "next_micro_task": "Verify the integrated branch against the full catalog, packaged CLI and browser workflows.",
   "work_log": [
+    {
+      "done": "Use the same split64 policy for lab verification, CSV packing previews and automatic Classic export. Hide stale browser results on retries.",
+      "sources": [
+        "web/services/documents.py",
+        "web/services/lab.py",
+        "web/frontend/08_lab.js",
+        "web/static/app.js",
+        "tests/test_web_playwright_e2e.py",
+        "tests/test_web_v2_routers.py"
+      ],
+      "date": "2026-12-27",
+      "base_commit": "ea89be96"
+    },
     {
       "done": "Derive DER 701, 702, 704 and 714 layouts from the archived SunSpec JSON models. Validate ports, types and scaling against Kaco and Fronius PICS and exclude unavailable measurements.",
       "sources": [
@@ -321,6 +334,6 @@
       }
     ]
   },
-  "commit_hash": "0552b89e",
-  "updated_at": "2026-12-27T07:33:53+00:00"
+  "commit_hash": "ea89be96",
+  "updated_at": "2026-12-27T07:35:02+00:00"
 }

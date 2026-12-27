@@ -805,3 +805,36 @@ def test_failed_loopback_prevents_successful_web_export() -> None:
         )
     assert response.status_code == 400
     assert "loopback" in response.json()["detail"]
+
+
+def test_lab_and_csv_preview_account_for_both_classic_halves() -> None:
+    from web.services.documents import compute_ini_packing_breakdown_from_csv
+
+    text = (
+        "Modbus;Meter;Lab;M;;;;;;;\r\n"
+        "1;3;10;U64;;Energy;;1;0;Wh;4\r\n"
+        "2;3;14;U32_W;;Counter;;1;0;;4\r\n"
+    )
+    response = client.post("/api/lab/simulate", json={"csv_content": text, "verify_ini": True})
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["passed"] is True
+    assert result["ini_signals_verified"] == result["csv_signals_verified"] == 2
+    breakdown = compute_ini_packing_breakdown_from_csv(text)
+    assert breakdown is not None
+    assert breakdown["variable_count"] == 3
+    assert breakdown["used_words"] == 6
+    assert breakdown["skipped_count"] == 0
+
+
+def test_lab_never_downgrades_a_requested_ini_check_to_csv_only() -> None:
+    from web.services.documents import compute_ini_packing_breakdown_from_csv
+
+    text = "Modbus;Meter;Lab;M;;;;;;;\r\n1;3;10;F32_B;;Power;;1;0;W;4\r\n"
+    response = client.post("/api/lab/simulate", json={"csv_content": text, "verify_ini": True})
+    assert response.status_code == 400
+    assert "Classic" in response.json()["detail"]
+    assert compute_ini_packing_breakdown_from_csv(text) is None
+    csv_only = client.post("/api/lab/simulate", json={"csv_content": text, "verify_ini": False})
+    assert csv_only.status_code == 200
+    assert csv_only.json()["passed"] is True

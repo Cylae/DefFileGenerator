@@ -46,6 +46,7 @@
 
     if (labRunBtn && labRunBtn.addEventListener) {
         labRunBtn.addEventListener('click', async () => {
+            labResultsSection?.classList.add('hidden');
             const filename = labFilenameInput ? labFilenameInput.value.trim() : '';
             const csvContent = labCsvInput ? labCsvInput.value.trim() : '';
             if (!filename && !csvContent) {

@@ -110,6 +110,8 @@ The generator parses and normalizes diverse vendor notations:
 5. **Character Strings (`STR<n>`)**: `address_length` notation (e.g. `30030_20` for 20 characters).
 6. **Raw Bytes (`RAW`)**: `address_byte_length` notation (e.g. `30040_10` for 5 Modbus 16-bit words). Byte length must be an even positive integer.
 
+With `--address-convention modicon5` or `modicon6`, the CLI and Web Studio read numeric references as decimal, including leading zeros. Explicit function codes and section headings take precedence over the reference prefix. The generator converts the reference to a zero-based address, then applies `--address-offset` once. For example, `00012` with `modicon5` and offset `2` becomes FC01 at address `13`. With those same options, `30001` becomes FC04 at address `2`.
+
 Every register's complete occupied span must fit in the address space `0..65535`, including multiword numeric types, strings, raw bytes, and network-address types. For example, `U16` at `65535` is valid, while `U32` there extends past the final Modbus word and fails strict validation.
 
 Numeric Excel addresses equal to zero are preserved. A supplied `Factor`, including zero, takes precedence over `Gain`; a reciprocal gain retains its precision until final six-decimal coefficient formatting. When `RAW` uses a separate `Length` column, that length is interpreted in bytes; a `Quantity` or register-count column is converted from words to bytes.
@@ -179,6 +181,10 @@ The generator computes these coefficients automatically:
 ---
 
 ## 📄 Official WebdynSunPM CSV Definition Structure
+
+The generator omits placeholder labels such as `Reserved 12` even if extraction marked them disabled. A named signal with action `0` remains disabled.
+
+When compiling a Classic INI, the default split mode keeps both raw 32-bit halves of each 64-bit measurement. If a layout cannot be represented, the conversion reports an error. The web lab checks the same split layout when INI verification is enabled.
 
 The generated definition is a semicolon-delimited (`;`) CSV file encoded in **strict UTF-8 without BOM** (in accordance with the Apollo Production Pillars).
 

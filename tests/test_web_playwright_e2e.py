@@ -194,3 +194,28 @@ def test_web_studio_e2e_workflows(
         assert page_errors == [], f"Uncaught page errors detected: {page_errors}"
     finally:
         context.close()
+
+
+def test_lab_clears_previous_success_when_classic_conversion_fails(
+    live_server_url: str, playwright_browser: object
+) -> None:
+    context = playwright_browser.new_context()  # type: ignore[attr-defined]
+    try:
+        page = context.new_page()
+        page.goto(live_server_url, wait_until="networkidle")
+        page.click("#tabBtnLab")
+        text = "Modbus;Meter;Lab;M;;;;;;;\n1;3;10;U64;;Energy;;1;0;Wh;4\n"
+        page.fill("#labCsvInput", text)
+        page.click("#labRunBtn")
+        panel = page.locator("#labResultsSection")
+        panel.wait_for(state="visible", timeout=15000)
+        assert "Loopback PASS" in page.locator("#labStatusBadge").inner_text()
+        assert "INI: 1" in page.locator("#labSignalsBadge").inner_text()
+
+        page.fill("#labCsvInput", text.replace("U64", "F32_B"))
+        with page.expect_response("**/api/lab/simulate") as response:
+            page.click("#labRunBtn")
+        assert response.value.status == 400
+        panel.wait_for(state="hidden", timeout=3000)
+    finally:
+        context.close()

@@ -238,14 +238,18 @@ def compute_ini_packing_breakdown_from_csv(csv_text: str) -> dict[str, Any] | No
     ]
     if len(rows) < 2:
         return None
-    data_rows = [r for r in rows[1:] if len(r) == 11]
-    if not data_rows:
-        return None
     try:
         ini_text, skipped = render_webdynsun_ini_from_rows(
-            data_rows, split_64bit=False, max_gap=4, max_read_regs=64
+            rows[1:],
+            split_64bit=True,
+            allow_compatible_layouts=True,
+            max_gap=4,
+            max_read_regs=64,
+            sort_for_packing=True,
         )
     except ValueError:
+        return None
+    if skipped:
         return None
     breakdown = parse_ini_packing_breakdown(ini_text)
     breakdown["skipped_count"] = len(skipped)

@@ -203,12 +203,19 @@ def run_virtual_lab_simulation(
             candidate_ini = tmp_root / "lab_definition.ini"
             try:
                 convert_sunpm_csv_to_webdynsun_ini(
-                    csv_path, candidate_ini, split_64bit=False, optimize=True
+                    csv_path,
+                    candidate_ini,
+                    split_64bit=True,
+                    allow_compatible_layouts=True,
+                    optimize=True,
                 )
-                if candidate_ini.is_file():
-                    ini_path = candidate_ini
-            except (OSError, ValueError):
-                ini_path = None
+            except (ValueError, csv.Error) as exc:
+                raise HTTPException(
+                    status_code=400, detail=f"Classic INI verification unavailable: {exc}"
+                ) from exc
+            if not candidate_ini.is_file():
+                raise HTTPException(status_code=500, detail="Classic INI was not generated.")
+            ini_path = candidate_ini
 
         try:
             synth = build_unit_from_csv(

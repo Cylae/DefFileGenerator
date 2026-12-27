@@ -67,6 +67,8 @@ Les suffixes `_W`, `_B` et `_WB` indiquent respectivement une inversion des mots
 
 Le dernier mot doit rester inférieur ou égal à 65535. Un `U64` peut commencer à 65532 au maximum. Pour `BITS`, la forme est `adresse_premierBit_longueur`. Le premier bit va de 0 à 15, la longueur est positive et la somme ne dépasse pas 16. Les champs `100_0_4` et `100_4_4` sont distincts. Le champ `100_2_4` chevaucherait les deux. Les mêmes adresses dans deux espaces FC03 et FC04 sont indépendantes.
 
+Avec `--address-convention modicon5` ou `modicon6`, la CLI et l’interface web lisent les références numériques en décimal, y compris les zéros initiaux. Un code fonction explicite ou un en-tête de section prime sur le préfixe. Le générateur calcule l’adresse à base zéro, puis applique `--address-offset` une seule fois. Avec `modicon5` et un décalage de `2`, `00012` donne FC01 à l’adresse `13` et `30001` donne FC04 à l’adresse `2`.
+
 ## Conversion physique
 
 Le calcul suit `valeur = brut × CoefA + CoefB`, avec `CoefA = Factor × 10^ScaleFactor` et `CoefB = Offset`. En l’absence de facteur explicite, un gain de 10 donne un multiplicateur de 0,1. Un facteur explicite égal à zéro reste prioritaire. Pour un brut de 2305, un facteur de 0,1 et un décalage nul, la valeur attendue est 230,5 V. Employez le point décimal dans les fichiers. Les coefficients non finis et les diviseurs nuls ne permettent pas une conversion fiable.
@@ -81,5 +83,9 @@ Modbus;Meter;Lab;Demo;;;;;;;
 ```
 
 L’ordre est `Index;Info1;Info2;Info3;Info4;Name;Tag;CoefA;CoefB;Unit;Action`. L’index commence à 1. `Info1` vaut 1 pour les bobines, 2 pour les entrées discrètes, 3 pour les registres de maintien et 4 pour les registres d’entrée. `Info2` porte l’adresse, `Info3` le type et `Info4` est réservé. Le code d’action de télémétrie est 4.
+
+Le générateur omet les lignes de réserve telles que `Reserved 12`, même si l’extraction les a désactivées. Un signal nommé avec une action `0` reste désactivé.
+
+Par défaut, la compilation Classic conserve les deux moitiés de chaque mesure 64 bits. Si le format ne permet pas de représenter une disposition, la conversion signale une erreur. Le laboratoire web vérifie le même découpage lorsque le contrôle INI est activé.
 
 Le fichier INI Classic sépare les requêtes à dix champs et les variables à douze champs. Le [convertisseur](../../DefFileGenerator/webdynsun_ini.py) propose un mode explicite `split_64bit=True` pour exposer les deux moitiés de 32 bits en lecture. La seconde paire de mots commence deux adresses après la première. Conservez les métadonnées et utilisez `read_split_metadata` puis `reassemble_split_value` pour respecter le signe, le type et les permutations. Deux moitiés brutes représentent une seule mesure physique. Le mode historique peut omettre des types non représentables. Comparez les variables attendues aux sorties avant déploiement.
