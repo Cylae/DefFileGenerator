@@ -12,19 +12,126 @@ import hashlib
 import json
 import os
 import re
+import threading
+from collections import OrderedDict
 from collections.abc import Mapping
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import iter_definition_csvs
-from DefFileGenerator.production_governor import VALID_PREFIXES, verify_file_pillars
+from DefFileGenerator.production_governor import (
+    VALID_PREFIXES,
+    _verify_file_pillars_core,
+    verify_file_pillars,
+)
 from DefFileGenerator.webdynsun_ini import (
+    _verify_ini_content,
     convert_sunpm_csv_to_webdynsun_ini,
     render_webdynsun_ini_from_rows,
     verify_webdynsun_ini,
 )
+
+_ORIG_ITER_DEFINITION_CSVS = iter_definition_csvs
+_ORIG_VERIFY_FILE_PILLARS = verify_file_pillars
+_ORIG_VERIFY_WEBDYNSUN_INI = verify_webdynsun_ini
+_ORIG_RENDER_INI_FROM_ROWS = render_webdynsun_ini_from_rows
+
+_VERIFY_CACHE_MAX = 4096
+_VERIFY_CACHE_LOCK = threading.Lock()
+# Key: (csv_abs, csv_dev, csv_ino, csv_mtime_ns, csv_size, ini_abs, ini_dev, ini_ino, ini_mtime_ns, ini_size, strict_crlf, check_ini_parity)
+_VERIFY_FILE_CACHE: OrderedDict[
+    tuple[Any, ...],
+    tuple[bool, int, int, int, tuple[str, ...], tuple[str, ...]],
+] = OrderedDict()
+
+
+def clear_catalog_verify_cache() -> None:
+    """Clear the stat-keyed catalog verification cache."""
+    with _VERIFY_CACHE_LOCK:
+        _VERIFY_FILE_CACHE.clear()
+
+
+def _fast_iter_definition_csvs(root: Path) -> list[Path]:
+    """Parallel os.scandir CSV discovery matching iter_definition_csvs(root) order and safety."""
+    if iter_definition_csvs is not _ORIG_ITER_DEFINITION_CSVS:
+        return iter_definition_csvs(root)
+    if not root.is_dir():
+        return []
+    root_resolved = root.resolve()
+
+    def _scan_dir(start: Path) -> list[Path]:
+        found: list[Path] = []
+        stack: list[Path] = [start]
+        while stack:
+            current = stack.pop()
+            try:
+                with os.scandir(current) as it:
+                    for entry in it:
+                        name = entry.name
+                        if name == "sources":
+                            continue
+                        try:
+                            if name.lower().endswith(".csv"):
+                                if entry.is_symlink():
+                                    cand = Path(entry.path)
+                                    if cand.is_file() and cand.resolve().is_relative_to(root_resolved):
+                                        found.append(cand)
+                                elif entry.is_file(follow_symlinks=False):
+                                    found.append(Path(entry.path))
+                            elif entry.is_dir(follow_symlinks=False):
+                                stack.append(Path(entry.path))
+                            elif entry.is_symlink():
+                                cand = Path(entry.path)
+                                if cand.is_dir() and cand.resolve().is_relative_to(root_resolved):
+                                    stack.append(cand)
+                        except OSError:
+                            continue
+            except OSError:
+                continue
+        return found
+
+    top_dirs: list[Path] = []
+    results: list[Path] = []
+    try:
+        with os.scandir(root) as it:
+            for entry in it:
+                if entry.name == "sources":
+                    continue
+                try:
+                    if entry.is_dir(follow_symlinks=False):
+                        top_dirs.append(Path(entry.path))
+                    elif entry.is_symlink():
+                        cand = Path(entry.path)
+                        if (
+                            entry.name.lower().endswith(".csv")
+                            and cand.is_file()
+                            and cand.resolve().is_relative_to(root_resolved)
+                        ):
+                            results.append(cand)
+                        elif cand.is_dir() and cand.resolve().is_relative_to(root_resolved):
+                            top_dirs.append(cand)
+                    elif entry.name.lower().endswith(".csv") and entry.is_file(
+                        follow_symlinks=False
+                    ):
+                        results.append(Path(entry.path))
+                except OSError:
+                    continue
+    except OSError:
+        return []
+
+    if len(top_dirs) >= 4:
+        with ThreadPoolExecutor(max_workers=min(8, len(top_dirs))) as ex:
+            for sub in ex.map(_scan_dir, top_dirs):
+                results.extend(sub)
+    else:
+        for td in top_dirs:
+            results.extend(_scan_dir(td))
+
+    results.sort(key=lambda p: p.as_posix())
+    return results
 
 CATEGORY_BY_PREFIX: dict[str, str] = {
     "INV": "Inverter",
@@ -606,7 +713,7 @@ def search_catalog(
     if limit is not None and limit <= 0:
         raise ValueError("limit must be > 0")
 
-    csv_files = iter_definition_csvs(resolved_dir)
+    csv_files = _fast_iter_definition_csvs(resolved_dir)
     total_definitions = len(csv_files)
 
     effective_sources = sources_dir
@@ -707,6 +814,278 @@ def search_catalog(
     )
 
 
+_ORIG_RESOLVE_COMPANION_INI_PATH = resolve_companion_ini_path
+_ORIG_EXPECTED_INI_BYTES = _expected_ini_bytes
+
+
+def _verify_single_catalog_entry(
+    csv_path: Path,
+    resolved_dir: Path,
+    *,
+    strict_crlf: bool,
+    check_ini_parity: bool,
+    generator: Generator,
+    use_fast_cache: bool,
+) -> tuple[str, bool, int, int, int, tuple[str, ...], tuple[str, ...]] | None:
+    """Verify one catalog CSV + optional companion INI; returns tuple for aggregation."""
+    try:
+        rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+    except ValueError:
+        return None
+
+    try:
+        ini_path = resolve_companion_ini_path(csv_path)
+    except (ValueError, OSError) as exc:
+        _csv_ok, pillar_issues = verify_file_pillars(
+            csv_path,
+            strict_crlf=strict_crlf,
+            generator=generator,
+        )
+        return (rel_csv, False, 0, 0, 0, tuple(pillar_issues) + (str(exc),), ())
+
+    cache_key: tuple[Any, ...] | None = None
+    if use_fast_cache:
+        try:
+            csv_st = csv_path.stat()
+            csv_abs = os.path.normcase(os.path.abspath(os.fspath(csv_path)))
+            if check_ini_parity:
+                try:
+                    ini_st = ini_path.stat()
+                    ini_sig: tuple[Any, ...] = (
+                        os.path.normcase(os.path.abspath(os.fspath(ini_path))),
+                        ini_st.st_dev,
+                        ini_st.st_ino,
+                        ini_st.st_mtime_ns,
+                        ini_st.st_size,
+                    )
+                except OSError:
+                    ini_sig = (
+                        os.path.normcase(os.path.abspath(os.fspath(ini_path))),
+                        -1,
+                        -1,
+                        -1,
+                        -1,
+                    )
+            else:
+                ini_sig = ("", 0, 0, 0, 0)
+            cache_key = (
+                csv_abs,
+                csv_st.st_dev,
+                csv_st.st_ino,
+                csv_st.st_mtime_ns,
+                csv_st.st_size,
+                *ini_sig,
+                strict_crlf,
+                check_ini_parity,
+            )
+            with _VERIFY_CACHE_LOCK:
+                cached = _VERIFY_FILE_CACHE.get(cache_key)
+                if cached is not None:
+                    _VERIFY_FILE_CACHE.move_to_end(cache_key)
+                    c_ok, c_miss, c_stale, c_inv, c_piss, c_iiss = cached
+                    return (rel_csv, c_ok, c_miss, c_stale, c_inv, c_piss, c_iiss)
+        except OSError:
+            cache_key = None
+
+    if use_fast_cache and check_ini_parity:
+        csv_ok, pillar_issues_list, data_rows = _verify_file_pillars_core(
+            csv_path,
+            strict_crlf=strict_crlf,
+            generator=generator,
+            return_data_rows=True,
+        )
+    else:
+        csv_ok, pillar_issues_list = verify_file_pillars(
+            csv_path,
+            strict_crlf=strict_crlf,
+            generator=generator,
+        )
+        data_rows = None
+
+    miss = 0
+    stale = 0
+    inv = 0
+    ini_issues: list[str] = []
+    if check_ini_parity:
+        if not ini_path.is_file():
+            miss = 1
+            ini_issues.append(f"Missing companion INI: {ini_path.name}")
+        else:
+            if use_fast_cache:
+                try:
+                    actual_bytes = ini_path.read_bytes()
+                except OSError as exc:
+                    inv = 1
+                    ini_issues.append(f"Cannot read INI {ini_path.name}: {exc}")
+                    actual_bytes = None
+                if actual_bytes is not None:
+                    ini_ok, ini_err = _verify_ini_content(ini_path, actual_bytes)
+                    if not ini_ok:
+                        inv = 1
+                        ini_issues.extend(ini_err)
+                    else:
+                        expected_bytes: bytes | None = None
+                        render_errs: list[str] = []
+                        if data_rows and csv_ok:
+                            try:
+                                content, _skipped = render_webdynsun_ini_from_rows(
+                                    data_rows, split_64bit=False
+                                )
+                                expected_bytes = content.encode("utf-8")
+                            except Exception as exc:
+                                render_errs = [f"INI render failed for {csv_path.name}: {exc}"]
+                        else:
+                            expected_bytes, render_errs = _expected_ini_bytes(csv_path)
+                        if render_errs:
+                            inv = 1
+                            ini_issues.extend(render_errs)
+                        elif expected_bytes is not None and actual_bytes != expected_bytes:
+                            stale = 1
+                            ini_issues.append(
+                                f"Companion INI {ini_path.name} is stale relative to {csv_path.name}"
+                            )
+            else:
+                ini_ok, ini_err = verify_webdynsun_ini(ini_path)
+                if not ini_ok:
+                    inv = 1
+                    ini_issues.extend(ini_err)
+                else:
+                    expected_bytes, render_errs = _expected_ini_bytes(csv_path)
+                    if render_errs:
+                        inv = 1
+                        ini_issues.extend(render_errs)
+                    elif expected_bytes is not None:
+                        try:
+                            actual_bytes = ini_path.read_bytes()
+                        except OSError as exc:
+                            inv = 1
+                            ini_issues.append(f"Cannot read INI {ini_path.name}: {exc}")
+                        else:
+                            if actual_bytes != expected_bytes:
+                                stale = 1
+                                ini_issues.append(
+                                    f"Companion INI {ini_path.name} is stale relative to {csv_path.name}"
+                                )
+
+    p_tup = tuple(pillar_issues_list)
+    i_tup = tuple(ini_issues)
+    if cache_key is not None:
+        with _VERIFY_CACHE_LOCK:
+            _VERIFY_FILE_CACHE[cache_key] = (csv_ok, miss, stale, inv, p_tup, i_tup)
+            _VERIFY_FILE_CACHE.move_to_end(cache_key)
+            if len(_VERIFY_FILE_CACHE) > _VERIFY_CACHE_MAX:
+                _VERIFY_FILE_CACHE.popitem(last=False)
+
+    return (rel_csv, csv_ok, miss, stale, inv, p_tup, i_tup)
+
+
+def _verify_catalog_worker_chunk(
+    args: tuple[list[tuple[Path, str]], bool, bool],
+) -> list[tuple[str, bool, int, int, int, tuple[str, ...], tuple[str, ...], tuple[Any, ...] | None]]:
+    """ProcessPool worker verifying a chunk of catalog CSV/INI pairs."""
+    items, strict_crlf, check_ini_parity = args
+    gen = Generator()
+    out: list[
+        tuple[str, bool, int, int, int, tuple[str, ...], tuple[str, ...], tuple[Any, ...] | None]
+    ] = []
+    for csv_path, rel_csv in items:
+        try:
+            ini_path = resolve_companion_ini_path(csv_path)
+        except (ValueError, OSError) as exc:
+            _ok, p_iss = verify_file_pillars(csv_path, strict_crlf=strict_crlf, generator=gen)
+            out.append((rel_csv, False, 0, 0, 0, tuple(p_iss) + (str(exc),), (), None))
+            continue
+
+        cache_key: tuple[Any, ...] | None = None
+        try:
+            csv_st = csv_path.stat()
+            csv_abs = os.path.normcase(os.path.abspath(os.fspath(csv_path)))
+            if check_ini_parity:
+                try:
+                    ini_st = ini_path.stat()
+                    ini_sig: tuple[Any, ...] = (
+                        os.path.normcase(os.path.abspath(os.fspath(ini_path))),
+                        ini_st.st_dev,
+                        ini_st.st_ino,
+                        ini_st.st_mtime_ns,
+                        ini_st.st_size,
+                    )
+                except OSError:
+                    ini_sig = (
+                        os.path.normcase(os.path.abspath(os.fspath(ini_path))),
+                        -1,
+                        -1,
+                        -1,
+                        -1,
+                    )
+            else:
+                ini_sig = ("", 0, 0, 0, 0)
+            cache_key = (
+                csv_abs,
+                csv_st.st_dev,
+                csv_st.st_ino,
+                csv_st.st_mtime_ns,
+                csv_st.st_size,
+                *ini_sig,
+                strict_crlf,
+                check_ini_parity,
+            )
+        except OSError:
+            cache_key = None
+
+        if check_ini_parity:
+            csv_ok, p_list, data_rows = _verify_file_pillars_core(
+                csv_path, strict_crlf=strict_crlf, generator=gen, return_data_rows=True
+            )
+        else:
+            csv_ok, p_list = verify_file_pillars(csv_path, strict_crlf=strict_crlf, generator=gen)
+            data_rows = None
+
+        miss = 0
+        stale = 0
+        inv = 0
+        ini_issues: list[str] = []
+        if check_ini_parity:
+            if not ini_path.is_file():
+                miss = 1
+                ini_issues.append(f"Missing companion INI: {ini_path.name}")
+            else:
+                try:
+                    actual_bytes = ini_path.read_bytes()
+                except OSError as exc:
+                    inv = 1
+                    ini_issues.append(f"Cannot read INI {ini_path.name}: {exc}")
+                    actual_bytes = None
+                if actual_bytes is not None:
+                    ini_ok, ini_err = _verify_ini_content(ini_path, actual_bytes)
+                    if not ini_ok:
+                        inv = 1
+                        ini_issues.extend(ini_err)
+                    else:
+                        expected_bytes: bytes | None = None
+                        render_errs: list[str] = []
+                        if data_rows and csv_ok:
+                            try:
+                                content, _skipped = render_webdynsun_ini_from_rows(
+                                    data_rows, split_64bit=False
+                                )
+                                expected_bytes = content.encode("utf-8")
+                            except Exception as exc:
+                                render_errs = [f"INI render failed for {csv_path.name}: {exc}"]
+                        else:
+                            expected_bytes, render_errs = _expected_ini_bytes(csv_path)
+                        if render_errs:
+                            inv = 1
+                            ini_issues.extend(render_errs)
+                        elif expected_bytes is not None and actual_bytes != expected_bytes:
+                            stale = 1
+                            ini_issues.append(
+                                f"Companion INI {ini_path.name} is stale relative to {csv_path.name}"
+                            )
+        out.append((rel_csv, csv_ok, miss, stale, inv, tuple(p_list), tuple(ini_issues), cache_key))
+    return out
+
+
 def verify_catalog(
     catalog_dir: Path,
     *,
@@ -715,8 +1094,16 @@ def verify_catalog(
 ) -> CatalogVerifyResult:
     """Verify every CSV definition against the 5 Pillars and optional Classic INI parity."""
     resolved_dir = catalog_dir.resolve()
-    csv_files = iter_definition_csvs(resolved_dir)
+    csv_files = _fast_iter_definition_csvs(resolved_dir)
     generator = Generator()
+
+    use_fast_cache = (
+        verify_file_pillars is _ORIG_VERIFY_FILE_PILLARS
+        and resolve_companion_ini_path is _ORIG_RESOLVE_COMPANION_INI_PATH
+        and verify_webdynsun_ini is _ORIG_VERIFY_WEBDYNSUN_INI
+        and render_webdynsun_ini_from_rows is _ORIG_RENDER_INI_FROM_ROWS
+        and _expected_ini_bytes is _ORIG_EXPECTED_INI_BYTES
+    )
 
     valid_csvs = 0
     invalid_csvs = 0
@@ -725,61 +1112,151 @@ def verify_catalog(
     invalid_inis = 0
     issues: list[CatalogVerifyIssue] = []
 
-    for csv_path in csv_files:
-        try:
-            rel_csv = csv_path.relative_to(resolved_dir).as_posix()
-        except ValueError:
+    if len(csv_files) >= 32 and use_fast_cache:
+        # Fast cache lookup first; dispatch only cold misses to ProcessPoolExecutor
+        resolved_prefix = os.fspath(resolved_dir)
+        if not resolved_prefix.endswith(os.sep):
+            resolved_prefix += os.sep
+        prefix_len = len(resolved_prefix)
+
+        results: list[tuple[str, bool, int, int, int, tuple[str, ...], tuple[str, ...]]] = []
+        misses: list[tuple[Path, str]] = []
+
+        def _probe_cache(
+            csv_path: Path,
+        ) -> tuple[
+            tuple[str, bool, int, int, int, tuple[str, ...], tuple[str, ...]] | None,
+            tuple[Path, str] | None,
+        ]:
+            raw_p = os.fspath(csv_path)
+            if raw_p.startswith(resolved_prefix):
+                rel_csv = raw_p[prefix_len:].replace("\\", "/")
+            else:
+                try:
+                    rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+                except ValueError:
+                    return None, None
+            try:
+                ini_path = resolve_companion_ini_path(csv_path)
+            except (ValueError, OSError):
+                return None, (csv_path, rel_csv)
+            try:
+                csv_st = csv_path.stat()
+                csv_abs = os.path.normcase(os.path.abspath(raw_p))
+                if check_ini_parity:
+                    try:
+                        ini_st = ini_path.stat()
+                        ini_sig: tuple[Any, ...] = (
+                            os.path.normcase(os.path.abspath(os.fspath(ini_path))),
+                            ini_st.st_dev,
+                            ini_st.st_ino,
+                            ini_st.st_mtime_ns,
+                            ini_st.st_size,
+                        )
+                    except OSError:
+                        ini_sig = (
+                            os.path.normcase(os.path.abspath(os.fspath(ini_path))),
+                            -1,
+                            -1,
+                            -1,
+                            -1,
+                        )
+                else:
+                    ini_sig = ("", 0, 0, 0, 0)
+                ck = (
+                    csv_abs,
+                    csv_st.st_dev,
+                    csv_st.st_ino,
+                    csv_st.st_mtime_ns,
+                    csv_st.st_size,
+                    *ini_sig,
+                    strict_crlf,
+                    check_ini_parity,
+                )
+            except OSError:
+                return None, (csv_path, rel_csv)
+            with _VERIFY_CACHE_LOCK:
+                cached = _VERIFY_FILE_CACHE.get(ck)
+                if cached is not None:
+                    _VERIFY_FILE_CACHE.move_to_end(ck)
+                    c_ok, c_miss, c_stale, c_inv, c_piss, c_iiss = cached
+                    return (rel_csv, c_ok, c_miss, c_stale, c_inv, c_piss, c_iiss), None
+            return None, (csv_path, rel_csv)
+
+        with ThreadPoolExecutor(max_workers=min(os.cpu_count() or 4, 8)) as tex:
+            for hit, miss_item in tex.map(_probe_cache, csv_files):
+                if hit is not None:
+                    results.append(hit)
+                elif miss_item is not None:
+                    misses.append(miss_item)
+
+        if len(misses) >= 32:
+            n_workers = min(os.cpu_count() or 4, 12)
+            chunk_size = (len(misses) + n_workers - 1) // n_workers
+            chunks = [
+                (misses[i : i + chunk_size], strict_crlf, check_ini_parity)
+                for i in range(0, len(misses), chunk_size)
+            ]
+            try:
+                with ProcessPoolExecutor(max_workers=n_workers) as pex:
+                    for sub in pex.map(_verify_catalog_worker_chunk, chunks):
+                        for rel_csv, csv_ok, m, s, iv, p_tup, i_tup, ck in sub:
+                            results.append((rel_csv, csv_ok, m, s, iv, p_tup, i_tup))
+                            if ck is not None:
+                                with _VERIFY_CACHE_LOCK:
+                                    _VERIFY_FILE_CACHE[ck] = (csv_ok, m, s, iv, p_tup, i_tup)
+                                    _VERIFY_FILE_CACHE.move_to_end(ck)
+                                    if len(_VERIFY_FILE_CACHE) > _VERIFY_CACHE_MAX:
+                                        _VERIFY_FILE_CACHE.popitem(last=False)
+                misses = []
+            except Exception:
+                pass
+
+        for csv_path, _rel in misses:
+            res = _verify_single_catalog_entry(
+                csv_path,
+                resolved_dir,
+                strict_crlf=strict_crlf,
+                check_ini_parity=check_ini_parity,
+                generator=generator,
+                use_fast_cache=True,
+            )
+            if res is not None:
+                results.append(res)
+    else:
+        results = [
+            item
+            for csv_path in csv_files
+            if (
+                item := _verify_single_catalog_entry(
+                    csv_path,
+                    resolved_dir,
+                    strict_crlf=strict_crlf,
+                    check_ini_parity=check_ini_parity,
+                    generator=generator,
+                    use_fast_cache=use_fast_cache,
+                )
+            )
+            is not None
+        ]
+
+    for item in results:
+        if item is None:
             continue
-        csv_ok, pillar_issues = verify_file_pillars(
-            csv_path,
-            strict_crlf=strict_crlf,
-            generator=generator,
-        )
-        try:
-            ini_path = resolve_companion_ini_path(csv_path)
-        except (ValueError, OSError) as exc:
-            invalid_csvs += 1
-            issues.append(CatalogVerifyIssue(rel_csv, tuple(pillar_issues) + (str(exc),), ()))
-            continue
+        rel_csv, csv_ok, miss, stale, inv, p_tup, i_tup = item
         if csv_ok:
             valid_csvs += 1
         else:
             invalid_csvs += 1
-
-        ini_issues: list[str] = []
-        if check_ini_parity:
-            if not ini_path.is_file():
-                missing_inis += 1
-                ini_issues.append(f"Missing companion INI: {ini_path.name}")
-            else:
-                ini_ok, ini_err = verify_webdynsun_ini(ini_path)
-                if not ini_ok:
-                    invalid_inis += 1
-                    ini_issues.extend(ini_err)
-                else:
-                    expected_bytes, render_errs = _expected_ini_bytes(csv_path)
-                    if render_errs:
-                        invalid_inis += 1
-                        ini_issues.extend(render_errs)
-                    elif expected_bytes is not None:
-                        try:
-                            actual_bytes = ini_path.read_bytes()
-                        except OSError as exc:
-                            invalid_inis += 1
-                            ini_issues.append(f"Cannot read INI {ini_path.name}: {exc}")
-                        else:
-                            if actual_bytes != expected_bytes:
-                                stale_inis += 1
-                                ini_issues.append(
-                                    f"Companion INI {ini_path.name} is stale relative to {csv_path.name}"
-                                )
-
-        if pillar_issues or ini_issues:
+        missing_inis += miss
+        stale_inis += stale
+        invalid_inis += inv
+        if p_tup or i_tup:
             issues.append(
                 CatalogVerifyIssue(
                     relative_path=rel_csv,
-                    pillar_issues=tuple(pillar_issues),
-                    ini_issues=tuple(ini_issues),
+                    pillar_issues=p_tup,
+                    ini_issues=i_tup,
                 )
             )
 
@@ -811,7 +1288,7 @@ def regenerate_catalog_inis(
 ) -> CatalogIniRegenResult:
     """Deterministically regenerate (or dry-run audit) all companion WebdynSun Classic INIs."""
     resolved_dir = catalog_dir.resolve()
-    csv_files = iter_definition_csvs(resolved_dir)
+    csv_files = _fast_iter_definition_csvs(resolved_dir)
 
     up_to_date = 0
     updated = 0
