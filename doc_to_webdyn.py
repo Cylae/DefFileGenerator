@@ -136,7 +136,7 @@ def _run_cli(argv: list[str] | None = None) -> None:
     if ext in [".xlsx", ".xlsm", ".xltx", ".xltm", ".xls"]:
         raw = extractor.extract_from_excel(args.input_file, sheet_arg)
     elif ext == ".pdf":
-        raw = extractor.extract_from_pdf(args.input_file, pages)
+        raw = extractor.extract_from_pdf(args.input_file, pages)  # pyright: ignore[reportArgumentType]
     elif ext in {".csv", ".tsv", ".txt"}:
         raw = extractor.extract_from_csv(args.input_file)
     elif ext == ".xml":
