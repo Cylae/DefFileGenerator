@@ -135,7 +135,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         p.add_argument(
             "--canonicalize-units",
             action="store_true",
-            help="Normalize engineering unit spellings (e.g. degC -> °C, ohm -> Ω)",
+            help="Normalize engineering unit spellings (e.g. degrees Celsius and ohms)",
         )
         p.add_argument(
             "--extract-units-from-name",

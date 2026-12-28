@@ -4,8 +4,8 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 - **Équipementier** : `go-e`
 - **Sources officielles archivées** : `2` (`2` spécification(s) Modbus/SunSpec, `0` document(s) complémentaire(s))
-- **Protocole standard** : Modbus RTU / TCP
-- **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
+- **Protocole standard** : See model manual
+- **Paramètres série / réseau** : Check device configuration | See model manual | Check register table | Word Order: Check model manual
 - **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
 - **Catalogue de production** : [`production/go-e/README_DOC.md`](../../production/go-e/README_DOC.md)
 

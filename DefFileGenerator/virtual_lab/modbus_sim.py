@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, NamedTuple
 
+from DefFileGenerator.core.protocol_intel import VALID_BYTE_ORDERS, apply_byte_order
 from DefFileGenerator.virtual_lab.fault_injection import (
     EXCEPTION_CODES,
     FaultInjector,
@@ -736,6 +737,14 @@ def read_registers(
         return regs
 
 
+def _sunpm_dtype(cols: Sequence[str]) -> str:
+    dtype = cols[3].strip().upper()
+    order = cols[4].strip().upper()
+    if order in VALID_BYTE_ORDERS:
+        return apply_byte_order(dtype, order, override=False)
+    return dtype
+
+
 def poll_sunpm_csv(
     csv_path: Path,
     host: str,
@@ -764,7 +773,7 @@ def poll_sunpm_csv(
         if action == 0:
             continue
         fc = int(cols[1])
-        dtype = cols[3].strip().upper()
+        dtype = _sunpm_dtype(cols)
         if skip_non_numeric and (fc not in {3, 4} or _is_non_numeric_type(dtype)):
             continue
         label = cols[5].strip()
@@ -1085,7 +1094,7 @@ def build_unit_from_csv(
         if action == 0:
             continue
         fc = int(cols[1])
-        dtype = cols[3].strip().upper()
+        dtype = _sunpm_dtype(cols)
         if skip_non_numeric and (fc not in {3, 4} or _is_non_numeric_type(dtype)):
             continue
         base_dtype, _, swap_suffix = dtype.partition("_")
@@ -1256,7 +1265,7 @@ def verify_definition_loopback(
             if len(cols) != 11 or int(cols[10] or "0") == 0:
                 continue
             fc = int(cols[1])
-            dtype = cols[3].strip().upper()
+            dtype = _sunpm_dtype(cols)
             base = dtype.split("_", 1)[0]
             label = cols[5].strip()
             coeff = float(cols[7] or "1")

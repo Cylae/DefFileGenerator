@@ -692,3 +692,92 @@ def test_ini_optimizer_coalesces_gapped_and_unsorted_registers(tmp_path):
         render_webdynsun_ini_from_rows([], max_gap=-1)
     with pytest.raises(ValueError, match="max_read_regs"):
         render_webdynsun_ini_from_rows([], max_read_regs=126)
+
+
+def test_split_names_avoid_physical_variables_and_reserved_suffixes(tmp_path):
+    from DefFileGenerator.webdynsun_ini import read_split_metadata
+
+    rows = [
+        ["1", "3", "100", "U64", "", "Energy", "", "1", "0", "Wh", "4"],
+        ["2", "3", "104", "U16", "", "Energy", "", "1", "0", "Wh", "4"],
+        ["3", "3", "105", "U16", "", "Energy_1_HI", "", "1", "0", "Wh", "4"],
+    ]
+    content, skipped = render_webdynsun_ini_from_rows(rows, split_64bit=True)
+    assert not skipped
+    (pair,) = read_split_metadata(content)
+    assert pair["name"] != "Energy"
+    assert pair["high"] != "Energy_1_HI"
+    path = tmp_path / "pairs.ini"
+    path.write_bytes(content.encode())
+    assert verify_webdynsun_ini(path) == (True, [])
+
+
+@pytest.mark.parametrize("key", ["factor", "offset"])
+def test_split_metadata_rejects_whitespace_coefficients(key):
+    from DefFileGenerator.webdynsun_ini import read_split_metadata
+
+    rows = [["1", "3", "100", "U64", "", "Energy", "", "1", "1", "Wh", "4"]]
+    content, _ = render_webdynsun_ini_from_rows(rows, split_64bit=True)
+    corrupted = content.replace(f'"{key}":"1"', f'"{key}":" "')
+    assert not read_split_metadata(corrupted)
+
+
+def test_classic_cdab_matches_ee210_manual() -> None:
+    from DefFileGenerator.webdynsun_ini import render_webdynsun_ini_from_rows
+
+    row = "1;3;25;F32;CDAB;Temperature;TEMP_AMB;1;0;degC;0".split(";")
+    text, skipped = render_webdynsun_ini_from_rows([row])
+    assert not skipped
+    assert "1;1;Temperature;8;1;1;" in text
+    # EE210 user manual, page 18, tables 6-8.
+    wire = bytes.fromhex("29 00 41 C2")
+    assert struct.unpack(">f", wire[2:] + wire[:2])[0] == pytest.approx(24.270019)
+
+
+def test_dynamic_scale_is_diagnosed_in_legacy_and_blocks_complete_conversion(tmp_path):
+    rows = [
+        ["1", "3", "100", "U16", "A_SF", "Voltage", "", "1", "0", "V", "4"],
+        ["2", "3", "101", "I16", "", "A_SF", "", "1", "0", "", "4"],
+    ]
+    events = []
+    content, skipped = render_webdynsun_ini_from_rows(rows, diagnostics=events)
+    assert not skipped
+    assert "1;1;Voltage;3;2;1;;;1;0;V;4" in content
+    warning = next(event for event in events if event["code"] == "INI_UNSUPPORTED_INFO4")
+    assert warning["severity"] == "WARNING" and warning["line"] == 2
+    assert "A_SF" in warning["message"]
+    source, target = tmp_path / "input.csv", tmp_path / "out.ini"
+    source.write_bytes(
+        ("Modbus;Meter;Lab;Model;;;;;;;\r\n" + "".join(";".join(r) + "\r\n" for r in rows)).encode()
+    )
+    target.write_bytes(b"previous")
+    with pytest.raises(ValueError, match="incomplete"):
+        convert_sunpm_csv_to_webdynsun_ini(source, target, split_64bit=True)
+    assert target.read_bytes() == b"previous"
+
+
+@pytest.mark.parametrize(("order", "suffix"), [("ABCD", ""), ("CDAB", "_W"), ("BADC", "_B"), ("DCBA", "_WB")])
+def test_split_info4_and_info3_orders_are_equivalent(order, suffix):
+    row = ["1", "4", "65532", "I64", order, "Energy", "", "0.001", "-40", "Wh", "4"]
+    expected = [*row[:3], "I64" + suffix, "", *row[5:]]
+    content, skipped = render_webdynsun_ini_from_rows([row], split_64bit=True)
+    assert not skipped
+    assert (content, skipped) == render_webdynsun_ini_from_rows([expected], split_64bit=True)
+
+
+@pytest.mark.parametrize(("dtype", "order"), [("U64_B", "CDAB"), ("F32_W", "ABCD"), ("U32", "BADC"), ("F32", "DCBA")])
+def test_incompatible_info4_orders_never_silently_change_measurements(dtype, order):
+    row = ["1", "3", "1", dtype, order, "Energy", "", "1", "0", "", "4"]
+    for strict in (False, True):
+        content, skipped = render_webdynsun_ini_from_rows([row], split_64bit=strict)
+        assert len(skipped) == 1 and "Info4" in skipped[0]
+        assert "1;Req1;" not in content
+
+
+@pytest.mark.parametrize("dtype", ["F32", "F32_W"])
+def test_cdab_info4_preserves_classic_word_swap_once(dtype):
+    row = ["1", "3", "25", dtype, "CDAB", "Temperature", "", "1", "0", "degC", "0"]
+    events = []
+    content, skipped = render_webdynsun_ini_from_rows([row], diagnostics=events)
+    assert not skipped and all(e["code"] == "CONVERTED" for e in events)
+    assert "1;1;Temperature;8;1;1;;;1;0;degC;0" in content

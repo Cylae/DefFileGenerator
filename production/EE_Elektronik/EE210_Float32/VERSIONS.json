@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "EE_Elektronik",
   "range": "EE210_Float32",
-  "updated_at": "2026-12-23T06:19:50+00:00",
+  "updated_at": "2026-12-28T08:57:08+00:00",
   "sources": [
     {
       "filename": "EE210_User_Manual.pdf",
@@ -38,11 +38,11 @@
     "WebdynSun/SEN_EE_Elektronik_EE210_Float32_Generic.ini": {
       "file": "WebdynSun/SEN_EE_Elektronik_EE210_Float32_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "a9c58309d454b4409f8ce1f5036b26fcaef6684ce01e78737a5ed0e0653d0605",
+      "version": "1.0.1",
+      "sha256": "dcbc5221ea9c5565c76d03d8b2d7ad189237a2b248ecffc447e0e6a164014b10",
       "size_bytes": 729,
       "register_count": 9,
-      "updated_at": "2026-12-23T06:19:50+00:00",
+      "updated_at": "2026-12-28T08:57:08+00:00",
       "sources": [
         "EE210_User_Manual.pdf"
       ],
@@ -53,6 +53,16 @@
           "size_bytes": 729,
           "register_count": 9,
           "updated_at": "2026-12-23T06:19:50+00:00",
+          "sources": [
+            "EE210_User_Manual.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "dcbc5221ea9c5565c76d03d8b2d7ad189237a2b248ecffc447e0e6a164014b10",
+          "size_bytes": 729,
+          "register_count": 9,
+          "updated_at": "2026-12-28T08:57:08+00:00",
           "sources": [
             "EE210_User_Manual.pdf"
           ]

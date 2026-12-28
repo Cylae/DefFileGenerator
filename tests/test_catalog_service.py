@@ -94,6 +94,8 @@ def test_search_catalog_filters_and_attaches_provenance(tmp_path: Path) -> None:
     assert full.manufacturers_count == 2
     by_name = {entry.filename: entry for entry in full.entries}
     assert by_name["MET_Acme_M100.csv"].has_ini is True
+    assert by_name["SEN_Helio_S50.csv"].provenance_status == "legacy_unlinked"
+    assert by_name["MET_Acme_M100.csv"].provenance_status == "verified_primary"
     assert by_name["MET_Acme_M100.csv"].registers == 3
     assert by_name["MET_Acme_M100.csv"].source_documents == ("sources/Acme/Acme_M100_Manual.pdf",)
     assert by_name["SEN_Helio_S50.csv"].source_documents == (

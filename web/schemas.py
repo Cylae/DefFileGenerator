@@ -259,6 +259,7 @@ class LibraryItem(BaseModel):
     size_kb: float
     registers: int = 0
     pillars_valid: bool = True
+    deployment_warning: str = ""
     source: str = "production"
 
 
@@ -323,6 +324,8 @@ class CatalogEntryItem(BaseModel):
     registers: int = 0
     size_kb: float = 0.0
     source_documents: list[str] = Field(default_factory=list)
+    provenance_status: str = "legacy_unlinked"
+    deployment_warning: str = ""
 
 
 class CatalogSearchResponse(BaseModel):

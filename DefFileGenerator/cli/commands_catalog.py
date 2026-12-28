@@ -463,9 +463,13 @@ def catalog_command(args: argparse.Namespace) -> None:
             f"[CATALOG] {search_res.matched_count}/{search_res.total_definitions} definitions "
             f"across {search_res.manufacturers_count} manufacturers ({search_res.catalog_dir})"
         )
+        from DefFileGenerator.catalog_service import deployment_warning
+
         for entry in search_res.entries:
             ini_flag = "INI" if entry.has_ini else "NO-INI"
             src_flag = f"sources={len(entry.source_documents)}"
+            if warning := deployment_warning(entry.filename):
+                print(f"  [WARNING] {warning}")
             print(
                 f"  [{entry.prefix}] {entry.manufacturer} / {entry.model} "
                 f"({entry.registers} regs, {ini_flag}, {src_flag}) -> {entry.relative_path}"

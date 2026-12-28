@@ -967,6 +967,14 @@ def match_definitions(
     if matched:
         return sorted(matched)
 
+    # Generic labels such as "inverter" or "frequency" do not identify a SunSpec model.
+    model_id = re.fullmatch(r"SunSpec_Model_(\d+)_.+\.json", filename, re.IGNORECASE)
+    if model_id:
+        suffix = f"_{model_id[1]}_generic.csv"
+        return sorted(cand for cand in candidates if cand.lower().endswith(suffix))
+    if re.search(r"IEC[ _-]?104", filename, re.IGNORECASE):
+        return []
+
     raw_tokens = f"{model_folder} {Path(filename).stem}"
     model_terms = [
         t.lower()
@@ -1088,11 +1096,15 @@ def scan_and_index_sources():
             proto_meta = mfg_proto_by_lower.get(
                 mfg.lower(),
                 {
-                    "baud_rate": "9600 bps",
-                    "data_format": "8 data bits, None parity, 1 stop bit",
-                    "protocol": "Modbus RTU / TCP",
-                    "address_base": "0-based / 1-based",
-                    "word_order": "Big-Endian",
+                    "baud_rate": "Check device configuration",
+                    "data_format": "See model manual",
+                    "protocol": "See model manual",
+                    "address_base": "Check register table",
+                    "word_order": (
+                        "PQI-DA smart / PQI-DE default low word first, configurable (section 13.1.3.2)"
+                        if mfg.lower() == "aeberle"
+                        else "Check model manual"
+                    ),
                 },
             )
 

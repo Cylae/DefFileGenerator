@@ -206,22 +206,26 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | Manufacturer | Categories | Indexed Sources | Linked Definitions |
 |---|---|:---:|:---:|
 | **ABB** | Protocol | `17` | `41` |
+| **AEberle** | Protocol | `4` | `0` |
 | **APsystems** | Protocol | `1` | `1` |
 | **Acrel** | Protocol | `1` | `1` |
 | **AdvancedEnergy** | Protocol | `2` | `2` |
 | **Advantech** | Protocol | `1` | `7` |
 | **Algodue** | Protocol | `2` | `4` |
 | **AlphaESS** | Protocol | `1` | `1` |
+| **ApogeeInstruments** | Protocol | `4` | `0` |
 | **Atess** | Protocol | `1` | `1` |
 | **Atmoce** | Protocol | `1` | `1` |
 | **Axun** | Protocol | `3` | `67` |
 | **BD** | Protocol | `1` | `1` |
 | **Bender** | Protocol | `2` | `2` |
 | **Blet** | Protocol | `1` | `1` |
+| **CampbellScientific** | Protocol | `3` | `0` |
 | **CarloGavazzi** | Protocol | `11` | `11` |
 | **Cefem** | Protocol | `4` | `6` |
 | **Chint** | Protocol | `7` | `11` |
 | **Circutor** | Protocol | `3` | `4` |
+| **Comet** | Protocol | `4` | `0` |
 | **CyberPower** | Protocol | `1` | `2` |
 | **DENT** | Protocol | `1` | `1` |
 | **Danfoss** | Protocol | `1` | `1` |
@@ -229,7 +233,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **DeltaOhm** | Protocol | `1` | `1` |
 | **Deye** | Protocol | `3` | `7` |
 | **Dyness** | Battery, Protocol | `2` | `2` |
-| **EE_Elektronik** | Protocol | `1` | `2` |
+| **EE_Elektronik** | Protocol | `7` | `2` |
 | **EKO** | Protocol | `1` | `2` |
 | **Eastron** | Protocol | `5` | `5` |
 | **EcsOptec** | Protocol | `1` | `1` |
@@ -275,6 +279,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **MCI** | Protocol | `2` | `2` |
 | **MarsRenewable** | Protocol | `1` | `1` |
 | **Maximet** | Protocol | `1` | `1` |
+| **Measurlogic** | Protocol | `2` | `0` |
 | **MeierNT** | Protocol | `1` | `2` |
 | **MitsubishiElectric** | Protocol | `1` | `1` |
 | **Moxa** | Protocol | `1` | `8` |
@@ -308,8 +313,8 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Solis** | Protocol | `5` | `9` |
 | **Solplanet** | Protocol, Telemetry | `11` | `4` |
 | **StiebelEltron** | Protocol | `1` | `3` |
-| **SunSpec** | Protocol | `58` | `72` |
-| **Sungrow** | Protocol | `8` | `12` |
+| **SunSpec** | Protocol | `109` | `65` |
+| **Sungrow** | Protocol | `8` | `8` |
 | **Systemair** | Protocol | `2` | `2` |
 | **Tbox** | Protocol | `1` | `1` |
 | **Teltonika** | Protocol | `21` | `21` |
@@ -318,9 +323,10 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Ticmaster** | Protocol | `4` | `4` |
 | **Vaisala** | Protocol | `1` | `1` |
 | **Vectron** | Protocol | `1` | `1` |
+| **Veris** | Protocol | `3` | `0` |
 | **Victron** | Protocol | `5` | `96` |
 | **Wago** | Protocol | `1` | `1` |
-| **Waveshare** | Protocol | `5` | `5` |
+| **Waveshare** | Protocol | `9` | `11` |
 | **Webdyn** | Protocol | `1` | `1` |
 | **Weidmuller** | Protocol | `2` | `2` |
 | **X7** | Protocol | `1` | `1` |

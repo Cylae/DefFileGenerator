@@ -192,10 +192,10 @@
         "F": 0
       },
       "provenance_distribution": {
-        "verified_primary": 799,
+        "verified_primary": 550,
         "sunspec_pics": 89,
-        "datasheet_reference": 10,
-        "legacy_unlinked": 71
+        "datasheet_reference": 9,
+        "legacy_unlinked": 321
       },
       "genuine_overlaps_total": 0,
       "valid_bitfield_views_total": 782
@@ -960,7 +960,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_AURORA_CENTRAL_Generic.csv",
@@ -991,7 +991,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_LM1_SunSpec_Generic.csv",
@@ -1022,7 +1022,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_Modbus_ABB_Generic.csv",
@@ -1053,7 +1053,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_MODBUS_POWERONE_Generic.csv",
@@ -1084,7 +1084,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_Modbus_PRO_Generic.csv",
@@ -1115,7 +1115,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_Modbus_PVI_Generic.csv",
@@ -1146,7 +1146,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_Modbus_Ultra_Generic.csv",
@@ -1208,7 +1208,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVI-10.0_12.5_Generic.csv",
@@ -1239,7 +1239,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVI-110_275_Generic.csv",
@@ -1270,7 +1270,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVI-50_60_Generic.csv",
@@ -1301,7 +1301,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVS-10_12.5_Generic.csv",
@@ -1456,7 +1456,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVS50_MODBUS_Generic.csv",
@@ -1766,7 +1766,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
@@ -1797,7 +1797,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_TRIO_20_27_6_Generic.csv",
@@ -1828,7 +1828,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_TRIO_50_Generic.csv",
@@ -1952,7 +1952,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_ABB_B21_B23_B24_Generic.csv",
@@ -2014,7 +2014,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_ABB_M4M_Generic.csv",
@@ -3012,7 +3012,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Atmoce_Gateway_V1.2_Generic.csv",
@@ -3074,7 +3074,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Autarco_Solis_table2023_Generic.csv",
@@ -3448,7 +3448,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
@@ -3882,7 +3882,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_Generic.csv",
@@ -4130,7 +4130,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Chint_DTSU666_Generic.csv",
@@ -4347,7 +4347,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_1-Phase_Generic.csv",
@@ -4378,7 +4378,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_3-Phases_Generic.csv",
@@ -4409,7 +4409,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_50000ETL_Generic.csv",
@@ -4471,7 +4471,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_CPSPV120K_140K_Generic.csv",
@@ -4502,7 +4502,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_GENERIC_Generic.csv",
@@ -4533,7 +4533,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "CyberPower Inverter (Generic Baseline)",
       "legacy_alias": "CyberPower/GENERIC"
     },
@@ -4628,7 +4628,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta Inverter (Site 1043_Ur)",
       "legacy_alias": "Delta/1043_Ur"
     },
@@ -4661,7 +4661,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta Inverter (Site 2962 Castelsoltisnerat)",
       "legacy_alias": "Delta/2962CASTELSOLTISNERATPM_Delta"
     },
@@ -4694,7 +4694,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta SunSpec Inverter (Site 6409 Forsans)",
       "legacy_alias": "Delta/6409FORSANS_SunSpec"
     },
@@ -4727,7 +4727,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta Inverter (Site 866 Labat J173)",
       "legacy_alias": "Delta/866LABATJ173PM_Delta"
     },
@@ -4760,7 +4760,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Delta_M100A_280_Strings.csv",
@@ -5132,7 +5132,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta SunSpec Inverter (Market Profile)",
       "legacy_alias": "Delta/MARKET_SunSpec"
     },
@@ -5165,7 +5165,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Delta_RPI_M30A_SunSpec.csv",
@@ -5289,7 +5289,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Delta_SunSpec_Inverter_Generic.csv",
@@ -5320,7 +5320,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Delta_Sunspec_Light_Generic.csv",
@@ -5351,7 +5351,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_ConfigModel_Generic.csv",
@@ -5382,7 +5382,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_M100A_280_Generic.csv",
@@ -5568,7 +5568,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_protocol_v1_Generic.csv",
@@ -5599,7 +5599,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_Sunspec_forM30-50AandM88H_Generic.csv",
@@ -5661,7 +5661,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_TechniqueSolaire_INI_Generic.csv",
@@ -5692,7 +5692,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_DeltaOhm_HD523D_Generic.csv",
@@ -5754,7 +5754,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_DENT_PowerScout_3037_Generic.csv",
@@ -5816,7 +5816,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Deye Inverter (Legacy Reg-1 Baseline)",
       "legacy_alias": "Deye/GENERICreg-1"
     },
@@ -5849,7 +5849,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Deye Inverter (Legacy Reg+1 Baseline)",
       "legacy_alias": "Deye/GENERICreg1"
     },
@@ -6037,7 +6037,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Deye_GENERIC_Generic.csv",
@@ -6068,7 +6068,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Deye Other (Generic Baseline)",
       "legacy_alias": "Deye/Generic"
     },
@@ -6163,7 +6163,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Eastron_SDM120_Modbus_Generic.csv",
@@ -6535,7 +6535,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Efacec_PV250HE_PV375HE_Generic.csv",
@@ -6597,7 +6597,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Efacec_Exemplo_de_Generic.csv",
@@ -7403,7 +7403,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Fronius_Gen24_Primo_Float.csv",
@@ -7682,7 +7682,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Fronius_Symo_Primo_Gen24_Generic.csv",
@@ -8178,7 +8178,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Fronius_Smart_Meter_1Ph_Float.csv",
@@ -8271,7 +8271,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Fronius_SmartMeter_TS_Generic.csv",
@@ -8426,7 +8426,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_Fronius_IG_Sensor_Card_SunSpec.csv",
@@ -8713,7 +8713,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_GoodWe_EzLogger_Pro_Generic.csv",
@@ -8837,7 +8837,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_ET_EH_Generic.csv",
@@ -8930,7 +8930,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_GT-SERIES_Generic.csv",
@@ -8961,7 +8961,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_HT1100_Generic.csv",
@@ -9085,7 +9085,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_MS_DNS_Generic.csv",
@@ -9147,7 +9147,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_MT_series_Generic.csv",
@@ -9333,7 +9333,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_ThreePhase_Controls.csv",
@@ -9457,7 +9457,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Greenheiss_GH-I_Style_Generic.csv",
@@ -9519,7 +9519,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_125kw_Generic.csv",
@@ -9550,7 +9550,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_Generic_Generic.csv",
@@ -9581,7 +9581,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Growatt Inverter (Generic Baseline)",
       "legacy_alias": "Growatt/Generic"
     },
@@ -9614,7 +9614,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_MAX_Series_Generic.csv",
@@ -9645,7 +9645,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_MOD_TL3-XH_Generic.csv",
@@ -9676,7 +9676,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_Modbus_Generic.csv",
@@ -9707,7 +9707,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_PM_5_Generic.csv",
@@ -9738,7 +9738,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_PV_Inverter_Generic.csv",
@@ -9800,7 +9800,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_TL-X_TL-XH_Generic.csv",
@@ -9831,7 +9831,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_TL3-X_Series_Generic.csv",
@@ -9862,7 +9862,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_W_Growatt_Generic.csv",
@@ -9893,7 +9893,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Growatt Inverter (Legacy Webdyn Baseline)",
       "legacy_alias": "Growatt/W_Growatt"
     },
@@ -10019,7 +10019,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Hager Meter (Generic Baseline)",
       "legacy_alias": "Hager/Generic"
     },
@@ -10116,7 +10116,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Hoymiles_GENERIC_Generic.csv",
@@ -10335,7 +10335,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_364233-A_Generic.csv",
@@ -10430,7 +10430,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_81012141820_Generic.csv",
@@ -10461,7 +10461,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_GENERIC_Generic.csv",
@@ -10492,7 +10492,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Huawei Inverter (Generic Baseline)",
       "legacy_alias": "Huawei/GENERIC"
     },
@@ -10556,7 +10556,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_MODBUS_2345_Generic.csv",
@@ -10587,7 +10587,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_Modbus_364233-A_Generic.csv",
@@ -10680,7 +10680,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_Modbus_All_Generic.csv",
@@ -10711,7 +10711,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_Modbus_Generic.csv",
@@ -10742,7 +10742,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_ModbusV3_small_Generic.csv",
@@ -10773,7 +10773,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_SmartLogger_Generic.csv",
@@ -11052,7 +11052,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_V3_Generic.csv",
@@ -11083,7 +11083,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_V4_Generic.csv",
@@ -11114,7 +11114,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Huawei_DTSU666_H_Generic.csv",
@@ -11207,7 +11207,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Huawei_60-HV_Generic.csv",
@@ -11300,7 +11300,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Huawei_Work_Generic.csv",
@@ -11331,7 +11331,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Huawei Legacy Work Profile",
       "legacy_alias": "Huawei/Work"
     },
@@ -11364,7 +11364,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Hukseflux Sensor (Generic Baseline)",
       "legacy_alias": "Hukseflux/Generic"
     },
@@ -11521,7 +11521,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Hyxi_8-50K_Generic.csv",
@@ -11552,7 +11552,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Hyxi_8-50K_workinprogress_Generic.csv",
@@ -11583,7 +11583,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Hyxi_HYXIPOWER_100-120K_Generic.csv",
@@ -11614,7 +11614,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Hyxi_HYXIPOWER_8-50K_Generic.csv",
@@ -11707,7 +11707,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_IME_CE4DF3DTMID_Generic.csv",
@@ -12298,7 +12298,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_1play_ABF1000_Generic.csv",
@@ -12329,7 +12329,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_3Phases_Generic.csv",
@@ -12360,7 +12360,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_3play_ABI_Generic.csv",
@@ -12391,7 +12391,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_3play_ABS1004_Generic.csv",
@@ -12422,7 +12422,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_AAA0030IMB02_Generic.csv",
@@ -12484,7 +12484,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_Modbus_PowerBlock_Generic.csv",
@@ -12515,7 +12515,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_Modbus_PowerMax_Generic.csv",
@@ -12577,7 +12577,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv",
@@ -12608,7 +12608,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Ingeteam_Modbus_Map_Generic.csv",
@@ -12796,7 +12796,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Janitza Meter (Generic Baseline)",
       "legacy_alias": "Janitza/Generic"
     },
@@ -12829,7 +12829,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Janitza_UMG104_Generic.csv",
@@ -13046,7 +13046,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Jema_Generic_Generic.csv",
@@ -13077,7 +13077,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Jema Inverter (Generic Baseline)",
       "legacy_alias": "Jema/Generic"
     },
@@ -13172,7 +13172,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_95308-LOGNON_SunSpec_Generic.csv",
@@ -13203,7 +13203,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site 95308 Lognon)",
       "legacy_alias": "Kaco/95308-LOGNON_SunSpec"
     },
@@ -13236,7 +13236,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site 97636 Cartoux)",
       "legacy_alias": "Kaco/97636-CARTOUX_SunSpec"
     },
@@ -13269,7 +13269,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_blueplanet_125_Generic.csv",
@@ -13300,7 +13300,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_blueplanet_15.0_Generic.csv",
@@ -13331,7 +13331,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_blueplanet_50.0_Generic.csv",
@@ -13362,7 +13362,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_CHAZE_SunSpec_Generic.csv",
@@ -13393,7 +13393,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site Chaze)",
       "legacy_alias": "Kaco/CHAZE_SunSpec"
     },
@@ -13426,7 +13426,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site Christiaens)",
       "legacy_alias": "Kaco/CHRISTIAENS_SunSpec"
     },
@@ -13459,7 +13459,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site Goussard)",
       "legacy_alias": "Kaco/GOUSSARD_SunSpec"
     },
@@ -13492,7 +13492,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site Mourlon)",
       "legacy_alias": "Kaco/MOURLON_SunSpec"
     },
@@ -13711,7 +13711,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_Sunspec_11_Generic.csv",
@@ -13742,7 +13742,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_Sunspec_Generic.csv",
@@ -13773,7 +13773,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_sunspec_information_Generic.csv",
@@ -14021,7 +14021,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kehua_SinglePhase_Generic.csv",
@@ -14238,7 +14238,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kerneli_Sistemi_ST124-22_Generic.csv",
@@ -14548,7 +14548,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kostal_PIKO_CI_Generic.csv",
@@ -14672,7 +14672,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Kostal_SunSpecInformationModelReference_Generic.csv",
@@ -14734,7 +14734,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kstar Inverter (Generic Baseline)",
       "legacy_alias": "Kstar/Generic"
     },
@@ -14767,7 +14767,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kstar_KIG1-250K_Generic.csv",
@@ -14891,7 +14891,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kstar_power_reduction_Generic.csv",
@@ -14922,7 +14922,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Lacecal_ITR2_0_Generic.csv",
@@ -15046,7 +15046,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_CF_Generic.csv",
@@ -15077,7 +15077,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_EMDX_Generic.csv",
@@ -15201,7 +15201,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_LEG412052_Generic.csv",
@@ -15232,7 +15232,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_LG412041_Generic.csv",
@@ -15263,7 +15263,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_Nemo96HDLe_Generic.csv",
@@ -15294,7 +15294,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Legrand_Nemo_Work_Generic.csv",
@@ -15325,7 +15325,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Lettel_MAP4-34RJ_Generic.csv",
@@ -15542,7 +15542,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Lettel_MODBUS_LETTEL_Generic.csv",
@@ -15573,7 +15573,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Lettel_W_Lettel_Generic.csv",
@@ -15604,7 +15604,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Lettel Meter (Legacy Webdyn Baseline)",
       "legacy_alias": "Lettel/W_Lettel"
     },
@@ -16164,7 +16164,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "BAT_MarsRenewable_LocalController_Rack_Cell_Generic.csv",
@@ -16195,7 +16195,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "BAT_MarsRenewable_LocalController_Unit1_Generic.csv",
@@ -16226,7 +16226,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_MarsRenewable_LocalController_EMS_Generic.csv",
@@ -16288,7 +16288,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_MarsRenewable_LocalController_Meter_Generic.csv",
@@ -16319,7 +16319,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_MarsRenewable_LocalController_AirCooling_Generic.csv",
@@ -16350,7 +16350,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_MarsRenewable_LocalController_LiquidCooling_Generic.csv",
@@ -16381,7 +16381,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_Maximet_GMX600_Generic.csv",
@@ -16474,7 +16474,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_MCI_contax_d_Generic.csv",
@@ -16846,7 +16846,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Moxa_ioLogik_E1260_Generic.csv",
@@ -17187,7 +17187,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "datasheet_reference"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_PhoenixContact_EEM_EM375_Generic.csv",
@@ -17311,7 +17311,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Polier_PROMOD380_Generic.csv",
@@ -17342,7 +17342,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_PowerElectronics_Freesun_INV_Generic.csv",
@@ -17685,7 +17685,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SAJ_Generic_Generic.csv",
@@ -17716,7 +17716,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "SAJ Inverter (Generic Baseline)",
       "legacy_alias": "SAJ/Generic"
     },
@@ -17997,7 +17997,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Salgueirinha_Modbus_Registers_Generic.csv",
@@ -18278,7 +18278,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Schneider_SunSpec_Generic.csv",
@@ -18309,7 +18309,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_EM1200-EM1220_Generic.csv",
@@ -18340,7 +18340,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_EM1200_Generic.csv",
@@ -18371,7 +18371,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_EM6433_Generic.csv",
@@ -18402,7 +18402,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_Generic_Generic.csv",
@@ -18433,7 +18433,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Schneider Meter (Generic Baseline)",
       "legacy_alias": "Schneider/Generic"
     },
@@ -18497,7 +18497,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_iEM3400_3500_Generic.csv",
@@ -18528,7 +18528,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_iEM3X00_Generic.csv",
@@ -18590,7 +18590,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_IEM_3xxx_Generic.csv",
@@ -18652,7 +18652,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Schneider Meter (Legacy New Profile)",
       "legacy_alias": "Schneider/new"
     },
@@ -18778,7 +18778,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_PM5xxx_Series_Generic.csv",
@@ -18809,7 +18809,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_PM820_SERM_Generic.csv",
@@ -18840,7 +18840,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_PMC_Generic.csv",
@@ -18902,7 +18902,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_SEPAM_S48_Generic.csv",
@@ -18964,7 +18964,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Schneider_DISPLAY_SCHNEIDER_Generic.csv",
@@ -18995,7 +18995,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Schneider_ION9000_Modbus_Generic.csv",
@@ -19057,7 +19057,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Schneider_PM5560_PM5563_Generic.csv",
@@ -19150,7 +19150,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Schneider_XANTREX_Generic.csv",
@@ -19181,7 +19181,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Secure_Elite_440-_Generic.csv",
@@ -19522,7 +19522,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_DSP-DSPX_Generic.csv",
@@ -19615,7 +19615,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_RECTIFIERS_Generic.csv",
@@ -19646,7 +19646,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_Solar_Converters_Generic.csv",
@@ -19677,7 +19677,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_STS_Generic.csv",
@@ -19708,7 +19708,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_UPS_UNITS_Generic.csv",
@@ -19739,7 +19739,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_WINDWAVE_Generic.csv",
@@ -19770,7 +19770,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Siel_MONOPHASE_Generic.csv",
@@ -19801,7 +19801,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Siel_Nouveau_Feuille_Generic.csv",
@@ -19832,7 +19832,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siemens_GAMESA_Proteus_Generic.csv",
@@ -20018,7 +20018,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Sigenergy Inverter (Generic Baseline)",
       "legacy_alias": "Sigenergy/Generic"
     },
@@ -20737,7 +20737,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "SMA Inverter (Generic Baseline)",
       "legacy_alias": "SMA/Generic"
     },
@@ -20770,7 +20770,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_MODBUS_SMA_Generic.csv",
@@ -20801,7 +20801,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_SB_n000TL_JP_22_Generic.csv",
@@ -21421,7 +21421,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
@@ -21483,7 +21483,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
@@ -21576,7 +21576,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_Webbox_Generic.csv",
@@ -21638,7 +21638,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_SMA_Revised_Generic.csv",
@@ -21669,7 +21669,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Smappee_Infinity_Generic.csv",
@@ -21762,7 +21762,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_A10_Generic.csv",
@@ -21793,7 +21793,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_B10_Generic.csv",
@@ -21824,7 +21824,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_B30_Generic.csv",
@@ -21917,7 +21917,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_Countis_E5x_Generic.csv",
@@ -22289,7 +22289,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_I30_Generic.csv",
@@ -22382,7 +22382,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socorel_LINKY_Generic.csv",
@@ -22756,7 +22756,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_ActivePowerControl_Generic.csv",
@@ -22880,7 +22880,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "SolarEdge Inverter (India Site Profile)",
       "legacy_alias": "SolarEdge/FromIndia"
     },
@@ -22913,7 +22913,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_SE25K_Generic.csv",
@@ -22944,7 +22944,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_SE33.3K_Generic.csv",
@@ -22975,7 +22975,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_SE33.3K_SunSpec_Generic.csv",
@@ -23037,7 +23037,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv",
@@ -23285,7 +23285,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "SolaX Inverter (Generic Baseline)",
       "legacy_alias": "SolaX/Generic"
     },
@@ -23349,7 +23349,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolaX_Work_MODBUS_Generic.csv",
@@ -23380,7 +23380,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolaX_X1-X3_Generic.csv",
@@ -23473,7 +23473,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolaX_X3_Hybrid_G4_Generic.csv",
@@ -23535,7 +23535,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_GENERIC_Generic.csv",
@@ -23566,7 +23566,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Solis Inverter (Generic Baseline)",
       "legacy_alias": "Solis/GENERIC"
     },
@@ -23630,7 +23630,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_Inverter_Standard_Generic.csv",
@@ -23692,7 +23692,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_MODBUS_solis_Generic.csv",
@@ -23723,7 +23723,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_RHI_S6_Hybrid_Generic.csv",
@@ -23847,7 +23847,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_SOLIS_GENERIC_Generic.csv",
@@ -23878,7 +23878,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_SunSpec_25_Generic.csv",
@@ -23909,7 +23909,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_table2023_Generic.csv",
@@ -23940,7 +23940,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solplanet_Ai_Logger_Generic.csv",
@@ -24033,7 +24033,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Solplanet Inverter (Generic Baseline)",
       "legacy_alias": "Solplanet/Generic"
     },
@@ -24066,7 +24066,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solplanet_v0.2_Generic.csv",
@@ -24097,7 +24097,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solplanet_v0.3_Generic.csv",
@@ -24128,7 +24128,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv",
@@ -24190,7 +24190,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Solplanet_v0.5_Generic.csv",
@@ -24221,7 +24221,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv",
@@ -24376,7 +24376,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "BAT_Sungrow_LC3000_Generic.csv",
@@ -24438,7 +24438,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Sungrow_EMS300CP_Generic.csv",
@@ -24469,7 +24469,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Sungrow_LC300_Generic.csv",
@@ -24562,7 +24562,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Sungrow_TI_20251013_Generic.csv",
@@ -24624,7 +24624,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_Generic_Generic.csv",
@@ -24655,7 +24655,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Sungrow Inverter (Generic Baseline)",
       "legacy_alias": "Sungrow/Generic"
     },
@@ -24688,7 +24688,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_PVCombinerBox_Generic.csv",
@@ -24750,7 +24750,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_SG_Series_Generic.csv",
@@ -24843,7 +24843,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_Updated_Generic.csv",
@@ -24874,7 +24874,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_v2_Generic.csv",
@@ -24905,7 +24905,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_WORK_MODBUS_Generic.csv",
@@ -27542,7 +27542,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Ticmaster_PME-PMI_Generic.csv",
@@ -27573,7 +27573,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Ticmaster_PME-PMI_VOIE2_Generic.csv",
@@ -27604,7 +27604,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Ticmaster_PME-PMI_VOIE3_Generic.csv",
@@ -27635,7 +27635,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Ticmaster_Mapping_-_Generic.csv",
@@ -28286,7 +28286,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Victron Inverter (Generic Baseline)",
       "legacy_alias": "Victron/Generic"
     },
@@ -28691,7 +28691,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Victron_GX_acload_2.80.csv",
@@ -30553,7 +30553,7 @@
           "valid_bitfield_views": 46
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Webdyn_Sens_IOs_Generic.csv",
@@ -30584,7 +30584,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Webdyn_WebdynBridge_TableDesRegistres_Generic.csv",
@@ -30615,7 +30615,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_Webdyn_M200-03_Generic.csv",
@@ -30646,7 +30646,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_Webdyn_RK100-01_Generic.csv",
@@ -30677,7 +30677,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Weidmuller_610_Generic.csv",
@@ -31113,7 +31113,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_AURORA_CENTRAL_Generic.csv",
@@ -31144,7 +31144,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_LM1_SunSpec_Generic.csv",
@@ -31175,7 +31175,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_Modbus_ABB_Generic.csv",
@@ -31206,7 +31206,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_MODBUS_POWERONE_Generic.csv",
@@ -31237,7 +31237,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_Modbus_PRO_Generic.csv",
@@ -31268,7 +31268,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_Modbus_PVI_Generic.csv",
@@ -31299,7 +31299,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_Modbus_Ultra_Generic.csv",
@@ -31361,7 +31361,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVI-10.0_12.5_Generic.csv",
@@ -31392,7 +31392,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVI-110_275_Generic.csv",
@@ -31423,7 +31423,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVI-50_60_Generic.csv",
@@ -31454,7 +31454,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVS-10_12.5_Generic.csv",
@@ -31609,7 +31609,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_PVS50_MODBUS_Generic.csv",
@@ -31919,7 +31919,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
@@ -31950,7 +31950,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_TRIO_20_27_6_Generic.csv",
@@ -31981,7 +31981,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_ABB_TRIO_50_Generic.csv",
@@ -32105,7 +32105,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_ABB_B21_B23_B24_Generic.csv",
@@ -32167,7 +32167,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_ABB_M4M_Generic.csv",
@@ -33165,7 +33165,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Atmoce_Gateway_V1.2_Generic.csv",
@@ -33227,7 +33227,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Autarco_Solis_table2023_Generic.csv",
@@ -33601,7 +33601,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
@@ -34035,7 +34035,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_Generic.csv",
@@ -34283,7 +34283,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Chint_DTSU666_Generic.csv",
@@ -34500,7 +34500,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_1-Phase_Generic.csv",
@@ -34531,7 +34531,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_3-Phases_Generic.csv",
@@ -34562,7 +34562,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_50000ETL_Generic.csv",
@@ -34624,7 +34624,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_CPSPV120K_140K_Generic.csv",
@@ -34655,7 +34655,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_CyberPower_GENERIC_Generic.csv",
@@ -34686,7 +34686,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "CyberPower Inverter (Generic Baseline)",
       "legacy_alias": "CyberPower/GENERIC"
     },
@@ -34781,7 +34781,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta Inverter (Site 1043_Ur)",
       "legacy_alias": "Delta/1043_Ur"
     },
@@ -34814,7 +34814,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta Inverter (Site 2962 Castelsoltisnerat)",
       "legacy_alias": "Delta/2962CASTELSOLTISNERATPM_Delta"
     },
@@ -34847,7 +34847,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta SunSpec Inverter (Site 6409 Forsans)",
       "legacy_alias": "Delta/6409FORSANS_SunSpec"
     },
@@ -34880,7 +34880,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta Inverter (Site 866 Labat J173)",
       "legacy_alias": "Delta/866LABATJ173PM_Delta"
     },
@@ -34913,7 +34913,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Delta_M100A_280_Strings.csv",
@@ -35285,7 +35285,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Delta SunSpec Inverter (Market Profile)",
       "legacy_alias": "Delta/MARKET_SunSpec"
     },
@@ -35318,7 +35318,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Delta_RPI_M30A_SunSpec.csv",
@@ -35442,7 +35442,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Delta_SunSpec_Inverter_Generic.csv",
@@ -35473,7 +35473,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Delta_Sunspec_Light_Generic.csv",
@@ -35504,7 +35504,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_ConfigModel_Generic.csv",
@@ -35535,7 +35535,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_M100A_280_Generic.csv",
@@ -35721,7 +35721,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_protocol_v1_Generic.csv",
@@ -35752,7 +35752,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_Sunspec_forM30-50AandM88H_Generic.csv",
@@ -35814,7 +35814,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Delta_TechniqueSolaire_INI_Generic.csv",
@@ -35845,7 +35845,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_DeltaOhm_HD523D_Generic.csv",
@@ -35907,7 +35907,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_DENT_PowerScout_3037_Generic.csv",
@@ -35969,7 +35969,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Deye Inverter (Legacy Reg-1 Baseline)",
       "legacy_alias": "Deye/GENERICreg-1"
     },
@@ -36002,7 +36002,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Deye Inverter (Legacy Reg+1 Baseline)",
       "legacy_alias": "Deye/GENERICreg1"
     },
@@ -36190,7 +36190,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Deye_GENERIC_Generic.csv",
@@ -36221,7 +36221,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Deye Other (Generic Baseline)",
       "legacy_alias": "Deye/Generic"
     },
@@ -36316,7 +36316,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Eastron_SDM120_Modbus_Generic.csv",
@@ -36688,7 +36688,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Efacec_PV250HE_PV375HE_Generic.csv",
@@ -36750,7 +36750,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Efacec_Exemplo_de_Generic.csv",
@@ -37556,7 +37556,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Fronius_Gen24_Primo_Float.csv",
@@ -37835,7 +37835,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Fronius_Symo_Primo_Gen24_Generic.csv",
@@ -38331,7 +38331,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Fronius_Smart_Meter_1Ph_Float.csv",
@@ -38424,7 +38424,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Fronius_SmartMeter_TS_Generic.csv",
@@ -38579,7 +38579,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_Fronius_IG_Sensor_Card_SunSpec.csv",
@@ -38866,7 +38866,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_GoodWe_EzLogger_Pro_Generic.csv",
@@ -38990,7 +38990,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_ET_EH_Generic.csv",
@@ -39083,7 +39083,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_GT-SERIES_Generic.csv",
@@ -39114,7 +39114,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_HT1100_Generic.csv",
@@ -39238,7 +39238,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_MS_DNS_Generic.csv",
@@ -39300,7 +39300,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_MT_series_Generic.csv",
@@ -39486,7 +39486,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_GoodWe_ThreePhase_Controls.csv",
@@ -39610,7 +39610,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Greenheiss_GH-I_Style_Generic.csv",
@@ -39672,7 +39672,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_125kw_Generic.csv",
@@ -39703,7 +39703,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_Generic_Generic.csv",
@@ -39734,7 +39734,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Growatt Inverter (Generic Baseline)",
       "legacy_alias": "Growatt/Generic"
     },
@@ -39767,7 +39767,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_MAX_Series_Generic.csv",
@@ -39798,7 +39798,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_MOD_TL3-XH_Generic.csv",
@@ -39829,7 +39829,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_Modbus_Generic.csv",
@@ -39860,7 +39860,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_PM_5_Generic.csv",
@@ -39891,7 +39891,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_PV_Inverter_Generic.csv",
@@ -39953,7 +39953,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_TL-X_TL-XH_Generic.csv",
@@ -39984,7 +39984,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_TL3-X_Series_Generic.csv",
@@ -40015,7 +40015,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Growatt_W_Growatt_Generic.csv",
@@ -40046,7 +40046,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Growatt Inverter (Legacy Webdyn Baseline)",
       "legacy_alias": "Growatt/W_Growatt"
     },
@@ -40172,7 +40172,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Hager Meter (Generic Baseline)",
       "legacy_alias": "Hager/Generic"
     },
@@ -40269,7 +40269,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Hoymiles_GENERIC_Generic.csv",
@@ -40488,7 +40488,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_364233-A_Generic.csv",
@@ -40583,7 +40583,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_81012141820_Generic.csv",
@@ -40614,7 +40614,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_GENERIC_Generic.csv",
@@ -40645,7 +40645,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Huawei Inverter (Generic Baseline)",
       "legacy_alias": "Huawei/GENERIC"
     },
@@ -40709,7 +40709,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_MODBUS_2345_Generic.csv",
@@ -40740,7 +40740,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_Modbus_364233-A_Generic.csv",
@@ -40833,7 +40833,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_Modbus_All_Generic.csv",
@@ -40864,7 +40864,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_Modbus_Generic.csv",
@@ -40895,7 +40895,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_ModbusV3_small_Generic.csv",
@@ -40926,7 +40926,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_SmartLogger_Generic.csv",
@@ -41205,7 +41205,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_V3_Generic.csv",
@@ -41236,7 +41236,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Huawei_V4_Generic.csv",
@@ -41267,7 +41267,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Huawei_DTSU666_H_Generic.csv",
@@ -41360,7 +41360,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Huawei_60-HV_Generic.csv",
@@ -41453,7 +41453,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Huawei_Work_Generic.csv",
@@ -41484,7 +41484,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Huawei Legacy Work Profile",
       "legacy_alias": "Huawei/Work"
     },
@@ -41517,7 +41517,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Hukseflux Sensor (Generic Baseline)",
       "legacy_alias": "Hukseflux/Generic"
     },
@@ -41674,7 +41674,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Hyxi_8-50K_Generic.csv",
@@ -41705,7 +41705,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Hyxi_8-50K_workinprogress_Generic.csv",
@@ -41736,7 +41736,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Hyxi_HYXIPOWER_100-120K_Generic.csv",
@@ -41767,7 +41767,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Hyxi_HYXIPOWER_8-50K_Generic.csv",
@@ -41860,7 +41860,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_IME_CE4DF3DTMID_Generic.csv",
@@ -42451,7 +42451,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_1play_ABF1000_Generic.csv",
@@ -42482,7 +42482,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_3Phases_Generic.csv",
@@ -42513,7 +42513,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_3play_ABI_Generic.csv",
@@ -42544,7 +42544,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_3play_ABS1004_Generic.csv",
@@ -42575,7 +42575,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_AAA0030IMB02_Generic.csv",
@@ -42637,7 +42637,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_Modbus_PowerBlock_Generic.csv",
@@ -42668,7 +42668,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Ingeteam_Modbus_PowerMax_Generic.csv",
@@ -42730,7 +42730,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv",
@@ -42761,7 +42761,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Ingeteam_Modbus_Map_Generic.csv",
@@ -42949,7 +42949,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Janitza Meter (Generic Baseline)",
       "legacy_alias": "Janitza/Generic"
     },
@@ -42982,7 +42982,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Janitza_UMG104_Generic.csv",
@@ -43199,7 +43199,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Jema_Generic_Generic.csv",
@@ -43230,7 +43230,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Jema Inverter (Generic Baseline)",
       "legacy_alias": "Jema/Generic"
     },
@@ -43325,7 +43325,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_95308-LOGNON_SunSpec_Generic.csv",
@@ -43356,7 +43356,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site 95308 Lognon)",
       "legacy_alias": "Kaco/95308-LOGNON_SunSpec"
     },
@@ -43389,7 +43389,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site 97636 Cartoux)",
       "legacy_alias": "Kaco/97636-CARTOUX_SunSpec"
     },
@@ -43422,7 +43422,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_blueplanet_125_Generic.csv",
@@ -43453,7 +43453,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_blueplanet_15.0_Generic.csv",
@@ -43484,7 +43484,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_blueplanet_50.0_Generic.csv",
@@ -43515,7 +43515,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_CHAZE_SunSpec_Generic.csv",
@@ -43546,7 +43546,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site Chaze)",
       "legacy_alias": "Kaco/CHAZE_SunSpec"
     },
@@ -43579,7 +43579,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site Christiaens)",
       "legacy_alias": "Kaco/CHRISTIAENS_SunSpec"
     },
@@ -43612,7 +43612,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site Goussard)",
       "legacy_alias": "Kaco/GOUSSARD_SunSpec"
     },
@@ -43645,7 +43645,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kaco SunSpec Inverter (Site Mourlon)",
       "legacy_alias": "Kaco/MOURLON_SunSpec"
     },
@@ -43864,7 +43864,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_Sunspec_11_Generic.csv",
@@ -43895,7 +43895,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_Sunspec_Generic.csv",
@@ -43926,7 +43926,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kaco_sunspec_information_Generic.csv",
@@ -44174,7 +44174,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kehua_SinglePhase_Generic.csv",
@@ -44391,7 +44391,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kerneli_Sistemi_ST124-22_Generic.csv",
@@ -44701,7 +44701,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kostal_PIKO_CI_Generic.csv",
@@ -44825,7 +44825,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Kostal_SunSpecInformationModelReference_Generic.csv",
@@ -44887,7 +44887,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Kstar Inverter (Generic Baseline)",
       "legacy_alias": "Kstar/Generic"
     },
@@ -44920,7 +44920,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kstar_KIG1-250K_Generic.csv",
@@ -45044,7 +45044,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Kstar_power_reduction_Generic.csv",
@@ -45075,7 +45075,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Lacecal_ITR2_0_Generic.csv",
@@ -45199,7 +45199,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_CF_Generic.csv",
@@ -45230,7 +45230,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_EMDX_Generic.csv",
@@ -45354,7 +45354,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_LEG412052_Generic.csv",
@@ -45385,7 +45385,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_LG412041_Generic.csv",
@@ -45416,7 +45416,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Legrand_Nemo96HDLe_Generic.csv",
@@ -45447,7 +45447,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Legrand_Nemo_Work_Generic.csv",
@@ -45478,7 +45478,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Lettel_MAP4-34RJ_Generic.csv",
@@ -45695,7 +45695,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Lettel_MODBUS_LETTEL_Generic.csv",
@@ -45726,7 +45726,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Lettel_W_Lettel_Generic.csv",
@@ -45757,7 +45757,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Lettel Meter (Legacy Webdyn Baseline)",
       "legacy_alias": "Lettel/W_Lettel"
     },
@@ -46317,7 +46317,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "BAT_MarsRenewable_LocalController_Rack_Cell_Generic.csv",
@@ -46348,7 +46348,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "BAT_MarsRenewable_LocalController_Unit1_Generic.csv",
@@ -46379,7 +46379,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_MarsRenewable_LocalController_EMS_Generic.csv",
@@ -46441,7 +46441,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_MarsRenewable_LocalController_Meter_Generic.csv",
@@ -46472,7 +46472,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_MarsRenewable_LocalController_AirCooling_Generic.csv",
@@ -46503,7 +46503,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_MarsRenewable_LocalController_LiquidCooling_Generic.csv",
@@ -46534,7 +46534,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_Maximet_GMX600_Generic.csv",
@@ -46627,7 +46627,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_MCI_contax_d_Generic.csv",
@@ -46999,7 +46999,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Moxa_ioLogik_E1260_Generic.csv",
@@ -47340,7 +47340,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "datasheet_reference"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_PhoenixContact_EEM_EM375_Generic.csv",
@@ -47464,7 +47464,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Polier_PROMOD380_Generic.csv",
@@ -47495,7 +47495,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_PowerElectronics_Freesun_INV_Generic.csv",
@@ -47838,7 +47838,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SAJ_Generic_Generic.csv",
@@ -47869,7 +47869,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "SAJ Inverter (Generic Baseline)",
       "legacy_alias": "SAJ/Generic"
     },
@@ -48150,7 +48150,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Salgueirinha_Modbus_Registers_Generic.csv",
@@ -48431,7 +48431,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Schneider_SunSpec_Generic.csv",
@@ -48462,7 +48462,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_EM1200-EM1220_Generic.csv",
@@ -48493,7 +48493,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_EM1200_Generic.csv",
@@ -48524,7 +48524,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_EM6433_Generic.csv",
@@ -48555,7 +48555,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_Generic_Generic.csv",
@@ -48586,7 +48586,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Schneider Meter (Generic Baseline)",
       "legacy_alias": "Schneider/Generic"
     },
@@ -48650,7 +48650,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_iEM3400_3500_Generic.csv",
@@ -48681,7 +48681,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_iEM3X00_Generic.csv",
@@ -48743,7 +48743,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_IEM_3xxx_Generic.csv",
@@ -48805,7 +48805,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Schneider Meter (Legacy New Profile)",
       "legacy_alias": "Schneider/new"
     },
@@ -48931,7 +48931,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_PM5xxx_Series_Generic.csv",
@@ -48962,7 +48962,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_PM820_SERM_Generic.csv",
@@ -48993,7 +48993,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_PMC_Generic.csv",
@@ -49055,7 +49055,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Schneider_SEPAM_S48_Generic.csv",
@@ -49117,7 +49117,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Schneider_DISPLAY_SCHNEIDER_Generic.csv",
@@ -49148,7 +49148,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Schneider_ION9000_Modbus_Generic.csv",
@@ -49210,7 +49210,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Schneider_PM5560_PM5563_Generic.csv",
@@ -49303,7 +49303,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Schneider_XANTREX_Generic.csv",
@@ -49334,7 +49334,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Secure_Elite_440-_Generic.csv",
@@ -49675,7 +49675,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_DSP-DSPX_Generic.csv",
@@ -49768,7 +49768,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_RECTIFIERS_Generic.csv",
@@ -49799,7 +49799,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_Solar_Converters_Generic.csv",
@@ -49830,7 +49830,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_STS_Generic.csv",
@@ -49861,7 +49861,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_UPS_UNITS_Generic.csv",
@@ -49892,7 +49892,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siel_WINDWAVE_Generic.csv",
@@ -49923,7 +49923,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Siel_MONOPHASE_Generic.csv",
@@ -49954,7 +49954,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Siel_Nouveau_Feuille_Generic.csv",
@@ -49985,7 +49985,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Siemens_GAMESA_Proteus_Generic.csv",
@@ -50171,7 +50171,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Sigenergy Inverter (Generic Baseline)",
       "legacy_alias": "Sigenergy/Generic"
     },
@@ -50890,7 +50890,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "SMA Inverter (Generic Baseline)",
       "legacy_alias": "SMA/Generic"
     },
@@ -50923,7 +50923,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_MODBUS_SMA_Generic.csv",
@@ -50954,7 +50954,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_SB_n000TL_JP_22_Generic.csv",
@@ -51574,7 +51574,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
@@ -51636,7 +51636,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
@@ -51729,7 +51729,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SMA_Webbox_Generic.csv",
@@ -51791,7 +51791,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_SMA_Revised_Generic.csv",
@@ -51822,7 +51822,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Smappee_Infinity_Generic.csv",
@@ -51915,7 +51915,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_A10_Generic.csv",
@@ -51946,7 +51946,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_B10_Generic.csv",
@@ -51977,7 +51977,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_B30_Generic.csv",
@@ -52070,7 +52070,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_Countis_E5x_Generic.csv",
@@ -52442,7 +52442,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socomec_I30_Generic.csv",
@@ -52535,7 +52535,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Socorel_LINKY_Generic.csv",
@@ -52909,7 +52909,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_ActivePowerControl_Generic.csv",
@@ -53033,7 +53033,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "SolarEdge Inverter (India Site Profile)",
       "legacy_alias": "SolarEdge/FromIndia"
     },
@@ -53066,7 +53066,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_SE25K_Generic.csv",
@@ -53097,7 +53097,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_SE33.3K_Generic.csv",
@@ -53128,7 +53128,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_SE33.3K_SunSpec_Generic.csv",
@@ -53190,7 +53190,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv",
@@ -53438,7 +53438,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "SolaX Inverter (Generic Baseline)",
       "legacy_alias": "SolaX/Generic"
     },
@@ -53502,7 +53502,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolaX_Work_MODBUS_Generic.csv",
@@ -53533,7 +53533,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolaX_X1-X3_Generic.csv",
@@ -53626,7 +53626,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_SolaX_X3_Hybrid_G4_Generic.csv",
@@ -53688,7 +53688,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_GENERIC_Generic.csv",
@@ -53719,7 +53719,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Solis Inverter (Generic Baseline)",
       "legacy_alias": "Solis/GENERIC"
     },
@@ -53783,7 +53783,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_Inverter_Standard_Generic.csv",
@@ -53845,7 +53845,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_MODBUS_solis_Generic.csv",
@@ -53876,7 +53876,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_RHI_S6_Hybrid_Generic.csv",
@@ -54000,7 +54000,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_SOLIS_GENERIC_Generic.csv",
@@ -54031,7 +54031,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_SunSpec_25_Generic.csv",
@@ -54062,7 +54062,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solis_table2023_Generic.csv",
@@ -54093,7 +54093,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solplanet_Ai_Logger_Generic.csv",
@@ -54186,7 +54186,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Solplanet Inverter (Generic Baseline)",
       "legacy_alias": "Solplanet/Generic"
     },
@@ -54219,7 +54219,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solplanet_v0.2_Generic.csv",
@@ -54250,7 +54250,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Solplanet_v0.3_Generic.csv",
@@ -54281,7 +54281,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv",
@@ -54343,7 +54343,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Solplanet_v0.5_Generic.csv",
@@ -54374,7 +54374,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv",
@@ -54529,7 +54529,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "BAT_Sungrow_LC3000_Generic.csv",
@@ -54591,7 +54591,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Sungrow_EMS300CP_Generic.csv",
@@ -54622,7 +54622,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Sungrow_LC300_Generic.csv",
@@ -54715,7 +54715,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "COM_Sungrow_TI_20251013_Generic.csv",
@@ -54777,7 +54777,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_Generic_Generic.csv",
@@ -54808,7 +54808,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Sungrow Inverter (Generic Baseline)",
       "legacy_alias": "Sungrow/Generic"
     },
@@ -54841,7 +54841,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_PVCombinerBox_Generic.csv",
@@ -54903,7 +54903,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_SG_Series_Generic.csv",
@@ -54996,7 +54996,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_Updated_Generic.csv",
@@ -55027,7 +55027,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_v2_Generic.csv",
@@ -55058,7 +55058,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Sungrow_WORK_MODBUS_Generic.csv",
@@ -57695,7 +57695,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Ticmaster_PME-PMI_Generic.csv",
@@ -57726,7 +57726,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Ticmaster_PME-PMI_VOIE2_Generic.csv",
@@ -57757,7 +57757,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Ticmaster_PME-PMI_VOIE3_Generic.csv",
@@ -57788,7 +57788,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Ticmaster_Mapping_-_Generic.csv",
@@ -58439,7 +58439,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary",
+      "source_provenance_status": "legacy_unlinked",
       "display_label": "Victron Inverter (Generic Baseline)",
       "legacy_alias": "Victron/Generic"
     },
@@ -58844,7 +58844,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Victron_GX_acload_2.80.csv",
@@ -60706,7 +60706,7 @@
           "valid_bitfield_views": 46
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Webdyn_Sens_IOs_Generic.csv",
@@ -60737,7 +60737,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Webdyn_WebdynBridge_TableDesRegistres_Generic.csv",
@@ -60768,7 +60768,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_Webdyn_M200-03_Generic.csv",
@@ -60799,7 +60799,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "SEN_Webdyn_RK100-01_Generic.csv",
@@ -60830,7 +60830,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Weidmuller_610_Generic.csv",

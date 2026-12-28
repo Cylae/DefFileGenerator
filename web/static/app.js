@@ -1931,9 +1931,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const tr = document.createElement('tr');
             const sizeKb = item.size_kb != null ? item.size_kb : (item.size_bytes ? (item.size_bytes / 1024).toFixed(1) : '0.0');
             const regCount = item.registers ?? '-';
-            const status = item.pillars_valid === true ? '✓ 5 Pillars PASS'
+            const status = item.deployment_warning ? escapeHtml(item.deployment_warning)
+                : item.pillars_valid === true ? '✓ 5 Pillars PASS'
                 : item.pillars_valid === false ? '⚠ 5 Pillars Issues' : 'Not checked';
-            const statusClass = item.pillars_valid === true ? 'badge-success' : 'badge-warning';
+            const statusClass = !item.deployment_warning && item.pillars_valid === true ? 'badge-success' : 'badge-warning';
             tr.innerHTML = `
                 <td><span class="badge badge-info">${escapeHtml(item.prefix || item.category || '')}</span></td>
                 <td><strong>${escapeHtml(item.manufacturer || '')}</strong></td>

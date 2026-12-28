@@ -18,8 +18,8 @@ sys.path.insert(0, str(WORKSPACE_ROOT))
 from DefFileGenerator.catalog_service import (  # noqa: E402
     CATEGORY_BY_PREFIX,
     _companion,
-    _normalize_key,
     classify_source_provenance,
+    deployment_warning,
     load_sources_index_with_roles,
     resolve_legacy_range_alias,
 )
@@ -44,7 +44,6 @@ def _evaluate_directory_items(
     target_dir: Path,
     *,
     sources_by_def: dict[str, tuple[str, ...]],
-    sources_by_mfg: dict[str, tuple[str, ...]],
     role_by_path: dict[str, str],
     generator: Generator,
 ) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, int], dict[str, int]]:
@@ -116,11 +115,7 @@ def _evaluate_directory_items(
 
         scorecard = compute_quality_scorecard(csv_text, merged_report, ini_stats=ini_stats)
 
-        src_docs = (
-            sources_by_def.get(csv_path.name.casefold())
-            or sources_by_mfg.get(_normalize_key(mfg))
-            or ()
-        )
+        src_docs = sources_by_def.get(csv_path.name.casefold(), ())
         if indexed_source:
             prov_status = "verified_primary"
         else:
@@ -154,6 +149,8 @@ def _evaluate_directory_items(
         if alias_info is not None:
             item["display_label"] = alias_info["canonical_label"]
             item["legacy_alias"] = alias_info["key"]
+        if warning := deployment_warning(csv_path.name):
+            item["deployment_warning"] = warning
         items.append(item)
 
     items.sort(
@@ -201,7 +198,7 @@ def _summarize_items(items: list[dict[str, Any]]) -> dict[str, Any]:
 def write_production_machine_catalog(prod_dir: Path) -> Path:
     """Write deterministic production/CATALOG.json indexing certified WebdynSunPM definitions."""
     sources_dir = prod_dir.parent / "sources"
-    sources_by_def, sources_by_mfg, role_by_path = load_sources_index_with_roles(
+    sources_by_def, _, role_by_path = load_sources_index_with_roles(
         sources_dir if sources_dir.is_dir() else None
     )
     generator = Generator()
@@ -209,7 +206,6 @@ def write_production_machine_catalog(prod_dir: Path) -> Path:
     items, legacy_aliases, prefixes, manufacturers = _evaluate_directory_items(
         prod_dir,
         sources_by_def=sources_by_def,
-        sources_by_mfg=sources_by_mfg,
         role_by_path=role_by_path,
         generator=generator,
     )
@@ -219,7 +215,6 @@ def write_production_machine_catalog(prod_dir: Path) -> Path:
         catalog_items, _, _, _ = _evaluate_directory_items(
             catalog_dir,
             sources_by_def=sources_by_def,
-            sources_by_mfg=sources_by_mfg,
             role_by_path=role_by_path,
             generator=generator,
         )

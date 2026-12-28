@@ -43,10 +43,25 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## AEberle
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: PQI-DA smart / PQI-DE default low word first, configurable (section 13.1.3.2)
+- **Indexed Documents**: `4` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-AEB-001` | Protocol | **BA-PQI-DA-smart_EN** | [BA-PQI-DA-smart_EN.pdf](../sources/AEberle/BA-PQI-DA-smart_EN.pdf) | `PDF` | *Manufacturer reference* | `509fa80c85e5f29d...` |
+| `SRC-AEB-002` | Protocol | **BA_PQI-DE-144_EN** | [BA_PQI-DE-144_EN.pdf](../sources/AEberle/BA_PQI-DE-144_EN.pdf) | `PDF` | *Manufacturer reference* | `8c8e638b22692753...` |
+| `SRC-AEB-003` | Protocol | **IL_PQI-DA-smart_Modbus_EN** | [IL_PQI-DA-smart_Modbus_EN.pdf](../sources/AEberle/IL_PQI-DA-smart_Modbus_EN.pdf) | `PDF` | *Manufacturer reference* | `17e7fa1f1b9b790a...` |
+| `SRC-AEB-004` | Protocol | **IL_PQI-DE_Modbus_DE** | [IL_PQI-DE_Modbus_DE.pdf](../sources/AEberle/IL_PQI-DE_Modbus_DE.pdf) | `PDF` | *Manufacturer reference* | `0f67ad5417c58c3f...` |
+
+---
+
 ## APsystems
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -68,9 +83,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## AdvancedEnergy
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -81,9 +96,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Advantech
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -93,9 +108,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Algodue
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -106,9 +121,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## AlphaESS
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -117,10 +132,25 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## ApogeeInstruments
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `4` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-APO-001` | Protocol | **SI-500-manual** | [SI-500-manual.pdf](../sources/ApogeeInstruments/SI-500-manual.pdf) | `PDF` | *Manufacturer reference* | `a60009ef5c9c4058...` |
+| `SRC-APO-002` | Protocol | **SI-5HR-manual** | [SI-5HR-manual.pdf](../sources/ApogeeInstruments/SI-5HR-manual.pdf) | `PDF` | *Manufacturer reference* | `0426ca094f07ced9...` |
+| `SRC-APO-003` | Protocol | **SP-522-manual** | [SP-522-manual.pdf](../sources/ApogeeInstruments/SP-522-manual.pdf) | `PDF` | *Manufacturer reference* | `57d9f3ceffc41358...` |
+| `SRC-APO-004` | Protocol | **SQ-522-manual** | [SQ-522-manual.pdf](../sources/ApogeeInstruments/SQ-522-manual.pdf) | `PDF` | *Manufacturer reference* | `19f785b34df07a27...` |
+
+---
+
 ## Atess
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -130,9 +160,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Atmoce
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -142,9 +172,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Axun
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -156,9 +186,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## BD
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -168,9 +198,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Bender
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -181,14 +211,28 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Blet
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-BLE-001` | Protocol | **BLET - ANEH5-US4MBP Ultrasonic Anemometer Modbus 4-20mA SUPER COMPACT** | [BLET - ANEH5-US4MBP Ultrasonic Anemometer Modbus 4-20mA SUPER COMPACT.pdf](../sources/Blet/BLET%20-%20ANEH5-US4MBP%20Ultrasonic%20Anemometer%20Modbus%204-20mA%20SUPER%20COMPACT.pdf) | `PDF` | [`SEN_Blet_WINDSENSOR_ANEH5-US4MBP_Generic.csv`](./Blet/WINDSENSOR_ANEH5-US4MBP/WebdynSunPM/SEN_Blet_WINDSENSOR_ANEH5-US4MBP_Generic.csv) | `48a273910579b642...` |
+
+---
+
+## CampbellScientific
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `3` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-CAM-001` | Protocol | **cs241dm** | [cs241dm.pdf](../sources/CampbellScientific/cs241dm.pdf) | `PDF` | *Manufacturer reference* | `ae038a1aa81a391a...` |
+| `SRC-CAM-002` | Protocol | **metsens-series_interface-guide** | [metsens-series_interface-guide.pdf](../sources/CampbellScientific/metsens-series_interface-guide.pdf) | `PDF` | *Manufacturer reference* | `4caebe8419f65041...` |
+| `SRC-CAM-003` | Protocol | **tempvue20-sdi12** | [tempvue20-sdi12.pdf](../sources/CampbellScientific/tempvue20-sdi12.pdf) | `PDF` | *Manufacturer reference* | `31d4c9ee7e9aec4d...` |
 
 ---
 
@@ -215,9 +259,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Cefem
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `4` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -248,9 +292,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Circutor
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -258,6 +302,21 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-CIR-001` | Protocol | **Circutor_CEM_C31_Manual** | [Circutor_CEM_C31_Manual.pdf](../sources/Circutor/Circutor_CEM_C31_Manual.pdf) | `PDF` | [`MET_Circutor_CEM_C31_Generic.csv`](./Circutor/CEM_C31/WebdynSunPM/MET_Circutor_CEM_C31_Generic.csv) | `9277cb72737d553c...` |
 | `SRC-CIR-002` | Protocol | **Circutor_CVM_C10_Manual** | [Circutor_CVM_C10_Manual.pdf](../sources/Circutor/Circutor_CVM_C10_Manual.pdf) | `PDF` | [`MET_Circutor_CVME3MINI_Generic.csv`](./Circutor/CVME3MINI/WebdynSunPM/MET_Circutor_CVME3MINI_Generic.csv)<br>[`MET_Circutor_CVM_C10_Generic.csv`](./Circutor/CVM_C10/WebdynSunPM/MET_Circutor_CVM_C10_Generic.csv) | `b250148172b72495...` |
 | `SRC-CIR-003` | Protocol | **Manual_CVM-E3-MINI_V19D_FR** | [Manual_CVM-E3-MINI_V19D_FR.pdf](../sources/Circutor/Manual_CVM-E3-MINI_V19D_FR.pdf) | `PDF` | [`MET_Circutor_CVME3MINI_Generic.csv`](./Circutor/CVME3MINI/WebdynSunPM/MET_Circutor_CVME3MINI_Generic.csv) | `981c05d367e5d00e...` |
+
+---
+
+## Comet
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `4` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-COM-001` | Protocol | **ie-snc-t03_4_10-t5410-07** | [ie-snc-t03_4_10-t5410-07.pdf](../sources/Comet/ie-snc-t03_4_10-t5410-07.pdf) | `PDF` | *Manufacturer reference* | `567e49f27ff86fac...` |
+| `SRC-COM-002` | Protocol | **ie-snc-t33_4_11-t73_4_10-09** | [ie-snc-t33_4_11-t73_4_10-09.pdf](../sources/Comet/ie-snc-t33_4_11-t73_4_10-09.pdf) | `PDF` | *Manufacturer reference* | `5924f9c23bc0e1c2...` |
+| `SRC-COM-003` | Protocol | **ie-snc-t3419-t73_4_11-11** | [ie-snc-t3419-t73_4_11-11.pdf](../sources/Comet/ie-snc-t3419-t73_4_11-11.pdf) | `PDF` | *Manufacturer reference* | `910271795a87996b...` |
+| `SRC-COM-004` | Protocol | **ie-snc-tx5xx** | [ie-snc-tx5xx.pdf](../sources/Comet/ie-snc-tx5xx.pdf) | `PDF` | *Manufacturer reference* | `f4785e10d22af9ed...` |
 
 ---
 
@@ -274,9 +333,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## DENT
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -286,9 +345,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Danfoss
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -320,9 +379,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## DeltaOhm
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -332,9 +391,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Deye
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -359,21 +418,27 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## EE_Elektronik
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `1` source(s)
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `7` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-EE_-001` | Protocol | **EE210_User_Manual** | [EE210_User_Manual.pdf](../sources/EE_Elektronik/EE210_User_Manual.pdf) | `PDF` | [`SEN_EE_Elektronik_EE210_Float32_Generic.csv`](./EE_Elektronik/EE210_Float32/WebdynSunPM/SEN_EE_Elektronik_EE210_Float32_Generic.csv)<br>[`SEN_EE_Elektronik_EE210_Int16_Generic.csv`](./EE_Elektronik/EE210_Int16/WebdynSunPM/SEN_EE_Elektronik_EE210_Int16_Generic.csv) | `8a8a48229ebf53ba...` |
+| `SRC-EE_-001` | Protocol | **EE071** | [EE071.pdf](../sources/EE_Elektronik/EE071.pdf) | `PDF` | *Manufacturer reference* | `5c17a0210784f1f8...` |
+| `SRC-EE_-002` | Protocol | **EE160** | [EE160.pdf](../sources/EE_Elektronik/EE160.pdf) | `PDF` | *Manufacturer reference* | `236f2b624b3801f0...` |
+| `SRC-EE_-003` | Protocol | **EE210_User_Manual** | [EE210_User_Manual.pdf](../sources/EE_Elektronik/EE210_User_Manual.pdf) | `PDF` | [`SEN_EE_Elektronik_EE210_Float32_Generic.csv`](./EE_Elektronik/EE210_Float32/WebdynSunPM/SEN_EE_Elektronik_EE210_Float32_Generic.csv)<br>[`SEN_EE_Elektronik_EE210_Int16_Generic.csv`](./EE_Elektronik/EE210_Int16/WebdynSunPM/SEN_EE_Elektronik_EE210_Int16_Generic.csv) | `8a8a48229ebf53ba...` |
+| `SRC-EE_-004` | Protocol | **EE310** | [EE310.pdf](../sources/EE_Elektronik/EE310.pdf) | `PDF` | *Manufacturer reference* | `b8257afd6c256aa0...` |
+| `SRC-EE_-005` | Protocol | **EE650** | [EE650.pdf](../sources/EE_Elektronik/EE650.pdf) | `PDF` | *Manufacturer reference* | `1f4dae9612c0bc6f...` |
+| `SRC-EE_-006` | Protocol | **EE800** | [EE800.pdf](../sources/EE_Elektronik/EE800.pdf) | `PDF` | *Manufacturer reference* | `1ffe80dbe58328a9...` |
+| `SRC-EE_-007` | Protocol | **EE872** | [EE872.pdf](../sources/EE_Elektronik/EE872.pdf) | `PDF` | *Manufacturer reference* | `f1215f57a1985e6a...` |
 
 ---
 
 ## EKO
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -383,9 +448,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Eastron
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `5` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -399,9 +464,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## EcsOptec
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -411,9 +476,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Efacec
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `4` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -426,9 +491,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Eflex4u
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -438,9 +503,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Elster
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -450,9 +515,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Emu
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -463,9 +528,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Enerfox
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -475,9 +540,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Finder
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -574,9 +639,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Greenheiss
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -599,9 +664,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Hager
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -611,9 +676,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Hoymiles
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -667,9 +732,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Hukseflux
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `4` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -682,9 +747,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Hypercharger
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -694,9 +759,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Hyxi
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -707,9 +772,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## ICPDAS
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -719,9 +784,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## IME
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -733,9 +798,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Inepro
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -747,9 +812,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## IngenieurBuro
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `7` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -799,9 +864,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Jema
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -812,9 +877,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## KEBA
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -841,9 +906,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Kamstrup
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -853,9 +918,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Kehua
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `8` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -872,9 +937,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Kerneli
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -884,9 +949,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## KippZonen
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `9` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -904,9 +969,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Kostal
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `7` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -922,9 +987,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Kstar
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -936,9 +1001,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## LSI
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -948,9 +1013,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Lacecal
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -960,9 +1025,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Lambrecht
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -987,9 +1052,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Lettel
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `11` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1009,9 +1074,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Lovato
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1021,9 +1086,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Lufft
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1034,9 +1099,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## MCI
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1059,9 +1124,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Maximet
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1070,10 +1135,23 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Measurlogic
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `2` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-MEA-001` | Protocol | **Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A** | [Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A.pdf](../sources/Measurlogic/Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A.pdf) | `PDF` | *Manufacturer reference* | `e2473393515369c5...` |
+| `SRC-MEA-002` | Protocol | **Measurlogic-DTS-Modbus-Map-R23D-1** | [Measurlogic-DTS-Modbus-Map-R23D-1.pdf](../sources/Measurlogic/Measurlogic-DTS-Modbus-Map-R23D-1.pdf) | `PDF` | *Manufacturer reference* | `e6c1b36d09f52ce2...` |
+
+---
+
 ## MeierNT
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1083,9 +1161,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## MitsubishiElectric
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1095,9 +1173,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Moxa
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1107,9 +1185,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## NIBE
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1119,9 +1197,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## ORNO
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1131,9 +1209,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## PDL
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1143,9 +1221,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## PQPlus
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1156,9 +1234,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Panasonic
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1168,9 +1246,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## PhoenixContact
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1180,9 +1258,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Pixii
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1192,9 +1270,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Polier
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1205,9 +1283,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Refusol
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1265,9 +1343,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## SRegeltechnik
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1277,9 +1355,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Saci
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1289,9 +1367,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Salicru
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1332,9 +1410,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Seven
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1344,9 +1422,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Shelly
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1357,9 +1435,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Siel
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1369,9 +1447,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Siemens
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `4` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1384,9 +1462,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Sigenergy
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1396,9 +1474,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Sinapsi
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1408,9 +1486,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Smappee
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1459,9 +1537,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## SofarSolar
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `9` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1479,9 +1557,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## SolaX
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `4` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1508,9 +1586,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## SolarLog
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1558,9 +1636,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## StiebelEltron
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1570,71 +1648,122 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## SunSpec
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `58` source(s)
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `109` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-SUN-001` | Protocol | **SunSpec_Model_102_Inverter_Split-Phase** | [SunSpec_Model_102_Inverter_Split-Phase.json](../sources/SunSpec/SunSpec_Model_102_Inverter_Split-Phase.json) | `JSON` | [`INV_SunSpec_Inverter_SplitPh_102_Generic.csv`](./SunSpec/Inverter_SplitPh_102/WebdynSunPM/INV_SunSpec_Inverter_SplitPh_102_Generic.csv) | `170e06f58b60d88d...` |
-| `SRC-SUN-002` | Protocol | **SunSpec_Model_111_Inverter_Single_Phase_FLOAT** | [SunSpec_Model_111_Inverter_Single_Phase_FLOAT.json](../sources/SunSpec/SunSpec_Model_111_Inverter_Single_Phase_FLOAT.json) | `JSON` | [`INV_SunSpec_Inverter_Float_1Ph_111_Generic.csv`](./SunSpec/Inverter_Float_1Ph_111/WebdynSunPM/INV_SunSpec_Inverter_Float_1Ph_111_Generic.csv) | `d2cecde6034a9036...` |
-| `SRC-SUN-003` | Protocol | **SunSpec_Model_112_Inverter_Split_Phase_FLOAT** | [SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json](../sources/SunSpec/SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json) | `JSON` | [`INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv`](./SunSpec/Inverter_Float_SplitPh_112/WebdynSunPM/INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv) | `f1dd86e8ab05708f...` |
-| `SRC-SUN-004` | Protocol | **SunSpec_Model_113_Inverter_Three_Phase_FLOAT** | [SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json](../sources/SunSpec/SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json) | `JSON` | [`INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv`](./SunSpec/Inverter_Float_3Ph_113/WebdynSunPM/INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv) | `d66b811a52f97b81...` |
-| `SRC-SUN-005` | Protocol | **SunSpec_Model_120_Nameplate** | [SunSpec_Model_120_Nameplate.json](../sources/SunSpec/SunSpec_Model_120_Nameplate.json) | `JSON` | [`INV_SunSpec_Inverter_MPPT_160_Generic.csv`](./SunSpec/Inverter_MPPT_160/WebdynSunPM/INV_SunSpec_Inverter_MPPT_160_Generic.csv) | `9fef637dfe8ba397...` |
-| `SRC-SUN-006` | Protocol | **SunSpec_Model_121_Basic_Settings** | [SunSpec_Model_121_Basic_Settings.json](../sources/SunSpec/SunSpec_Model_121_Basic_Settings.json) | `JSON` | [`INV_SunSpec_Inverter_Settings_121_Generic.csv`](./SunSpec/Inverter_Settings_121/WebdynSunPM/INV_SunSpec_Inverter_Settings_121_Generic.csv) | `fb85cfcad89093ff...` |
-| `SRC-SUN-007` | Protocol | **SunSpec_Model_122_Measurements_Status** | [SunSpec_Model_122_Measurements_Status.json](../sources/SunSpec/SunSpec_Model_122_Measurements_Status.json) | `JSON` | [`INV_SunSpec_Inverter_Status_122_Generic.csv`](./SunSpec/Inverter_Status_122/WebdynSunPM/INV_SunSpec_Inverter_Status_122_Generic.csv) | `f2b45a4a2ceb3de6...` |
-| `SRC-SUN-008` | Protocol | **SunSpec_Model_123_Immediate_Controls** | [SunSpec_Model_123_Immediate_Controls.json](../sources/SunSpec/SunSpec_Model_123_Immediate_Controls.json) | `JSON` | [`INV_SunSpec_Inverter_Controls_123_Generic.csv`](./SunSpec/Inverter_Controls_123/WebdynSunPM/INV_SunSpec_Inverter_Controls_123_Generic.csv) | `bceda31f15c18403...` |
-| `SRC-SUN-009` | Protocol | **SunSpec_Model_124_Storage** | [SunSpec_Model_124_Storage.json](../sources/SunSpec/SunSpec_Model_124_Storage.json) | `JSON` | [`BAT_SunSpec_Inverter_Storage_124_Generic.csv`](./SunSpec/Inverter_Storage_124/WebdynSunPM/BAT_SunSpec_Inverter_Storage_124_Generic.csv) | `2ff59d8c13569778...` |
-| `SRC-SUN-010` | Protocol | **SunSpec_Model_126_Static_Volt-VAR** | [SunSpec_Model_126_Static_Volt-VAR.json](../sources/SunSpec/SunSpec_Model_126_Static_Volt-VAR.json) | `JSON` | [`INV_SunSpec_Inverter_VoltVar_126_Generic.csv`](./SunSpec/Inverter_VoltVar_126/WebdynSunPM/INV_SunSpec_Inverter_VoltVar_126_Generic.csv) | `ab0186c770187f7f...` |
-| `SRC-SUN-011` | Protocol | **SunSpec_Model_131_Watt-PF** | [SunSpec_Model_131_Watt-PF.json](../sources/SunSpec/SunSpec_Model_131_Watt-PF.json) | `JSON` | [`INV_SunSpec_Inverter_WattPF_131_Generic.csv`](./SunSpec/Inverter_WattPF_131/WebdynSunPM/INV_SunSpec_Inverter_WattPF_131_Generic.csv) | `56f268b52ab0f7f5...` |
-| `SRC-SUN-012` | Protocol | **SunSpec_Model_132_Volt-Watt** | [SunSpec_Model_132_Volt-Watt.json](../sources/SunSpec/SunSpec_Model_132_Volt-Watt.json) | `JSON` | [`INV_SunSpec_Inverter_VoltWatt_132_Generic.csv`](./SunSpec/Inverter_VoltWatt_132/WebdynSunPM/INV_SunSpec_Inverter_VoltWatt_132_Generic.csv) | `1bd3613241899160...` |
-| `SRC-SUN-013` | Protocol | **SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model** | [SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json](../sources/SunSpec/SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json) | `JSON` | [`INV_SunSpec_Inverter_MPPT_160_Generic.csv`](./SunSpec/Inverter_MPPT_160/WebdynSunPM/INV_SunSpec_Inverter_MPPT_160_Generic.csv) | `43934f58ae2de0ae...` |
-| `SRC-SUN-014` | Protocol | **SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter** | [SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter.json](../sources/SunSpec/SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter.json) | `JSON` | [`MET_SunSpec_Meter_1Ph_201_Generic.csv`](./SunSpec/Meter_1Ph_201/WebdynSunPM/MET_SunSpec_Meter_1Ph_201_Generic.csv) | `2a6a16fbfb01a92a...` |
-| `SRC-SUN-015` | Protocol | **SunSpec_Model_202_split_single_phase_ABN_meter** | [SunSpec_Model_202_split_single_phase_ABN_meter.json](../sources/SunSpec/SunSpec_Model_202_split_single_phase_ABN_meter.json) | `JSON` | [`MET_SunSpec_Meter_SplitPh_202_Generic.csv`](./SunSpec/Meter_SplitPh_202/WebdynSunPM/MET_SunSpec_Meter_SplitPh_202_Generic.csv) | `81efe33b403e85ee...` |
-| `SRC-SUN-016` | Protocol | **SunSpec_Model_203_wye-connect_three_phase_abcn_meter** | [SunSpec_Model_203_wye-connect_three_phase_abcn_meter.json](../sources/SunSpec/SunSpec_Model_203_wye-connect_three_phase_abcn_meter.json) | `JSON` | [`MET_SunSpec_Meter_3Ph_Wye_203_Generic.csv`](./SunSpec/Meter_3Ph_Wye_203/WebdynSunPM/MET_SunSpec_Meter_3Ph_Wye_203_Generic.csv) | `0038b9bf820a91e3...` |
-| `SRC-SUN-017` | Protocol | **SunSpec_Model_204_delta-connect_three_phase_abc_meter** | [SunSpec_Model_204_delta-connect_three_phase_abc_meter.json](../sources/SunSpec/SunSpec_Model_204_delta-connect_three_phase_abc_meter.json) | `JSON` | [`MET_SunSpec_Meter_3Ph_Delta_204_Generic.csv`](./SunSpec/Meter_3Ph_Delta_204/WebdynSunPM/MET_SunSpec_Meter_3Ph_Delta_204_Generic.csv) | `d6085dc50b01b150...` |
-| `SRC-SUN-018` | Protocol | **SunSpec_Model_211_single_phase_AN_or_AB_meter** | [SunSpec_Model_211_single_phase_AN_or_AB_meter.json](../sources/SunSpec/SunSpec_Model_211_single_phase_AN_or_AB_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_1Ph_211_Generic.csv`](./SunSpec/Meter_Float_1Ph_211/WebdynSunPM/MET_SunSpec_Meter_Float_1Ph_211_Generic.csv) | `cbdcfc2edb890f40...` |
-| `SRC-SUN-019` | Protocol | **SunSpec_Model_212_split_single_phase_ABN_meter** | [SunSpec_Model_212_split_single_phase_ABN_meter.json](../sources/SunSpec/SunSpec_Model_212_split_single_phase_ABN_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_SplitPh_212_Generic.csv`](./SunSpec/Meter_Float_SplitPh_212/WebdynSunPM/MET_SunSpec_Meter_Float_SplitPh_212_Generic.csv) | `c6eed3a2e0993baa...` |
-| `SRC-SUN-020` | Protocol | **SunSpec_Model_213_wye-connect_three_phase_abcn_meter** | [SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json](../sources/SunSpec/SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv`](./SunSpec/Meter_Float_3Ph_Wye_213/WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv) | `7492f37c4ed60986...` |
-| `SRC-SUN-021` | Protocol | **SunSpec_Model_214_delta-connect_three_phase_abc_meter** | [SunSpec_Model_214_delta-connect_three_phase_abc_meter.json](../sources/SunSpec/SunSpec_Model_214_delta-connect_three_phase_abc_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv`](./SunSpec/Meter_Float_3Ph_Delta_214/WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv) | `47016e3f04dacffd...` |
-| `SRC-SUN-022` | Protocol | **SunSpec_Model_220_Secure_AC_Meter_Selected_Readings** | [SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json](../sources/SunSpec/SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json) | `JSON` | [`MET_SunSpec_Meter_Secure_AC_220_Generic.csv`](./SunSpec/Meter_Secure_AC_220/WebdynSunPM/MET_SunSpec_Meter_Secure_AC_220_Generic.csv) | `519d8a137f907467...` |
-| `SRC-SUN-023` | Protocol | **SunSpec_Model_302_Irradiance_Model** | [SunSpec_Model_302_Irradiance_Model.json](../sources/SunSpec/SunSpec_Model_302_Irradiance_Model.json) | `JSON` | [`SEN_SunSpec_Irradiance_302_Generic.csv`](./SunSpec/Irradiance_302/WebdynSunPM/SEN_SunSpec_Irradiance_302_Generic.csv) | `b06c2eaadd6562e2...` |
-| `SRC-SUN-024` | Protocol | **SunSpec_Model_303_Back_of_Module_Temperature_Model** | [SunSpec_Model_303_Back_of_Module_Temperature_Model.json](../sources/SunSpec/SunSpec_Model_303_Back_of_Module_Temperature_Model.json) | `JSON` | [`SEN_SunSpec_ModuleTemp_303_Generic.csv`](./SunSpec/ModuleTemp_303/WebdynSunPM/SEN_SunSpec_ModuleTemp_303_Generic.csv) | `d2ec5427bf42c51c...` |
-| `SRC-SUN-025` | Protocol | **SunSpec_Model_304_Inclinometer_Model** | [SunSpec_Model_304_Inclinometer_Model.json](../sources/SunSpec/SunSpec_Model_304_Inclinometer_Model.json) | `JSON` | [`SEN_SunSpec_Inclinometer_304_Generic.csv`](./SunSpec/Inclinometer_304/WebdynSunPM/SEN_SunSpec_Inclinometer_304_Generic.csv) | `76a4a6aef6e19591...` |
-| `SRC-SUN-026` | Protocol | **SunSpec_Model_305_GPS** | [SunSpec_Model_305_GPS.json](../sources/SunSpec/SunSpec_Model_305_GPS.json) | `JSON` | [`SEN_SunSpec_GPS_Location_305_Generic.csv`](./SunSpec/GPS_Location_305/WebdynSunPM/SEN_SunSpec_GPS_Location_305_Generic.csv) | `9d521bbb2501fc51...` |
-| `SRC-SUN-027` | Protocol | **SunSpec_Model_306_Reference_Point_Model** | [SunSpec_Model_306_Reference_Point_Model.json](../sources/SunSpec/SunSpec_Model_306_Reference_Point_Model.json) | `JSON` | [`SEN_SunSpec_Reference_Point_306_Generic.csv`](./SunSpec/Reference_Point_306/WebdynSunPM/SEN_SunSpec_Reference_Point_306_Generic.csv) | `280d54314aaea2d3...` |
-| `SRC-SUN-028` | Protocol | **SunSpec_Model_307_Base_Met** | [SunSpec_Model_307_Base_Met.json](../sources/SunSpec/SunSpec_Model_307_Base_Met.json) | `JSON` | [`SEN_SunSpec_Meteo_Station_307_Generic.csv`](./SunSpec/Meteo_Station_307/WebdynSunPM/SEN_SunSpec_Meteo_Station_307_Generic.csv) | `8c45550445e35395...` |
-| `SRC-SUN-029` | Protocol | **SunSpec_Model_308_Mini_Met_Model** | [SunSpec_Model_308_Mini_Met_Model.json](../sources/SunSpec/SunSpec_Model_308_Mini_Met_Model.json) | `JSON` | [`SEN_SunSpec_Mini_Meteo_308_Generic.csv`](./SunSpec/Mini_Meteo_308/WebdynSunPM/SEN_SunSpec_Mini_Meteo_308_Generic.csv) | `55358dc26a1b46b4...` |
-| `SRC-SUN-030` | Protocol | **SunSpec_Model_401_String_Combiner_Current** | [SunSpec_Model_401_String_Combiner_Current.json](../sources/SunSpec/SunSpec_Model_401_String_Combiner_Current.json) | `JSON` | [`OTH_SunSpec_StringCombiner_401_Generic.csv`](./SunSpec/StringCombiner_401/WebdynSunPM/OTH_SunSpec_StringCombiner_401_Generic.csv) | `c3466a01b8e36306...` |
-| `SRC-SUN-031` | Protocol | **SunSpec_Model_402_String_Combiner_Advanced** | [SunSpec_Model_402_String_Combiner_Advanced.json](../sources/SunSpec/SunSpec_Model_402_String_Combiner_Advanced.json) | `JSON` | [`OTH_SunSpec_StringCombiner_402_Generic.csv`](./SunSpec/StringCombiner_402/WebdynSunPM/OTH_SunSpec_StringCombiner_402_Generic.csv) | `651fdd4684d0b3d6...` |
-| `SRC-SUN-032` | Protocol | **SunSpec_Model_403_String_Combiner_Current** | [SunSpec_Model_403_String_Combiner_Current.json](../sources/SunSpec/SunSpec_Model_403_String_Combiner_Current.json) | `JSON` | [`OTH_SunSpec_StringCombiner_Adv_403_Generic.csv`](./SunSpec/StringCombiner_Adv_403/WebdynSunPM/OTH_SunSpec_StringCombiner_Adv_403_Generic.csv) | `72ca777f8085ba4f...` |
-| `SRC-SUN-033` | Protocol | **SunSpec_Model_404_String_Combiner_Advanced** | [SunSpec_Model_404_String_Combiner_Advanced.json](../sources/SunSpec/SunSpec_Model_404_String_Combiner_Advanced.json) | `JSON` | [`OTH_SunSpec_StringCombiner_Adv_404_Generic.csv`](./SunSpec/StringCombiner_Adv_404/WebdynSunPM/OTH_SunSpec_StringCombiner_Adv_404_Generic.csv) | `8df1187f15bc6ceb...` |
-| `SRC-SUN-034` | Protocol | **SunSpec_Model_501_Solar_Module** | [SunSpec_Model_501_Solar_Module.json](../sources/SunSpec/SunSpec_Model_501_Solar_Module.json) | `JSON` | [`OTH_SunSpec_SolarModule_501_Generic.csv`](./SunSpec/SolarModule_501/WebdynSunPM/OTH_SunSpec_SolarModule_501_Generic.csv) | `91e9654808867e53...` |
-| `SRC-SUN-035` | Protocol | **SunSpec_Model_502_Solar_Module** | [SunSpec_Model_502_Solar_Module.json](../sources/SunSpec/SunSpec_Model_502_Solar_Module.json) | `JSON` | [`OTH_SunSpec_SolarModule_502_Generic.csv`](./SunSpec/SolarModule_502/WebdynSunPM/OTH_SunSpec_SolarModule_502_Generic.csv) | `7e418e5abc65b0bf...` |
-| `SRC-SUN-036` | Protocol | **SunSpec_Model_601_Tracker_Controller_DRAFT_2** | [SunSpec_Model_601_Tracker_Controller_DRAFT_2.json](../sources/SunSpec/SunSpec_Model_601_Tracker_Controller_DRAFT_2.json) | `JSON` | [`OTH_SunSpec_Tracker_Controller_601_Generic.csv`](./SunSpec/Tracker_Controller_601/WebdynSunPM/OTH_SunSpec_Tracker_Controller_601_Generic.csv) | `04621852475ab772...` |
-| `SRC-SUN-037` | Protocol | **SunSpec_Model_701_DER_AC_Measurement** | [SunSpec_Model_701_DER_AC_Measurement.json](../sources/SunSpec/SunSpec_Model_701_DER_AC_Measurement.json) | `JSON` | [`BAT_SunSpec_DER_700_Storage_713_Generic.csv`](./SunSpec/DER_700_Storage_713/WebdynSunPM/BAT_SunSpec_DER_700_Storage_713_Generic.csv)<br>[`INV_SunSpec_DER_700_Core_Generic.csv`](./SunSpec/DER_700_Core/WebdynSunPM/INV_SunSpec_DER_700_Core_Generic.csv)<br>[`INV_SunSpec_DER_700_EnterService_703_Generic.csv`](./SunSpec/DER_700_EnterService_703/WebdynSunPM/INV_SunSpec_DER_700_EnterService_703_Generic.csv)<br>[`INV_SunSpec_DER_700_FreqDroop_711_Generic.csv`](./SunSpec/DER_700_FreqDroop_711/WebdynSunPM/INV_SunSpec_DER_700_FreqDroop_711_Generic.csv)<br>[`INV_SunSpec_DER_700_TripHF_710_Generic.csv`](./SunSpec/DER_700_TripHF_710/WebdynSunPM/INV_SunSpec_DER_700_TripHF_710_Generic.csv)<br>*(+6 more files)* | `0ef1c1968241e9ac...` |
-| `SRC-SUN-038` | Protocol | **SunSpec_Model_702_DER_Capacity** | [SunSpec_Model_702_DER_Capacity.json](../sources/SunSpec/SunSpec_Model_702_DER_Capacity.json) | `JSON` | [`INV_SunSpec_DER_700_Core_Generic.csv`](./SunSpec/DER_700_Core/WebdynSunPM/INV_SunSpec_DER_700_Core_Generic.csv) | `30aee97da4ae71a9...` |
-| `SRC-SUN-039` | Protocol | **SunSpec_Model_703_Enter_Service** | [SunSpec_Model_703_Enter_Service.json](../sources/SunSpec/SunSpec_Model_703_Enter_Service.json) | `JSON` | [`INV_SunSpec_DER_700_EnterService_703_Generic.csv`](./SunSpec/DER_700_EnterService_703/WebdynSunPM/INV_SunSpec_DER_700_EnterService_703_Generic.csv) | `96c01118a8fc2629...` |
-| `SRC-SUN-040` | Protocol | **SunSpec_Model_704_DER_AC_Controls** | [SunSpec_Model_704_DER_AC_Controls.json](../sources/SunSpec/SunSpec_Model_704_DER_AC_Controls.json) | `JSON` | [`INV_SunSpec_DER_700_Controls_Generic.csv`](./SunSpec/DER_700_Controls/WebdynSunPM/INV_SunSpec_DER_700_Controls_Generic.csv) | `3600babfeec08fa1...` |
-| `SRC-SUN-041` | Protocol | **SunSpec_Model_705_DER_Volt-Var** | [SunSpec_Model_705_DER_Volt-Var.json](../sources/SunSpec/SunSpec_Model_705_DER_Volt-Var.json) | `JSON` | [`INV_SunSpec_DER_700_VoltVar_705_Generic.csv`](./SunSpec/DER_700_VoltVar_705/WebdynSunPM/INV_SunSpec_DER_700_VoltVar_705_Generic.csv) | `407f01cac4d8fb38...` |
-| `SRC-SUN-042` | Protocol | **SunSpec_Model_706_DER_Volt-Watt** | [SunSpec_Model_706_DER_Volt-Watt.json](../sources/SunSpec/SunSpec_Model_706_DER_Volt-Watt.json) | `JSON` | [`INV_SunSpec_DER_700_VoltWatt_706_Generic.csv`](./SunSpec/DER_700_VoltWatt_706/WebdynSunPM/INV_SunSpec_DER_700_VoltWatt_706_Generic.csv) | `1c34043e21cbf11c...` |
-| `SRC-SUN-043` | Protocol | **SunSpec_Model_707_DER_Trip_LV** | [SunSpec_Model_707_DER_Trip_LV.json](../sources/SunSpec/SunSpec_Model_707_DER_Trip_LV.json) | `JSON` | [`INV_SunSpec_DER_700_TripLV_707_Generic.csv`](./SunSpec/DER_700_TripLV_707/WebdynSunPM/INV_SunSpec_DER_700_TripLV_707_Generic.csv) | `45e4ac69e847ef67...` |
-| `SRC-SUN-044` | Protocol | **SunSpec_Model_708_DER_Trip_HV** | [SunSpec_Model_708_DER_Trip_HV.json](../sources/SunSpec/SunSpec_Model_708_DER_Trip_HV.json) | `JSON` | [`INV_SunSpec_DER_700_TripHV_708_Generic.csv`](./SunSpec/DER_700_TripHV_708/WebdynSunPM/INV_SunSpec_DER_700_TripHV_708_Generic.csv) | `e362e6b9f68b5301...` |
-| `SRC-SUN-045` | Protocol | **SunSpec_Model_709_DER_Trip_LF** | [SunSpec_Model_709_DER_Trip_LF.json](../sources/SunSpec/SunSpec_Model_709_DER_Trip_LF.json) | `JSON` | [`INV_SunSpec_DER_700_TripLF_709_Generic.csv`](./SunSpec/DER_700_TripLF_709/WebdynSunPM/INV_SunSpec_DER_700_TripLF_709_Generic.csv) | `1a9c78b171972631...` |
-| `SRC-SUN-046` | Protocol | **SunSpec_Model_710_DER_Trip_HF** | [SunSpec_Model_710_DER_Trip_HF.json](../sources/SunSpec/SunSpec_Model_710_DER_Trip_HF.json) | `JSON` | [`INV_SunSpec_DER_700_TripHF_710_Generic.csv`](./SunSpec/DER_700_TripHF_710/WebdynSunPM/INV_SunSpec_DER_700_TripHF_710_Generic.csv) | `c71ae5fd67d5a7e6...` |
-| `SRC-SUN-047` | Protocol | **SunSpec_Model_711_DER_Frequency_Droop** | [SunSpec_Model_711_DER_Frequency_Droop.json](../sources/SunSpec/SunSpec_Model_711_DER_Frequency_Droop.json) | `JSON` | [`INV_SunSpec_DER_700_FreqDroop_711_Generic.csv`](./SunSpec/DER_700_FreqDroop_711/WebdynSunPM/INV_SunSpec_DER_700_FreqDroop_711_Generic.csv) | `0b7c476837eb2f14...` |
-| `SRC-SUN-048` | Protocol | **SunSpec_Model_712_DER_Watt-Var** | [SunSpec_Model_712_DER_Watt-Var.json](../sources/SunSpec/SunSpec_Model_712_DER_Watt-Var.json) | `JSON` | [`INV_SunSpec_DER_700_WattVar_712_Generic.csv`](./SunSpec/DER_700_WattVar_712/WebdynSunPM/INV_SunSpec_DER_700_WattVar_712_Generic.csv) | `6a9f321801653865...` |
-| `SRC-SUN-049` | Protocol | **SunSpec_Model_713_DER_Storage_Capacity** | [SunSpec_Model_713_DER_Storage_Capacity.json](../sources/SunSpec/SunSpec_Model_713_DER_Storage_Capacity.json) | `JSON` | [`BAT_SunSpec_DER_700_Storage_713_Generic.csv`](./SunSpec/DER_700_Storage_713/WebdynSunPM/BAT_SunSpec_DER_700_Storage_713_Generic.csv) | `1d3e0d06ee10b02c...` |
-| `SRC-SUN-050` | Protocol | **SunSpec_Model_714_DER_DC_Measurement** | [SunSpec_Model_714_DER_DC_Measurement.json](../sources/SunSpec/SunSpec_Model_714_DER_DC_Measurement.json) | `JSON` | [`INV_SunSpec_DER_700_Controls_Generic.csv`](./SunSpec/DER_700_Controls/WebdynSunPM/INV_SunSpec_DER_700_Controls_Generic.csv) | `4e0357b1091c6c83...` |
-| `SRC-SUN-051` | Protocol | **SunSpec_Model_802_Battery_Base_Model** | [SunSpec_Model_802_Battery_Base_Model.json](../sources/SunSpec/SunSpec_Model_802_Battery_Base_Model.json) | `JSON` | [`BAT_SunSpec_Storage_Base_802_Generic.csv`](./SunSpec/Storage_Base_802/WebdynSunPM/BAT_SunSpec_Storage_Base_802_Generic.csv) | `e0e216bc2abf1421...` |
-| `SRC-SUN-052` | Protocol | **SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model** | [SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json](../sources/SunSpec/SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json) | `JSON` | [`BAT_SunSpec_LiIon_Bank_803_Generic.csv`](./SunSpec/LiIon_Bank_803/WebdynSunPM/BAT_SunSpec_LiIon_Bank_803_Generic.csv) | `e9dd7d111f204643...` |
-| `SRC-SUN-053` | Protocol | **SunSpec_Model_804_Lithium-Ion_String_Model** | [SunSpec_Model_804_Lithium-Ion_String_Model.json](../sources/SunSpec/SunSpec_Model_804_Lithium-Ion_String_Model.json) | `JSON` | [`BAT_SunSpec_LiIon_String_804_Generic.csv`](./SunSpec/LiIon_String_804/WebdynSunPM/BAT_SunSpec_LiIon_String_804_Generic.csv) | `e652388431c500c4...` |
-| `SRC-SUN-054` | Protocol | **SunSpec_Model_805_Lithium-Ion_Module_Model** | [SunSpec_Model_805_Lithium-Ion_Module_Model.json](../sources/SunSpec/SunSpec_Model_805_Lithium-Ion_Module_Model.json) | `JSON` | [`BAT_SunSpec_LiIon_Module_805_Generic.csv`](./SunSpec/LiIon_Module_805/WebdynSunPM/BAT_SunSpec_LiIon_Module_805_Generic.csv) | `de750cecc158b4e3...` |
-| `SRC-SUN-055` | Protocol | **SunSpec_Model_806_Flow_Battery_Model** | [SunSpec_Model_806_Flow_Battery_Model.json](../sources/SunSpec/SunSpec_Model_806_Flow_Battery_Model.json) | `JSON` | [`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv) | `716e5b025441c580...` |
-| `SRC-SUN-056` | Protocol | **SunSpec_Model_807_Flow_Battery_String_Model** | [SunSpec_Model_807_Flow_Battery_String_Model.json](../sources/SunSpec/SunSpec_Model_807_Flow_Battery_String_Model.json) | `JSON` | [`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv) | `14632837b3c07518...` |
-| `SRC-SUN-057` | Protocol | **SunSpec_Model_808_Flow_Battery_Module_Model** | [SunSpec_Model_808_Flow_Battery_Module_Model.json](../sources/SunSpec/SunSpec_Model_808_Flow_Battery_Module_Model.json) | `JSON` | [`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv)<br>[`BAT_SunSpec_LiIon_Module_805_Generic.csv`](./SunSpec/LiIon_Module_805/WebdynSunPM/BAT_SunSpec_LiIon_Module_805_Generic.csv)<br>[`OTH_SunSpec_SolarModule_501_Generic.csv`](./SunSpec/SolarModule_501/WebdynSunPM/OTH_SunSpec_SolarModule_501_Generic.csv)<br>[`OTH_SunSpec_SolarModule_502_Generic.csv`](./SunSpec/SolarModule_502/WebdynSunPM/OTH_SunSpec_SolarModule_502_Generic.csv)<br>[`SEN_SunSpec_ModuleTemp_303_Generic.csv`](./SunSpec/ModuleTemp_303/WebdynSunPM/SEN_SunSpec_ModuleTemp_303_Generic.csv) | `1634e31932599f2c...` |
-| `SRC-SUN-058` | Protocol | **SunSpec_Model_809_Flow_Battery_Stack_Model** | [SunSpec_Model_809_Flow_Battery_Stack_Model.json](../sources/SunSpec/SunSpec_Model_809_Flow_Battery_Stack_Model.json) | `JSON` | [`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv) | `ebb66445b747cc05...` |
+| `SRC-SUN-002` | Protocol | **SunSpec_Model_10_Communication_Interface_Header** | [SunSpec_Model_10_Communication_Interface_Header.json](../sources/SunSpec/SunSpec_Model_10_Communication_Interface_Header.json) | `JSON` | *Manufacturer reference* | `92c85afb744dc862...` |
+| `SRC-SUN-003` | Protocol | **SunSpec_Model_111_Inverter_Single_Phase_FLOAT** | [SunSpec_Model_111_Inverter_Single_Phase_FLOAT.json](../sources/SunSpec/SunSpec_Model_111_Inverter_Single_Phase_FLOAT.json) | `JSON` | [`INV_SunSpec_Inverter_Float_1Ph_111_Generic.csv`](./SunSpec/Inverter_Float_1Ph_111/WebdynSunPM/INV_SunSpec_Inverter_Float_1Ph_111_Generic.csv) | `d2cecde6034a9036...` |
+| `SRC-SUN-004` | Protocol | **SunSpec_Model_112_Inverter_Split_Phase_FLOAT** | [SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json](../sources/SunSpec/SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json) | `JSON` | [`INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv`](./SunSpec/Inverter_Float_SplitPh_112/WebdynSunPM/INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv) | `f1dd86e8ab05708f...` |
+| `SRC-SUN-005` | Protocol | **SunSpec_Model_113_Inverter_Three_Phase_FLOAT** | [SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json](../sources/SunSpec/SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json) | `JSON` | [`INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv`](./SunSpec/Inverter_Float_3Ph_113/WebdynSunPM/INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv) | `d66b811a52f97b81...` |
+| `SRC-SUN-006` | Protocol | **SunSpec_Model_11_Ethernet_Link_Layer** | [SunSpec_Model_11_Ethernet_Link_Layer.json](../sources/SunSpec/SunSpec_Model_11_Ethernet_Link_Layer.json) | `JSON` | *Manufacturer reference* | `a2b99c84e14131a1...` |
+| `SRC-SUN-007` | Protocol | **SunSpec_Model_120_Nameplate** | [SunSpec_Model_120_Nameplate.json](../sources/SunSpec/SunSpec_Model_120_Nameplate.json) | `JSON` | [`INV_SunSpec_Inverter_MPPT_160_Generic.csv`](./SunSpec/Inverter_MPPT_160/WebdynSunPM/INV_SunSpec_Inverter_MPPT_160_Generic.csv) | `9fef637dfe8ba397...` |
+| `SRC-SUN-008` | Protocol | **SunSpec_Model_121_Basic_Settings** | [SunSpec_Model_121_Basic_Settings.json](../sources/SunSpec/SunSpec_Model_121_Basic_Settings.json) | `JSON` | [`INV_SunSpec_Inverter_Settings_121_Generic.csv`](./SunSpec/Inverter_Settings_121/WebdynSunPM/INV_SunSpec_Inverter_Settings_121_Generic.csv) | `fb85cfcad89093ff...` |
+| `SRC-SUN-009` | Protocol | **SunSpec_Model_122_Measurements_Status** | [SunSpec_Model_122_Measurements_Status.json](../sources/SunSpec/SunSpec_Model_122_Measurements_Status.json) | `JSON` | [`INV_SunSpec_Inverter_Status_122_Generic.csv`](./SunSpec/Inverter_Status_122/WebdynSunPM/INV_SunSpec_Inverter_Status_122_Generic.csv) | `f2b45a4a2ceb3de6...` |
+| `SRC-SUN-010` | Protocol | **SunSpec_Model_123_Immediate_Controls** | [SunSpec_Model_123_Immediate_Controls.json](../sources/SunSpec/SunSpec_Model_123_Immediate_Controls.json) | `JSON` | [`INV_SunSpec_Inverter_Controls_123_Generic.csv`](./SunSpec/Inverter_Controls_123/WebdynSunPM/INV_SunSpec_Inverter_Controls_123_Generic.csv) | `bceda31f15c18403...` |
+| `SRC-SUN-011` | Protocol | **SunSpec_Model_124_Storage** | [SunSpec_Model_124_Storage.json](../sources/SunSpec/SunSpec_Model_124_Storage.json) | `JSON` | [`BAT_SunSpec_Inverter_Storage_124_Generic.csv`](./SunSpec/Inverter_Storage_124/WebdynSunPM/BAT_SunSpec_Inverter_Storage_124_Generic.csv) | `2ff59d8c13569778...` |
+| `SRC-SUN-012` | Protocol | **SunSpec_Model_125_Pricing** | [SunSpec_Model_125_Pricing.json](../sources/SunSpec/SunSpec_Model_125_Pricing.json) | `JSON` | *Manufacturer reference* | `5375cd697ce8e784...` |
+| `SRC-SUN-013` | Protocol | **SunSpec_Model_126_Static_Volt-VAR** | [SunSpec_Model_126_Static_Volt-VAR.json](../sources/SunSpec/SunSpec_Model_126_Static_Volt-VAR.json) | `JSON` | [`INV_SunSpec_Inverter_VoltVar_126_Generic.csv`](./SunSpec/Inverter_VoltVar_126/WebdynSunPM/INV_SunSpec_Inverter_VoltVar_126_Generic.csv) | `ab0186c770187f7f...` |
+| `SRC-SUN-014` | Protocol | **SunSpec_Model_127_Freq_Watt_Param** | [SunSpec_Model_127_Freq_Watt_Param.json](../sources/SunSpec/SunSpec_Model_127_Freq_Watt_Param.json) | `JSON` | *Manufacturer reference* | `93d58d2aaae36329...` |
+| `SRC-SUN-015` | Protocol | **SunSpec_Model_128_Dynamic_Reactive_Current** | [SunSpec_Model_128_Dynamic_Reactive_Current.json](../sources/SunSpec/SunSpec_Model_128_Dynamic_Reactive_Current.json) | `JSON` | *Manufacturer reference* | `bfadf7f855dd06b5...` |
+| `SRC-SUN-016` | Protocol | **SunSpec_Model_129_LVRTD** | [SunSpec_Model_129_LVRTD.json](../sources/SunSpec/SunSpec_Model_129_LVRTD.json) | `JSON` | *Manufacturer reference* | `5f2ea57749fdc87c...` |
+| `SRC-SUN-017` | Protocol | **SunSpec_Model_12_IPv4** | [SunSpec_Model_12_IPv4.json](../sources/SunSpec/SunSpec_Model_12_IPv4.json) | `JSON` | *Manufacturer reference* | `f32b2262f71b0456...` |
+| `SRC-SUN-018` | Protocol | **SunSpec_Model_130_HVRTD** | [SunSpec_Model_130_HVRTD.json](../sources/SunSpec/SunSpec_Model_130_HVRTD.json) | `JSON` | *Manufacturer reference* | `8fd1658e9d894b13...` |
+| `SRC-SUN-019` | Protocol | **SunSpec_Model_131_Watt-PF** | [SunSpec_Model_131_Watt-PF.json](../sources/SunSpec/SunSpec_Model_131_Watt-PF.json) | `JSON` | [`INV_SunSpec_Inverter_WattPF_131_Generic.csv`](./SunSpec/Inverter_WattPF_131/WebdynSunPM/INV_SunSpec_Inverter_WattPF_131_Generic.csv) | `56f268b52ab0f7f5...` |
+| `SRC-SUN-020` | Protocol | **SunSpec_Model_132_Volt-Watt** | [SunSpec_Model_132_Volt-Watt.json](../sources/SunSpec/SunSpec_Model_132_Volt-Watt.json) | `JSON` | [`INV_SunSpec_Inverter_VoltWatt_132_Generic.csv`](./SunSpec/Inverter_VoltWatt_132/WebdynSunPM/INV_SunSpec_Inverter_VoltWatt_132_Generic.csv) | `1bd3613241899160...` |
+| `SRC-SUN-021` | Protocol | **SunSpec_Model_133_Basic_Scheduling** | [SunSpec_Model_133_Basic_Scheduling.json](../sources/SunSpec/SunSpec_Model_133_Basic_Scheduling.json) | `JSON` | *Manufacturer reference* | `72f59aa8cfca1894...` |
+| `SRC-SUN-022` | Protocol | **SunSpec_Model_134_Freq_Watt_Crv** | [SunSpec_Model_134_Freq_Watt_Crv.json](../sources/SunSpec/SunSpec_Model_134_Freq_Watt_Crv.json) | `JSON` | *Manufacturer reference* | `eda3f329af00c2e5...` |
+| `SRC-SUN-023` | Protocol | **SunSpec_Model_135_LFRT** | [SunSpec_Model_135_LFRT.json](../sources/SunSpec/SunSpec_Model_135_LFRT.json) | `JSON` | *Manufacturer reference* | `88db022380d719b0...` |
+| `SRC-SUN-024` | Protocol | **SunSpec_Model_136_HFRT** | [SunSpec_Model_136_HFRT.json](../sources/SunSpec/SunSpec_Model_136_HFRT.json) | `JSON` | *Manufacturer reference* | `4c511b4b6d48591f...` |
+| `SRC-SUN-025` | Protocol | **SunSpec_Model_137_LVRTC** | [SunSpec_Model_137_LVRTC.json](../sources/SunSpec/SunSpec_Model_137_LVRTC.json) | `JSON` | *Manufacturer reference* | `b84189348b4e7c3b...` |
+| `SRC-SUN-026` | Protocol | **SunSpec_Model_138_HVRTC** | [SunSpec_Model_138_HVRTC.json](../sources/SunSpec/SunSpec_Model_138_HVRTC.json) | `JSON` | *Manufacturer reference* | `f3e1d93ed76d015f...` |
+| `SRC-SUN-027` | Protocol | **SunSpec_Model_139_LVRTX** | [SunSpec_Model_139_LVRTX.json](../sources/SunSpec/SunSpec_Model_139_LVRTX.json) | `JSON` | *Manufacturer reference* | `6c267871e03b3baf...` |
+| `SRC-SUN-028` | Protocol | **SunSpec_Model_13_IPv6** | [SunSpec_Model_13_IPv6.json](../sources/SunSpec/SunSpec_Model_13_IPv6.json) | `JSON` | *Manufacturer reference* | `030089cb561e60ac...` |
+| `SRC-SUN-029` | Protocol | **SunSpec_Model_140_HVRTX** | [SunSpec_Model_140_HVRTX.json](../sources/SunSpec/SunSpec_Model_140_HVRTX.json) | `JSON` | *Manufacturer reference* | `8b35e7b02e16478c...` |
+| `SRC-SUN-030` | Protocol | **SunSpec_Model_141_LFRTC** | [SunSpec_Model_141_LFRTC.json](../sources/SunSpec/SunSpec_Model_141_LFRTC.json) | `JSON` | *Manufacturer reference* | `e2937a238c9d7199...` |
+| `SRC-SUN-031` | Protocol | **SunSpec_Model_142_HFRTC** | [SunSpec_Model_142_HFRTC.json](../sources/SunSpec/SunSpec_Model_142_HFRTC.json) | `JSON` | *Manufacturer reference* | `540cc957138c410e...` |
+| `SRC-SUN-032` | Protocol | **SunSpec_Model_143_LFRTX** | [SunSpec_Model_143_LFRTX.json](../sources/SunSpec/SunSpec_Model_143_LFRTX.json) | `JSON` | *Manufacturer reference* | `4e3949fd6685a6cf...` |
+| `SRC-SUN-033` | Protocol | **SunSpec_Model_144_HFRTX** | [SunSpec_Model_144_HFRTX.json](../sources/SunSpec/SunSpec_Model_144_HFRTX.json) | `JSON` | *Manufacturer reference* | `1bcfe8efdbec18d0...` |
+| `SRC-SUN-034` | Protocol | **SunSpec_Model_145_Extended_Settings** | [SunSpec_Model_145_Extended_Settings.json](../sources/SunSpec/SunSpec_Model_145_Extended_Settings.json) | `JSON` | *Manufacturer reference* | `8c935e84f8b61bb6...` |
+| `SRC-SUN-035` | Protocol | **SunSpec_Model_14_Proxy_Server** | [SunSpec_Model_14_Proxy_Server.json](../sources/SunSpec/SunSpec_Model_14_Proxy_Server.json) | `JSON` | *Manufacturer reference* | `4ce0a58daeb4c7b6...` |
+| `SRC-SUN-036` | Protocol | **SunSpec_Model_15_Interface_Counters_Model** | [SunSpec_Model_15_Interface_Counters_Model.json](../sources/SunSpec/SunSpec_Model_15_Interface_Counters_Model.json) | `JSON` | *Manufacturer reference* | `e06d8c590cbaa2e5...` |
+| `SRC-SUN-037` | Protocol | **SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model** | [SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json](../sources/SunSpec/SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json) | `JSON` | [`INV_SunSpec_Inverter_MPPT_160_Generic.csv`](./SunSpec/Inverter_MPPT_160/WebdynSunPM/INV_SunSpec_Inverter_MPPT_160_Generic.csv) | `43934f58ae2de0ae...` |
+| `SRC-SUN-038` | Protocol | **SunSpec_Model_16_Simple_IP_Network** | [SunSpec_Model_16_Simple_IP_Network.json](../sources/SunSpec/SunSpec_Model_16_Simple_IP_Network.json) | `JSON` | *Manufacturer reference* | `b86c7cff7c0c5b45...` |
+| `SRC-SUN-039` | Protocol | **SunSpec_Model_17_Serial_Interface** | [SunSpec_Model_17_Serial_Interface.json](../sources/SunSpec/SunSpec_Model_17_Serial_Interface.json) | `JSON` | *Manufacturer reference* | `ddeebcb649fe30b0...` |
+| `SRC-SUN-040` | Protocol | **SunSpec_Model_18_Cellular_Link** | [SunSpec_Model_18_Cellular_Link.json](../sources/SunSpec/SunSpec_Model_18_Cellular_Link.json) | `JSON` | *Manufacturer reference* | `c5621d1a00435f2f...` |
+| `SRC-SUN-041` | Protocol | **SunSpec_Model_19_PPP_Link** | [SunSpec_Model_19_PPP_Link.json](../sources/SunSpec/SunSpec_Model_19_PPP_Link.json) | `JSON` | *Manufacturer reference* | `95b0ef6a79b35eaa...` |
+| `SRC-SUN-042` | Protocol | **SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter** | [SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter.json](../sources/SunSpec/SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter.json) | `JSON` | [`MET_SunSpec_Meter_1Ph_201_Generic.csv`](./SunSpec/Meter_1Ph_201/WebdynSunPM/MET_SunSpec_Meter_1Ph_201_Generic.csv) | `2a6a16fbfb01a92a...` |
+| `SRC-SUN-043` | Protocol | **SunSpec_Model_202_split_single_phase_ABN_meter** | [SunSpec_Model_202_split_single_phase_ABN_meter.json](../sources/SunSpec/SunSpec_Model_202_split_single_phase_ABN_meter.json) | `JSON` | [`MET_SunSpec_Meter_SplitPh_202_Generic.csv`](./SunSpec/Meter_SplitPh_202/WebdynSunPM/MET_SunSpec_Meter_SplitPh_202_Generic.csv) | `81efe33b403e85ee...` |
+| `SRC-SUN-044` | Protocol | **SunSpec_Model_203_wye-connect_three_phase_abcn_meter** | [SunSpec_Model_203_wye-connect_three_phase_abcn_meter.json](../sources/SunSpec/SunSpec_Model_203_wye-connect_three_phase_abcn_meter.json) | `JSON` | [`MET_SunSpec_Meter_3Ph_Wye_203_Generic.csv`](./SunSpec/Meter_3Ph_Wye_203/WebdynSunPM/MET_SunSpec_Meter_3Ph_Wye_203_Generic.csv) | `0038b9bf820a91e3...` |
+| `SRC-SUN-045` | Protocol | **SunSpec_Model_204_delta-connect_three_phase_abc_meter** | [SunSpec_Model_204_delta-connect_three_phase_abc_meter.json](../sources/SunSpec/SunSpec_Model_204_delta-connect_three_phase_abc_meter.json) | `JSON` | [`MET_SunSpec_Meter_3Ph_Delta_204_Generic.csv`](./SunSpec/Meter_3Ph_Delta_204/WebdynSunPM/MET_SunSpec_Meter_3Ph_Delta_204_Generic.csv) | `d6085dc50b01b150...` |
+| `SRC-SUN-046` | Protocol | **SunSpec_Model_211_single_phase_AN_or_AB_meter** | [SunSpec_Model_211_single_phase_AN_or_AB_meter.json](../sources/SunSpec/SunSpec_Model_211_single_phase_AN_or_AB_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_1Ph_211_Generic.csv`](./SunSpec/Meter_Float_1Ph_211/WebdynSunPM/MET_SunSpec_Meter_Float_1Ph_211_Generic.csv) | `cbdcfc2edb890f40...` |
+| `SRC-SUN-047` | Protocol | **SunSpec_Model_212_split_single_phase_ABN_meter** | [SunSpec_Model_212_split_single_phase_ABN_meter.json](../sources/SunSpec/SunSpec_Model_212_split_single_phase_ABN_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_SplitPh_212_Generic.csv`](./SunSpec/Meter_Float_SplitPh_212/WebdynSunPM/MET_SunSpec_Meter_Float_SplitPh_212_Generic.csv) | `c6eed3a2e0993baa...` |
+| `SRC-SUN-048` | Protocol | **SunSpec_Model_213_wye-connect_three_phase_abcn_meter** | [SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json](../sources/SunSpec/SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv`](./SunSpec/Meter_Float_3Ph_Wye_213/WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv) | `7492f37c4ed60986...` |
+| `SRC-SUN-049` | Protocol | **SunSpec_Model_214_delta-connect_three_phase_abc_meter** | [SunSpec_Model_214_delta-connect_three_phase_abc_meter.json](../sources/SunSpec/SunSpec_Model_214_delta-connect_three_phase_abc_meter.json) | `JSON` | [`MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv`](./SunSpec/Meter_Float_3Ph_Delta_214/WebdynSunPM/MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv) | `47016e3f04dacffd...` |
+| `SRC-SUN-050` | Protocol | **SunSpec_Model_220_Secure_AC_Meter_Selected_Readings** | [SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json](../sources/SunSpec/SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json) | `JSON` | [`MET_SunSpec_Meter_Secure_AC_220_Generic.csv`](./SunSpec/Meter_Secure_AC_220/WebdynSunPM/MET_SunSpec_Meter_Secure_AC_220_Generic.csv) | `519d8a137f907467...` |
+| `SRC-SUN-051` | Protocol | **SunSpec_Model_2_Basic_Aggregator** | [SunSpec_Model_2_Basic_Aggregator.json](../sources/SunSpec/SunSpec_Model_2_Basic_Aggregator.json) | `JSON` | *Manufacturer reference* | `e9276569b11b081d...` |
+| `SRC-SUN-052` | Protocol | **SunSpec_Model_302_Irradiance_Model** | [SunSpec_Model_302_Irradiance_Model.json](../sources/SunSpec/SunSpec_Model_302_Irradiance_Model.json) | `JSON` | [`SEN_SunSpec_Irradiance_302_Generic.csv`](./SunSpec/Irradiance_302/WebdynSunPM/SEN_SunSpec_Irradiance_302_Generic.csv) | `b06c2eaadd6562e2...` |
+| `SRC-SUN-053` | Protocol | **SunSpec_Model_303_Back_of_Module_Temperature_Model** | [SunSpec_Model_303_Back_of_Module_Temperature_Model.json](../sources/SunSpec/SunSpec_Model_303_Back_of_Module_Temperature_Model.json) | `JSON` | [`SEN_SunSpec_ModuleTemp_303_Generic.csv`](./SunSpec/ModuleTemp_303/WebdynSunPM/SEN_SunSpec_ModuleTemp_303_Generic.csv) | `d2ec5427bf42c51c...` |
+| `SRC-SUN-054` | Protocol | **SunSpec_Model_304_Inclinometer_Model** | [SunSpec_Model_304_Inclinometer_Model.json](../sources/SunSpec/SunSpec_Model_304_Inclinometer_Model.json) | `JSON` | [`SEN_SunSpec_Inclinometer_304_Generic.csv`](./SunSpec/Inclinometer_304/WebdynSunPM/SEN_SunSpec_Inclinometer_304_Generic.csv) | `76a4a6aef6e19591...` |
+| `SRC-SUN-055` | Protocol | **SunSpec_Model_305_GPS** | [SunSpec_Model_305_GPS.json](../sources/SunSpec/SunSpec_Model_305_GPS.json) | `JSON` | [`SEN_SunSpec_GPS_Location_305_Generic.csv`](./SunSpec/GPS_Location_305/WebdynSunPM/SEN_SunSpec_GPS_Location_305_Generic.csv) | `9d521bbb2501fc51...` |
+| `SRC-SUN-056` | Protocol | **SunSpec_Model_306_Reference_Point_Model** | [SunSpec_Model_306_Reference_Point_Model.json](../sources/SunSpec/SunSpec_Model_306_Reference_Point_Model.json) | `JSON` | [`SEN_SunSpec_Reference_Point_306_Generic.csv`](./SunSpec/Reference_Point_306/WebdynSunPM/SEN_SunSpec_Reference_Point_306_Generic.csv) | `280d54314aaea2d3...` |
+| `SRC-SUN-057` | Protocol | **SunSpec_Model_307_Base_Met** | [SunSpec_Model_307_Base_Met.json](../sources/SunSpec/SunSpec_Model_307_Base_Met.json) | `JSON` | [`SEN_SunSpec_Meteo_Station_307_Generic.csv`](./SunSpec/Meteo_Station_307/WebdynSunPM/SEN_SunSpec_Meteo_Station_307_Generic.csv) | `8c45550445e35395...` |
+| `SRC-SUN-058` | Protocol | **SunSpec_Model_308_Mini_Met_Model** | [SunSpec_Model_308_Mini_Met_Model.json](../sources/SunSpec/SunSpec_Model_308_Mini_Met_Model.json) | `JSON` | [`SEN_SunSpec_Mini_Meteo_308_Generic.csv`](./SunSpec/Mini_Meteo_308/WebdynSunPM/SEN_SunSpec_Mini_Meteo_308_Generic.csv) | `55358dc26a1b46b4...` |
+| `SRC-SUN-059` | Protocol | **SunSpec_Model_3_Secure_Dataset_Read_Request** | [SunSpec_Model_3_Secure_Dataset_Read_Request.json](../sources/SunSpec/SunSpec_Model_3_Secure_Dataset_Read_Request.json) | `JSON` | *Manufacturer reference* | `4e83774aba3a6e11...` |
+| `SRC-SUN-060` | Protocol | **SunSpec_Model_401_String_Combiner_Current** | [SunSpec_Model_401_String_Combiner_Current.json](../sources/SunSpec/SunSpec_Model_401_String_Combiner_Current.json) | `JSON` | [`OTH_SunSpec_StringCombiner_401_Generic.csv`](./SunSpec/StringCombiner_401/WebdynSunPM/OTH_SunSpec_StringCombiner_401_Generic.csv) | `c3466a01b8e36306...` |
+| `SRC-SUN-061` | Protocol | **SunSpec_Model_402_String_Combiner_Advanced** | [SunSpec_Model_402_String_Combiner_Advanced.json](../sources/SunSpec/SunSpec_Model_402_String_Combiner_Advanced.json) | `JSON` | [`OTH_SunSpec_StringCombiner_402_Generic.csv`](./SunSpec/StringCombiner_402/WebdynSunPM/OTH_SunSpec_StringCombiner_402_Generic.csv) | `651fdd4684d0b3d6...` |
+| `SRC-SUN-062` | Protocol | **SunSpec_Model_403_String_Combiner_Current** | [SunSpec_Model_403_String_Combiner_Current.json](../sources/SunSpec/SunSpec_Model_403_String_Combiner_Current.json) | `JSON` | [`OTH_SunSpec_StringCombiner_Adv_403_Generic.csv`](./SunSpec/StringCombiner_Adv_403/WebdynSunPM/OTH_SunSpec_StringCombiner_Adv_403_Generic.csv) | `72ca777f8085ba4f...` |
+| `SRC-SUN-063` | Protocol | **SunSpec_Model_404_String_Combiner_Advanced** | [SunSpec_Model_404_String_Combiner_Advanced.json](../sources/SunSpec/SunSpec_Model_404_String_Combiner_Advanced.json) | `JSON` | [`OTH_SunSpec_StringCombiner_Adv_404_Generic.csv`](./SunSpec/StringCombiner_Adv_404/WebdynSunPM/OTH_SunSpec_StringCombiner_Adv_404_Generic.csv) | `8df1187f15bc6ceb...` |
+| `SRC-SUN-064` | Protocol | **SunSpec_Model_4_Secure_Dataset_Read_Response** | [SunSpec_Model_4_Secure_Dataset_Read_Response.json](../sources/SunSpec/SunSpec_Model_4_Secure_Dataset_Read_Response.json) | `JSON` | *Manufacturer reference* | `7e93015d5dd99ca4...` |
+| `SRC-SUN-065` | Protocol | **SunSpec_Model_501_Solar_Module** | [SunSpec_Model_501_Solar_Module.json](../sources/SunSpec/SunSpec_Model_501_Solar_Module.json) | `JSON` | [`OTH_SunSpec_SolarModule_501_Generic.csv`](./SunSpec/SolarModule_501/WebdynSunPM/OTH_SunSpec_SolarModule_501_Generic.csv) | `91e9654808867e53...` |
+| `SRC-SUN-066` | Protocol | **SunSpec_Model_502_Solar_Module** | [SunSpec_Model_502_Solar_Module.json](../sources/SunSpec/SunSpec_Model_502_Solar_Module.json) | `JSON` | [`OTH_SunSpec_SolarModule_502_Generic.csv`](./SunSpec/SolarModule_502/WebdynSunPM/OTH_SunSpec_SolarModule_502_Generic.csv) | `7e418e5abc65b0bf...` |
+| `SRC-SUN-067` | Protocol | **SunSpec_Model_5_Secure_Write_Request** | [SunSpec_Model_5_Secure_Write_Request.json](../sources/SunSpec/SunSpec_Model_5_Secure_Write_Request.json) | `JSON` | *Manufacturer reference* | `e5f75fc906638cc2...` |
+| `SRC-SUN-068` | Protocol | **SunSpec_Model_601_Tracker_Controller_DRAFT_2** | [SunSpec_Model_601_Tracker_Controller_DRAFT_2.json](../sources/SunSpec/SunSpec_Model_601_Tracker_Controller_DRAFT_2.json) | `JSON` | [`OTH_SunSpec_Tracker_Controller_601_Generic.csv`](./SunSpec/Tracker_Controller_601/WebdynSunPM/OTH_SunSpec_Tracker_Controller_601_Generic.csv) | `04621852475ab772...` |
+| `SRC-SUN-069` | Protocol | **SunSpec_Model_63001_SunSpec_Test_Model_1** | [SunSpec_Model_63001_SunSpec_Test_Model_1.json](../sources/SunSpec/SunSpec_Model_63001_SunSpec_Test_Model_1.json) | `JSON` | *Manufacturer reference* | `6ca473863e833036...` |
+| `SRC-SUN-070` | Protocol | **SunSpec_Model_63002_SunSpec_Test_Model_2** | [SunSpec_Model_63002_SunSpec_Test_Model_2.json](../sources/SunSpec/SunSpec_Model_63002_SunSpec_Test_Model_2.json) | `JSON` | *Manufacturer reference* | `eab5a9a237747049...` |
+| `SRC-SUN-071` | Protocol | **SunSpec_Model_64001_Veris_Status_and_Configuration** | [SunSpec_Model_64001_Veris_Status_and_Configuration.json](../sources/SunSpec/SunSpec_Model_64001_Veris_Status_and_Configuration.json) | `JSON` | *Manufacturer reference* | `b814382d5c6ede4f...` |
+| `SRC-SUN-072` | Protocol | **SunSpec_Model_64020_Mersen_GreenString** | [SunSpec_Model_64020_Mersen_GreenString.json](../sources/SunSpec/SunSpec_Model_64020_Mersen_GreenString.json) | `JSON` | *Manufacturer reference* | `3e1984356b750e80...` |
+| `SRC-SUN-073` | Protocol | **SunSpec_Model_64101_Eltek_Inverter_Extension** | [SunSpec_Model_64101_Eltek_Inverter_Extension.json](../sources/SunSpec/SunSpec_Model_64101_Eltek_Inverter_Extension.json) | `JSON` | *Manufacturer reference* | `58fcbfdb98a4659e...` |
+| `SRC-SUN-074` | Protocol | **SunSpec_Model_64111_Basic_Charge_Controller** | [SunSpec_Model_64111_Basic_Charge_Controller.json](../sources/SunSpec/SunSpec_Model_64111_Basic_Charge_Controller.json) | `JSON` | *Manufacturer reference* | `9f41d36c3290e5ac...` |
+| `SRC-SUN-075` | Protocol | **SunSpec_Model_64112_OutBack_FM_Charge_Controller** | [SunSpec_Model_64112_OutBack_FM_Charge_Controller.json](../sources/SunSpec/SunSpec_Model_64112_OutBack_FM_Charge_Controller.json) | `JSON` | *Manufacturer reference* | `ec37be7aaac7d38d...` |
+| `SRC-SUN-076` | Protocol | **SunSpec_Model_64410_DC_Simulator_Control_Interface** | [SunSpec_Model_64410_DC_Simulator_Control_Interface.json](../sources/SunSpec/SunSpec_Model_64410_DC_Simulator_Control_Interface.json) | `JSON` | *Manufacturer reference* | `7b532ffe3960c591...` |
+| `SRC-SUN-077` | Protocol | **SunSpec_Model_64411_AC_Simulator_Control_Interface** | [SunSpec_Model_64411_AC_Simulator_Control_Interface.json](../sources/SunSpec/SunSpec_Model_64411_AC_Simulator_Control_Interface.json) | `JSON` | *Manufacturer reference* | `5a9b3df905ecd3f2...` |
+| `SRC-SUN-078` | Protocol | **SunSpec_Model_64412_DER_Cyber_Exploitation** | [SunSpec_Model_64412_DER_Cyber_Exploitation.json](../sources/SunSpec/SunSpec_Model_64412_DER_Cyber_Exploitation.json) | `JSON` | *Manufacturer reference* | `ba50ac1dc60ce7b1...` |
+| `SRC-SUN-079` | Protocol | **SunSpec_Model_64413_PV_Curves** | [SunSpec_Model_64413_PV_Curves.json](../sources/SunSpec/SunSpec_Model_64413_PV_Curves.json) | `JSON` | *Manufacturer reference* | `b13562a9301e1b96...` |
+| `SRC-SUN-080` | Protocol | **SunSpec_Model_64414_DER_Simulation_Controls** | [SunSpec_Model_64414_DER_Simulation_Controls.json](../sources/SunSpec/SunSpec_Model_64414_DER_Simulation_Controls.json) | `JSON` | *Manufacturer reference* | `5d597a7c5fda264a...` |
+| `SRC-SUN-081` | Protocol | **SunSpec_Model_64415_CSIP_Client_Control** | [SunSpec_Model_64415_CSIP_Client_Control.json](../sources/SunSpec/SunSpec_Model_64415_CSIP_Client_Control.json) | `JSON` | *Manufacturer reference* | `6e90358c548a0dc1...` |
+| `SRC-SUN-082` | Protocol | **SunSpec_Model_6_Secure_Write_Sequential_Request** | [SunSpec_Model_6_Secure_Write_Sequential_Request.json](../sources/SunSpec/SunSpec_Model_6_Secure_Write_Sequential_Request.json) | `JSON` | *Manufacturer reference* | `420c5279572da5f4...` |
+| `SRC-SUN-083` | Protocol | **SunSpec_Model_701_DER_AC_Measurement** | [SunSpec_Model_701_DER_AC_Measurement.json](../sources/SunSpec/SunSpec_Model_701_DER_AC_Measurement.json) | `JSON` | [`BAT_SunSpec_DER_700_Storage_713_Generic.csv`](./SunSpec/DER_700_Storage_713/WebdynSunPM/BAT_SunSpec_DER_700_Storage_713_Generic.csv)<br>[`INV_SunSpec_DER_700_Core_Generic.csv`](./SunSpec/DER_700_Core/WebdynSunPM/INV_SunSpec_DER_700_Core_Generic.csv)<br>[`INV_SunSpec_DER_700_EnterService_703_Generic.csv`](./SunSpec/DER_700_EnterService_703/WebdynSunPM/INV_SunSpec_DER_700_EnterService_703_Generic.csv)<br>[`INV_SunSpec_DER_700_FreqDroop_711_Generic.csv`](./SunSpec/DER_700_FreqDroop_711/WebdynSunPM/INV_SunSpec_DER_700_FreqDroop_711_Generic.csv)<br>[`INV_SunSpec_DER_700_TripHF_710_Generic.csv`](./SunSpec/DER_700_TripHF_710/WebdynSunPM/INV_SunSpec_DER_700_TripHF_710_Generic.csv)<br>*(+6 more files)* | `0ef1c1968241e9ac...` |
+| `SRC-SUN-084` | Protocol | **SunSpec_Model_702_DER_Capacity** | [SunSpec_Model_702_DER_Capacity.json](../sources/SunSpec/SunSpec_Model_702_DER_Capacity.json) | `JSON` | [`INV_SunSpec_DER_700_Core_Generic.csv`](./SunSpec/DER_700_Core/WebdynSunPM/INV_SunSpec_DER_700_Core_Generic.csv) | `30aee97da4ae71a9...` |
+| `SRC-SUN-085` | Protocol | **SunSpec_Model_703_Enter_Service** | [SunSpec_Model_703_Enter_Service.json](../sources/SunSpec/SunSpec_Model_703_Enter_Service.json) | `JSON` | [`INV_SunSpec_DER_700_EnterService_703_Generic.csv`](./SunSpec/DER_700_EnterService_703/WebdynSunPM/INV_SunSpec_DER_700_EnterService_703_Generic.csv) | `96c01118a8fc2629...` |
+| `SRC-SUN-086` | Protocol | **SunSpec_Model_704_DER_AC_Controls** | [SunSpec_Model_704_DER_AC_Controls.json](../sources/SunSpec/SunSpec_Model_704_DER_AC_Controls.json) | `JSON` | [`INV_SunSpec_DER_700_Controls_Generic.csv`](./SunSpec/DER_700_Controls/WebdynSunPM/INV_SunSpec_DER_700_Controls_Generic.csv) | `3600babfeec08fa1...` |
+| `SRC-SUN-087` | Protocol | **SunSpec_Model_705_DER_Volt-Var** | [SunSpec_Model_705_DER_Volt-Var.json](../sources/SunSpec/SunSpec_Model_705_DER_Volt-Var.json) | `JSON` | [`INV_SunSpec_DER_700_VoltVar_705_Generic.csv`](./SunSpec/DER_700_VoltVar_705/WebdynSunPM/INV_SunSpec_DER_700_VoltVar_705_Generic.csv) | `407f01cac4d8fb38...` |
+| `SRC-SUN-088` | Protocol | **SunSpec_Model_706_DER_Volt-Watt** | [SunSpec_Model_706_DER_Volt-Watt.json](../sources/SunSpec/SunSpec_Model_706_DER_Volt-Watt.json) | `JSON` | [`INV_SunSpec_DER_700_VoltWatt_706_Generic.csv`](./SunSpec/DER_700_VoltWatt_706/WebdynSunPM/INV_SunSpec_DER_700_VoltWatt_706_Generic.csv) | `1c34043e21cbf11c...` |
+| `SRC-SUN-089` | Protocol | **SunSpec_Model_707_DER_Trip_LV** | [SunSpec_Model_707_DER_Trip_LV.json](../sources/SunSpec/SunSpec_Model_707_DER_Trip_LV.json) | `JSON` | [`INV_SunSpec_DER_700_TripLV_707_Generic.csv`](./SunSpec/DER_700_TripLV_707/WebdynSunPM/INV_SunSpec_DER_700_TripLV_707_Generic.csv) | `45e4ac69e847ef67...` |
+| `SRC-SUN-090` | Protocol | **SunSpec_Model_708_DER_Trip_HV** | [SunSpec_Model_708_DER_Trip_HV.json](../sources/SunSpec/SunSpec_Model_708_DER_Trip_HV.json) | `JSON` | [`INV_SunSpec_DER_700_TripHV_708_Generic.csv`](./SunSpec/DER_700_TripHV_708/WebdynSunPM/INV_SunSpec_DER_700_TripHV_708_Generic.csv) | `e362e6b9f68b5301...` |
+| `SRC-SUN-091` | Protocol | **SunSpec_Model_709_DER_Trip_LF** | [SunSpec_Model_709_DER_Trip_LF.json](../sources/SunSpec/SunSpec_Model_709_DER_Trip_LF.json) | `JSON` | [`INV_SunSpec_DER_700_TripLF_709_Generic.csv`](./SunSpec/DER_700_TripLF_709/WebdynSunPM/INV_SunSpec_DER_700_TripLF_709_Generic.csv) | `1a9c78b171972631...` |
+| `SRC-SUN-092` | Protocol | **SunSpec_Model_710_DER_Trip_HF** | [SunSpec_Model_710_DER_Trip_HF.json](../sources/SunSpec/SunSpec_Model_710_DER_Trip_HF.json) | `JSON` | [`INV_SunSpec_DER_700_TripHF_710_Generic.csv`](./SunSpec/DER_700_TripHF_710/WebdynSunPM/INV_SunSpec_DER_700_TripHF_710_Generic.csv) | `c71ae5fd67d5a7e6...` |
+| `SRC-SUN-093` | Protocol | **SunSpec_Model_711_DER_Frequency_Droop** | [SunSpec_Model_711_DER_Frequency_Droop.json](../sources/SunSpec/SunSpec_Model_711_DER_Frequency_Droop.json) | `JSON` | [`INV_SunSpec_DER_700_FreqDroop_711_Generic.csv`](./SunSpec/DER_700_FreqDroop_711/WebdynSunPM/INV_SunSpec_DER_700_FreqDroop_711_Generic.csv) | `0b7c476837eb2f14...` |
+| `SRC-SUN-094` | Protocol | **SunSpec_Model_712_DER_Watt-Var** | [SunSpec_Model_712_DER_Watt-Var.json](../sources/SunSpec/SunSpec_Model_712_DER_Watt-Var.json) | `JSON` | [`INV_SunSpec_DER_700_WattVar_712_Generic.csv`](./SunSpec/DER_700_WattVar_712/WebdynSunPM/INV_SunSpec_DER_700_WattVar_712_Generic.csv) | `6a9f321801653865...` |
+| `SRC-SUN-095` | Protocol | **SunSpec_Model_713_DER_Storage_Capacity** | [SunSpec_Model_713_DER_Storage_Capacity.json](../sources/SunSpec/SunSpec_Model_713_DER_Storage_Capacity.json) | `JSON` | [`BAT_SunSpec_DER_700_Storage_713_Generic.csv`](./SunSpec/DER_700_Storage_713/WebdynSunPM/BAT_SunSpec_DER_700_Storage_713_Generic.csv) | `1d3e0d06ee10b02c...` |
+| `SRC-SUN-096` | Protocol | **SunSpec_Model_714_DER_DC_Measurement** | [SunSpec_Model_714_DER_DC_Measurement.json](../sources/SunSpec/SunSpec_Model_714_DER_DC_Measurement.json) | `JSON` | [`INV_SunSpec_DER_700_Controls_Generic.csv`](./SunSpec/DER_700_Controls/WebdynSunPM/INV_SunSpec_DER_700_Controls_Generic.csv) | `4e0357b1091c6c83...` |
+| `SRC-SUN-097` | Protocol | **SunSpec_Model_715_DERCtl** | [SunSpec_Model_715_DERCtl.json](../sources/SunSpec/SunSpec_Model_715_DERCtl.json) | `JSON` | *Manufacturer reference* | `1c5c8541dd07718a...` |
+| `SRC-SUN-098` | Protocol | **SunSpec_Model_7_Secure_Write_Response_Model_DRAFT_1** | [SunSpec_Model_7_Secure_Write_Response_Model_DRAFT_1.json](../sources/SunSpec/SunSpec_Model_7_Secure_Write_Response_Model_DRAFT_1.json) | `JSON` | *Manufacturer reference* | `9075fa125888eee3...` |
+| `SRC-SUN-099` | Protocol | **SunSpec_Model_801_Energy_Storage_Base_Model_DEPRECATED** | [SunSpec_Model_801_Energy_Storage_Base_Model_DEPRECATED.json](../sources/SunSpec/SunSpec_Model_801_Energy_Storage_Base_Model_DEPRECATED.json) | `JSON` | *Manufacturer reference* | `b5b29ecd37fe5592...` |
+| `SRC-SUN-100` | Protocol | **SunSpec_Model_802_Battery_Base_Model** | [SunSpec_Model_802_Battery_Base_Model.json](../sources/SunSpec/SunSpec_Model_802_Battery_Base_Model.json) | `JSON` | [`BAT_SunSpec_Storage_Base_802_Generic.csv`](./SunSpec/Storage_Base_802/WebdynSunPM/BAT_SunSpec_Storage_Base_802_Generic.csv) | `e0e216bc2abf1421...` |
+| `SRC-SUN-101` | Protocol | **SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model** | [SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json](../sources/SunSpec/SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json) | `JSON` | [`BAT_SunSpec_LiIon_Bank_803_Generic.csv`](./SunSpec/LiIon_Bank_803/WebdynSunPM/BAT_SunSpec_LiIon_Bank_803_Generic.csv) | `e9dd7d111f204643...` |
+| `SRC-SUN-102` | Protocol | **SunSpec_Model_804_Lithium-Ion_String_Model** | [SunSpec_Model_804_Lithium-Ion_String_Model.json](../sources/SunSpec/SunSpec_Model_804_Lithium-Ion_String_Model.json) | `JSON` | [`BAT_SunSpec_LiIon_String_804_Generic.csv`](./SunSpec/LiIon_String_804/WebdynSunPM/BAT_SunSpec_LiIon_String_804_Generic.csv) | `e652388431c500c4...` |
+| `SRC-SUN-103` | Protocol | **SunSpec_Model_805_Lithium-Ion_Module_Model** | [SunSpec_Model_805_Lithium-Ion_Module_Model.json](../sources/SunSpec/SunSpec_Model_805_Lithium-Ion_Module_Model.json) | `JSON` | [`BAT_SunSpec_LiIon_Module_805_Generic.csv`](./SunSpec/LiIon_Module_805/WebdynSunPM/BAT_SunSpec_LiIon_Module_805_Generic.csv) | `de750cecc158b4e3...` |
+| `SRC-SUN-104` | Protocol | **SunSpec_Model_806_Flow_Battery_Model** | [SunSpec_Model_806_Flow_Battery_Model.json](../sources/SunSpec/SunSpec_Model_806_Flow_Battery_Model.json) | `JSON` | *Manufacturer reference* | `716e5b025441c580...` |
+| `SRC-SUN-105` | Protocol | **SunSpec_Model_807_Flow_Battery_String_Model** | [SunSpec_Model_807_Flow_Battery_String_Model.json](../sources/SunSpec/SunSpec_Model_807_Flow_Battery_String_Model.json) | `JSON` | [`BAT_SunSpec_FlowBattery_String_807_Generic.csv`](./SunSpec/FlowBattery_String_807/WebdynSunPM/BAT_SunSpec_FlowBattery_String_807_Generic.csv) | `14632837b3c07518...` |
+| `SRC-SUN-106` | Protocol | **SunSpec_Model_808_Flow_Battery_Module_Model** | [SunSpec_Model_808_Flow_Battery_Module_Model.json](../sources/SunSpec/SunSpec_Model_808_Flow_Battery_Module_Model.json) | `JSON` | *Manufacturer reference* | `1634e31932599f2c...` |
+| `SRC-SUN-107` | Protocol | **SunSpec_Model_809_Flow_Battery_Stack_Model** | [SunSpec_Model_809_Flow_Battery_Stack_Model.json](../sources/SunSpec/SunSpec_Model_809_Flow_Battery_Stack_Model.json) | `JSON` | *Manufacturer reference* | `ebb66445b747cc05...` |
+| `SRC-SUN-108` | Protocol | **SunSpec_Model_8_Get_Device_Security_Certificate** | [SunSpec_Model_8_Get_Device_Security_Certificate.json](../sources/SunSpec/SunSpec_Model_8_Get_Device_Security_Certificate.json) | `JSON` | *Manufacturer reference* | `120d216ae6b34c10...` |
+| `SRC-SUN-109` | Protocol | **SunSpec_Model_9_Set_Operator_Security_Certificate** | [SunSpec_Model_9_Set_Operator_Security_Certificate.json](../sources/SunSpec/SunSpec_Model_9_Set_Operator_Security_Certificate.json) | `JSON` | *Manufacturer reference* | `5c4962e57b3eb891...` |
 
 ---
 
@@ -1646,21 +1775,21 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-SUN-059` | Protocol | **Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN** | [Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf](../sources/Sungrow/Modbus%20Protocol%20for%20PV%20Combiner%20Box%20with%2024%20Inputs%20V1.7.0.2-2017.10.23%20EN.pdf) | `PDF` | [`INV_Sungrow_PVCombinerBox_Generic.csv`](./Sungrow/PVCombinerBox/WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv) | `33893c6e8ce64914...` |
-| `SRC-SUN-060` | Protocol | **TI_20210113_Logger_Communication Protocol_V1.0.2.5_EN** | [TI_20210113_Logger_Communication Protocol_V1.0.2.5_EN.pdf](../sources/Sungrow/TI_20210113_Logger_Communication%20Protocol_V1.0.2.5_EN.pdf) | `PDF` | [`COM_Sungrow_Logger1000_3000_Generic.csv`](./Sungrow/Logger1000_3000/WebdynSunPM/COM_Sungrow_Logger1000_3000_Generic.csv) | `1285718eef85bb0d...` |
-| `SRC-SUN-061` | Protocol | **TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN** | [TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN.pdf](../sources/Sungrow/TI_20240929_Communication%20Protocol%20of%20Residential%20%26%20Commercial%20PV%20Grid-Connected%20Inverters_V1.1.73_EN.pdf) | `PDF` | [`INV_Sungrow_SG_Series_Generic.csv`](./Sungrow/SG_Series/WebdynSunPM/INV_Sungrow_SG_Series_Generic.csv) | `0d179bc361f315cc...` |
-| `SRC-SUN-062` | Protocol | **TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN** | [TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx](../sources/Sungrow/TI_20241202_EMS300CP_IEC104%26Modbus%20Communication%20Protocol%EF%BC%88P014%20software%20version%EF%BC%89_CN%26EN.xlsx) | `XLSX` | [`COM_Sungrow_EMS300CP_Generic.csv`](./Sungrow/EMS300CP/WebdynSunPM/COM_Sungrow_EMS300CP_Generic.csv) | `5e49ef0ec02f248d...` |
-| `SRC-SUN-063` | Protocol | **TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN** | [TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf](../sources/Sungrow/TI_20250620_Communication%20Protocol%20of%20Residential%20Hybrid%20Inverter_V1.1.9_EN.pdf) | `PDF` | [`INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv`](./Sungrow/SH_Hybrid_V1.1.9/WebdynSunPM/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv) | `db6092da65a92f6b...` |
-| `SRC-SUN-064` | Protocol | **TI_20251013_LC300_IEC104 Communication Protocol_V9_EN** | [TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx](../sources/Sungrow/TI_20251013_LC300_IEC104%20Communication%20Protocol_V9_EN.xlsx) | `XLSX` | [`BAT_Sungrow_LC3000_Generic.csv`](./Sungrow/LC3000/WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv)<br>[`COM_Sungrow_LC300_Generic.csv`](./Sungrow/LC300/WebdynSunPM/COM_Sungrow_LC300_Generic.csv)<br>[`COM_Sungrow_TI_20251013_Generic.csv`](./Sungrow/TI_20251013/WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv) | `2b48b8628879ebfa...` |
-| `SRC-SUN-065` | Protocol | **TI_20251013_LC300_Modbus Communication Protocol_V8_EN** | [TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx](../sources/Sungrow/TI_20251013_LC300_Modbus%20Communication%20Protocol_V8_EN.xlsx) | `XLSX` | [`BAT_Sungrow_LC3000_Generic.csv`](./Sungrow/LC3000/WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv)<br>[`COM_Sungrow_LC300_Generic.csv`](./Sungrow/LC300/WebdynSunPM/COM_Sungrow_LC300_Generic.csv)<br>[`COM_Sungrow_TI_20251013_Generic.csv`](./Sungrow/TI_20251013/WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv) | `0dce735215336f75...` |
-| `SRC-SUN-066` | Protocol | **Value work state alarms** | [Value work state alarms.xlsx](../sources/Sungrow/Value%20work%20state%20alarms.xlsx) | `XLSX` | [`INV_Sungrow_WORK_MODBUS_Generic.csv`](./Sungrow/WORK_MODBUS/WebdynSunPM/INV_Sungrow_WORK_MODBUS_Generic.csv) | `c91918dcfaefcbde...` |
+| `SRC-SUN-110` | Protocol | **Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN** | [Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf](../sources/Sungrow/Modbus%20Protocol%20for%20PV%20Combiner%20Box%20with%2024%20Inputs%20V1.7.0.2-2017.10.23%20EN.pdf) | `PDF` | [`INV_Sungrow_PVCombinerBox_Generic.csv`](./Sungrow/PVCombinerBox/WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv) | `33893c6e8ce64914...` |
+| `SRC-SUN-111` | Protocol | **TI_20210113_Logger_Communication Protocol_V1.0.2.5_EN** | [TI_20210113_Logger_Communication Protocol_V1.0.2.5_EN.pdf](../sources/Sungrow/TI_20210113_Logger_Communication%20Protocol_V1.0.2.5_EN.pdf) | `PDF` | [`COM_Sungrow_Logger1000_3000_Generic.csv`](./Sungrow/Logger1000_3000/WebdynSunPM/COM_Sungrow_Logger1000_3000_Generic.csv) | `1285718eef85bb0d...` |
+| `SRC-SUN-112` | Protocol | **TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN** | [TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN.pdf](../sources/Sungrow/TI_20240929_Communication%20Protocol%20of%20Residential%20%26%20Commercial%20PV%20Grid-Connected%20Inverters_V1.1.73_EN.pdf) | `PDF` | [`INV_Sungrow_SG_Series_Generic.csv`](./Sungrow/SG_Series/WebdynSunPM/INV_Sungrow_SG_Series_Generic.csv) | `0d179bc361f315cc...` |
+| `SRC-SUN-113` | Protocol | **TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN** | [TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx](../sources/Sungrow/TI_20241202_EMS300CP_IEC104%26Modbus%20Communication%20Protocol%EF%BC%88P014%20software%20version%EF%BC%89_CN%26EN.xlsx) | `XLSX` | *Manufacturer reference* | `5e49ef0ec02f248d...` |
+| `SRC-SUN-114` | Protocol | **TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN** | [TI_20250620_Communication Protocol of Residential Hybrid Inverter_V1.1.9_EN.pdf](../sources/Sungrow/TI_20250620_Communication%20Protocol%20of%20Residential%20Hybrid%20Inverter_V1.1.9_EN.pdf) | `PDF` | [`INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv`](./Sungrow/SH_Hybrid_V1.1.9/WebdynSunPM/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv) | `db6092da65a92f6b...` |
+| `SRC-SUN-115` | Protocol | **TI_20251013_LC300_IEC104 Communication Protocol_V9_EN** | [TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx](../sources/Sungrow/TI_20251013_LC300_IEC104%20Communication%20Protocol_V9_EN.xlsx) | `XLSX` | *Manufacturer reference* | `2b48b8628879ebfa...` |
+| `SRC-SUN-116` | Protocol | **TI_20251013_LC300_Modbus Communication Protocol_V8_EN** | [TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx](../sources/Sungrow/TI_20251013_LC300_Modbus%20Communication%20Protocol_V8_EN.xlsx) | `XLSX` | [`BAT_Sungrow_LC3000_Generic.csv`](./Sungrow/LC3000/WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv)<br>[`COM_Sungrow_LC300_Generic.csv`](./Sungrow/LC300/WebdynSunPM/COM_Sungrow_LC300_Generic.csv)<br>[`COM_Sungrow_TI_20251013_Generic.csv`](./Sungrow/TI_20251013/WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv) | `0dce735215336f75...` |
+| `SRC-SUN-117` | Protocol | **Value work state alarms** | [Value work state alarms.xlsx](../sources/Sungrow/Value%20work%20state%20alarms.xlsx) | `XLSX` | [`INV_Sungrow_WORK_MODBUS_Generic.csv`](./Sungrow/WORK_MODBUS/WebdynSunPM/INV_Sungrow_WORK_MODBUS_Generic.csv) | `c91918dcfaefcbde...` |
 
 ---
 
 ## Systemair
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1671,9 +1800,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Tbox
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1683,9 +1812,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Teltonika
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `21` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1715,9 +1844,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Thermokon
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1727,9 +1856,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Thies
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1740,9 +1869,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Ticmaster
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `4` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1755,9 +1884,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Vaisala
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1767,9 +1896,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Vectron
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1778,10 +1907,24 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Veris
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `3` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-VER-001` | Protocol | **e50b1_cx_full_i0d2** | [e50b1_cx_full_i0d2.pdf](../sources/Veris/e50b1_cx_full_i0d2.pdf) | `PDF` | *Manufacturer reference* | `ea22c9f5af9d29c2...` |
+| `SRC-VER-002` | Protocol | **e50b1a_cxa_full_i0g2** | [e50b1a_cxa_full_i0g2.pdf](../sources/Veris/e50b1a_cxa_full_i0g2.pdf) | `PDF` | *Manufacturer reference* | `91e8ab981cdbdfba...` |
+| `SRC-VER-003` | Protocol | **e50c1a_full_i0e2** | [e50c1a_full_i0e2.pdf](../sources/Veris/e50c1a_full_i0e2.pdf) | `PDF` | *Manufacturer reference* | `be779dc86b5d94ad...` |
+
+---
+
 ## Victron
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `5` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1795,9 +1938,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Wago
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1807,25 +1950,29 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Waveshare
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `5` source(s)
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `9` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-WAV-001` | Protocol | **Waveshare_Modbus_RTU_Analog_Input_8CH** | [Waveshare_Modbus_RTU_Analog_Input_8CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Analog_Input_8CH.html) | `HTML` | [`SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Analog_Input_8CH/WebdynSunPM/SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv) | `09b457da7d52009c...` |
-| `SRC-WAV-002` | Protocol | **Waveshare_Modbus_RTU_IO_8CH** | [Waveshare_Modbus_RTU_IO_8CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_IO_8CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv`](./Waveshare/Modbus_RTU_IO_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv) | `a6dbc0dcc9cf0d0e...` |
-| `SRC-WAV-003` | Protocol | **Waveshare_Modbus_RTU_Relay** | [Waveshare_Modbus_RTU_Relay.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv) | `0583e2cc19f00c92...` |
-| `SRC-WAV-004` | Protocol | **Waveshare_Modbus_RTU_Relay_16CH** | [Waveshare_Modbus_RTU_Relay_16CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay_16CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_16CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv) | `8dcb88f4ef002d72...` |
-| `SRC-WAV-005` | Protocol | **Waveshare_Modbus_RTU_Relay_32CH** | [Waveshare_Modbus_RTU_Relay_32CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay_32CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_32CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv) | `95ddce838f9a88cc...` |
+| `SRC-WAV-001` | Protocol | **Modbus_RTU_Analog_Output_8CH** | [Modbus_RTU_Analog_Output_8CH.html](../sources/Waveshare/Modbus_RTU_Analog_Output_8CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv`](./Waveshare/Modbus_RTU_IO_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv)<br>[`OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv)<br>[`SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Analog_Input_8CH/WebdynSunPM/SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv) | `6365fe1572f41001...` |
+| `SRC-WAV-002` | Protocol | **Modbus_RTU_DC_Monitor** | [Modbus_RTU_DC_Monitor.html](../sources/Waveshare/Modbus_RTU_DC_Monitor.html) | `HTML` | *Manufacturer reference* | `8da7419ffdeb6cba...` |
+| `SRC-WAV-003` | Protocol | **Modbus_RTU_Module_A** | [Modbus_RTU_Module_A.html](../sources/Waveshare/Modbus_RTU_Module_A.html) | `HTML` | *Manufacturer reference* | `c35470c2255ed1d6...` |
+| `SRC-WAV-004` | Protocol | **Modbus_RTU_PWM_Input_8CH** | [Modbus_RTU_PWM_Input_8CH.html](../sources/Waveshare/Modbus_RTU_PWM_Input_8CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv`](./Waveshare/Modbus_RTU_IO_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv)<br>[`OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv)<br>[`SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Analog_Input_8CH/WebdynSunPM/SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv) | `da2f30881b3064bb...` |
+| `SRC-WAV-005` | Protocol | **Waveshare_Modbus_RTU_Analog_Input_8CH** | [Waveshare_Modbus_RTU_Analog_Input_8CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Analog_Input_8CH.html) | `HTML` | [`SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Analog_Input_8CH/WebdynSunPM/SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv) | `09b457da7d52009c...` |
+| `SRC-WAV-006` | Protocol | **Waveshare_Modbus_RTU_IO_8CH** | [Waveshare_Modbus_RTU_IO_8CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_IO_8CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv`](./Waveshare/Modbus_RTU_IO_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv) | `a6dbc0dcc9cf0d0e...` |
+| `SRC-WAV-007` | Protocol | **Waveshare_Modbus_RTU_Relay** | [Waveshare_Modbus_RTU_Relay.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv) | `0583e2cc19f00c92...` |
+| `SRC-WAV-008` | Protocol | **Waveshare_Modbus_RTU_Relay_16CH** | [Waveshare_Modbus_RTU_Relay_16CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay_16CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_16CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv) | `8dcb88f4ef002d72...` |
+| `SRC-WAV-009` | Protocol | **Waveshare_Modbus_RTU_Relay_32CH** | [Waveshare_Modbus_RTU_Relay_32CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay_32CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_32CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv) | `95ddce838f9a88cc...` |
 
 ---
 
 ## Webdyn
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1835,9 +1982,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Weidmuller
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1860,9 +2007,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## YaskawaSolectria
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1872,9 +2019,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Zelec
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1885,9 +2032,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## Zigor
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -1899,9 +2046,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## go-e
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
 - **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |

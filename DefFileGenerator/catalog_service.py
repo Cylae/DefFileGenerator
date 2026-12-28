@@ -437,6 +437,13 @@ def _expected_ini_bytes(csv_path: Path) -> tuple[bytes | None, list[str]]:
     return content.encode("utf-8"), []
 
 
+def deployment_warning(filename: str) -> str:
+    """Keep the known mixed-protocol legacy map flagged until reviewed and replaced."""
+    if filename.casefold() == "com_sungrow_ti_20251013_generic.csv":
+        return "DO NOT DEPLOY - IEC 104 telemetry address 33303 in Modbus map"
+    return ""
+
+
 @dataclass(frozen=True)
 class CatalogEntry:
     manufacturer: str
@@ -467,6 +474,7 @@ class CatalogEntry:
             "registers": self.registers,
             "size_kb": self.size_kb,
             "source_documents": list(self.source_documents),
+            "deployment_warning": deployment_warning(self.filename),
             "provenance_status": self.provenance_status,
             "display_label": self.display_label,
             "legacy_alias": self.legacy_alias,
@@ -673,7 +681,13 @@ def search_catalog(
             or sources_by_mfg.get(_normalize_key(folder_mfg), ())
         )
         effective_docs = (indexed_source,) if indexed_source else src_docs
-        prov_status = classify_source_provenance(effective_docs, role_by_path)
+        # Vendor manuals are useful search suggestions, not evidence for a specific model.
+        linked = (
+            (indexed_source,)
+            if indexed_source
+            else sources_by_def.get(csv_path.name.casefold(), ())
+        )
+        prov_status = classify_source_provenance(linked, role_by_path)
 
         matched.append(
             CatalogEntry(

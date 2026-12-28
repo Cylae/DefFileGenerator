@@ -25,6 +25,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.core.protocol_intel import VALID_BYTE_ORDERS, apply_byte_order
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import (
     paths_refer_to_same_file,
@@ -257,7 +258,7 @@ def read_split_metadata(text: str) -> list[dict[str, Any]]:
             or item.get("action") not in ("0", "4")
             or not isinstance(item.get("unit"), str)
             or item["high"] == item["low"]
-            or any(_format_coeff(item[k], "") is None for k in ("factor", "offset"))
+            or any(not _format_coeff(item[k], "") for k in ("factor", "offset"))
         ):
             continue
         req = item["request"]
@@ -311,10 +312,17 @@ def render_webdynsun_ini_from_rows(
     parsed_vars: list[_SunVar] = []
     skipped: list[str] = []
     split_notes: list[str] = []
-    split_names: set[str] = set()
-    names = (
-        {_sanitize_ini_field(cols[5]) for cols in rows if len(cols) == 11} if split_64bit else set()
-    )
+    # Reserve ordinary variable names regardless of packing or input order.
+    occupied: set[str] = set()
+    names: set[str] = set()
+    if split_64bit:
+        for number, row in enumerate(rows, start=1):
+            if len(row) != 11:
+                continue
+            label = _sanitize_ini_field(row[5]) or f"Var_{number}"
+            names.add(label)
+            if not _TYPE64.fullmatch(row[3].strip().upper()):
+                occupied.add(label)
 
     def skip(number: int, reason: str) -> None:
         skipped.append(reason)
@@ -338,6 +346,24 @@ def render_webdynsun_ini_from_rows(
 
         raw_addr = cols[2].strip()
         dtype_u = cols[3].strip().upper()
+        # Info4 may encode a wire order, or a reference to a dynamic scale factor.
+        info4 = cols[4].strip()
+        order = info4.upper()
+        if order in VALID_BYTE_ORDERS:
+            base, _, suffix = dtype_u.partition("_")
+            canonical = {"S32": "I32", "FLOAT32": "F32"}.get(base, base)
+            ordered = apply_byte_order(canonical, order)
+            if (
+                (suffix and dtype_u != base + ordered[len(canonical) :])
+                or (canonical in {"U32", "I32", "F32"} and order in {"BADC", "DCBA"})
+                or (canonical == "STRING" and order != "ABCD")
+            ):
+                skip(row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} with Info4 {order}")
+                continue
+            dtype_u = ordered
+        elif info4 and split_64bit:
+            skip(row_num, f"Row {row_num}: Classic cannot preserve Info4 {info4}")
+            continue
         name = _sanitize_ini_field(cols[5]) or f"Var_{row_num}"
         split = bool(split_64bit and _TYPE64.fullmatch(dtype_u) and fc in {3, 4})
         if (
@@ -396,13 +422,13 @@ def render_webdynsun_ini_from_rows(
         if split:
             split_name = name
             high, low = f"{split_name}_HI", f"{split_name}_LO"
-            if split_name in split_names or high in names or low in names:
-                split_name = f"{name}_{row_num}"
+            suffix = row_num
+            while split_name in occupied or high in names or low in names:
+                split_name = f"{name}_{suffix}"
+                suffix += 1
                 high, low = f"{split_name}_HI", f"{split_name}_LO"
-                if split_name in split_names or high in names or low in names:
-                    raise ValueError(f"Row {row_num}: ambiguous Classic half names")
-            split_names.add(split_name)
-            names.update((high, low))
+            occupied.update((split_name, high, low))
+            names.update((split_name, high, low))
             # Never grant a partial write or enable a previously disabled measurement.
             action = "0" if action == "0" else "4"
             metadata = {
@@ -419,6 +445,15 @@ def render_webdynsun_ini_from_rows(
                 "action": action,
             }
         elif diagnostics is not None:
+            if info4 and order not in VALID_BYTE_ORDERS:
+                diagnostics.append(
+                    {
+                        "line": row_num + 1,
+                        "code": "INI_UNSUPPORTED_INFO4",
+                        "severity": "WARNING",
+                        "message": f"Classic retains static coefficients only; Info4 {info4} is not applied",
+                    }
+                )
             diagnostics.append(
                 {
                     "line": row_num + 1,

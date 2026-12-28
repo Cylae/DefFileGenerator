@@ -116,6 +116,7 @@ def _rebuild_pair(
             ):
                 raise ValueError(f"Version mismatch: {path}")
         if ledger not in written:
+            check_indexed_files(ledger, library, metadata)
             _add(archive, ledger.relative_to(root).as_posix(), metadata)
             written.add(ledger)
     for path, data in files.items():
@@ -140,6 +141,30 @@ def _rebuild_pair(
             record["split64_ini"] = name
             record["split64_sha256"] = hashlib.sha256(data).hexdigest()
     return record
+
+
+def check_indexed_files(index: Path, folder: Path, data: bytes) -> list[Path]:
+    """Check all declared artifacts, including shared INIs and deleted entries."""
+    metadata = json.loads(data)
+    if index.name == "VERSIONS.json":
+        groups = [metadata["files"]]
+    else:
+        groups = [model["files"] for model in metadata["models"]]
+    paths = []
+    for group in groups:
+        for name, entry in group.items():
+            path = index.parent / name
+            _check_path(path, folder)
+            if path.relative_to(index.parent).as_posix() != name:
+                raise ValueError(f"Non-canonical indexed path: {name}")
+            content = path.read_bytes()
+            digest = entry if isinstance(entry, str) else entry["sha256"]
+            if hashlib.sha256(content).hexdigest() != digest or (
+                isinstance(entry, dict) and len(content) != entry["size_bytes"]
+            ):
+                raise ValueError(f"Index integrity mismatch: {path}")
+            paths.append(path)
+    return paths
 
 
 def rebuild(root: Path) -> Path:
@@ -171,25 +196,40 @@ def rebuild(root: Path) -> Path:
                     p.relative_to(folder).as_posix() for p in csvs
                 }:
                     raise ValueError("Production catalog inventory mismatch")
+                metadata_by_path = {folder / item["path"]: item for item in items}
                 _add(archive, "production/CATALOG.json", data)
             else:
                 indexed: list[Path] = []
+                indexed_inis: set[Path] = set()
                 for index in sorted(folder.glob("*/definitions.index.json")):
                     _check_path(index, folder)
                     data = index.read_bytes()
-                    for entry in json.loads(data)["models"]:
-                        indexed.extend(
-                            index.parent / n for n in entry["files"] if n.endswith(".csv")
-                        )
+                    for path in check_indexed_files(index, folder, data):
+                        if path.suffix == ".csv":
+                            indexed.append(path)
+                        elif path.suffix == ".ini":
+                            indexed_inis.add(path)
                     _add(archive, index.relative_to(root).as_posix(), data)
-                if sorted(indexed) != sorted(csvs):
+                if sorted(indexed) != sorted(csvs) or indexed_inis != {
+                    resolve_companion_ini_path(p) for p in csvs
+                }:
                     raise ValueError("Supplementary catalog inventory mismatch")
             for source in csvs:
-                records.append(_rebuild_pair(root, source, archive, written, generator, Path(tmp)))
+                record = _rebuild_pair(root, source, archive, written, generator, Path(tmp))
+                if folder.name == "production":
+                    info = metadata_by_path[source]
+                    if (
+                        info["registers"] != record["rows"]
+                        or info["size_bytes"] != source.stat().st_size
+                    ):
+                        raise ValueError(f"Stale production catalog metadata: {source}")
+                records.append(record)
             # The discovery helper intentionally prunes external links. Also
             # check the physical inventory so no definition silently disappears.
             for path in folder.rglob("*"):
-                if path.suffix.casefold() in {".csv", ".ini"} and path not in written:
+                if (
+                    path.suffix.casefold() in {".csv", ".ini"} or path.name == "VERSIONS.json"
+                ) and path not in written:
                     raise ValueError(f"Orphan or unsafe definition: {path}")
         _add(
             archive,

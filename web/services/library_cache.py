@@ -19,6 +19,7 @@ from fastapi import HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 
 from DefFileGenerator import version_manager as _version_manager
+from DefFileGenerator.catalog_service import deployment_warning
 from DefFileGenerator.io_utils import iter_definition_csvs
 from DefFileGenerator.project_layout import ProjectLayout
 from web.middleware import MAX_UPLOAD_BYTES, UPLOAD_CHUNK_BYTES
@@ -335,6 +336,7 @@ def _get_directory_catalog(
                 size_kb=round(size_bytes / 1024, 1),
                 registers=reg_count,
                 pillars_valid=pillars_valid,
+                deployment_warning=deployment_warning(entry_name),
                 source=source_name,
             )
             new_files[filepath] = _CachedCatalogFile(
