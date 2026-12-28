@@ -46,8 +46,20 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Execute Phase 4 Stream 4.4+ on feat/v1.0.0: continue remaining vendor + range_consolidator JSON refactors and Phase 5 release readiness.",
+  "next_micro_task": "Check the agent skills pull request against main, then resume Phase 4 Stream 4.4+ on feat/v1.0.0: continue remaining vendor + range_consolidator JSON refactors and Phase 5 release readiness.",
   "work_log": [
+    {
+      "done": "Configured Matt Pocock's engineering skills to store specs and tickets locally under .scratch/ and use the shared Modbus vocabulary and architecture decisions.",
+      "sources": [
+        "CLAUDE.md",
+        ".gitignore",
+        "docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md",
+        "docs/agents/issue-tracker.md",
+        "docs/agents/domain.md"
+      ],
+      "commit": "docs: configure Matt Pocock skills for DefFileGenerator",
+      "date": "2026-12-28"
+    },
     {
       "done": "Phase 4 Gate 1 & Gate 2 Remediation: Fixed F1 FoxESS layout/validator/data (foxess.json, range_consolidator.json, foxess.py U16+disjoint BITS coexistence, Commercial_V1_05 in 10 canonical ranges + test_foxess_layout_validator.py + test_foxess_p3_h3_pro.py + test_vendor_declarative_parity.py), F2 zero-invention extraction fixes (GoodWe/MT_SMT_SDT_G2_V1_1 restored 558/782/783 + degC, Teltonika I32 signed RSSI/Temperature/DI rows across new profiles), F3 all 53 test_audit_wave2_regressions.py defects & Gate 2 metrology/tagging fixes (GoodWe/SolaX/Solis CJK parens & units, Huawei PDF mid-word dewrapping + freq* tag cleanup, FoxESS/Commercial_V1_05, SMA/STP_50_41, Deye V1.18, AlphaESS/SMILE_T30 solar_bess_maps.py /bit cleanup, SMA/Generic CMD_Q_AC_SET_ABS, Socomec/DIRIS_Digiware_I35DC), and F4 control-plane sync (969/969 regenerate-ini, refresh-catalog 222,852 rows, refresh-wiring --plates 993 PNGs).",
       "sources": [
