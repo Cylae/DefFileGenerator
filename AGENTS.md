@@ -130,3 +130,9 @@ No task is complete until verified against the final code state:
 - **Generation path**: produce every definition through `DefFileGenerator` itself. If a manual exposes an unsupported edge case, fix the generator first (own commit + test), then generate the definition (own commit). Archive the source once in `sources/<Manufacturer>/` (then `scripts/dev_actions.py refresh-catalog`) and record its URL.
 - **Webdyn conformity**: `;`-separated CSV with the exact column layout (keep intentionally empty columns), strict type mapping (e.g. `FLOAT` → `F32`), unique addresses, no `reserve`/reserved rows, verify the `N` vs `N+1` addressing convention against the manual, split 64-bit registers into two 32-bit variables when the target gateway lacks native 64-bit support. Repository rules in `.agent/skills/deffilegen-domain-standards/SKILL.md` take precedence.
 - **Token economy**: never load a raw vendor PDF into context — download to an untracked temp folder (`scratch/`, git-ignored) and extract Modbus tables with a Python script (`pdfplumber`/`pypdf`/repo parsers). Use `rg` before reading, read only useful line ranges, prefer short outputs (`pytest -q --tb=short`, `git status -s`).
+
+<!-- antigravity-worktreeconfig-guard -->
+## Git & Worktree Constraints (Antigravity IDE Compatibility)
+- NEVER enable xtensions.worktreeConfig or set core.repositoryformatversion to 1.
+- NEVER use git config --worktree or git sparse-checkout inside worktrees (both re-enable xtensions.worktreeConfig, which breaks Antigravity's go-git backend).
+- Always remove temporary worktrees via git worktree remove <path> and run git worktree prune before finishing a task.
