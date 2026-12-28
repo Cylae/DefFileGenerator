@@ -44,6 +44,7 @@ docs/images/ranges/
 logs/
 benchmarks/results/
 scratch/
+/.scratch/
 *.log
 *.tmp
 *.bak
