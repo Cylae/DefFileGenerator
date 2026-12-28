@@ -198,8 +198,11 @@ def test_discovery_orchestrator_fallback_to_second_source() -> None:
         relevance_rank=2,
     )
 
+    calls: list[str] = []
+
     class _FakeDiscovery:
         async def discover(self, _identity: IdentityCandidate) -> list[DocumentCandidate]:
+            calls.append("discover")
             return [c1, c2]
 
     csv_payload = b"Address;Name;Type;Unit;Access\n1;Grid Voltage;U16;V;R\n"
@@ -207,6 +210,7 @@ def test_discovery_orchestrator_fallback_to_second_source() -> None:
     class _FakeFetcher:
         async def fetch(self, candidate: DocumentCandidate | str) -> FetchResult:
             url = candidate.source_url if isinstance(candidate, DocumentCandidate) else candidate
+            calls.append(url)
             if url == c1.source_url:
                 return FetchResult(
                     outcome=FetchOutcome.NETWORK_TIMEOUT,
@@ -226,7 +230,13 @@ def test_discovery_orchestrator_fallback_to_second_source() -> None:
         discovery=_FakeDiscovery(),  # type: ignore[arg-type]
         fetcher=_FakeFetcher(),  # type: ignore[arg-type]
     )
-    res = asyncio.run(orch.run("Chint DTSU666"))
+    blocked = asyncio.run(orch.run("Chint DTSU666"))
+    assert not blocked.success
+    assert blocked.status == ValidationStatus.BLOCKED_ACCESS
+    assert calls == []
+
+    res = asyncio.run(orch.run("Chint DTSU666", allow_online=True))
+    assert calls == ["discover", c1.source_url, c2.source_url]
     assert res.success is True
     assert res.status != ValidationStatus.NOT_FOUND
     assert res.document is not None and res.document.source_url == c2.source_url
