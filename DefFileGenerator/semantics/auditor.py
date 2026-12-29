@@ -89,33 +89,44 @@ def enrich_definition_rows(
 ) -> int:
     """Enrich definition register dictionaries by populating or normalizing 'Tag'."""
     infer_cb = infer_fn or infer_sunpm_tag
-    modified_count = 0
+    initial_tags = [str(row.get("Tag") or "").strip() for row in rows]
     seen_tags: set[str] = set()
-    for row in rows:
-        var_name = str(row.get("Name", "") or row.get("Variable", "")).strip()
-        existing_tag = str(row.get("Tag", "")).strip()
 
-        if existing_tag and not overwrite_existing:
+    if not overwrite_existing:
+        for row in rows:
+            existing_tag = str(row.get("Tag") or "").strip()
+            if not existing_tag:
+                continue
+            target_tag = existing_tag
             if normalize_legacy:
-                normalized = normalize_tag_to_sunpm(existing_tag)
-                if normalized != existing_tag:
-                    row["Tag"] = normalized
-                    seen_tags.add(normalized)
-                    modified_count += 1
-                    continue
-            seen_tags.add(existing_tag)
-            continue
+                norm_tag = normalize_tag_to_sunpm(existing_tag)
+                if norm_tag and norm_tag not in seen_tags:
+                    target_tag = norm_tag
+                    seen_tags.add(target_tag)
+                else:
+                    target_tag = ""
+            else:
+                if existing_tag not in seen_tags:
+                    seen_tags.add(existing_tag)
+                else:
+                    target_tag = ""
+            row["Tag"] = target_tag
 
-        inferred = infer_cb(
-            variable_name=var_name,
-            existing_tag=existing_tag if not overwrite_existing else "",
-            equipment_type=equipment_type,
-            normalize_existing=normalize_legacy,
-        )
+    for row in rows:
+        existing_tag = str(row.get("Tag") or "").strip()
+        if existing_tag and not overwrite_existing:
+            continue
+        var_name = str(row.get("Name", "") or row.get("Variable", "")).strip()
         fc = str(row.get("RegisterType") or row.get("Info1") or "").strip()
         dtype = str(row.get("Type") or row.get("Info3") or "").strip()
         unit = str(row.get("Unit") or "").strip()
         action = str(row.get("Action") or "").strip()
+        inferred = infer_cb(
+            variable_name=var_name,
+            existing_tag="" if overwrite_existing else existing_tag,
+            equipment_type=equipment_type,
+            normalize_existing=normalize_legacy,
+        )
         if inferred.startswith("CMD_") and not (
             fc in {"1", "3", "Coil", "Holding Register"} and action in {"", "0", "1"}
         ):
@@ -127,12 +138,17 @@ def enrich_definition_rows(
             ).is_valid
         ):
             inferred = ""
-        if inferred and inferred not in seen_tags and inferred != existing_tag:
-            row["Tag"] = inferred
-            seen_tags.add(inferred)
-            modified_count += 1
+        target_tag = ""
+        if inferred and inferred not in seen_tags:
+            target_tag = inferred
+            seen_tags.add(target_tag)
+        row["Tag"] = target_tag
 
-    return modified_count
+    return sum(
+        1
+        for orig, row in zip(initial_tags, rows, strict=True)
+        if str(row.get("Tag") or "").strip() != orig
+    )
 
 
 def enrich_definition_file(
@@ -156,7 +172,7 @@ def enrich_definition_file(
     header = lines[0]
     detected_type = equipment_type or (header[1] if len(header) > 1 else "Inverter")
 
-    modified = 0
+    initial_tags = [row[6].strip() if len(row) >= 7 else "" for row in lines[1:]]
     seen_tags: set[str] = set()
     rows_out = [header, *[list(row) for row in lines[1:]]]
 
@@ -173,9 +189,6 @@ def enrich_definition_file(
                 if norm_tag and norm_tag not in seen_tags:
                     target_tag = norm_tag
                     seen_tags.add(target_tag)
-                elif norm_tag == existing_tag and existing_tag not in seen_tags:
-                    target_tag = existing_tag
-                    seen_tags.add(target_tag)
                 else:
                     target_tag = ""
             else:
@@ -183,9 +196,7 @@ def enrich_definition_file(
                     seen_tags.add(existing_tag)
                 else:
                     target_tag = ""
-            if target_tag != existing_tag:
-                row[6] = target_tag
-                modified += 1
+            row[6] = target_tag
 
     for row in rows_out[1:]:
         if len(row) < 7:
@@ -217,9 +228,13 @@ def enrich_definition_file(
         if inferred and inferred not in seen_tags:
             target_tag = inferred
             seen_tags.add(target_tag)
-        if target_tag != existing_tag:
-            row[6] = target_tag
-            modified += 1
+        row[6] = target_tag
+
+    modified = sum(
+        1
+        for orig, row in zip(initial_tags, rows_out[1:], strict=True)
+        if len(row) >= 7 and row[6].strip() != orig
+    )
 
     with staged_text_output(str(out_p)) as out_f:
         writer = csv.writer(out_f, delimiter=";", lineterminator="\r\n")

@@ -448,13 +448,19 @@ class TestEnrichmentPipelineRoundtrip(unittest.TestCase):
             {"Name": "RealPower", "Tag": "RealPower"},  # Legacy to be normalized
         ]
         modified = enrich_definition_rows(rows, equipment_type="Inverter")
-        self.assertEqual(modified, 6)
-        self.assertEqual(rows[0]["Tag"], "P_AC")
+        self.assertEqual(modified, 5)
+        self.assertEqual(rows[0]["Tag"], "")
         self.assertEqual(rows[1]["Tag"], "U_AC_L1L2")
         self.assertEqual(rows[2]["Tag"], "U_AC_1")
         self.assertEqual(rows[3]["Tag"], "E_IMP")
         self.assertEqual(rows[4]["Tag"], "E_EXP")
         self.assertEqual(rows[5]["Tag"], "P_AC")
+        non_empty_tags = [r["Tag"] for r in rows if r["Tag"]]
+        self.assertEqual(len(non_empty_tags), len(set(non_empty_tags)))
+
+        german_rows = [{"Name": "Wirkleistung", "Tag": ""}]
+        self.assertEqual(enrich_definition_rows(german_rows, equipment_type="Inverter"), 1)
+        self.assertEqual(german_rows[0]["Tag"], "P_AC")
 
     def test_enrich_file_atomic(self) -> None:
         """Verify enrich_definition_file reads and writes atomically with proper tags."""
