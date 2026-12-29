@@ -17,8 +17,8 @@
     "CLI, CustomTkinter and FastAPI share DefinitionCompiler, extraction, and core/semantics packages",
     "969 certified CSV/INI pairs across 166 manufacturers in production/ (222,852 CSV data rows; avg QualityScorecard 82.32, 0 genuine ADDRESS_OVERLAP)",
     "24 indexed Gill and IMT profiles use 17 distinct Classic INIs. All 993 equipment profiles have distinct wiring diagrams.",
-    "543 SHA-256 archived source documents across 123 manufacturers in sources/MANIFEST.json (plus 37 explicitly classified unlinked legacy vendors = 166/166 vendors accounted for)",
-    "289 per-manufacturer README_DOC.md provenance guides (123 in sources/ + 166 in production/)",
+    "624 SHA-256 archived source documents across 129 manufacturers in sources/MANIFEST.json (plus 37 explicitly classified unlinked legacy vendors = 166/166 vendors accounted for)",
+    "295 per-manufacturer README_DOC.md provenance guides (129 in sources/ + 166 in production/)",
     "Classic request and variable tables are distinct from the 11-field SunPM format",
     "Permanent Builder<->Challenger protocol enforced via .autonomy/CHALLENGE_PROTOCOL.md and governance-audit"
   ],
@@ -46,8 +46,19 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Finish validation of the bundled range rules and verify catalog classification parity.",
+  "next_micro_task": "Continue Phase 4 validation of the remaining vendor JSON resources and prepare Phase 5 release verification.",
   "work_log": [
+    {
+      "done": "Validate bundled range rules before caching. All 969 catalog filenames retain their manufacturer and range. Verified 624 source hashes and updated both developer guides. Full pytest passed 5295 tests, 8 skipped, 83.52% combined coverage. The skipped browser test passed separately with Playwright 1.66.1.",
+      "sources": [
+        "DefFileGenerator/range_consolidator.py",
+        "DefFileGenerator/vendors/data/range_consolidator.json",
+        "tests/test_vendor_declarative_parity.py",
+        "sources/MANIFEST.json"
+      ],
+      "commit": "fix(catalog): validate range rules before classification",
+      "date": "2026-12-29"
+    },
     {
       "done": "Separated byte-order suffix text from the numeric split-name counter. Ruff formatting and mypy now pass. The INI and catalog warning suites passed 78 tests.",
       "sources": [

@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Catalogue-969%20Couples%20%7C%20166%20Fabricants-0F766E?style=for-the-badge" alt="969 Couples / 166 Fabricants" />
-  <img src="https://img.shields.io/badge/Sources-543%20Docs%20Vérifiés%20(123%20Fabricants)-1D4ED8?style=for-the-badge" alt="543 Sources Vérifiées" />
+  <img src="https://img.shields.io/badge/Sources-624%20Docs%20Vérifiés%20(129%20Fabricants)-1D4ED8?style=for-the-badge" alt="624 Sources Vérifiées" />
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=for-the-badge" alt="Version 0.5.0" />
   <img src="https://img.shields.io/badge/Licence-MIT-green?style=for-the-badge" alt="Licence MIT" />
@@ -21,8 +21,8 @@
 |---|---|---|
 | **Définitions de production certifiées** | **969** couples CSV/INI (**1 938** fichiers · **222 852** lignes de données CSV) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
 | **Équipementiers couverts** | **166** fabricants | [`production/`](production/) |
-| **Sources constructeurs archivées** | **543** documents vérifiés SHA-256 sur **123** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
-| **Guides de traçabilité par fabricant** | **289** fichiers `README_DOC.md` (`123` dans `sources/` + `166` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
+| **Sources constructeurs archivées** | **624** documents vérifiés SHA-256 sur **129** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
+| **Guides de traçabilité par fabricant** | **295** fichiers `README_DOC.md` (`129` dans `sources/` + `166` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
 | **Catalogue complémentaire (`catalog/`)** | **24** couples vérifiés (`Gill` + `IMT`) → **993** CSV / **986** INI / **131** variantes split-64 | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
 | **Illustrations de câblage terrain** | **21** planches CAD HD (`docs/images/`) + **993** PNG uniques par référence (`969` `production/` + `24` `catalog/`) | [`docs/wiring-guide.md`](docs/wiring-guide.md) · [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) |
 
@@ -36,6 +36,7 @@
 | **Savoir quelle source a généré un fichier** | `sources/<Fabricant>/README_DOC.md` · `production/<Fabricant>/README_DOC.md` | Index bidirectionnel Source ↔ CSV/INI avec empreinte SHA-256 |
 | **Câbler un onduleur, compteur, borne ou capteur** | [`docs/wiring-guide.md`](docs/wiring-guide.md) | RS-485 2/4 fils, Modbus TCP `:502`, terminaison, PNG unique par modèle (`refresh-wiring`) |
 | **Convertir un nouveau manuel constructeur** | [Démarrage rapide en 3 étapes](#-démarrage-rapide-en-3-étapes) | Web Studio (`deffilegen web`), CLI (`deffilegen run`), ou GUI (`deffilegen gui`) |
+| **Modifier le classement par gamme** | [Règles de classement](docs/fr/development.md#classement-par-gamme) | Vérifier les alias, l’ordre des règles et le dossier obtenu avant consolidation |
 | **Manuels techniques, sécurité & codes d'erreur** | [`docs/index.md`](docs/index.md) · [`docs/error-codes.md`](docs/error-codes.md) · [`docs/fr/security.md`](docs/fr/security.md) | Documentation complète FR / EN |
 
 ---
@@ -104,8 +105,8 @@ Chaque dossier fabricant dispose de son propre **`README_DOC.md`** :
 
 - `DefFileGenerator/` — moteur principal, 23 moteurs fabricants, SunSpec, découverte, CLI, GUI & laboratoire virtuel (`virtual_lab`)
 - `web/` — serveur FastAPI Web Studio et interface statique (`web/static/`)
-- `production/` — **864** couples CSV/INI certifiés sur **164** fabricants + `README_DOC.md`
-- `sources/` — **426** documentations constructeurs archivées SHA-256 sur **93** fabricants + `README_DOC.md`
+- `production/` — **969** couples CSV/INI certifiés sur **166** fabricants + `README_DOC.md`
+- `sources/` — **624** documentations constructeurs archivées SHA-256 sur **129** fabricants + `README_DOC.md`
 - `catalog/` — **24** couples complémentaires (`Gill` + `IMT`)
 - `scripts/` & `tests/` — outillage CI/catalogue/câblage et plus de **4 100** tests automatisés
 - `docs/` — guides bilingues EN/FR et **21** planches CAD HD (`docs/images/`)

@@ -46,6 +46,71 @@ def test_declarative_vendor_json_resources_load_via_importlib(json_name: str) ->
     assert isinstance(payload, dict) and payload
 
 
+@pytest.mark.parametrize(
+    ("field", "replacement"),
+    [
+        ("valid_prefixes", "INV"),
+        ("valid_prefixes", ["INV", "INV", "OTH"]),
+        ("legacy_range_prefix", ""),
+        ("prefix_priority", {"INV": True}),
+        ("prefix_priority", {"INV": 10**350}),
+        ("prefix_to_category", {"OTH": "Other"}),
+        ("category_to_prefix", {"meter": "UNKNOWN"}),
+        ("category_to_prefix", {"inverter": "BAT"}),
+        ("manufacturer_aliases", {"alias": "../escape"}),
+        ("filename_prefix_overrides", [{"prefixes": [""], "manufacturer": "Test"}]),
+        ("direct_manufacturer_ranges", {"X7": r"C:\other"}),
+        ("foxess_range_rules", []),
+        ("foxess_range_rules", [{"range": "Test", "regex": "["}]),
+        ("foxess_range_rules", [{"range": "Test", "regex": "X{4294967296}"}]),
+        ("mars_range_rules", [{"range": "Test", "all_any_of": ["RACK"]}]),
+        ("mars_range_rules", [{"range": "Test", "all_of": []}]),
+        ("vendor_range_rules", {"SMA": [{"range": "Test", "any_of": "ABC"}]}),
+        ("vendor_range_rules", {"SMA": [{"range": "Test"}]}),
+        ("vendor_range_rules", {"SMA": []}),
+        ("generic_range_rules", [["ABC"]]),
+        ("generic_range_rules", [["ABC", "NUL.txt"]]),
+        ("protected_intentional_ranges", {"FoxESS": "H3"}),
+        ("protected_intentional_ranges", {}),
+        ("preferred_subdirs", [".."]),
+        ("preferred_subdirs", [r"folder\escape"]),
+        ("preferred_subdirs", ["C:other"]),
+        ("unexpected_field", 1),
+    ],
+)
+def test_consolidator_rejects_invalid_config(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, field: str, replacement: object
+) -> None:
+    from DefFileGenerator import range_consolidator
+
+    relative = "data/range_consolidator.json"
+    resource = importlib.resources.files("DefFileGenerator.vendors").joinpath(relative)
+    data = json.loads(resource.read_text(encoding="utf-8"))
+    if field in {"prefix_priority", "category_to_prefix"}:
+        data[field].update(replacement)
+    else:
+        data[field] = replacement
+    (tmp_path / "data").mkdir()
+    (tmp_path / relative).write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(importlib.resources, "files", lambda package: tmp_path)
+    with pytest.raises(ValueError, match=field):
+        range_consolidator._load_consolidator_data.__wrapped__()
+
+
+def test_consolidator_rejects_duplicate_nested_keys(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from DefFileGenerator import range_consolidator
+
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/range_consolidator.json").write_text(
+        '{"manufacturer_aliases": {"alias": "First", "alias": "Second"}}', encoding="utf-8"
+    )
+    monkeypatch.setattr(importlib.resources, "files", lambda package: tmp_path)
+    with pytest.raises(ValueError, match="duplicate.*alias"):
+        range_consolidator._load_consolidator_data.__wrapped__()
+
+
 def test_zero_legacy_bat_tag_literals_in_refactored_sources_and_jsons() -> None:
     files_to_check = (
         REPO_ROOT / "DefFileGenerator" / "vendors" / "sma.py",

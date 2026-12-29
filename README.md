@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Catalog-969%20Pairs%20%7C%20166%20Vendors-0F766E?style=for-the-badge" alt="969 Pairs / 166 Vendors" />
-  <img src="https://img.shields.io/badge/Sources-543%20Verified%20Docs%20(123%20Vendors)-1D4ED8?style=for-the-badge" alt="543 Verified Sources" />
+  <img src="https://img.shields.io/badge/Sources-624%20Verified%20Docs%20(129%20Vendors)-1D4ED8?style=for-the-badge" alt="624 Verified Sources" />
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=for-the-badge" alt="Version 0.5.0" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
@@ -21,8 +21,8 @@
 |---|---|---|
 | **Certified Production Definitions** | **969** CSV/INI pairs (**1,938** files · **222,852** CSV data rows) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
 | **Covered Manufacturers** | **166** equipment manufacturers | [`production/`](production/) |
-| **Archived Primary Sources** | **543** SHA-256 verified documents across **123** vendors | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
-| **Per-Vendor Provenance Guides** | **289** `README_DOC.md` files (`123` in `sources/` + `166` in `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
+| **Archived Primary Sources** | **624** SHA-256 verified documents across **129** vendors | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
+| **Per-Vendor Provenance Guides** | **295** `README_DOC.md` files (`129` in `sources/` + `166` in `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
 | **Supplementary Catalog (`catalog/`)** | **24** verified pairs (`Gill` + `IMT`) → **993** CSV / **986** INI / **131** split-64 variants | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
 | **Hardware Wiring Illustrations** | **21** HD CAD plates (`docs/images/`) + **993** unique per-reference PNGs (`969` `production/` + `24` `catalog/`) | [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) · [`docs/wiring-guide.md`](docs/wiring-guide.md) |
 
@@ -36,6 +36,7 @@
 | **Check which official doc built a file** | `sources/<Vendor>/README_DOC.md` · `production/<Vendor>/README_DOC.md` | Bidirectional source ↔ CSV/INI traceability with SHA-256 |
 | **Wire an inverter, meter, EVSE, or sensor** | [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) · [`docs/wiring-guide.md`](docs/wiring-guide.md) | RS-485 2/4-wire, Modbus TCP `:502`, termination, per-model PNGs (`refresh-wiring`) |
 | **Convert a new manufacturer manual** | [3-Step Quick Start](#-3-step-quick-start) | Web Studio (`deffilegen web`), CLI (`deffilegen run`), or Desktop GUI (`deffilegen gui`) |
+| **Change how filenames map to ranges** | [Range rules](docs/development.md#range-classification) | Check aliases, rule order and the resulting folder before consolidation |
 | **Full manuals, security & error codes** | [`docs/index.md`](docs/index.md) · [`docs/error-codes.md`](docs/error-codes.md) · [`docs/security.md`](docs/security.md) | Bilingual EN/FR technical documentation |
 
 ---
@@ -144,7 +145,7 @@ Every manufacturer folder contains its own **`README_DOC.md`**:
 <summary><b>🧪 Verification & Quality Gate Commands</b></summary>
 
 ```powershell
-# Complete 12-gate verification runner (CLI, hygiene, DOM parity, JS contracts, Ruff, Mypy, Bandit, UV lock, 5-Pillar 864/864, wheel, full pytest >=75% branch cov)
+# Complete 12-gate verification runner (CLI, hygiene, DOM parity, JS contracts, Ruff, Mypy, Bandit, UV lock, 5-Pillar 969/969, wheel, full pytest >=75% branch cov)
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --full
 
 # Catalog, docs, governance & virtual lab checks
@@ -176,8 +177,8 @@ Every manufacturer folder contains its own **`README_DOC.md`**:
 DefFileGenerator/
 ├── DefFileGenerator/   # Modular V2 packages: core/, semantics/, extractors/, cli/, gui_parts/, sunspec/ (+ data/), vendors/ (+ data/), discovery/ & virtual_lab/
 ├── web/                # FastAPI Web Studio backend (app.py, services/) & modular frontend (frontend/ -> static/app.js)
-├── production/         # 864 certified CSV/INI pairs across 164 manufacturers (`<Mfg>/<Range>/`) + README_DOC.md
-├── sources/            # 426 SHA-256 archived primary manuals across 93 vendors (`MANIFEST.json`) + README_DOC.md
+├── production/         # 969 certified CSV/INI pairs across 166 manufacturers (`<Mfg>/<Range>/`) + README_DOC.md
+├── sources/            # 624 SHA-256 archived primary manuals across 129 vendors (`MANIFEST.json`) + README_DOC.md
 ├── catalog/            # 24 supplementary Gill & IMT pairs
 ├── scripts/            # Unified dev_actions.py, rebuild_definitions.py, build_web_frontend.py, wiring & validation scripts
 ├── tests/              # 4,700+ unit, oracle, fuzz, matrix & E2E tests
