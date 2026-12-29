@@ -350,15 +350,17 @@ def render_webdynsun_ini_from_rows(
         info4 = cols[4].strip()
         order = info4.upper()
         if order in VALID_BYTE_ORDERS:
-            base, _, suffix = dtype_u.partition("_")
+            base, _, order_suffix = dtype_u.partition("_")
             canonical = {"S32": "I32", "FLOAT32": "F32"}.get(base, base)
             ordered = apply_byte_order(canonical, order)
             if (
-                (suffix and dtype_u != base + ordered[len(canonical) :])
+                (order_suffix and dtype_u != base + ordered[len(canonical) :])
                 or (canonical in {"U32", "I32", "F32"} and order in {"BADC", "DCBA"})
                 or (canonical == "STRING" and order != "ABCD")
             ):
-                skip(row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} with Info4 {order}")
+                skip(
+                    row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} with Info4 {order}"
+                )
                 continue
             dtype_u = ordered
         elif info4 and split_64bit:

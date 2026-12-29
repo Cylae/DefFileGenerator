@@ -46,8 +46,19 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Check the agent skills pull request against main, then resume Phase 4 Stream 4.4+ on feat/v1.0.0: continue remaining vendor + range_consolidator JSON refactors and Phase 5 release readiness.",
+  "next_micro_task": "Finish validation of the bundled range rules and verify catalog classification parity.",
   "work_log": [
+    {
+      "done": "Separated byte-order suffix text from the numeric split-name counter. Ruff formatting and mypy now pass. The INI and catalog warning suites passed 78 tests.",
+      "sources": [
+        "DefFileGenerator/webdynsun_ini.py",
+        "tests/test_webdynsun_ini.py",
+        "tests/test_catalog_warnings.py",
+        "scripts/build_candidates.py"
+      ],
+      "commit": "fix(classic): distinguish byte order from split-name counters",
+      "date": "2026-12-29"
+    },
     {
       "done": "Configured Matt Pocock's engineering skills to store specs and tickets locally under .scratch/ and use the shared Modbus vocabulary and architecture decisions.",
       "sources": [
