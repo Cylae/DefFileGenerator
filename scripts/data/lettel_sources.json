@@ -1,0 +1,98 @@
+{
+  "MAE96-4RJ_table_modbus.pdf": {
+    "sha256": "63e63d7d4ce24e77208b8e0fa283aaf56521bd2ed26e4b69535d7196c711935a",
+    "url": "https://lettel.com/wp-content/uploads/2026/03/MAE96-4RJ_table_modbus.pdf"
+  },
+  "MAP6_Table_Modbus-FR.pdf": {
+    "sha256": "1f6a6bd114d457eb624ccf8d96d5bcdc0f72f69dce176560d8b1d555dbae43bb",
+    "url": "https://lettel.com/wp-content/uploads/2026/03/MAP6_Table_Modbus-FR.pdf"
+  },
+  "MCX1_MCX2_table_modbus_fr.pdf": {
+    "sha256": "eb63a0cff6a6532ad70ef23b8005efe4bb4a4023c7c8d701851d85722ccccf64",
+    "url": "https://lettel.com/wp-content/uploads/2026/03/MCX1_MCX2_table_modbus_fr.pdf"
+  },
+  "MCX2-6MOD_table_modbus_fr.pdf": {
+    "sha256": "9e1a1dec200e9a29752b619ea0cadb848f7a1979d2d7f80f17510a34ae5bd0e1",
+    "url": "https://lettel.com/wp-content/uploads/2026/03/MCX2-6MOD_table_modbus_fr.pdf"
+  },
+  "MCX4_table_modbus_fr.pdf": {
+    "sha256": "ed17654d1843ba727e75019dd5e5f479e8dcd0d018d89afbe292e9822bc2526a",
+    "url": "https://lettel.com/wp-content/uploads/2026/03/MCX4_table_modbus_fr.pdf"
+  },
+  "enerclip-msc-m4_modbus_protocol_en.pdf": {
+    "sha256": "681de8fc978cd06b6d9a83ce056ca4f579246cb74b9867c14270c28d95e3e298",
+    "url": "https://lettel.com/wp-content/uploads/2024/03/enerclip-msc-m4_modbus_protocol_en.pdf"
+  },
+  "enerclip-msc_table_modbus_fr.pdf": {
+    "sha256": "3ca0c02c4e190124708739a1ce4fb3d5ed7ee4f8e336c472c7a421ffc153c854",
+    "url": "https://lettel.com/wp-content/uploads/2022/02/enerclip-msc_table_modbus_fr.pdf"
+  },
+  "mad_modbus_protocol_en.pdf": {
+    "sha256": "38bf2782ff64e59835c764cc34b812b54aff9c1d45f6387b2c9a3305f4ec5756",
+    "url": "https://lettel.com/wp-content/uploads/2025/04/mad_modbus_protocol_en.pdf"
+  },
+  "mae-72x_table_modbus_fr.pdf": {
+    "sha256": "f174939a95eb4464b96a03646c3900a31afabc1135a596f39cecff1ceeb62ecb",
+    "url": "https://lettel.com/wp-content/uploads/2024/09/mae-72x_table_modbus_fr.pdf"
+  },
+  "mae-96x_table_modbus_fr.pdf": {
+    "sha256": "771a45983f0b7c845c67369c109c8daadd3c509ecdae7b5eddb1fbd43b34f113",
+    "url": "https://lettel.com/wp-content/uploads/2022/09/mae-96x_table_modbus_fr.pdf"
+  },
+  "mae1_table_modbus_en.pdf": {
+    "sha256": "ae33ee33ee38a3e2069cb26bbffbf1144fca5ab263522b7ac5bcc839dfea7d7d",
+    "url": "https://lettel.com/wp-content/uploads/2022/01/mae1_table_modbus_en.pdf"
+  },
+  "mae_table_modbus_fr.pdf": {
+    "sha256": "3c99b7050f25226081be93d90e019467e23f305d0d870018421d345931184da5",
+    "url": "https://lettel.com/wp-content/uploads/2021/11/mae_table_modbus_fr.pdf"
+  },
+  "map4-3415_table_modbus_fr.pdf": {
+    "sha256": "6d8c47c652e2f7c8668d312b44d826703fce15edb10a92c4ee73580e73f93c82",
+    "url": "https://lettel.com/wp-content/uploads/2021/11/map4-3415_table_modbus_fr.pdf"
+  },
+  "map4-34rj-tcp_modbus_fr.pdf": {
+    "sha256": "a2eb633d0184f038549c4f4d9ff2fe4d4f7f75cb13a2eceb94888d77da6f8bbb",
+    "url": "https://lettel.com/wp-content/uploads/2024/09/map4-34rj-tcp_modbus_fr.pdf"
+  },
+  "map4-34rj_table_modbus_fr.pdf": {
+    "sha256": "dc4b0ea9dbddd557e9ca7d7e2d3dfac211c1647e56fb18f4c76136065d4fc932",
+    "url": "https://lettel.com/wp-content/uploads/2024/05/map4-34rj_table_modbus_fr.pdf"
+  },
+  "map4-dc1_table_modbus_fr.pdf": {
+    "sha256": "81196418c44efafdbc4c4c3fefd103db9e3d2f9edd28324c78b296e47619cd26",
+    "url": "https://lettel.com/wp-content/uploads/2022/04/map4-dc1_table_modbus_fr.pdf"
+  },
+  "map4-dc9_table_modbus_fr.pdf": {
+    "sha256": "541fcf82684aa83742b60451b27c5865830f94e8731bd5909f07a6cf3780eb90",
+    "url": "https://lettel.com/wp-content/uploads/2022/04/map4-dc9_table_modbus_fr.pdf"
+  },
+  "mct1-1100_table_modbus_fr.pdf": {
+    "sha256": "e8abd0c81a9975c1a8c60ed98754c9b8d0a8b0f3f02a5cc14e29979399024d79",
+    "url": "https://lettel.com/wp-content/uploads/2021/11/mct1-1100_table_modbus_fr.pdf"
+  },
+  "mct1-140_table_modbus_fr.pdf": {
+    "sha256": "ad6045ed82090e3dcab75b9789a389c8ac8f412a50b307bbbe8b1c49b9ce02fb",
+    "url": "https://lettel.com/wp-content/uploads/2021/11/mct1-140_table_modbus_fr.pdf"
+  },
+  "mct2_table_modbus_fr.pdf": {
+    "sha256": "03a5d685d4f878980ce6bc5f87aa3ca592fcf4a34ca8a6205b0bf745600b4604",
+    "url": "https://lettel.com/wp-content/uploads/2021/11/mct2_table_modbus_fr.pdf"
+  },
+  "mct4_table_modbus_fr.pdf": {
+    "sha256": "8c6e594be441d3c7e4375ea7b9bf6183bb79c2b77a011188dbf9607c809a5016",
+    "url": "https://lettel.com/wp-content/uploads/2023/03/mct4_table_modbus_fr.pdf"
+  },
+  "mcx2_table_modbus_fr.pdf": {
+    "sha256": "b8467c4bd2a7400d5e523e3530c88e4916b5bd4e112995915a228db71a19991a",
+    "url": "https://lettel.com/wp-content/uploads/2023/06/mcx2_table_modbus_fr.pdf"
+  },
+  "mcx4-34_table_modbus_fr.pdf": {
+    "sha256": "3102df81d7b0554086c64098ba143aaf39fcae0fe39c784c549e3f47378a262d",
+    "url": "https://lettel.com/wp-content/uploads/2023/12/mcx4-34_table_modbus_fr.pdf"
+  },
+  "mep-1_table_modbus_en.pdf": {
+    "sha256": "13db1b42100c8444a861f04b8784a05006d6b44779e2c60924d51e7e1dbf173e",
+    "url": "https://lettel.com/wp-content/uploads/2023/11/mep-1_table_modbus_en.pdf"
+  }
+}
