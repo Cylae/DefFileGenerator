@@ -14,7 +14,6 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 from typing import TYPE_CHECKING, Any
-from unittest.mock import patch
 
 from DefFileGenerator.core.compiler import (
     CompileOptions,
@@ -500,20 +499,20 @@ class ConvertWorkerMixin:
 
             gui_mod = sys.modules.get("DefFileGenerator.gui")
             gui_run_gen = getattr(gui_mod, "run_generator", None) if gui_mod is not None else None
-            patch_ctx: Any = (
-                patch.object(_def_gen, "run_generator", gui_run_gen)
+            custom_run_gen = (
+                gui_run_gen
                 if (gui_run_gen is not None and gui_run_gen is not _def_gen.run_generator)
-                else contextlib.nullcontext()
+                else None
             )
-            with patch_ctx:
-                result = DefinitionCompiler().compile_file(
-                    input_path,
-                    opts,
-                    output_csv=output_path,
-                    output_ini=output_ini,
-                    export_dir=export_dir,
-                    overwrite=True,
-                )
+            result = DefinitionCompiler().compile_file(
+                input_path,
+                opts,
+                output_csv=output_path,
+                output_ini=output_ini,
+                export_dir=export_dir,
+                overwrite=True,
+                _run_generator_fn=custom_run_gen,
+            )
 
             if not result.is_valid:
                 raise RuntimeError("The generated definition failed strict validation.")

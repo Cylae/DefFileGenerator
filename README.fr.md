@@ -72,7 +72,7 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
 <details>
 <summary><b>📦 Autres méthodes d'installation & reconstruction complète du pack</b></summary>
 
-- **Exécutable Windows autonome** : Télécharger `DefFileGenerator-vX.X.X-windows-x64.zip` depuis [GitHub Releases](https://github.com/Cylae/DefFileGenerator/releases), extraire l'archive et lancer `DefFileGenerator.exe`.
+- **Exécutable Windows autonome** : Télécharger `DefFileGenerator-vX.X.X-windows-x64.zip` depuis [GitHub Releases](https://github.com/Cylae/DefFileGenerator/releases), extraire l'archive et lancer `DefFileGenerator-GUI.exe` (ou `deffilegen.exe` en ligne de commande).
 - **Lanceur Windows rapide** : `scripts/launch_gui.bat` ou `python scripts/run_web.py --open`.
 - **Reconstruction déterministe du pack complet** (`993 CSV | 986 INI | 131 split64` dans `generated_definitions/webdyn-definitions.zip`) :
   ```sh
@@ -103,12 +103,12 @@ Chaque dossier fabricant dispose de son propre **`README_DOC.md`** :
 
 ## 📂 Organisation du dépôt & Licence
 
-- `DefFileGenerator/` — moteur principal, 23 moteurs fabricants, SunSpec, découverte, CLI, GUI & laboratoire virtuel (`virtual_lab`)
+- `DefFileGenerator/` — moteur principal, 28 moteurs fabricants, SunSpec, découverte, CLI, GUI & laboratoire virtuel (`virtual_lab`)
 - `web/` — serveur FastAPI Web Studio et interface statique (`web/static/`)
 - `production/` — **969** couples CSV/INI certifiés sur **166** fabricants + `README_DOC.md`
 - `sources/` — **624** documentations constructeurs archivées SHA-256 sur **129** fabricants + `README_DOC.md`
 - `catalog/` — **24** couples complémentaires (`Gill` + `IMT`)
-- `scripts/` & `tests/` — outillage CI/catalogue/câblage et plus de **4 100** tests automatisés
+- `scripts/` & `tests/` — outillage CI/catalogue/câblage et plus de **5 330** tests automatisés
 - `docs/` — guides bilingues EN/FR et **21** planches CAD HD (`docs/images/`)
 
 Distribué sous licence **MIT**. Consultez [`docs/index.md`](docs/index.md) et [`CHANGELOG.md`](CHANGELOG.md).

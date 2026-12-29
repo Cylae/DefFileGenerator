@@ -17,23 +17,6 @@ from DefFileGenerator.core.backends.webdyn_sunpm import render_webdyn_sunpm_csv
 from DefFileGenerator.core.ir import IRModel, ir_to_webdyn_rows
 from DefFileGenerator.core.sanitization import sanitize_csv_field, sanitize_unit
 
-_UNREPRESENTABLE_CLASSIC_SWAPS: frozenset[str] = frozenset(
-    {
-        "U16_W",
-        "U16_WB",
-        "I16_W",
-        "I16_WB",
-        "U32_B",
-        "U32_WB",
-        "I32_B",
-        "I32_WB",
-        "S32_B",
-        "S32_WB",
-        "F32_B",
-        "F32_WB",
-    }
-)
-
 
 def _rows_from_ir_or_csv(ir: IRModel, csv_content: str | None) -> list[list[str]]:
     if csv_content is not None:
@@ -72,7 +55,9 @@ class WebdynClassicBackend:
     aliases: tuple[str, ...] = ("ini", "classic", "webdynsun_ini")
 
     def export(self, ir: IRModel, context: BackendContext | None = None) -> BackendResult:
+        from DefFileGenerator.core.models import UNREPRESENTABLE_CLASSIC_SWAPS
         from DefFileGenerator.webdynsun_ini import (
+            _TYPE64,
             MAX_WEBDYNSUN_READ_REGS,
             _verify_ini_content,
             render_webdynsun_ini_from_rows,
@@ -120,6 +105,25 @@ class WebdynClassicBackend:
                 ],
             )
 
+        if any(
+            len(r) > 3 and r[3].strip().upper() in UNREPRESENTABLE_CLASSIC_SWAPS for r in data_rows
+        ):
+            return BackendResult(
+                target=self.name,
+                success=False,
+                diagnostics=[
+                    {
+                        "line": 0,
+                        "severity": "ERROR",
+                        "code": "UNREPRESENTABLE_ENDIAN",
+                        "message": (
+                            "Classic INI cannot represent non-native 16/32-bit byte swaps "
+                            "without data corruption"
+                        ),
+                    }
+                ],
+            )
+
         max_gap = ctx.ini_max_gap if ctx.ini_optimize else 0
         max_read_regs = ctx.ini_max_read_regs if ctx.ini_optimize else MAX_WEBDYNSUN_READ_REGS
         diagnostics = []
@@ -150,25 +154,21 @@ class WebdynClassicBackend:
                         }
                     ],
                 )
-            has_bad_endian = any(
-                len(r) > 3 and r[3].strip().upper() in _UNREPRESENTABLE_CLASSIC_SWAPS
-                for r in data_rows
+            has_64bit = any(
+                len(r) > 3 and _TYPE64.fullmatch(r[3].strip().upper()) for r in data_rows
             )
-            if has_bad_endian:
-                return BackendResult(
-                    target=self.name,
-                    success=False,
-                    diagnostics=[
-                        {
-                            "line": 0,
-                            "severity": "ERROR",
-                            "code": "UNREPRESENTABLE_ENDIAN",
-                            "message": (
-                                "Classic INI cannot represent non-native 16/32-bit byte swaps "
-                                "without data corruption"
-                            ),
-                        }
-                    ],
+            if has_64bit:
+                diagnostics.append(
+                    {
+                        "line": 0,
+                        "severity": "WARNING",
+                        "code": "INI_SPLIT64_DROPPED_64BIT",
+                        "field": "ini",
+                        "message": (
+                            "Classic INI fell back to split_64bit=False; 64-bit registers "
+                            f"were omitted: {exc}"
+                        ),
+                    }
                 )
             diagnostics.append(
                 {

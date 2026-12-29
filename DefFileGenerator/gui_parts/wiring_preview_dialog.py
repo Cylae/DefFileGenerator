@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import atexit
 import contextlib
 import csv
 import logging
@@ -163,6 +164,7 @@ class WiringPreviewDialog:
         self._closing = False
         self._render_token = 0
         self._temp_dir = Path(tempfile.mkdtemp(prefix="dfg_wiring_preview_"))
+        atexit.register(shutil.rmtree, self._temp_dir, True)
         self._png_path: Path | None = None
         self._photo_image: Any | None = None
         self._image_size: tuple[int, int] = (0, 0)
@@ -189,6 +191,8 @@ class WiringPreviewDialog:
             self.window.minsize(720, 520)
             if hasattr(self.window, "protocol"):
                 self.window.protocol("WM_DELETE_WINDOW", self.close)
+            if hasattr(self.window, "bind"):
+                self.window.bind("<Destroy>", self._on_destroy, add="+")
         except (RuntimeError, tk.TclError) as exc:
             logger.debug("Toplevel unavailable (%s); using headless preview state", exc)
             self.window = None
@@ -380,6 +384,12 @@ class WiringPreviewDialog:
             messagebox.showinfo("Saved", f"Wiring diagram saved to:\n{dest}")
         except OSError as exc:
             messagebox.showerror("Save Error", f"Could not save PNG:\n{exc}")
+
+    def _on_destroy(self, event: Any = None) -> None:
+        if event is None or getattr(event, "widget", None) is self.window:
+            self._closing = True
+            self._render_token += 1
+            shutil.rmtree(self._temp_dir, ignore_errors=True)
 
     def close(self) -> None:
         """Cancel pending callbacks, destroy preview window, and remove temp files."""

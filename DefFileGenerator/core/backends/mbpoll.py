@@ -48,6 +48,8 @@ def render_mbpoll_script(
 ) -> str:
     """Render deterministic mbpoll CLI commands grouped by contiguous FC & address windows."""
     clean_host = _clean_comment(host) or "127.0.0.1"
+    if clean_host.startswith("-"):
+        raise ValueError(f"Invalid Modbus host (leading '-' prohibited): {host!r}")
     safe_host = shlex.quote(clean_host)
     lines: list[str] = [
         "#!/usr/bin/env bash",

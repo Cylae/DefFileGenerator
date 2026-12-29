@@ -142,7 +142,7 @@ class DefinitionExporter:
             writer.writerow(row)
 
         csv_text = output.getvalue()
-        report = Generator().validate_csv_text_detailed(csv_text)
+        report = Generator().validate_csv_text_detailed(csv_text, strict=True)
         if not report.is_valid:
             err_msgs = [i.message for i in report.issues if i.severity == "ERROR"]
             first_err = err_msgs[0] if err_msgs else "Invalid WebdynSunPM CSV"
@@ -159,13 +159,22 @@ class DefinitionExporter:
         if dtype == RegisterDataType.BITFIELD32:
             if endianness == Endianness.MID_BIG_ENDIAN:
                 return "U32_B"
-            if endianness in (Endianness.LITTLE_ENDIAN, Endianness.MID_LITTLE_ENDIAN):
+            if endianness == Endianness.LITTLE_ENDIAN:
                 return "U32_W"
+            if endianness == Endianness.MID_LITTLE_ENDIAN:
+                return "U32_WB"
             return "U32"
         base = SIGNED_FLOAT_TYPES.get(dtype, dtype.value)
+        if base in ("U16", "I16") and endianness in (
+            Endianness.MID_BIG_ENDIAN,
+            Endianness.MID_LITTLE_ENDIAN,
+        ):
+            return f"{base}_B"
         if base in ("U32", "I32", "F32", "U64", "I64", "F64"):
             if endianness == Endianness.MID_BIG_ENDIAN:
                 return f"{base}_B"
-            if endianness in (Endianness.LITTLE_ENDIAN, Endianness.MID_LITTLE_ENDIAN):
+            if endianness == Endianness.LITTLE_ENDIAN:
                 return f"{base}_W"
+            if endianness == Endianness.MID_LITTLE_ENDIAN:
+                return f"{base}_WB"
         return base

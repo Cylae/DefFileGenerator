@@ -1,6 +1,6 @@
 # GitHub Actions & Developer Workflows Guide
 
-DefFileGenerator runs **9 specialized GitHub Actions workflows** backed by one unified local command runner ([`scripts/dev_actions.py`](../scripts/dev_actions.py)) so every quality, catalog, security, benchmark, and release action executes identically locally and in CI.
+DefFileGenerator runs **6 specialized GitHub Actions workflows** backed by one unified local command runner ([`scripts/dev_actions.py`](../scripts/dev_actions.py)) so every quality, catalog, security, benchmark, and release action executes identically locally and in CI.
 
 ---
 
@@ -8,15 +8,12 @@ DefFileGenerator runs **9 specialized GitHub Actions workflows** backed by one u
 
 | Workflow | File | Triggers | What It Verifies / Produces |
 |---|---|---|---|
-| **CI** | [`ci.yml`](../.github/workflows/ci.yml) | Push & PR to `main` | Python `3.11` / `3.12` / `3.13` Ubuntu matrix + Windows smoke: Ruff lint/format, Mypy, Bandit, CLI zero-warning startup, `repo-hygiene`, `docs-audit`, `governance-audit`, Production 5 Pillars, `build_web_frontend.py --check`, Web DOM parity, JS frontend contracts, wheel isolation smoke, full pytest + branch coverage (`>=75%`). |
-| **Catalog, Sources & Docs Integrity** | [`catalog-integrity.yml`](../.github/workflows/catalog-integrity.yml) | Push/PR on catalog/docs/scripts/autonomy, weekly Mon `04:00 UTC`, manual | Validates production CSV/INI pairs, archived source hashes, checked-in wiring plates, FoxESS/X7 layouts, catalog metadata, and documentation paths. |
+| **CI** | [`ci.yml`](../.github/workflows/ci.yml) | Push & PR to `main` | Python `3.11` / `3.12` / `3.13` / `3.14` Ubuntu matrix + Windows smoke + `uv lock --check --offline`: Ruff lint/format, Mypy, Bandit, CLI zero-warning startup, `repo-hygiene`, `docs-audit`, `governance-audit`, Production 5 Pillars, `build_web_frontend.py --check`, Web DOM parity, JS frontend contracts, wheel isolation smoke, full pytest + branch coverage (`>=75%`). |
 | **Security, CodeQL & Supply Chain** | [`security-and-codeql.yml`](../.github/workflows/security-and-codeql.yml) | Push/PR on code/deps/workflows, weekly Mon `05:00 UTC`, manual | `uv lock --check --offline`, Bandit (`DefFileGenerator`, `web`, `scripts`), `pip-audit` dependency CVE scan, workflow security hygiene guard, and GitHub CodeQL analysis (`python` & `javascript-typescript`). |
-| **PR Impact & Governance Check** | [`pr-assistant.yml`](../.github/workflows/pr-assistant.yml) | PR opened/synchronized/reopened on `main` | Classifies touched domains, verifies `_version.py` <-> `pyproject.toml` parity, verifies companion `.ini` existence (`WebdynSun/<stem>.ini`) when `production/` CSVs change, and writes a structured Job Summary. |
-| **On-Demand Catalog & Atlas Maintenance** | [`catalog-maintenance.yml`](../.github/workflows/catalog-maintenance.yml) | Manual (`workflow_dispatch`) | Runs `audit-and-duplicates-report`, `refresh-catalog`, or `refresh-wiring`. Uploads reports and generated range diagrams as workflow artifacts. A catalog refresh on `main` can optionally open a PR with the regenerated indexes (`open_pr=true`). |
+| **On-Demand Catalog & Atlas Maintenance** | [`catalog-maintenance.yml`](../.github/workflows/catalog-maintenance.yml) | Manual (`workflow_dispatch`) | Runs `audit-and-duplicates-report`, `refresh-catalog`, or `refresh-wiring` (`uv lock --check --offline`). Uploads reports and generated range diagrams as workflow artifacts. A catalog refresh on `main` can optionally open a PR with the regenerated indexes (`open_pr=true`). |
 | **Stress, Fuzz & Performance Benchmarks** | [`performance-and-stress.yml`](../.github/workflows/performance-and-stress.yml) | Weekly Sun `03:00 UTC`, manual (`quick`/`full`) | Runs torture, gigantic (5,000-row), and synthetic stress batteries + `SemanticValidator` (1k & 4k) and 5-Pillar peak-memory benchmarks + Dyness definition & core optimization tests. |
-| **Release Candidate & Version Bump** | [`release-prepare.yml`](../.github/workflows/release-prepare.yml) | Manual (`workflow_dispatch`) | Validates SemVer, optionally bumps version across `_version.py` & `pyproject.toml`, builds wheel + sdist + `SHA256SUMS.txt`, runs packaging/regression checks, uploads artifacts, and optionally opens `release/vX.Y.Z` PR. |
+| **Release Candidate & Version Bump** | [`release-prepare.yml`](../.github/workflows/release-prepare.yml) | Manual (`workflow_dispatch`) | Validates SemVer, optionally bumps version across `_version.py` & `pyproject.toml`, builds wheel + sdist + `SHA256SUMS.txt`, runs packaging/regression checks, uploads artifacts, and optionally opens `release/vX.Y.Z` PR (restricted to `main`). |
 | **Build Windows Executables** | [`build-exe.yml`](../.github/workflows/build-exe.yml) | Push to `main`, tags `v*`, manual (`all`/`gui`/`cli`) | Builds standalone Windows x64 `DefFileGenerator-GUI.exe` + `deffilegen.exe` + ZIP + `SHA256SUMS.txt`, runs smoke tests, and publishes a GitHub Release on `v*` tags. |
-| **Jules Auto-Merge** | [`jules-auto-merge.yml`](../.github/workflows/jules-auto-merge.yml) | `workflow_run` on successful `CI` | Safely enables squash auto-merge exclusively for same-repo, owner-authored Jules PRs after CI passes. |
 
 ---
 

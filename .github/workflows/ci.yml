@@ -51,37 +51,29 @@ jobs:
         with:
           node-version: "22"
       - run: python -m pip install --upgrade pip
+      - run: python -m pip install uv==0.13.1
+      - run: uv lock --check --offline
       - run: python -m pip install -e ".[dev,web]"
       - name: Verify dependency integrity
         run: python -m pip check
-      - name: Lint with Ruff
-        run: ruff check .
-      - name: Check code formatting with Ruff
-        run: ruff format --check .
-      - name: Type check with mypy
-        run: mypy DefFileGenerator web
-      - name: Security audit with bandit
-        run: bandit -r DefFileGenerator web scripts -ll
-      - name: Verify CLI entry point
-        run: python -W error::RuntimeWarning -m DefFileGenerator.main --version
-      - name: Verify repository hygiene
-        run: python scripts/dev_actions.py repo-hygiene
-      - name: Verify documentation and anchor hygiene
-        run: python scripts/dev_actions.py docs-audit
-      - name: Verify Builder-Challenger governance and packaging parity
-        run: python scripts/dev_actions.py governance-audit
-      - name: Validate Production 5 Pillars
-        run: python scripts/validate_production.py
-      - name: Verify production catalog integrity
-        run: python -m DefFileGenerator.main catalog verify --json
+      - name: Run static, hygiene, catalog & packaging gates (Python 3.12)
+        if: matrix.python-version == '3.12'
+        run: |
+          ruff check .
+          ruff format --check .
+          mypy DefFileGenerator web
+          bandit -r DefFileGenerator web scripts -ll
+          python -W error::RuntimeWarning -m DefFileGenerator.main --version
+          python scripts/dev_actions.py repo-hygiene
+          python scripts/dev_actions.py docs-audit
+          python scripts/dev_actions.py governance-audit
+          python scripts/validate_production.py
+          python -m DefFileGenerator.main catalog verify --json
+          python scripts/build_web_frontend.py --check
+          python scripts/verify_web_dom.py
+          node tests/interface_frontend_contracts.js web/static/app.js
       - name: Run independent oracle and hostile manual fuzz tests
         run: python -m pytest -p no:cacheprovider tests/test_independent_oracle.py tests/fuzz/test_hostile_manuals_fuzz.py
-      - name: Verify Web Frontend Bundle Sync
-        run: python scripts/build_web_frontend.py --check
-      - name: Verify Web DOM Parity
-        run: python scripts/verify_web_dom.py
-      - name: Verify Web Frontend JS Contracts
-        run: node tests/interface_frontend_contracts.js web/static/app.js
       - name: Verify sdist->wheel packaging, clean-venv install & CLI fixture smoke outside checkout
         if: matrix.python-version == '3.11'
         shell: bash
@@ -263,4 +255,4 @@ jobs:
       - name: Run Windows core & web regression suite
         shell: pwsh
         run: |
-          python -m pytest -p no:cacheprovider -q tests/test_mission_v9_regressions.py tests/test_version_consistency.py tests/test_build_exe.py tests/test_web.py tests/test_web_discovery.py tests/test_definition_version_control.py
+          python -m pytest -p no:cacheprovider -q tests/test_mission_v9_regressions.py tests/test_version_consistency.py tests/test_build_exe.py tests/test_web.py tests/test_web_discovery.py tests/test_definition_version_control.py tests/test_independent_oracle.py tests/test_webdynsun_ini.py tests/test_ir_v3_and_backends.py tests/test_overhaul_v3_adversarial_regressions.py

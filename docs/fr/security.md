@@ -16,9 +16,10 @@ Le [générateur](../../DefFileGenerator/def_gen.py) protège les champs textuel
 | Classeur compressé | 128 Mio après décompression au total et 64 Mio par membre |
 | Feuille Excel | 2 000 000 de cellules prises en compte, avec contrôle préalable des plages fusionnées |
 | Envoi au Studio | 10 Mio par fichier, lecture par blocs de 1 Mio |
-| Formulaire multipart | Un fichier, vingt-cinq champs et 64 Kio supplémentaires pour l’enveloppe |
+| Formulaire multipart | 1 fichier (20 max en lot), quarante champs (60 en lot) et 64 Kio supplémentaires pour l’enveloppe |
 | Conversion web | 65 536 registres au maximum |
 | Revalidation JSON dans le Studio | 32 Mio pour le corps de la requête |
+| Labo Modbus virtuel (`POST /api/lab/simulate`) | 4 simulations concurrentes max, délai max 15 s, `repeat <= 20` |
 
 ## Écritures et contrôles Modbus
 
@@ -32,8 +33,8 @@ Une tranche `BITS` utilise la notation `adresse_premierBit_longueur`. Le premier
 
 Lancer `deffilegen web --host 127.0.0.1 --port 8000` pour un usage local. Pour un accès partagé, prévoir un contrôle d’accès et un transport chiffré en amont. L’[API FastAPI](../../web/app.py) vérifie la longueur annoncée puis les octets effectivement reçus. Une requête trop volumineuse entraîne une réponse HTTP 413. Réduire le document et vérifier les champs transmis avant de réessayer.
 
-Les opérations synchrones de conversion et de validation passent par des fils de travail. L’aperçu et le nombre de registres correspondent au fichier produit. Les noms de fichiers et chemins relatifs doivent rester dans la bibliothèque sélectionnée. Les en-têtes HTTP bloquent notamment l’intégration en cadre et la détection automatique du type de contenu. Les requêtes de modification de l’historique présentant une origine étrangère sont refusées. Conserver les traces techniques du serveur dans un emplacement protégé.
+Les opérations synchrones de conversion et de validation passent par des fils de travail. L’aperçu et le nombre de registres correspondent au fichier produit. Les noms de fichiers et chemins relatifs doivent rester dans la bibliothèque sélectionnée. Les en-têtes HTTP bloquent notamment l’intégration en cadre et la détection automatique du type de contenu. Les requêtes de modification (`POST`/`PUT`/`DELETE`/`PATCH`) vers `/api/*` présentant une origine étrangère sont refusées (HTTP 403). Conserver les traces techniques du serveur dans un emplacement protégé.
 
-## Automatisation privilégiée
+## Automatisation GitHub Actions durcie
 
-La [fusion Jules](../../.github/workflows/jules-auto-merge.yml) vérifie la réussite de la CI, la provenance du dépôt, la cible `main`, l’absence de brouillon, l’auteur propriétaire et le marqueur explicite dans le corps de la demande. Le texte de la demande seul ne suffit pas pour autoriser la fusion.
+Tous les workflows déclarent `permissions: contents: read` par défaut, vérifient `uv.lock` (`uv lock --check --offline`) et passent les variables de contexte (`github.ref`, `github.event.*`, `inputs.*`) par `env:` sous contrôle de `scripts/dev_actions.py security`.

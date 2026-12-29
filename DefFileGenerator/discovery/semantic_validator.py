@@ -19,6 +19,21 @@ from DefFileGenerator.discovery.models import (
 logger = logging.getLogger(__name__)
 
 
+def _are_bit_allocations_disjoint(a: dict[str, int] | None, b: dict[str, int] | None) -> bool:
+    """Check whether two single-word bit allocation dicts cover disjoint bit indices."""
+    if not a or not b:
+        return False
+    if "bit_offset" in a and "bit_width" in a:
+        bits_a = set(range(a["bit_offset"], a["bit_offset"] + max(1, a["bit_width"])))
+    else:
+        bits_a = set(a.values())
+    if "bit_offset" in b and "bit_width" in b:
+        bits_b = set(range(b["bit_offset"], b["bit_offset"] + max(1, b["bit_width"])))
+    else:
+        bits_b = set(b.values())
+    return bits_a.isdisjoint(bits_b)
+
+
 class SemanticValidator:
     """Evaluates canonical models against Modbus industrial domain invariants."""
 
@@ -53,12 +68,8 @@ class SemanticValidator:
                     if start_addr == end_addr == prev_start == prev_end:
                         priors = single_word_at_addr.get((reg.read_fc, start_addr), [])
                         for prior in priors:
-                            disjoint_bits = bool(
-                                reg.bit_allocations
-                                and prior.bit_allocations
-                                and set(reg.bit_allocations.values()).isdisjoint(
-                                    set(prior.bit_allocations.values())
-                                )
+                            disjoint_bits = _are_bit_allocations_disjoint(
+                                reg.bit_allocations, prior.bit_allocations
                             )
                             if not disjoint_bits:
                                 blocking_issues.append(

@@ -555,6 +555,13 @@ def run_server(host: str = "127.0.0.1", port: int = 8000, open_browser: bool = F
 
     import uvicorn
 
+    if host.strip().lower() not in {"127.0.0.1", "::1", "localhost"}:
+        logging.getLogger("DefFileGenerator.web").warning(
+            "Binding Web Studio to non-loopback host %r without built-in authentication; "
+            "place behind an authenticated reverse proxy.",
+            host,
+        )
+
     url = f"http://{host}:{port}"
     print("\n" + "=" * 80)
     print(f"  WebdynSunPM Studio & Apollo Definition Generator v{__version__}")

@@ -21,7 +21,7 @@ DefFileGenerator treats all manufacturer documentation files, uploaded spreadshe
 - [💾 Atomic Output Writes & Filesystem Resilience](#-atomic-output-writes--filesystem-resilience)
 - [🧩 Bitfield Slice Integrity (`BITS`)](#-bitfield-slice-integrity-bits)
 - [🌐 Web API Ingestion Boundaries (FastAPI)](#-web-api-ingestion-boundaries-fastapi)
-- [🤖 Hardened Privileged GitHub Actions Automation](#-hardened-privileged-github-actions-automation)
+- [🤖 Hardened GitHub Actions Automation](#-hardened-github-actions-automation)
 
 ---
 
@@ -103,21 +103,20 @@ The FastAPI web backend enforces defensive boundaries:
 | Compressed Excel workbook | 128 MiB total uncompressed, 64 MiB per ZIP member |
 | Excel worksheet expansion | 2,000,000 evaluated cells (`max_r * max_c`), with merged-cell pre-checks |
 | Studio file upload | 10 MiB per file, streamed in 1 MiB chunks |
-| Studio multipart form | 1 file, 25 metadata fields, 64 KiB envelope overhead |
+| Studio multipart form | 1 file (20 max on `/api/convert/batch`), 40 metadata fields (60 on batch), 64 KiB envelope overhead |
 | Studio web conversion | 65,536 registers maximum |
 | Studio JSON revalidation | 32 MiB request body ceiling |
+| Virtual Modbus Lab (`POST /api/lab/simulate`) | 4 concurrent simulations (`CapacityLimiter`), 15s timeout, `repeat <= 20` |
 
 - **Incomplete Documents**: Malformed BOM-declared Unicode, CSV parser failures, and PDF failures after successful table extraction propagate as extraction errors; a partially parsed document is never published as a complete conversion.
-- **Responsive Requests & Containment**: Synchronous conversion and validation run in a worker thread. Generated register counts and previews describe the serialized definition, and strict validation errors prevent a successful conversion response. Library filenames and relative paths are strictly contained within the selected library root, HTTP security headers block framing and content-type sniffing, and cross-origin mutating requests to history endpoints are rejected.
+- **Responsive Requests & Containment**: Synchronous conversion and validation run in a worker thread. Generated register counts and previews describe the serialized definition, and strict validation errors prevent a successful conversion response. Library filenames and relative paths are strictly contained within the selected library root, HTTP security headers block framing and content-type sniffing, and cross-origin mutating (`POST`/`PUT`/`DELETE`/`PATCH`) requests to `/api/*` endpoints are rejected with HTTP 403.
 - **Intermediate CSV Sanitization & Logs**: Intermediate CSVs written by `deffilegen extract` also escape formula-triggering values while leaving genuine signed numeric literals unchanged; downstream CSV readers see the protective apostrophe for escaped text. Internal stack traces and server file paths are stored only in protected server logs and never returned to clients.
 
 ---
 
-## 🤖 Hardened Privileged GitHub Actions Automation
+## 🤖 Hardened GitHub Actions Automation
 
-The automated Jules merge workflow triggers via `workflow_run`. To prevent untrusted forks from exploiting write permissions, the job verifies that:
-1. CI tests completed with 100% success.
-2. The workflow originated from the root repository (`head_repository == repository`).
+All GitHub Actions workflows run with explicit least-privilege `permissions: contents: read` at the top level, `uv.lock` verification (`uv lock --check --offline`), and strict expression-injection guards enforced by `scripts/dev_actions.py security` (binding `github.ref`, `github.event.*`, and `inputs.*` strictly via `env:` rather than inline `run:` interpolation).
 3. The pull request targets `main` and is not a draft.
 4. The pull request author is the verified repository owner.
 5. The explicit Jules PR body marker is present in pull request metadata (combined with same-repository and repository-owner checks).

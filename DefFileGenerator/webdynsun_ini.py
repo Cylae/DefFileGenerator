@@ -25,7 +25,12 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
+from DefFileGenerator.core.models import (
+    MAX_DOCUMENT_INPUT_BYTES,
+)
+from DefFileGenerator.core.models import (
+    UNREPRESENTABLE_CLASSIC_SWAPS as UNREPRESENTABLE_CLASSIC_SWAPS,
+)
 from DefFileGenerator.core.protocol_intel import VALID_BYTE_ORDERS, apply_byte_order
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import (
@@ -108,13 +113,15 @@ _INI_LINE_BREAK_RE = re.compile(r"[\r\n\x0b\x0c\x1c-\x1e\x85\u2028\u2029]+")
 
 
 def _sanitize_ini_field(text: str) -> str:
-    cleaned = _INI_LINE_BREAK_RE.sub(" ", text).replace(";", ",")
+    cleaned = (
+        _INI_LINE_BREAK_RE.sub(" ", text).replace(";", ",").replace("{", "(").replace("}", ")")
+    )
     cleaned = "".join(
         ch
         for ch in cleaned
         if (ord(ch) >= 32 and not (0x7F <= ord(ch) <= 0x9F)) and not (0xD800 <= ord(ch) <= 0xDFFF)
     )
-    return cleaned.strip()
+    return cleaned.strip().lstrip("[")
 
 
 def _map_action_to_webdynsun(raw_action: str) -> str:
@@ -743,8 +750,6 @@ def convert_sunpm_csv_to_webdynsun_ini(
     stats: dict[str, Any] | None = None,
 ) -> tuple[bool, list[str]]:
     """Convert a WebdynSunPM 11-column CSV file to a WebdynSun .ini file atomically."""
-    from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
-
     if Path(csv_path).is_file() and Path(csv_path).stat().st_size > MAX_DOCUMENT_INPUT_BYTES:
         raise ValueError(f"Source CSV exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes")
     ledger = version_ledger_path(ini_path)

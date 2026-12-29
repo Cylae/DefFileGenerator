@@ -7,7 +7,7 @@ import io
 import math
 import tempfile
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -22,7 +22,12 @@ from DefFileGenerator.core.ir import (
     ir_from_csv_text,
     ir_to_webdyn_rows,
 )
-from DefFileGenerator.core.models import GeneratorConfig, ValidationReport, peek_generator
+from DefFileGenerator.core.models import (
+    UNREPRESENTABLE_CLASSIC_SWAPS,
+    GeneratorConfig,
+    ValidationReport,
+    peek_generator,
+)
 from DefFileGenerator.core.protocol_intel import (
     VALID_ADDRESS_CONVENTIONS,
     VALID_BYTE_ORDERS,
@@ -35,23 +40,6 @@ from DefFileGenerator.io_utils import (
     staged_bytes_output,
     staged_text_output,
     version_ledger_path,
-)
-
-_UNREPRESENTABLE_CLASSIC_SWAPS: frozenset[str] = frozenset(
-    {
-        "U16_W",
-        "U16_WB",
-        "I16_W",
-        "I16_WB",
-        "U32_B",
-        "U32_WB",
-        "I32_B",
-        "I32_WB",
-        "S32_B",
-        "S32_WB",
-        "F32_B",
-        "F32_WB",
-    }
 )
 
 
@@ -365,11 +353,15 @@ class DefinitionCompiler:
         overwrite: bool = True,
         _protected_paths: Iterable[str | Path] = (),
         _preset_ir: IRModel | None = None,
+        _run_generator_fn: Callable[..., Any] | None = None,
     ) -> CompileResult:
         """Compile normalized or raw register dictionaries into validated CSV (and optional INI / backends)."""
         from DefFileGenerator.def_gen import Generator, run_generator
         from DefFileGenerator.virtual_lab.modbus_sim import verify_definition_loopback
-        from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
+        from DefFileGenerator.webdynsun_ini import (
+            _TYPE64,
+            convert_sunpm_csv_to_webdynsun_ini,
+        )
 
         diagnostics: list[dict[str, Any]] = []
         target_csv = Path(output_csv) if output_csv is not None else None
@@ -425,7 +417,7 @@ class DefinitionCompiler:
                 extract_units_from_name=options.extract_units_from_name,
             )
 
-            ok = run_generator(cfg, input_data=_capture_rows(rows))
+            ok = (_run_generator_fn or run_generator)(cfg, input_data=_capture_rows(rows))
             if not ok or not stage_csv.is_file():
                 overlap_msg = next(
                     (
@@ -496,8 +488,10 @@ class DefinitionCompiler:
                         row_cells[6] = ""
                         cleared_any = True
                 if cleared_any:
-                    with staged_text_output(str(stage_csv), encoding="utf-8") as fp:
-                        csv.writer(fp, delimiter=";", lineterminator="\r\n").writerows(stage_rows)
+                    with open(stage_csv, "w", encoding="utf-8", newline="") as stage_fp:
+                        csv.writer(stage_fp, delimiter=";", lineterminator="\r\n").writerows(
+                            stage_rows
+                        )
 
                 enrich_definition_file(
                     str(stage_csv), str(stage_csv), equipment_type=options.category
@@ -521,8 +515,8 @@ class DefinitionCompiler:
                                 used_tags.add(slug)
                                 restored_any = True
                     if restored_any:
-                        with staged_text_output(str(stage_csv), encoding="utf-8") as fp:
-                            csv.writer(fp, delimiter=";", lineterminator="\r\n").writerows(
+                        with open(stage_csv, "w", encoding="utf-8", newline="") as stage_fp:
+                            csv.writer(stage_fp, delimiter=";", lineterminator="\r\n").writerows(
                                 enriched_rows
                             )
 
@@ -542,6 +536,14 @@ class DefinitionCompiler:
             ini_stats: dict[str, Any] | None = None
             ini_skipped: list[str] = []
             if options.emit_classic_ini or target_ini is not None:
+                parsed_csv = list(csv.reader(io.StringIO(csv_content, newline=""), delimiter=";"))
+                if any(
+                    len(r) > 3 and r[3].strip().upper() in UNREPRESENTABLE_CLASSIC_SWAPS
+                    for r in parsed_csv[1:]
+                ):
+                    raise ValueError(
+                        "Classic INI cannot represent non-native 16/32-bit byte swaps without data corruption"
+                    )
                 ini_stats = {}
                 try:
                     _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
@@ -556,17 +558,22 @@ class DefinitionCompiler:
                 except ValueError as exc:
                     if not options.ini_split_64bit:
                         raise
-                    parsed_csv = list(
-                        csv.reader(io.StringIO(csv_content, newline=""), delimiter=";")
-                    )
-                    has_bad_endian = any(
-                        len(r) > 3 and r[3].strip().upper() in _UNREPRESENTABLE_CLASSIC_SWAPS
+                    if any(
+                        len(r) > 3 and _TYPE64.fullmatch(r[3].strip().upper())
                         for r in parsed_csv[1:]
-                    )
-                    if has_bad_endian:
-                        raise ValueError(
-                            "Classic INI cannot represent non-native 16/32-bit byte swaps without data corruption"
-                        ) from exc
+                    ):
+                        diagnostics.append(
+                            {
+                                "line": 0,
+                                "severity": "WARNING",
+                                "code": "INI_SPLIT64_DROPPED_64BIT",
+                                "field": "ini",
+                                "message": (
+                                    "Classic INI fell back to split_64bit=False; 64-bit registers "
+                                    f"were omitted: {exc}"
+                                ),
+                            }
+                        )
                     diagnostics.append(
                         {
                             "line": 0,
@@ -768,6 +775,7 @@ class DefinitionCompiler:
         export_dir: str | Path | None = None,
         overwrite: bool = True,
         _protected_paths: Iterable[str | Path] = (),
+        _run_generator_fn: Callable[..., Any] | None = None,
     ) -> CompileResult:
         """Extract registers from a source document and compile via compile_rows."""
         from DefFileGenerator.extractor import SUPPORTED_EXTRACT_EXTENSIONS, Extractor
@@ -826,4 +834,5 @@ class DefinitionCompiler:
             export_dir=export_dir,
             overwrite=overwrite,
             _protected_paths=(src, *_protected_paths),
+            _run_generator_fn=_run_generator_fn,
         )

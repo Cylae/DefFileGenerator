@@ -421,8 +421,8 @@ class LabFaultSpec(BaseModel):
     fc: StrictInt | None = None
     address: StrictInt | None = None
     unit_id: StrictInt | None = None
-    trigger_on_call: StrictInt = 1
-    repeat: StrictInt | None = 1
+    trigger_on_call: StrictInt = Field(default=1, ge=1, le=100)
+    repeat: StrictInt | None = Field(default=1, ge=1, le=20)
     delay_s: StrictFloat | StrictInt = 0.1
 
 

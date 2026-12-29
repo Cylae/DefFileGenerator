@@ -33,7 +33,10 @@ class IRJsonBackend:
                     for err in errors
                 ],
             )
-        text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+        text = (
+            json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False)
+            + "\n"
+        )
         return BackendResult(
             target=self.name,
             success=True,

@@ -576,12 +576,17 @@ def main() -> int:
         return 0
     run_mode = "check" if args.check else (args.mode or "clean-room")
     with (HERE / "gatekeeper.lock").open("a+b") as lock:
-        if os.name == "nt":
-            import msvcrt
+        lock.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
 
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            import fcntl
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
 
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            print(f"Another gatekeeper instance is already running: {exc}", file=sys.stderr)
+            return 1
         return Run(run_mode, check=args.check).execute()

@@ -16,6 +16,7 @@ definition files compliant with the Apollo 5 Pillars:
 
 from __future__ import annotations
 
+import csv
 import logging
 import os
 import tempfile
@@ -328,12 +329,27 @@ class SunSpecDefinitionGenerator:
                     else:
                         # Dynamic scale factor: must be calculated at runtime from SF register
                         factor_str = "1.000000"
-                        desc_suffix = f" [Dynamic SF: {pt.scale_factor_point}]"
+                        sf_unimpl = bool(
+                            pics_doc
+                            and (mid, pt.scale_factor_point) in pics_doc.unimplemented_points
+                        )
+                        desc_suffix = (
+                            f" [Dynamic SF UNIMPLEMENTED: {pt.scale_factor_point}]"
+                            if sf_unimpl
+                            else f" [Dynamic SF: {pt.scale_factor_point}]"
+                        )
                         if f"{mid}.{pt.scale_factor_point}" not in dynamic_sf:
                             dynamic_sf.append(f"{mid}.{pt.scale_factor_point}")
                             warnings.append(
-                                f"Model {mid} point '{pt.symbol}' references dynamic scale factor "
-                                f"'{pt.scale_factor_point}'. Emitted factor 1.000000 and exposed SF register."
+                                (
+                                    f"Model {mid} point '{pt.symbol}' references dynamic scale factor "
+                                    f"'{pt.scale_factor_point}' which is marked unimplemented in PICS."
+                                )
+                                if sf_unimpl
+                                else (
+                                    f"Model {mid} point '{pt.symbol}' references dynamic scale factor "
+                                    f"'{pt.scale_factor_point}'. Emitted factor 1.000000 and exposed SF register."
+                                )
                             )
 
                 # 4. Canonical SunPM Tag gatekeeping (unique per file)
@@ -409,21 +425,24 @@ class SunSpecDefinitionGenerator:
         }
         category_str = category_map.get(target.prefix.upper(), "Other")
         header_cols = [
-            "Modbus",
-            category_str,
-            target.manufacturer,
-            target.model_name,
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
+            self._sanitize_cell(col)
+            for col in (
+                "Modbus",
+                category_str,
+                target.manufacturer,
+                target.model_name,
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+            )
         ]
-        header = ";".join(self._sanitize_cell(col) for col in header_cols) + "\r\n"
 
         with staged_text_output(str(out_file), encoding="utf-8") as fp:
-            fp.write(header)
+            writer = csv.writer(fp, delimiter=";", lineterminator="\r\n")
+            writer.writerow(header_cols)
             for row in rows:
-                fp.write(";".join(self._sanitize_cell(cell) for cell in row) + "\r\n")
+                writer.writerow([self._sanitize_cell(cell) for cell in row])

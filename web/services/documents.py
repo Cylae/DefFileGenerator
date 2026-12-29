@@ -554,7 +554,9 @@ def _convert_document(
     packing_breakdown: dict[str, Any] | None = None
     ini_path: Path | None = None
     if emit_classic_ini:
-        from DefFileGenerator.core.compiler import _UNREPRESENTABLE_CLASSIC_SWAPS
+        from DefFileGenerator.core.models import (
+            UNREPRESENTABLE_CLASSIC_SWAPS as _UNREPRESENTABLE_CLASSIC_SWAPS,
+        )
         from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
 
         ini_path = Path(os.path.dirname(output_path)) / "generated_definition.ini"

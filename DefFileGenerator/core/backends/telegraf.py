@@ -30,7 +30,7 @@ _IR_TO_TELEGRAF_TYPE: dict[str, str] = {
     "RAW": "STRING",
     "IP": "UINT32",
     "IPV6": "STRING",
-    "MAC": "UINT64",
+    "MAC": "STRING",
 }
 
 

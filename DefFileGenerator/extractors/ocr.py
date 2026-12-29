@@ -260,7 +260,10 @@ class PytesseractOCRBackend:
             for idx in page_indices[:MAX_PDF_PAGES]:
                 page = pdf.pages[idx]
                 pil_img = page.to_image(resolution=200).original
-                text = str(pytesseract_mod.image_to_string(pil_img) or "")
+                try:
+                    text = str(pytesseract_mod.image_to_string(pil_img, timeout=30) or "")
+                except RuntimeError as exc:
+                    raise ExtractionError(f"OCR timed out on PDF page {idx + 1}: {exc}") from exc
                 results.extend(parse_ocr_text_lines(text, page_number=idx + 1, confidence=0.72))
         return results
 

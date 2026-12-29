@@ -19,7 +19,7 @@ from DefFileGenerator.catalog_service import _infer_entry_metadata, resolve_comp
 from DefFileGenerator.core.compiler import compute_quality_scorecard
 from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
 from DefFileGenerator.def_gen import Generator
-from DefFileGenerator.io_utils import decode_definition_bytes, reject_nul_bytes, staged_text_output
+from DefFileGenerator.io_utils import decode_definition_bytes, staged_text_output
 from DefFileGenerator.virtual_lab.fault_injection import (
     EXCEPTION_CODES,
     FaultInjector,
@@ -107,10 +107,10 @@ def _resolve_definition_csv_text(
 ) -> tuple[str, str]:
     """Load definition CSV text safely from either a confined catalog entry or inline payload."""
     if csv_content is not None and csv_content.strip():
-        try:
-            reject_nul_bytes(csv_content, "Definition CSV")
-        except ValueError as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        if "\x00" in csv_content:
+            raise HTTPException(
+                status_code=400, detail="Binary NUL bytes detected in Definition CSV."
+            )
         try:
             encoded = csv_content.encode("utf-8", errors="strict")
         except UnicodeEncodeError as exc:

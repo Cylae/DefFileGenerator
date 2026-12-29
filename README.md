@@ -75,7 +75,7 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
 <details>
 <summary><b>📦 Installation Alternatives (Windows Standalone .exe, Batch Launcher, venv, macOS/Linux)</b></summary>
 
-1. **Windows Standalone `.exe` (no Python required)**: Download `DefFileGenerator-vX.X.X-windows-x64.zip` from [GitHub Releases](https://github.com/Cylae/DefFileGenerator/releases), extract all files, and launch `DefFileGenerator.exe`.
+1. **Windows Standalone `.exe` (no Python required)**: Download `DefFileGenerator-vX.X.X-windows-x64.zip` from [GitHub Releases](https://github.com/Cylae/DefFileGenerator/releases), extract all files, and launch `DefFileGenerator-GUI.exe` (or `deffilegen.exe` for CLI).
 2. **Windows Source Folder Express Launch**: Double-click `scripts/launch_gui.bat` (or run `python scripts/run_web.py --open`).
 3. **Standard Python `venv` (Windows / macOS / Linux)**:
    ```sh
@@ -181,7 +181,7 @@ DefFileGenerator/
 ├── sources/            # 624 SHA-256 archived primary manuals across 129 vendors (`MANIFEST.json`) + README_DOC.md
 ├── catalog/            # 24 supplementary Gill & IMT pairs
 ├── scripts/            # Unified dev_actions.py, rebuild_definitions.py, build_web_frontend.py, wiring & validation scripts
-├── tests/              # 4,700+ unit, oracle, fuzz, matrix & E2E tests
+├── tests/              # 5,330+ unit, oracle, fuzz, matrix & E2E tests
 └── docs/               # Bilingual EN/FR manuals, ADRs & 21 HD CAD wiring plates (`docs/images/`)
 ```
 

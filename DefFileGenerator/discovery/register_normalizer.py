@@ -343,6 +343,15 @@ class RegisterNormalizer:
                         elif is_reg_word_header and len_val == reg_count:
                             reg_count = len_val
 
+                if parsed_addr + reg_count - 1 > 65535:
+                    canonical_model.unresolved_rows.append(
+                        {
+                            "row": row,
+                            "reason": f"Register span {parsed_addr}..{parsed_addr + reg_count - 1} exceeds 65535",
+                        }
+                    )
+                    continue
+
                 # 3. Scaling / Factor & Unit Parsing
                 raw_scale = (
                     row[scale_col].strip()
@@ -432,26 +441,37 @@ class RegisterNormalizer:
                     provenance=provenance,
                 )
 
-                # Deduplicate by address
-                key = (read_fc, parsed_addr)
-                previous = seen_addresses.get(key)
-                if previous is None:
-                    seen_addresses[key] = reg_record
+                # Deduplicate and detect multi-word overlaps by (read_fc, word_addr)
+                overlapping_words = [
+                    seen_addresses[(read_fc, parsed_addr + off)]
+                    for off in range(reg_count)
+                    if (read_fc, parsed_addr + off) in seen_addresses
+                ]
+                if not overlapping_words:
+                    for off in range(reg_count):
+                        seen_addresses[(read_fc, parsed_addr + off)] = reg_record
                     canonical_model.registers.append(reg_record)
                     if sunpm_tag:
                         seen_tags.add(sunpm_tag)
                 else:
-                    same_body = previous.model_dump(
-                        exclude={"provenance", "canonical_sunpm_tag"}
-                    ) == reg_record.model_dump(exclude={"provenance", "canonical_sunpm_tag"})
+                    previous = overlapping_words[0]
+                    same_exact = (
+                        previous.address == parsed_addr
+                        and previous.register_count == reg_count
+                        and previous.model_dump(exclude={"provenance", "canonical_sunpm_tag"})
+                        == reg_record.model_dump(exclude={"provenance", "canonical_sunpm_tag"})
+                    )
                     tags_conflict = bool(
                         previous.canonical_sunpm_tag
                         and reg_record.canonical_sunpm_tag
                         and previous.canonical_sunpm_tag != reg_record.canonical_sunpm_tag
                     )
-                    if not same_body or tags_conflict:
+                    if not same_exact or tags_conflict:
                         canonical_model.unresolved_rows.append(
-                            {"row": row, "reason": f"Conflicting records at address {parsed_addr}"}
+                            {
+                                "row": row,
+                                "reason": f"Conflicting or overlapping records at address {parsed_addr}",
+                            }
                         )
 
         # Sort registers deterministically by (read_fc, address, name)
@@ -563,13 +583,19 @@ class RegisterNormalizer:
         dtype, endianness, reg_count = resolved
         if dtype == RegisterDataType.STRING and explicit_len is not None and explicit_len >= 1:
             reg_count = min(125, max(1, (explicit_len + 1) // 2))
-        explicit_endian = cleaned.endswith(("_w", "_le", "_be"))
-        if (
-            not explicit_endian
-            and default_endianness == Endianness.LITTLE_ENDIAN
-            and reg_count >= 2
-        ):
-            endianness = Endianness.LITTLE_ENDIAN
+        explicit_endian = cleaned.endswith(("_w", "_b", "_wb", "_le", "_be"))
+        if not explicit_endian and default_endianness is not None:
+            if reg_count >= 2 and default_endianness in (
+                Endianness.LITTLE_ENDIAN,
+                Endianness.MID_BIG_ENDIAN,
+                Endianness.MID_LITTLE_ENDIAN,
+            ):
+                endianness = default_endianness
+            elif reg_count == 1 and default_endianness in (
+                Endianness.MID_BIG_ENDIAN,
+                Endianness.MID_LITTLE_ENDIAN,
+            ):
+                endianness = default_endianness
         return dtype, endianness, reg_count
 
     def _parse_scaling(self, raw_scale: str, header: str) -> tuple[float, float] | None:

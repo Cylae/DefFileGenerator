@@ -59,7 +59,7 @@ PERSONAL_PATH_RE = re.compile(
     re.IGNORECASE,
 )
 UNSAFE_GH_EXPR_RE = re.compile(
-    r"\$\{\{\s*github\.(?:event\.(?:issue|pull_request|comment|discussion)\.(?:title|body)|head_ref)\s*\}\}"
+    r"\$\{\{\s*(?:github\.(?:event\.(?:issue|pull_request|comment|discussion)\.(?:title|body)|event\.inputs\.[^}]+|event\.commits[^}]+|event\.workflow_run\.head_branch|head_ref|ref(?:_name)?)|inputs\.[^}]+)\s*\}\}"
 )
 BLIND_GIT_ADD_RE = re.compile(r"(?m)(?:^|[;&|])\s*git\s+add\s+(?:-A|--all|\.)(?:\s|$)")
 MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
@@ -1544,7 +1544,10 @@ def scaffold_range(
             f"Modbus;{cat_label};{manufacturer};{range_name};;;;;;;",
             "1;3;0;U16;;Device Status;STATUS;1.000000;0.000000;;4",
         ]
-        csv_path.write_bytes(("\r\n".join(csv_lines) + "\r\n").encode("utf-8"))
+        from DefFileGenerator.io_utils import staged_bytes_output
+
+        with staged_bytes_output(csv_path) as bf:
+            bf.write(("\r\n".join(csv_lines) + "\r\n").encode("utf-8"))
 
     from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
 
@@ -1700,10 +1703,14 @@ def cmd_release_check(args: argparse.Namespace) -> int:
                 shutil.copytree(src_dir, stage_dir / rel_dir, ignore=ignore)
 
         out_dir = Path(args.out_dir).resolve() if args.out_dir else (tmp_dir / "dist")
+        if out_dir == REPO_ROOT.resolve():
+            print("[ERROR] Refusing to use repository root as --out-dir.", file=sys.stderr)
+            return 2
         out_dir.mkdir(parents=True, exist_ok=True)
-        for existing in out_dir.glob("*"):
-            if existing.is_file():
-                existing.unlink()
+        for pattern in ("*.whl", "*.tar.gz", "SHA256SUMS.txt"):
+            for existing in out_dir.glob(pattern):
+                if existing.is_file():
+                    existing.unlink()
 
         for build_fn in ("build_sdist",):
             rc = _run(

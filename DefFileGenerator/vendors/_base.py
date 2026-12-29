@@ -8,6 +8,8 @@ and atomic CRLF/UTF-8 file persistence across manufacturer-specific vendor engin
 from __future__ import annotations
 
 import csv
+import io
+import logging
 import math
 import os
 import re
@@ -20,9 +22,12 @@ from DefFileGenerator.def_gen import ALLOWED_ACTIONS, Generator
 from DefFileGenerator.io_utils import (
     DefinitionIndex,
     atomic_copy_file,
+    decode_definition_bytes,
     find_definition_file,
     staged_text_output,
 )
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -73,19 +78,36 @@ class BaseVendorDefinitionsEngine:
         """Format a single register definition into an 11-column semicolon row."""
         reserved = cls.clean_cell(reg.reserved) if cls.CLEAN_RESERVED_CELL else reg.reserved
         if cls.CLEAN_ROW_CELLS:
-            return (
-                f"{index};{reg.fc};{reg.address};{reg.data_type};{reserved};"
-                f"{cls.clean_cell(reg.name)};{cls.clean_cell(reg.tag)};"
-                f"{cls.clean_cell(reg.coef_a)};{cls.clean_cell(reg.coef_b)};"
-                f"{Generator.sanitize_unit(reg.unit.replace(';', ' - ').strip())};{cls.clean_cell(reg.action)}"
-            )
-        return (
-            f"{index};{reg.fc};{reg.address};{reg.data_type};{reserved};"
-            f"{Generator.sanitize_csv_field(reg.name)};"
-            f"{Generator.sanitize_csv_field(reg.tag)};"
-            f"{reg.coef_a};{reg.coef_b};"
-            f"{Generator.sanitize_unit(reg.unit)};{reg.action}"
-        )
+            fields = [
+                str(index),
+                reg.fc,
+                reg.address,
+                reg.data_type,
+                reserved,
+                cls.clean_cell(reg.name),
+                cls.clean_cell(reg.tag),
+                cls.clean_cell(reg.coef_a),
+                cls.clean_cell(reg.coef_b),
+                Generator.sanitize_unit(reg.unit.replace(";", " - ").strip()),
+                cls.clean_cell(reg.action),
+            ]
+        else:
+            fields = [
+                str(index),
+                reg.fc,
+                reg.address,
+                reg.data_type,
+                reserved,
+                Generator.sanitize_csv_field(reg.name.replace(";", " - ")),
+                Generator.sanitize_csv_field(reg.tag),
+                reg.coef_a,
+                reg.coef_b,
+                Generator.sanitize_unit(reg.unit.replace(";", " - ")),
+                reg.action,
+            ]
+        buf = io.StringIO(newline="")
+        csv.writer(buf, delimiter=";", lineterminator="").writerow(fields)
+        return buf.getvalue()
 
     @classmethod
     def _write_lines(cls, output_path: Path, lines: Sequence[str]) -> None:
@@ -106,46 +128,81 @@ class BaseVendorDefinitionsEngine:
     def load_source_csv(cls, source_path: Path) -> list[ModbusRegisterDef]:
         """Load and sanitize registers from an existing verified CSV definition."""
         regs: list[ModbusRegisterDef] = []
-        with open(source_path, encoding="utf-8-sig", errors="ignore", newline="") as fp:
-            reader = csv.reader(fp, delimiter=";")
-            next(reader, None)  # Skip header
-            for raw_row in reader:
-                if not raw_row or not any(raw_row):
-                    continue
-                row = [cell.replace("\r", " ").replace("\n", " ").strip() for cell in raw_row]
-                fc = row[1] if len(row) > 1 and row[1] else "3"
-                addr = row[2] if len(row) > 2 and row[2] else "0"
-                dtype = row[3] if len(row) > 3 and row[3] else "U16"
-                res = row[4] if len(row) > 4 else ""
-                name = Generator.sanitize_csv_field(
-                    (row[5] if len(row) > 5 else "").replace(";", " - ")
-                )
-                tag = Generator.sanitize_csv_field(row[6] if len(row) > 6 else "")
-                raw_coef_a = row[7] if len(row) > 7 and row[7] else "1.000000"
-                raw_coef_b = row[8] if len(row) > 8 and row[8] else "0.000000"
-                raw_unit = row[9] if len(row) > 9 else ""
-                unit = "" if raw_unit in ("None", "/", "-") else Generator.sanitize_unit(raw_unit)
-                action = row[10] if len(row) > 10 and row[10] in cls.VALID_ACTION_CODES else "4"
-
-                coef_a = raw_coef_a if cls._is_numeric(raw_coef_a) else "1.000000"
-                coef_b = raw_coef_b if cls._is_numeric(raw_coef_b) else "0.000000"
-                if not fc or fc not in ("1", "2", "3", "4"):
-                    fc = "3"
-
-                regs.append(
-                    ModbusRegisterDef(
-                        fc=fc,
-                        address=addr,
-                        data_type=dtype,
-                        reserved=res,
-                        name=name,
-                        tag=tag,
-                        coef_a=coef_a,
-                        coef_b=coef_b,
-                        unit=unit,
-                        action=action,
+        text = decode_definition_bytes(source_path.read_bytes(), label=source_path.name)
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter=";")
+        next(reader, None)  # Skip header
+        for line_num, raw_row in enumerate(reader, start=2):
+            if not raw_row or not any(raw_row):
+                continue
+            row = [cell.replace("\r", " ").replace("\n", " ").strip() for cell in raw_row]
+            fc = row[1] if len(row) > 1 and row[1] else "3"
+            addr = row[2] if len(row) > 2 and row[2] else "0"
+            dtype = row[3] if len(row) > 3 and row[3] else "U16"
+            res = row[4] if len(row) > 4 else ""
+            name = Generator.sanitize_csv_field(
+                (row[5] if len(row) > 5 else "").replace(";", " - ")
+            )
+            tag = Generator.sanitize_csv_field(row[6] if len(row) > 6 else "")
+            raw_coef_a = row[7] if len(row) > 7 and row[7] else "1.000000"
+            raw_coef_b = row[8] if len(row) > 8 and row[8] else "0.000000"
+            raw_unit = row[9] if len(row) > 9 else ""
+            unit = "" if raw_unit in ("None", "/", "-") else Generator.sanitize_unit(raw_unit)
+            raw_action = row[10] if len(row) > 10 else ""
+            if raw_action in cls.VALID_ACTION_CODES:
+                action = raw_action
+            else:
+                if raw_action:
+                    logger.warning(
+                        "%s:%d: invalid Action %r defaulted to '4'",
+                        source_path.name,
+                        line_num,
+                        raw_action,
                     )
+                action = "4"
+
+            if cls._is_numeric(raw_coef_a):
+                coef_a = raw_coef_a
+            else:
+                logger.warning(
+                    "%s:%d: non-numeric CoefA %r defaulted to '1.000000'",
+                    source_path.name,
+                    line_num,
+                    raw_coef_a,
                 )
+                coef_a = "1.000000"
+            if cls._is_numeric(raw_coef_b):
+                coef_b = raw_coef_b
+            else:
+                logger.warning(
+                    "%s:%d: non-numeric CoefB %r defaulted to '0.000000'",
+                    source_path.name,
+                    line_num,
+                    raw_coef_b,
+                )
+                coef_b = "0.000000"
+            if not fc or fc not in ("1", "2", "3", "4"):
+                logger.warning(
+                    "%s:%d: invalid FC %r defaulted to '3'",
+                    source_path.name,
+                    line_num,
+                    fc,
+                )
+                fc = "3"
+
+            regs.append(
+                ModbusRegisterDef(
+                    fc=fc,
+                    address=addr,
+                    data_type=dtype,
+                    reserved=res,
+                    name=name,
+                    tag=tag,
+                    coef_a=coef_a,
+                    coef_b=coef_b,
+                    unit=unit,
+                    action=action,
+                )
+            )
         return regs
 
 

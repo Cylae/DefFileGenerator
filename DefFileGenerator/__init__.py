@@ -6,16 +6,18 @@ import importlib
 from typing import TYPE_CHECKING, Any
 
 from DefFileGenerator._version import __version__
-from DefFileGenerator.def_gen import (
-    CSVHeaderConfig,
-    Generator,
-    GeneratorConfig,
-    RegisterEntry,
-    ValidationIssue,
-    ValidationReport,
-    WebdynDefConfig,
-)
-from DefFileGenerator.extractor import Extractor
+
+if TYPE_CHECKING:
+    from DefFileGenerator.def_gen import (
+        CSVHeaderConfig,
+        Generator,
+        GeneratorConfig,
+        RegisterEntry,
+        ValidationIssue,
+        ValidationReport,
+        WebdynDefConfig,
+    )
+    from DefFileGenerator.extractor import Extractor
 
 if TYPE_CHECKING:
     from DefFileGenerator.batch_parser import BatchModbusParser, batch_parse
@@ -57,6 +59,14 @@ if TYPE_CHECKING:
     )
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
+    "CSVHeaderConfig": ("DefFileGenerator.def_gen", "CSVHeaderConfig"),
+    "Extractor": ("DefFileGenerator.extractor", "Extractor"),
+    "Generator": ("DefFileGenerator.def_gen", "Generator"),
+    "GeneratorConfig": ("DefFileGenerator.def_gen", "GeneratorConfig"),
+    "RegisterEntry": ("DefFileGenerator.def_gen", "RegisterEntry"),
+    "ValidationIssue": ("DefFileGenerator.def_gen", "ValidationIssue"),
+    "ValidationReport": ("DefFileGenerator.def_gen", "ValidationReport"),
+    "WebdynDefConfig": ("DefFileGenerator.def_gen", "WebdynDefConfig"),
     "BatchModbusParser": ("DefFileGenerator.batch_parser", "BatchModbusParser"),
     "batch_parse": ("DefFileGenerator.batch_parser", "batch_parse"),
     "ExcelModbusExtractor": ("DefFileGenerator.excel_modbus_extractor", "ExcelModbusExtractor"),

@@ -682,7 +682,9 @@ class DocumentExtractor:
             logger.warning("CSV document exceeds 10 MiB extraction limit")
             return tables
         try:
-            text = csv_bytes.decode("utf-8-sig", errors="replace")
+            from DefFileGenerator.io_utils import decode_definition_bytes
+
+            text = decode_definition_bytes(csv_bytes, label="CSV document")
             sample = text[:4096]
             counts = {";": sample.count(";"), ",": sample.count(","), "\t": sample.count("\t")}
             delim = max(counts, key=lambda k: counts[k])
@@ -717,6 +719,12 @@ class DocumentExtractor:
         try:
             from lxml import html  # type: ignore[import-untyped]
 
+            from DefFileGenerator.extractor import MAX_EXCEL_SHEET_CELLS
+
+            max_colspan = 64
+            max_rowspan = 256
+            total_cells = 0
+
             parser = html.HTMLParser(recover=True, remove_comments=True, remove_pis=True)
             tree = html.fromstring(html_bytes, parser=parser)
             html_tables = tree.xpath("//table")
@@ -724,6 +732,17 @@ class DocumentExtractor:
                 tr_elements = tbl.xpath(".//tr")
                 if len(tr_elements) < 2:
                     continue
+
+                for cell in tbl.xpath(".//th | .//td"):
+                    raw_cs = (cell.get("colspan") or "1").strip()
+                    raw_rs = (cell.get("rowspan") or "1").strip()
+                    cs = int(raw_cs) if raw_cs.isdigit() else 1
+                    rs = int(raw_rs) if raw_rs.isdigit() else 1
+                    if cs > max_colspan or rs > max_rowspan:
+                        raise ValueError(f"HTML table span ({cs}x{rs}) exceeds safe bounds")
+                    total_cells += max(1, cs) * max(1, rs)
+                    if total_cells > MAX_EXCEL_SHEET_CELLS:
+                        raise ValueError("HTML table cell count exceeds safe bounds")
 
                 th_elements = tr_elements[0].xpath(".//th | .//td")
                 headers = [th.text_content().strip() for th in th_elements]

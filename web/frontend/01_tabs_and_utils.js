@@ -437,6 +437,10 @@
             }
             if (healthRes.ok) {
                 const healthData = await healthRes.json();
+                const versionBadge = document.getElementById('headerVersionBadge');
+                if (versionBadge && healthData && healthData.version) {
+                    versionBadge.textContent = `v${healthData.version} Apollo Edition`;
+                }
                 if (healthData && healthData.stats) {
                     const { production_models, definitions_models } = healthData.stats;
                     const hasProductionCount = Number.isSafeInteger(production_models) && production_models >= 0;

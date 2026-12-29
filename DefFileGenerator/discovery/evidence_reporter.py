@@ -30,6 +30,7 @@ class EvidenceReporter:
         validation: ValidationOutcome,
         *,
         reconciliation_ledger: DispositionLedger | None = None,
+        generated_at: str | None = None,
     ) -> dict[str, Any]:
         """Builds a structured JSON-serializable evidence and disposition ledger."""
         ledger = reconciliation_ledger or validation.disposition_ledger
@@ -53,7 +54,7 @@ class EvidenceReporter:
         )
         invariant_ok = total_extracted == sum(counts.values())
         return {
-            "timestamp_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+            "timestamp_utc": generated_at or datetime.datetime.now(datetime.UTC).isoformat(),
             "manufacturer": model.manufacturer,
             "model": model.model,
             "category": model.category,
@@ -103,8 +104,9 @@ class EvidenceReporter:
         validation: ValidationOutcome,
         *,
         reconciliation_ledger: DispositionLedger | None = None,
+        generated_at: str | None = None,
     ) -> str:
-        timestamp_utc = datetime.datetime.now(datetime.UTC).isoformat()
+        timestamp_utc = generated_at or datetime.datetime.now(datetime.UTC).isoformat()
         total_regs = len(model.registers)
         ledger = reconciliation_ledger or validation.disposition_ledger
 

@@ -276,24 +276,6 @@
         "python .agent/skills/verification-and-e2e/scripts/verify_all.py --full passed pytest with 5295 passed, 8 skipped and 83.52% combined coverage. Ruff format and mypy failed before correction and passed in the subsequent quick check. python -m pytest -q -p no:cacheprovider tests/test_web_playwright_e2e.py --tb=short -rs passed separately with Playwright 1.66.1."
       ],
       "findings": []
-    },
-    {
-      "id": "CHG-2026-12-29-NUL-GUARD",
-      "stream": "NUL-GUARD",
-      "scope": "Unify decoded NUL-byte screening across io_utils and Web Lab inline CSV",
-      "builder": "cli-web-ux",
-      "challenger": "adversarial-qa",
-      "rounds": 3,
-      "status": "SIGNED_OFF",
-      "verdict": "PASS",
-      "candidate": "HEAD",
-      "evidence": [
-        "Independent Challenger verdict PASS with 0 vetoes across all 6 Challenge Rubric axes; exact HTTP parity (400, Binary NUL bytes detected in Definition CSV.) between inline and file-backed payloads.",
-        "python -m pytest -q --tb=short -p no:cacheprovider tests/test_io_utils.py tests/test_compiler_enrichment_adversarial.py -> 27 passed in 2.17s.",
-        "python -m ruff check on 4 touched files -> All checks passed; python -m mypy DefFileGenerator/io_utils.py web/services/lab.py -> Success: no issues found in 2 source files.",
-        "python -m pytest -q --tb=short -p no:cacheprovider tests/test_web_api.py tests/test_audit_wave2_regressions.py tests/test_def_gen.py -> 165 passed, 2 warnings."
-      ],
-      "findings": []
     }
   ]
 }

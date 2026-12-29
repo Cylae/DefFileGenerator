@@ -181,11 +181,8 @@ def validate_row_coefs(
         c_val = str(row[coef_idx]).strip()
         if not c_val and not strict:
             continue
-        if (
-            "," in c_val
-            or "/" in c_val
-            or not math.isfinite(parse_numeric(c_val, default=math.nan))
-        ):
+        parsed_coef = parse_numeric(c_val, default=math.nan)
+        if "," in c_val or "/" in c_val or not math.isfinite(parsed_coef):
             msg = f"Line {line_num}: Non-numeric {coef_name} '{c_val}'."
             logging.warning(msg)
             issues.append(
@@ -199,6 +196,18 @@ def validate_row_coefs(
             )
             if strict:
                 valid = False
+        elif coef_name == "CoefA" and parsed_coef == 0.0:
+            msg = f"Line {line_num}: Zero CoefA '{c_val}' scales measurements to zero."
+            logging.warning(msg)
+            issues.append(
+                ValidationIssue(
+                    line=line_num,
+                    severity="WARNING",
+                    code="ZERO_COEF_A",
+                    field=coef_name,
+                    message=msg,
+                )
+            )
     return valid
 
 
