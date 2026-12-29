@@ -107,7 +107,16 @@ def _resolve_definition_csv_text(
 ) -> tuple[str, str]:
     """Load definition CSV text safely from either a confined catalog entry or inline payload."""
     if csv_content is not None and csv_content.strip():
-        encoded = csv_content.encode("utf-8", errors="replace")
+        if "\x00" in csv_content:
+            raise HTTPException(
+                status_code=400, detail="Binary NUL bytes detected in Definition CSV."
+            )
+        try:
+            encoded = csv_content.encode("utf-8", errors="strict")
+        except UnicodeEncodeError as exc:
+            raise HTTPException(
+                status_code=400, detail="Definition CSV contains invalid Unicode characters."
+            ) from exc
         if len(encoded) > _MAX_DIFF_BYTES:
             raise HTTPException(
                 status_code=413, detail="Definition CSV payload exceeds size limit."
@@ -201,7 +210,8 @@ def run_virtual_lab_simulation(
     with tempfile.TemporaryDirectory(prefix="dfg_weblab_") as tmp_dir:
         tmp_root = Path(tmp_dir)
         csv_path = tmp_root / "lab_definition.csv"
-        csv_path.write_text(csv_text.lstrip("\ufeff"), encoding="utf-8", newline="")
+        with staged_text_output(csv_path, encoding="utf-8") as fp:
+            fp.write(csv_text.lstrip("\ufeff"))
 
         report = Generator().validate_csv_detailed(str(csv_path), strict=False)
         if report.register_count <= 0:
@@ -213,9 +223,14 @@ def run_virtual_lab_simulation(
         if verify_ini:
             candidate_ini = tmp_root / "lab_definition.ini"
             try:
-                convert_sunpm_csv_to_webdynsun_ini(
-                    csv_path, candidate_ini, split_64bit=False, optimize=True
-                )
+                try:
+                    convert_sunpm_csv_to_webdynsun_ini(
+                        csv_path, candidate_ini, split_64bit=True, optimize=True
+                    )
+                except ValueError:
+                    convert_sunpm_csv_to_webdynsun_ini(
+                        csv_path, candidate_ini, split_64bit=False, optimize=True
+                    )
                 if candidate_ini.is_file():
                     ini_path = candidate_ini
             except (OSError, ValueError):
