@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "protocol": ".autonomy/CHALLENGE_PROTOCOL.md",
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "entries": [
     {
       "id": "CHG-2026-12-15-STREAM-A",
@@ -240,6 +240,40 @@
         "verify_all.py --full on 11abe996: 12/12 PASS (4,924 passed, 0 failed, 7 skipped, 84.76% coverage; 288 DOM IDs; 8 frontend modules 01..08_*.js 219,563 bytes; Mypy 158 files / 31 Web+GUI files 0 issues; Bandit 0 High/Medium; 864/864 Production 5 Pillars; Wheel def_file_generator-0.5.0-py3-none-any.whl PASS).",
         "tests/test_web_playwright_e2e.py: 1/1 PASS; tests/test_gui.py: 28/28 PASS; governance-audit=0; docs-audit=0.",
         "Round 2->3 Challenger fixes verified (b5cbb0fa, 11abe996): VETO-1 (/api/convert aligned with DefinitionCompiler in web/services/documents.py & web/routers/convert.py), VETO-2 (Classic INI packing breakdown parity & CSV fallback in web/routers/inspector.py & web/wiring_bundle.py), and delay_s validation / async batch cleanup / LRU quality cache in web/services/lab.py & web/routers/validation.py, covered by tests/test_web_v2_routers.py & tests/test_web_wiring_and_bundle.py."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-29-TYPE-CHECK",
+      "stream": "TYPE-CHECK",
+      "scope": "Classic INI byte-order suffix typing and Ruff formatting",
+      "builder": "architect",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "71d53acd95d50204c0f47f515a16e7e09c8f97359606ae2579271f917b04dbab",
+      "evidence": [
+        "Reproduced mypy assignment and operator errors in webdynsun_ini.py at lines 425 and 428 before renaming the byte-order suffix. Independent AST comparison confirmed equivalent behavior.",
+        "python -m pytest -p no:cacheprovider -q tests/test_webdynsun_ini.py tests/test_catalog_warnings.py --tb=short passed 78 tests with 2 dependency warnings.",
+        "python .autonomy/gatekeeper --quick passed all 9 checks including Ruff format, mypy on 159 files and 169 regression tests after the initial full runner reported formatting and type failures."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-29-RANGE-JSON",
+      "stream": "RANGE-JSON",
+      "scope": "Validate bundled range classification rules before caching and document rule semantics",
+      "builder": "parser-pipeline",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "71d53acd95d50204c0f47f515a16e7e09c8f97359606ae2579271f917b04dbab",
+      "evidence": [
+        "python -m pytest -p no:cacheprovider -q tests/test_vendor_declarative_parity.py -k consolidator_rejects --tb=no initially reported 21 failures. Empty all_of matched unrelated FoxESS H3 files. Review also identified empty protection and rule collections.",
+        "python -m pytest -p no:cacheprovider -q tests/test_vendor_declarative_parity.py --tb=short passed 40 tests after fixes. Independent checks rejected 96 mutations and confirmed identical classification across 969 production filenames.",
+        "python .agent/skills/verification-and-e2e/scripts/verify_all.py --full passed pytest with 5295 passed, 8 skipped and 83.52% combined coverage. Ruff format and mypy failed before correction and passed in the subsequent quick check. python -m pytest -q -p no:cacheprovider tests/test_web_playwright_e2e.py --tb=short -rs passed separately with Playwright 1.66.1."
       ],
       "findings": []
     }
