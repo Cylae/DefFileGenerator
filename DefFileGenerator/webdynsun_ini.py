@@ -25,6 +25,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
 from DefFileGenerator.core.protocol_intel import VALID_BYTE_ORDERS, apply_byte_order
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import (
@@ -800,6 +801,10 @@ def convert_sunpm_csv_to_webdynsun_ini(
 def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
     """Validate structure and field invariants of a WebdynSun .ini definition file."""
     try:
+        if ini_path.stat().st_size > MAX_DOCUMENT_INPUT_BYTES:
+            return False, [
+                f"{ini_path.name}: file exceeds maximum allowed size ({MAX_DOCUMENT_INPUT_BYTES} bytes)"
+            ]
         raw = ini_path.read_bytes()
     except OSError as exc:
         return False, [f"Cannot read {ini_path.name}: {exc}"]

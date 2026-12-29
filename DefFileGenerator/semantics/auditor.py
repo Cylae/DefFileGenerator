@@ -11,13 +11,18 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
 from DefFileGenerator.core.types_and_addresses import (
     bit_slice,
     get_register_count,
     normalize_address_val,
 )
 from DefFileGenerator.def_gen import Generator
-from DefFileGenerator.io_utils import iter_definition_csvs, staged_text_output
+from DefFileGenerator.io_utils import (
+    decode_definition_bytes,
+    iter_definition_csvs,
+    staged_text_output,
+)
 
 from .metrology import validate_tag_metrology
 from .rules import infer_sunpm_tag
@@ -65,17 +70,11 @@ class DefinitionAuditReport:
 
 
 def _read_definition_csv_rows(path: Path) -> list[list[str]]:
-    raw_bytes = path.read_bytes()
-    csv_encoding = "utf-8-sig"
-    if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
-        csv_encoding = "utf-16"
-    else:
-        try:
-            raw_bytes.decode("utf-8-sig")
-        except UnicodeDecodeError:
-            csv_encoding = "windows-1252"
-
-    text = raw_bytes.decode(csv_encoding, errors="replace")
+    if path.stat().st_size > MAX_DOCUMENT_INPUT_BYTES:
+        raise ValueError(
+            f"Definition file '{path}' exceeds maximum allowed size ({MAX_DOCUMENT_INPUT_BYTES} bytes)."
+        )
+    text = decode_definition_bytes(path.read_bytes(), f"definition file '{path}'")
     reader = csv.reader(io.StringIO(text, newline=""), delimiter=";")
     return [r for r in reader if r and any(r)]
 
@@ -519,6 +518,16 @@ def audit_definition_file(
                         )
                     )
 
+    except ValueError as e:
+        issues.append(
+            DefinitionAuditIssue(
+                line=0,
+                severity="ERROR",
+                code="ENCODING_ERROR",
+                field="file",
+                message=str(e),
+            )
+        )
     except Exception as e:
         issues.append(
             DefinitionAuditIssue(

@@ -17,7 +17,9 @@ from fastapi import HTTPException
 
 from DefFileGenerator.catalog_service import _infer_entry_metadata, resolve_companion_ini_path
 from DefFileGenerator.core.compiler import compute_quality_scorecard
+from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.io_utils import decode_definition_bytes, staged_text_output
 from DefFileGenerator.virtual_lab.fault_injection import (
     EXCEPTION_CODES,
     FaultInjector,
@@ -88,6 +90,13 @@ def list_fault_modes() -> list[dict[str, Any]]:
     return modes
 
 
+def _decode_text_bytes_strict(raw: bytes, label: str) -> str:
+    try:
+        return decode_definition_bytes(raw, label)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 def _resolve_definition_csv_text(
     *,
     source: LibrarySource | None,
@@ -108,7 +117,9 @@ def _resolve_definition_csv_text(
         resolve_fn = app_override("_resolve_library_definition", _resolve_library_definition)
         contain_fn = app_override("_ensure_library_path_contained", _ensure_library_path_contained)
         resolved = contain_fn(resolve_fn(filename, source, relative_path))
-        return resolved.read_text(encoding="utf-8-sig", errors="replace"), resolved.name
+        if resolved.stat().st_size > _MAX_DIFF_BYTES:
+            raise HTTPException(status_code=413, detail="Definition CSV file exceeds size limit.")
+        return _decode_text_bytes_strict(resolved.read_bytes(), "Definition CSV"), resolved.name
     raise HTTPException(
         status_code=400,
         detail="Provide either a catalog filename or inline csv_content.",
@@ -481,17 +492,24 @@ def compute_catalog_quality(
                 entry = dict(cached[2])
         if entry is None:
             csv_path = Path(filepath)
-            prefix, _category, mfg, model, _reg_count = _infer_entry_metadata(csv_path, target_dir)
-            csv_text = csv_path.read_text(encoding="utf-8-sig", errors="replace")
+            try:
+                if csv_path.stat().st_size > MAX_DOCUMENT_INPUT_BYTES:
+                    continue
+                prefix, _category, mfg, model, _reg_count = _infer_entry_metadata(
+                    csv_path, target_dir
+                )
+                csv_text = _decode_text_bytes_strict(csv_path.read_bytes(), "Definition CSV")
+            except (OSError, ValueError, HTTPException):
+                continue
             report = gen.validate_csv_detailed(str(csv_path), strict=True)
             ini_stats: dict[str, Any] | None = None
             try:
                 ini_path = resolve_companion_ini_path(csv_path)
-                if ini_path.is_file():
+                if ini_path.is_file() and ini_path.stat().st_size <= MAX_DOCUMENT_INPUT_BYTES:
                     ini_stats = analyze_webdynsun_ini(
-                        ini_path.read_text(encoding="utf-8-sig", errors="replace")
+                        _decode_text_bytes_strict(ini_path.read_bytes(), "Companion INI")
                     )
-            except (OSError, ValueError):
+            except (OSError, ValueError, HTTPException):
                 ini_stats = None
 
             sc = compute_quality_scorecard(csv_text, report, ini_stats=ini_stats)
