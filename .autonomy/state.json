@@ -46,7 +46,7 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Continue Phase 4 validation of the remaining vendor JSON resources and prepare Phase 5 release verification.",
+  "next_micro_task": "Execute Stage 1 process-gate verification, then produce Stage 2 dependency audit, case studies and comparative architecture benchmarks with a signed-off ADR.",
   "work_log": [
     {
       "done": "Validate bundled range rules before caching. All 969 catalog filenames retain their manufacturer and range. Verified 624 source hashes and updated both developer guides. Full pytest passed 5295 tests, 8 skipped, 83.52% combined coverage. The skipped browser test passed separately with Playwright 1.66.1.",
@@ -217,6 +217,17 @@
         "tests/test_gui.py"
       ],
       "date": "2026-12-25"
+    },
+    {
+      "done": "Unified decoded NUL-byte screening: added reject_nul_bytes in DefFileGenerator/io_utils.py applied to decoded text in all decode_definition_bytes branches; web/services/lab.py inline csv_content now delegates to the central guard with identical HTTP 400 response; added falsifiable regressions in tests/test_io_utils.py and tests/test_compiler_enrichment_adversarial.py. Independent Challenger sign-off PASS (CHG-2026-12-29-NUL-GUARD).",
+      "sources": [
+        "DefFileGenerator/io_utils.py",
+        "web/services/lab.py",
+        "tests/test_io_utils.py",
+        "tests/test_compiler_enrichment_adversarial.py"
+      ],
+      "commit": "fix(io): unify decoded NUL-byte screening across definition decode and Web Lab",
+      "date": "2026-12-29"
     }
   ],
   "vendor_watch": {

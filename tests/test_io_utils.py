@@ -9,10 +9,12 @@ from pathlib import Path
 
 from DefFileGenerator.io_utils import (
     atomic_copy_file,
+    decode_definition_bytes,
     definition_preview,
     find_definition_file,
     iter_definition_csvs,
     paths_refer_to_same_file,
+    reject_nul_bytes,
     staged_text_output,
 )
 
@@ -268,6 +270,31 @@ class TestIOUtils(unittest.TestCase):
 
             self.assertEqual(calls["count"], 3)
             self.assertEqual(Path(target).read_text(encoding="utf-8"), "resilient\n")
+
+    def test_reject_nul_bytes_shared_invariant(self) -> None:
+        """The shared NUL guard accepts clean text and reports the canonical label-scoped error."""
+        reject_nul_bytes("Modbus;Inverter;Acme;M1;;;;;;;\r\n")
+        with self.assertRaisesRegex(ValueError, r"^Binary NUL bytes detected in Definition CSV\.$"):
+            reject_nul_bytes("Power\x00Bad", "Definition CSV")
+
+    def test_decode_definition_bytes_screens_decoded_text_for_nul_in_all_encodings(self) -> None:
+        """NUL detection applies to decoded text for UTF-8 and Windows-1252, not just UTF-16."""
+
+        class NulDecodingBytes(bytes):
+            def decode(self, encoding: str = "utf-8", errors: str = "strict") -> str:  # type: ignore[override]
+                if encoding in {"utf-8-sig", "windows-1252"}:
+                    return "Power\x00Bad"
+                return super().decode(encoding, errors)
+
+        valid_utf8 = b"Modbus;Inverter;Acme;M1;;;;;;;\r\n1;3;0;U16;;Power;P_AC;1;0;W;4\r\n"
+        cp1252_probe = b"\x81"
+        for raw in (NulDecodingBytes(valid_utf8), NulDecodingBytes(cp1252_probe)):
+            with self.assertRaisesRegex(
+                ValueError, r"^Binary NUL bytes detected in Definition CSV\.$"
+            ):
+                decode_definition_bytes(raw, "Definition CSV")
+
+        self.assertIn("Power", decode_definition_bytes(valid_utf8, "Definition CSV"))
 
 
 if __name__ == "__main__":

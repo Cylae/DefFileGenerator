@@ -335,3 +335,24 @@ def test_wave5_web_lab_inline_nul_surrogate_utf16_and_quality_isolation(
         prod_dir, catalog_label="production", source_name="production"
     )
     assert q_res["total_definitions"] == 1
+
+
+def test_web_lab_inline_nul_delegates_to_shared_guard(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Inline CSV NUL screening uses the central io_utils guard, not a duplicated check."""
+    from web.services import lab as _lab_svc
+
+    seen: list[tuple[str, str]] = []
+
+    def spy_reject_nul_bytes(text: str, label: str = "definition file") -> None:
+        seen.append((text, label))
+        if "\x00" in text:
+            raise ValueError(f"Binary NUL bytes detected in {label}.")
+
+    monkeypatch.setattr(_lab_svc, "reject_nul_bytes", spy_reject_nul_bytes)
+    with pytest.raises(HTTPException) as exc_info:
+        run_virtual_lab_simulation(csv_content="Modbus;Bad\x00Power;;;;;;;;")
+    assert exc_info.value.status_code == 400
+    assert exc_info.value.detail == "Binary NUL bytes detected in Definition CSV."
+    assert seen == [("Modbus;Bad\x00Power;;;;;;;;", "Definition CSV")]
