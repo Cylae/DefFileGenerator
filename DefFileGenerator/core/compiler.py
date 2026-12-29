@@ -6,6 +6,7 @@ import csv
 import io
 import math
 import tempfile
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -386,15 +387,18 @@ class DefinitionCompiler:
                     f"Output file '{dest}' already exists. Use --force to overwrite."
                 )
         captured_rows: list[dict[str, Any]] = []
-        explicit_input_tags: set[str] = set()
+        explicit_input_indices: set[int] = set()
 
         def _capture_rows(src_rows: Iterable[dict[str, Any]]) -> Iterable[dict[str, Any]]:
-            for item in src_rows:
+            for idx, item in enumerate(src_rows):
                 row_copy = dict(item)
                 captured_rows.append(row_copy)
-                raw_t = str(row_copy.get("Tag") or row_copy.get("tag") or "").strip()
-                if raw_t:
-                    explicit_input_tags.add(raw_t)
+                has_explicit_tag = any(
+                    k is not None and str(k).lower().strip() == "tag" and str(v or "").strip() != ""
+                    for k, v in row_copy.items()
+                )
+                if has_explicit_tag:
+                    explicit_input_indices.add(idx)
                 yield item
 
         with tempfile.TemporaryDirectory(prefix="dfg_compile_") as tmp_dir:
@@ -438,6 +442,28 @@ class DefinitionCompiler:
             if options.auto_tag:
                 from DefFileGenerator.knowledge_miner import enrich_definition_file
 
+                explicit_row_counts: Counter[tuple[str, str, str, str]] = Counter()
+                has_normalized_diags = False
+                for diag in diagnostics:
+                    if diag.get("code") != "NORMALIZED":
+                        continue
+                    has_normalized_diags = True
+                    out_row = diag.get("output")
+                    line_no = diag.get("line")
+                    if (
+                        isinstance(out_row, Mapping)
+                        and isinstance(line_no, int)
+                        and (line_no - 2) in explicit_input_indices
+                    ):
+                        explicit_row_counts[
+                            (
+                                str(out_row.get("Info1", "")).strip(),
+                                str(out_row.get("Info2", "")).strip(),
+                                str(out_row.get("Name", "")).strip(),
+                                str(out_row.get("Tag", "")).strip(),
+                            )
+                        ] += 1
+
                 fallback_slugs: dict[int, str] = {}
                 stage_rows = list(
                     csv.reader(
@@ -451,7 +477,21 @@ class DefinitionCompiler:
                     if len(row_cells) < 7:
                         continue
                     cur_tag = row_cells[6].strip()
-                    if cur_tag and cur_tag not in explicit_input_tags:
+                    if has_normalized_diags:
+                        row_key = (
+                            row_cells[1].strip(),
+                            row_cells[2].strip(),
+                            row_cells[5].strip(),
+                            cur_tag,
+                        )
+                        if explicit_row_counts[row_key] > 0:
+                            explicit_row_counts[row_key] -= 1
+                            is_explicit = True
+                        else:
+                            is_explicit = False
+                    else:
+                        is_explicit = (r_idx - 1) in explicit_input_indices
+                    if cur_tag and not is_explicit:
                         fallback_slugs[r_idx] = cur_tag
                         row_cells[6] = ""
                         cleared_any = True

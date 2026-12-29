@@ -15,6 +15,7 @@ Welcome to the bilingual **DefFileGenerator** documentation hub. Choose your ent
 |---|---|---|
 | [Production catalog (969 ranges / 166 vendors)](../production/README.md) | [Catalogue production (969 gammes / 166 fabricants)](../production/README.md) | Ready-to-use WebdynSunPM CSV & WebdynSun Classic INI pairs |
 | [Field & wiring guide](wiring-guide.en.md) | [Guide terrain & câblage](wiring-guide.md) | 21 HD CAD plates + 993 unique per-reference diagrams (`refresh-wiring`) |
+| [Lettel register tables](lettel.md) | [Tables Modbus Lettel](lettel.md) | MAP4-3415 generation and source inventory |
 | [Catalog audit](catalog-audit.md) | [Audit du catalogue](catalog-audit.md) | Catalog quality & certification metrics |
 
 ## 3. Référence technique / Technical Reference
