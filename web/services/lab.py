@@ -227,8 +227,10 @@ def run_virtual_lab_simulation(
                     csv_path, candidate_ini, split_64bit=True, compiler_layout=True, optimize=True
                 )
                 ini_path = candidate_ini
-            except (OSError,ValueError) as exc:
-                raise HTTPException(status_code=400,detail="Classic verification requires a complete INI.") from exc
+            except (OSError, ValueError) as exc:
+                raise HTTPException(
+                    status_code=400, detail="Classic verification requires a complete INI."
+                ) from exc
 
         try:
             synth = build_unit_from_csv(

@@ -50,6 +50,7 @@ def _check_layout(manufacturer: str, model: str, category: str, points: tuple[Po
         for number in (p.factor, p.offset):
             if not re.fullmatch(r"-?[0-9]{1,24}(?:\.[0-9]{1,24})?", number):
                 raise ValueError("Expected plain decimal coefficients")
+        children: tuple[str, ...]
         if p.kind in _SPLIT:
             children = (p.name, p.name + "_HI", p.name + "_LO")
             if p.action not in (0, 4):

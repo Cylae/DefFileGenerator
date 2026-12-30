@@ -65,9 +65,11 @@ class WebdynSunPMBackend:
 
     def export(self, ir: IRModel, context: BackendContext | None = None) -> BackendResult:
         if reason := ir.gateway_blocker():
-            return BackendResult(target=self.name,success=False,diagnostics=[{
-                "code":"UNRESOLVED_SOURCE","severity":"ERROR","message":reason
-            }])
+            return BackendResult(
+                target=self.name,
+                success=False,
+                diagnostics=[{"code": "UNRESOLVED_SOURCE", "severity": "ERROR", "message": reason}],
+            )
         ctx = context or BackendContext()
         stem = safe_filename_stem(ir, ctx.filename_stem)
         csv_text = ctx.csv_content if ctx.csv_content is not None else render_webdyn_sunpm_csv(ir)

@@ -478,7 +478,9 @@ class IRModel(BaseModel):
             return "Resolve all quarantined rows before gateway export."
         for register in self.registers:
             source = register.source_fact
-            if register.disposition != "VALIDATED" or (source and (source.needs_review or source.is_ocr)):
+            if register.disposition != "VALIDATED" or (
+                source and (source.needs_review or source.is_ocr)
+            ):
                 return "A source row requires independent review before gateway export."
             if register.scale_factor_ref:
                 return "Resolve the device scale factor before gateway export."
@@ -853,9 +855,15 @@ def ir_from_extracted_rows(
             continue
 
         width = {"modicon5": 5, "modicon6": 6}.get(address_convention)
-        if (inferred_fc_str and raw_fc and (width is None or len(raw_addr.partition("_")[0]) == width)
-                and str(read_fc) != determine_info1(inferred_fc_str)):
-            unresolved.append({"row_index": idx, "reason": "function_space_conflict", "row": dict(raw_row)})
+        if (
+            inferred_fc_str
+            and raw_fc
+            and (width is None or len(raw_addr.partition("_")[0]) == width)
+            and str(read_fc) != determine_info1(inferred_fc_str)
+        ):
+            unresolved.append(
+                {"row_index": idx, "reason": "function_space_conflict", "row": dict(raw_row)}
+            )
             continue
 
         raw_type_provided = bool(_pick_field(raw_row, "Info3", "Type", "type", default=""))
@@ -931,9 +939,15 @@ def ir_from_extracted_rows(
         is_ocr = raw_row.get("is_ocr", False)
         review_flag = raw_row.get("needs_review", False)
         raw_conf = raw_row.get("extraction_confidence", 1.0)
-        if (type(is_ocr) is not bool or type(review_flag) is not bool or
-            type(raw_conf) not in (int,float) or not 0 <= raw_conf <= 1):
-            unresolved.append({"row_index":idx,"reason":"invalid_review_metadata","row":dict(raw_row)})
+        if (
+            type(is_ocr) is not bool
+            or type(review_flag) is not bool
+            or type(raw_conf) not in (int, float)
+            or not 0 <= raw_conf <= 1
+        ):
+            unresolved.append(
+                {"row_index": idx, "reason": "invalid_review_metadata", "row": dict(raw_row)}
+            )
             continue
         needs_review = is_ocr or review_flag
         conf_val = float(raw_conf)

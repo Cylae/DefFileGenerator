@@ -560,7 +560,12 @@ def _convert_document(
         ini_stats = {}
         try:
             convert_sunpm_csv_to_webdynsun_ini(
-                Path(output_path), ini_path, split_64bit=True, compiler_layout=True, optimize=True, stats=ini_stats
+                Path(output_path),
+                ini_path,
+                split_64bit=True,
+                compiler_layout=True,
+                optimize=True,
+                stats=ini_stats,
             )
             ini_content = ini_path.read_bytes().decode("utf-8")
             ini_filename = out_filename.replace(".csv", ".ini")

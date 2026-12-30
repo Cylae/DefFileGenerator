@@ -63,9 +63,11 @@ class WebdynClassicBackend:
         )
 
         if reason := ir.gateway_blocker():
-            return BackendResult(target=self.name,success=False,diagnostics=[{
-                "code":"UNRESOLVED_SOURCE","severity":"ERROR","message":reason
-            }])
+            return BackendResult(
+                target=self.name,
+                success=False,
+                diagnostics=[{"code": "UNRESOLVED_SOURCE", "severity": "ERROR", "message": reason}],
+            )
         ctx = context or BackendContext()
         stem = safe_filename_stem(ir, ctx.filename_stem)
 
@@ -143,9 +145,18 @@ class WebdynClassicBackend:
                 stats=ini_stats,
             )
         except ValueError as exc:
-            return BackendResult(target=self.name,success=False,diagnostics=[
-                {"line":0,"severity":"ERROR","code":"INI_CONVERSION_FAILED","message":str(exc)}
-            ])
+            return BackendResult(
+                target=self.name,
+                success=False,
+                diagnostics=[
+                    {
+                        "line": 0,
+                        "severity": "ERROR",
+                        "code": "INI_CONVERSION_FAILED",
+                        "message": str(exc),
+                    }
+                ],
+            )
 
         valid, issues = _verify_ini_content(Path(f"{stem}.ini"), ini_text.encode("utf-8"))
         for msg in issues:

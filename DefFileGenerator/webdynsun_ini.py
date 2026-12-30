@@ -124,8 +124,11 @@ def _sanitize_ini_field(text: str) -> str:
     # Bracketed units and component prefixes are literal text inside a field.
     # A structural payload must never introduce a new line or section.
     value = cleaned.strip()
-    if value.startswith("[") and (any(c in text for c in "{};") or _INI_LINE_BREAK_RE.search(text)
-                                     or re.fullmatch(r"\[[A-Za-z_][A-Za-z_0-9.-]*\]", value)):
+    if value.startswith("[") and (
+        any(c in text for c in "{};")
+        or _INI_LINE_BREAK_RE.search(text)
+        or re.fullmatch(r"\[[A-Za-z_][A-Za-z_0-9.-]*\]", value)
+    ):
         return "(" + value[1:].replace("]", ")", 1)
     return value
 
@@ -324,20 +327,35 @@ def render_webdynsun_ini_from_rows(
             f"max_read_regs must be in 1..{MAX_WEBDYNSUN_REQUEST_REGS}, got {max_read_regs}"
         )
 
-    expected_splits = sum(1 for row in rows if len(row) == 11 and _TYPE64.fullmatch(row[3].strip().upper()))
+    expected_splits = sum(
+        1 for row in rows if len(row) == 11 and _TYPE64.fullmatch(row[3].strip().upper())
+    )
     if compiler_layout:
         if expected_splits and not split_64bit:
             raise ValueError("Classic conversion incomplete. Enable 64-bit splitting.")
-        if any(len(row) > 3 and row[3].strip().upper() in UNREPRESENTABLE_CLASSIC_SWAPS for row in rows):
+        if any(
+            len(row) > 3 and row[3].strip().upper() in UNREPRESENTABLE_CLASSIC_SWAPS for row in rows
+        ):
             raise ValueError("Classic INI cannot represent this byte swap without data corruption")
-        if not expected_splits and split_64bit and any(
-            len(row)==11 and (row[3] in ("I8","U8") or (row[3]=="BITS" and row[1] in ("3","4")))
-            for row in rows
+        if (
+            not expected_splits
+            and split_64bit
+            and any(
+                len(row) == 11
+                and (row[3] in ("I8", "U8") or (row[3] == "BITS" and row[1] in ("3", "4")))
+                for row in rows
+            )
         ):
             if diagnostics is not None:
-                diagnostics.append({"line":0,"code":"INI_FALLBACK_NO_SPLIT64","field":"ini",
-                                    "message":"Using legacy byte or bit selection on a map without counters."})
-            split_64bit=False
+                diagnostics.append(
+                    {
+                        "line": 0,
+                        "code": "INI_FALLBACK_NO_SPLIT64",
+                        "field": "ini",
+                        "message": "Using legacy byte or bit selection on a map without counters.",
+                    }
+                )
+            split_64bit = False
 
     parsed_vars: list[_SunVar] = []
     skipped: list[str] = []
@@ -400,14 +418,19 @@ def render_webdynsun_ini_from_rows(
         split = bool(split_64bit and _TYPE64.fullmatch(dtype_u) and fc in {3, 4})
         if compiler_layout and info4 and order not in VALID_BYTE_ORDERS:
             raise ValueError("Classic conversion incomplete. Resolve the scale reference first.")
-        if compiler_layout and dtype_u == "BITS" and fc in {1,2} and raw_addr.endswith("_0_16"):
+        if compiler_layout and dtype_u == "BITS" and fc in {1, 2} and raw_addr.endswith("_0_16"):
             # IR v3 historically encoded a scalar coil with the default word mask.
-            raw_addr=raw_addr.removesuffix("_0_16")+"_0_1"
+            raw_addr = raw_addr.removesuffix("_0_16") + "_0_1"
         if (
             split_64bit
             and not split
             and (
-                ("_" in dtype_u and not (compiler_layout and dtype_u in {"F32_W","I32_W","U32_W","U16_B","I16_B"}))
+                (
+                    "_" in dtype_u
+                    and not (
+                        compiler_layout and dtype_u in {"F32_W", "I32_W", "U32_W", "U16_B", "I16_B"}
+                    )
+                )
                 or dtype_u in {"I8", "U8"}
                 or (dtype_u == "BITS" and (fc not in {1, 2} or not raw_addr.endswith("_0_1")))
             )
@@ -682,7 +705,7 @@ def render_webdynsun_ini_from_rows(
         + ("\n".join(variables_lines) + "\n" if variables_lines else "")
         + "}\n"
     )
-    content=content.replace("\r\n", "\n").replace("\n", "\r\n")
+    content = content.replace("\r\n", "\n").replace("\n", "\r\n")
     if compiler_layout and (skipped or len(read_split_metadata(content)) != expected_splits):
         raise ValueError("Classic conversion incomplete. Check skipped layouts and split records.")
     return content, skipped

@@ -157,9 +157,7 @@ def test_reads_pack_to_32_and_stop_at_gaps() -> None:
 
 
 def test_original_spelling_and_exact_decimals_survive_both_targets() -> None:
-    points = (
-        replace(VOLTAGE, name="État   ③", unit="%", factor="-0.000000000000000000000001"),
-    )
+    points = (replace(VOLTAGE, name="État   ③", unit="%", factor="-0.000000000000000000000001"),)
     pm, classic = render_pair(*DEVICE, points)
     verify_pair(*DEVICE, points, pm, classic)
     for data in (pm, classic):
@@ -174,9 +172,11 @@ def test_coordinated_swaps_and_signedness_changes_cannot_hide_behind_parity(orde
 
     def exchange(data: bytes) -> bytes:
         # Leave the parent metadata alone and exchange only physical channel names.
-        return data.replace(b";Energy_HI;", b";tmp;").replace(
-            b";Energy_LO;", b";Energy_HI;"
-        ).replace(b";tmp;", b";Energy_LO;")
+        return (
+            data.replace(b";Energy_HI;", b";tmp;")
+            .replace(b";Energy_LO;", b";Energy_HI;")
+            .replace(b";tmp;", b";Energy_LO;")
+        )
 
     with pytest.raises(ValueError):
         verify_pair(*DEVICE, points, exchange(pm), exchange(classic))

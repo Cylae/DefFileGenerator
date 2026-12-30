@@ -545,10 +545,15 @@ class DefinitionCompiler:
                     )
                 ini_stats = {}
                 _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
-                    stage_csv, stage_ini, split_64bit=options.ini_split_64bit,
-                    compiler_layout=True,diagnostics=diagnostics,
-                    optimize=options.ini_optimize,max_gap=options.ini_max_gap,
-                    max_read_regs=options.ini_max_read_regs,stats=ini_stats,
+                    stage_csv,
+                    stage_ini,
+                    split_64bit=options.ini_split_64bit,
+                    compiler_layout=True,
+                    diagnostics=diagnostics,
+                    optimize=options.ini_optimize,
+                    max_gap=options.ini_max_gap,
+                    max_read_regs=options.ini_max_read_regs,
+                    stats=ini_stats,
                 )
                 ini_content = stage_ini.read_bytes().decode("utf-8")
 
@@ -650,7 +655,12 @@ class DefinitionCompiler:
                 )
 
             targets_ok = all(res.success for res in exported_targets.values())
-            if (_preset_ir is not None or target_csv is not None or target_ini is not None or target_export_dir is not None) and (blocker := ir_model.gateway_blocker()):
+            if (
+                _preset_ir is not None
+                or target_csv is not None
+                or target_ini is not None
+                or target_export_dir is not None
+            ) and (blocker := ir_model.gateway_blocker()):
                 raise ValueError(blocker)
             overall_success = bool(
                 report.is_valid
