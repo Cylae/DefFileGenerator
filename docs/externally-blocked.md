@@ -29,6 +29,16 @@ Honest evidence log. Do **not** suppress audits (`--ignore-vuln`, skipped tests,
 - If a future core dependency reintroduces Pillow without a fixed release, reopen as `EXTERNALLY_BLOCKED`.
 - If PyPI ships a fixed Pillow, prefer pinning that version inside `[imaging]`/`[pdf]` consumers.
 
+## CodeQL on a private repository
+
+| Field | Value |
+|-------|-------|
+| **Status** | `EXTERNALLY_BLOCKED` once the repository is private on GitHub Free |
+| **Evidence** | [GitHub code scanning docs](https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning), read 2026-12-30: "If you want to use code scanning on private repositories, you need a GitHub Code Security license." |
+| **Behavior** | `codeql-analysis` in `.github/workflows/security-and-codeql.yml` runs on public repositories. On a private repository it is skipped and the security job emits an `EXTERNALLY_BLOCKED` warning. |
+| **Still enforced** | Bandit, `pip-audit`, `uv lock --check`, secrets scan, workflow security guard |
+| **Exit** | Set the repository variable `CODEQL_ENABLED=true` when Code Security is licensed. |
+
 ## Related
 
 - `pyproject.toml` optional-dependencies `[pdf]`, `[imaging]`

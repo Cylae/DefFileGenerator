@@ -46,8 +46,20 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Await #735 CI after Kehua catalog sync; restack complete for #736/#738; Pillow CVE EXTERNALLY_BLOCKED (also fails on main).",
+  "next_micro_task": "Merge #735, #736, #738 (green), then the lean CI PR on cursor/lean-ci-budget-248d when green; start Stage 2 from main.",
   "work_log": [
+    {
+      "done": "Lean CI for the 2,000 min/month Actions budget; budget rule in AGENTS.md and docs/PROGRESS.md; stopped excluding unittest in DefFileGenerator.spec.",
+      "sources": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/catalog-integrity.yml",
+        "DefFileGenerator.spec",
+        "AGENTS.md",
+        "docs/PROGRESS.md"
+      ],
+      "commit": "cursor/lean-ci-budget-248d",
+      "date": "2026-12-30"
+    },
     {
       "done": "Continuity handoff: docs/PROGRESS.md, docs/mandate/{MANDATE,MISSION_v9,README}, AGENTS/CLAUDE relaunch rules (English, RO share, one milestone/run).",
       "sources": [
