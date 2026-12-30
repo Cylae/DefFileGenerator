@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "protocol": ".autonomy/CHALLENGE_PROTOCOL.md",
-  "updated": "2026-12-30T10:17:36Z",
+  "updated": "2026-12-30T11:29:42Z",
   "entries": [
     {
       "id": "CHG-2026-12-15-STREAM-A",
@@ -12,8 +12,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -37,8 +38,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -62,8 +64,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -87,8 +90,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -112,8 +116,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -137,8 +142,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -162,8 +168,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -187,8 +194,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -212,8 +220,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -237,8 +246,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -262,8 +272,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -287,8 +298,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -312,8 +324,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -339,8 +352,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -364,13 +378,32 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-MODULE-SPLIT-ADR-0006; tree digest 312dcbddbcab",
         "Round 2 VETO: Markdown Python blocks escaped ruff format --check on docs-only changes; git ls-files decoded with locale encoding in a new test.",
         "Round 3: pytest -q tests/test_dev_actions_and_workflows.py tests/test_gatekeeper.py tests/test_error_codes.py tests/test_build_exe.py -> 61 passed; docs-audit -> PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0.",
         "Round 3: ruff format --check . present in catalog-integrity.yml:97; reproducer with x=1 in a Markdown Python block exits 1; repository -> 748 files already formatted.",
         "Round 3: _ci_ignored_files() under LC_ALL=C PYTHONUTF8=0 decodes docs/Energie with accent where text=True raised UnicodeDecodeError.",
         "Round 3: guard catches all four reported path forms; per-event concurrency group; docs/images/* build filter; CodeQL notice is the first run step."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-30-MODULE-SPLIT-ADR-0006",
+      "stream": "Module-Split-And-Sources-Storage-ADR",
+      "scope": "Split core/ir.py and oversized virtual_lab modules behind stable facades; ADR-0006 sources corpus storage recommendation (documentation only)",
+      "builder": "architect",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "312dcbddbcab8c25eaa82f2d112ee553efcdcb6990b5b3138ed86eae8f99969b",
+      "evidence": [
+        "Round 1: public imports from core.ir, virtual_lab.modbus_sim, virtual_lab.live_prober preserved; python -m DefFileGenerator.virtual_lab.modbus_sim --self-test PASS (3 units, 346 signals).",
+        "Round 2: independent challenger confirmed AST-preserving split; only IRModel.from_json lazy-imports validate_ir_schema to break the models/schema cycle. Incidental facade attributes FaultInjector/decode_registers restored.",
+        "Round 3: ruff check . clean; ruff format --check . 769 files; mypy DefFileGenerator web 179 files; full pytest 5286 passed, 8 skipped, coverage 84.54%; docs-audit 0; packaging REQUIRED_WHEEL_FILES parity across dev_actions.py, verify_all.py, ci.yml.",
+        "ADR-0006 recommends a separate private data repository for sources/ binaries; no sources/ files moved or deleted."
       ],
       "findings": []
     }
