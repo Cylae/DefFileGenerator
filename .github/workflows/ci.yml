@@ -1,10 +1,34 @@
 name: CI
 
 on:
+  # Documentation-only changes skip this workflow. Every gate that can be affected by
+  # these paths runs in catalog-integrity.yml, whose path filter must cover all of them.
+  # tests/test_dev_actions_and_workflows.py enforces that pairing.
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/**/*.md"
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "CHANGELOG.md"
+      - "PROGRESS.md"
+      - "MANDATE.md"
+      - "README.fr.md"
+      - ".autonomy/challenge_ledger.json"
+      - ".autonomy/state.json"
   pull_request:
     branches: [main]
+    paths-ignore:
+      - "docs/**/*.md"
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "CHANGELOG.md"
+      - "PROGRESS.md"
+      - "MANDATE.md"
+      - "README.fr.md"
+      - ".autonomy/challenge_ledger.json"
+      - ".autonomy/state.json"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,6 +57,7 @@ jobs:
           name: clean-room-report
           path: .autonomy/last_report.json
           include-hidden-files: true
+          retention-days: 14
 
   quality-and-tests:
     runs-on: ubuntu-latest
@@ -40,13 +65,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        # Oldest and newest supported interpreters. Python 3.12 is covered by clean-room.
+        python-version: ["3.11", "3.14"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
+          cache-dependency-path: pyproject.toml
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
@@ -56,20 +83,27 @@ jobs:
       - name: Verify dependency integrity
         run: python -m pip check
       - name: Lint with Ruff
+        if: matrix.python-version == '3.11'
         run: ruff check .
       - name: Check code formatting with Ruff
+        if: matrix.python-version == '3.11'
         run: ruff format --check .
       - name: Type check with mypy
+        if: matrix.python-version == '3.11'
         run: mypy DefFileGenerator web
       - name: Security audit with bandit
+        if: matrix.python-version == '3.11'
         run: bandit -r DefFileGenerator web scripts -ll
       - name: Verify CLI entry point
         run: python -W error::RuntimeWarning -m DefFileGenerator.main --version
       - name: Verify repository hygiene
+        if: matrix.python-version == '3.11'
         run: python scripts/dev_actions.py repo-hygiene
       - name: Verify documentation and anchor hygiene
+        if: matrix.python-version == '3.11'
         run: python scripts/dev_actions.py docs-audit
       - name: Verify Builder-Challenger governance and packaging parity
+        if: matrix.python-version == '3.11'
         run: python scripts/dev_actions.py governance-audit
       - name: Validate Production 5 Pillars
         run: python scripts/validate_production.py
@@ -78,10 +112,13 @@ jobs:
       - name: Run independent oracle and hostile manual fuzz tests
         run: python -m pytest -p no:cacheprovider tests/test_independent_oracle.py tests/fuzz/test_hostile_manuals_fuzz.py
       - name: Verify Web Frontend Bundle Sync
+        if: matrix.python-version == '3.11'
         run: python scripts/build_web_frontend.py --check
       - name: Verify Web DOM Parity
+        if: matrix.python-version == '3.11'
         run: python scripts/verify_web_dom.py
       - name: Verify Web Frontend JS Contracts
+        if: matrix.python-version == '3.11'
         run: node tests/interface_frontend_contracts.js web/static/app.js
       - name: Verify sdist->wheel packaging, clean-venv install & CLI fixture smoke outside checkout
         if: matrix.python-version == '3.11'
@@ -229,14 +266,20 @@ jobs:
           )
           rm -rf "$WHEEL_DIR"
       - name: Run tests and publish coverage baseline
+        if: matrix.python-version == '3.11'
         run: python -m pytest --cov=DefFileGenerator --cov=web --cov-fail-under=75 --cov-report=term-missing --cov-report=xml
+      # The 75% coverage floor is enforced on 3.11 above and on 3.12 in clean-room.
+      - name: Run full test suite
+        if: matrix.python-version != '3.11'
+        run: python -m pytest -p no:cacheprovider
       - name: Upload coverage artifact
         uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && matrix.python-version == '3.11'
         with:
           name: coverage-py${{ matrix.python-version }}
           path: coverage.xml
           if-no-files-found: ignore
+          retention-days: 14
 
   windows-smoke-and-production:
     runs-on: windows-latest
@@ -247,6 +290,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: pyproject.toml
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
