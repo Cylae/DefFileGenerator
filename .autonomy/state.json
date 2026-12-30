@@ -1,7 +1,7 @@
 {
   "phase": "STAGE_1_PROCESS",
-  "branch": "cursor/stage1-process-blueprint-248d",
-  "commit": "pending-defs",
+  "branch": "cursor/continuity-progress-248d",
+  "commit": "pending-continuity",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -46,13 +46,16 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Await #735 CI after Kehua catalog sync; restack #736/#738; Pillow CVE remains EXTERNALLY_BLOCKED (also fails on main).",
+  "next_micro_task": "Await #735 CI after Kehua catalog sync; restack complete for #736/#738; Pillow CVE EXTERNALLY_BLOCKED (also fails on main).",
   "work_log": [
     {
-      "done": "Synced production/CATALOG.json Kehua SPI100 size_bytes (28160\to28618 and sibling 14017\to14256).",
+      "done": "Continuity handoff: docs/PROGRESS.md, docs/mandate/{MANDATE,MISSION_v9,README}, AGENTS/CLAUDE relaunch rules (English, RO share, one milestone/run).",
       "sources": [
-        "production/CATALOG.json",
-        "production/Kehua"
+        "docs/PROGRESS.md",
+        "docs/mandate/",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "MANDATE.md"
       ],
       "commit": "pending",
       "date": "2026-12-30"
@@ -69,7 +72,7 @@
       "date": "2026-12-30"
     },
     {
-      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91\to176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
+      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91\u2192176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
       "sources": [
         "MANDATE.md",
         ".autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md",
@@ -241,6 +244,29 @@
         "tests/test_gui.py"
       ],
       "date": "2026-12-25"
+    },
+    {
+      "done": "Synced production/CATALOG.json Kehua SPI100 size_bytes (28160\to28618 and sibling 14017\to14256).",
+      "sources": [
+        "production/CATALOG.json",
+        "production/Kehua"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91\to176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
+      "sources": [
+        "MANDATE.md",
+        ".autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md",
+        "AGENTS.md",
+        "sources/Kehua",
+        "sources/GoodWe",
+        "sources/SAJ",
+        "sources/Socomec"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
     }
   ],
   "vendor_watch": {

@@ -22,6 +22,13 @@ DefFileGenerator treats all manufacturer documentation files, uploaded spreadshe
 - [🧩 Bitfield Slice Integrity (`BITS`)](#-bitfield-slice-integrity-bits)
 - [🌐 Web API Ingestion Boundaries (FastAPI)](#-web-api-ingestion-boundaries-fastapi)
 - [🤖 Hardened Privileged GitHub Actions Automation](#-hardened-privileged-github-actions-automation)
+- [Externally blocked supply-chain findings](#externally-blocked-supply-chain-findings)
+
+---
+
+## Externally blocked supply-chain findings
+
+Honest `EXTERNALLY_BLOCKED` CVE / tool gaps (no audit suppressions): see [`externally-blocked.md`](externally-blocked.md) (Pillow `CVE-2026-137940` as of 2026-12-30).
 
 ---
 
