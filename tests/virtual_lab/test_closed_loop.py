@@ -602,3 +602,27 @@ def test_skip_non_numeric_skips_fc01_fc02_on_register_only_banks(tmp_path: Path)
     assert rep_full["passed"] is True, rep_full["mismatches"]
     assert rep_full["csv_signals_verified"] == 4
     assert rep_full["skipped_non_numeric"] == 0
+
+
+def test_modbus_sim_facade_reexports_split_lab_modules() -> None:
+    """Public virtual-lab import path stays stable after the modbus_sim.py split."""
+    import DefFileGenerator.virtual_lab.modbus_sim as sim_facade
+    from DefFileGenerator.virtual_lab import (
+        definition_pollers,
+        loopback_verify,
+        register_codec,
+        sim_client,
+        sim_self_test,
+        sim_server,
+    )
+
+    assert sim_facade.VirtualModbusServer is sim_server.VirtualModbusServer
+    assert sim_facade.EquipmentUnit is sim_server.EquipmentUnit
+    assert sim_facade.encode_u16 is register_codec.encode_u16
+    assert sim_facade.decode_registers is register_codec.decode_registers
+    assert sim_facade.read_registers is sim_client.read_registers
+    assert sim_facade.poll_sunpm_csv is definition_pollers.poll_sunpm_csv
+    assert sim_facade.verify_definition_loopback is loopback_verify.verify_definition_loopback
+    assert sim_facade.run_self_test is sim_self_test.run_self_test
+    assert sim_facade._word_count_for_type is register_codec._word_count_for_type
+    assert sim_facade._parse_sunpm_address is register_codec._parse_sunpm_address

@@ -27,7 +27,8 @@
     "docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md",
     "docs/adr/0003-stack-and-toolchain-decision.md",
     "docs/adr/0004-v2-modular-clean-architecture.md",
-    "docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md"
+    "docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md",
+    "docs/adr/0006-sources-corpus-storage.md"
   ],
   "retries": {
     "repair-cc5d3599b34f": 1,
