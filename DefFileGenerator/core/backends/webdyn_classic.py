@@ -57,12 +57,15 @@ class WebdynClassicBackend:
     def export(self, ir: IRModel, context: BackendContext | None = None) -> BackendResult:
         from DefFileGenerator.core.models import UNREPRESENTABLE_CLASSIC_SWAPS
         from DefFileGenerator.webdynsun_ini import (
-            _TYPE64,
             MAX_WEBDYNSUN_READ_REGS,
             _verify_ini_content,
             render_webdynsun_ini_from_rows,
         )
 
+        if reason := ir.gateway_blocker():
+            return BackendResult(target=self.name,success=False,diagnostics=[{
+                "code":"UNRESOLVED_SOURCE","severity":"ERROR","message":reason
+            }])
         ctx = context or BackendContext()
         stem = safe_filename_stem(ir, ctx.filename_stem)
 
@@ -132,63 +135,17 @@ class WebdynClassicBackend:
             ini_text, skipped = render_webdynsun_ini_from_rows(
                 data_rows,
                 split_64bit=ctx.ini_split_64bit,
+                compiler_layout=True,
                 diagnostics=diagnostics,
                 max_gap=max_gap,
                 max_read_regs=max_read_regs,
                 sort_for_packing=ctx.ini_optimize,
                 stats=ini_stats,
             )
-            if ctx.ini_split_64bit and skipped:
-                raise ValueError("; ".join(skipped[:3]))
         except ValueError as exc:
-            if not ctx.ini_split_64bit:
-                return BackendResult(
-                    target=self.name,
-                    success=False,
-                    diagnostics=[
-                        {
-                            "line": 0,
-                            "severity": "ERROR",
-                            "code": "INI_CONVERSION_FAILED",
-                            "message": str(exc),
-                        }
-                    ],
-                )
-            has_64bit = any(
-                len(r) > 3 and _TYPE64.fullmatch(r[3].strip().upper()) for r in data_rows
-            )
-            if has_64bit:
-                diagnostics.append(
-                    {
-                        "line": 0,
-                        "severity": "WARNING",
-                        "code": "INI_SPLIT64_DROPPED_64BIT",
-                        "field": "ini",
-                        "message": (
-                            "Classic INI fell back to split_64bit=False; 64-bit registers "
-                            f"were omitted: {exc}"
-                        ),
-                    }
-                )
-            diagnostics.append(
-                {
-                    "line": 0,
-                    "severity": "WARNING",
-                    "code": "INI_FALLBACK_NO_SPLIT64",
-                    "field": "ini",
-                    "message": str(exc),
-                }
-            )
-            ini_stats = {}
-            ini_text, skipped = render_webdynsun_ini_from_rows(
-                data_rows,
-                split_64bit=False,
-                diagnostics=diagnostics,
-                max_gap=max_gap,
-                max_read_regs=max_read_regs,
-                sort_for_packing=ctx.ini_optimize,
-                stats=ini_stats,
-            )
+            return BackendResult(target=self.name,success=False,diagnostics=[
+                {"line":0,"severity":"ERROR","code":"INI_CONVERSION_FAILED","message":str(exc)}
+            ])
 
         valid, issues = _verify_ini_content(Path(f"{stem}.ini"), ini_text.encode("utf-8"))
         for msg in issues:

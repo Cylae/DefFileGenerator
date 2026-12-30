@@ -359,7 +359,6 @@ class DefinitionCompiler:
         from DefFileGenerator.def_gen import Generator, run_generator
         from DefFileGenerator.virtual_lab.modbus_sim import verify_definition_loopback
         from DefFileGenerator.webdynsun_ini import (
-            _TYPE64,
             convert_sunpm_csv_to_webdynsun_ini,
         )
 
@@ -545,53 +544,12 @@ class DefinitionCompiler:
                         "Classic INI cannot represent non-native 16/32-bit byte swaps without data corruption"
                     )
                 ini_stats = {}
-                try:
-                    _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
-                        stage_csv,
-                        stage_ini,
-                        split_64bit=options.ini_split_64bit,
-                        optimize=options.ini_optimize,
-                        max_gap=options.ini_max_gap,
-                        max_read_regs=options.ini_max_read_regs,
-                        stats=ini_stats,
-                    )
-                except ValueError as exc:
-                    if not options.ini_split_64bit:
-                        raise
-                    if any(
-                        len(r) > 3 and _TYPE64.fullmatch(r[3].strip().upper())
-                        for r in parsed_csv[1:]
-                    ):
-                        diagnostics.append(
-                            {
-                                "line": 0,
-                                "severity": "WARNING",
-                                "code": "INI_SPLIT64_DROPPED_64BIT",
-                                "field": "ini",
-                                "message": (
-                                    "Classic INI fell back to split_64bit=False; 64-bit registers "
-                                    f"were omitted: {exc}"
-                                ),
-                            }
-                        )
-                    diagnostics.append(
-                        {
-                            "line": 0,
-                            "code": "INI_FALLBACK_NO_SPLIT64",
-                            "field": "ini",
-                            "message": str(exc),
-                        }
-                    )
-                    ini_stats = {}
-                    _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
-                        stage_csv,
-                        stage_ini,
-                        split_64bit=False,
-                        optimize=options.ini_optimize,
-                        max_gap=options.ini_max_gap,
-                        max_read_regs=options.ini_max_read_regs,
-                        stats=ini_stats,
-                    )
+                _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
+                    stage_csv, stage_ini, split_64bit=options.ini_split_64bit,
+                    compiler_layout=True,diagnostics=diagnostics,
+                    optimize=options.ini_optimize,max_gap=options.ini_max_gap,
+                    max_read_regs=options.ini_max_read_regs,stats=ini_stats,
+                )
                 ini_content = stage_ini.read_bytes().decode("utf-8")
 
             loopback: dict[str, Any] | None = None
@@ -692,6 +650,8 @@ class DefinitionCompiler:
                 )
 
             targets_ok = all(res.success for res in exported_targets.values())
+            if (_preset_ir is not None or target_csv is not None or target_ini is not None or target_export_dir is not None) and (blocker := ir_model.gateway_blocker()):
+                raise ValueError(blocker)
             overall_success = bool(
                 report.is_valid
                 and targets_ok

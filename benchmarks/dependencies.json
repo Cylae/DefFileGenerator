@@ -1,0 +1,1961 @@
+{
+  "advisory_count": 1,
+  "architecture": "AMD64",
+  "audit_date_utc": "2026-12-29",
+  "build_requires": [
+    "setuptools>=84.2.1"
+  ],
+  "direct": [
+    {
+      "name": "anyio"
+    },
+    {
+      "name": "defusedxml"
+    },
+    {
+      "name": "httpx"
+    },
+    {
+      "name": "lxml"
+    },
+    {
+      "name": "openpyxl"
+    },
+    {
+      "name": "pdfplumber"
+    },
+    {
+      "name": "pillow"
+    },
+    {
+      "name": "pydantic"
+    },
+    {
+      "name": "pyyaml"
+    },
+    {
+      "name": "xlrd"
+    }
+  ],
+  "extras": {
+    "build": [
+      {
+        "name": "pyinstaller"
+      }
+    ],
+    "dev": [
+      {
+        "name": "bandit"
+      },
+      {
+        "name": "mypy"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "pytest-cov"
+      },
+      {
+        "name": "ruff"
+      }
+    ],
+    "e2e": [
+      {
+        "name": "playwright"
+      }
+    ],
+    "gui": [
+      {
+        "name": "customtkinter"
+      },
+      {
+        "name": "darkdetect"
+      }
+    ],
+    "ocr": [
+      {
+        "name": "pytesseract"
+      }
+    ],
+    "rtu": [
+      {
+        "name": "pyserial"
+      }
+    ],
+    "web": [
+      {
+        "name": "fastapi"
+      },
+      {
+        "name": "python-multipart"
+      },
+      {
+        "name": "uvicorn"
+      }
+    ]
+  },
+  "lock_sha256": "979d8c5b32f827f246995e52679d6ee207ddc829113317e0e402e35906f6befd",
+  "packages": {
+    "altgraph": {
+      "advisories": [],
+      "area": "distribution",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2025-11-21",
+      "installed": null,
+      "license": "MIT",
+      "optional": {},
+      "requires_python": null,
+      "version": "0.17.5",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 21228,
+        "windows_x64": null
+      }
+    },
+    "annotated-doc": {
+      "advisories": [],
+      "area": "validation",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-07-28",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [],
+        "record_bytes": 8855
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "0.0.5",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 5302,
+        "windows_x64": null
+      }
+    },
+    "annotated-types": {
+      "advisories": [],
+      "area": "validation",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-07-23",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [],
+        "record_bytes": 35764
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "0.8.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 13427,
+        "windows_x64": null
+      }
+    },
+    "anyio": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "idna"
+        },
+        {
+          "marker": "python_full_version < '3.15'",
+          "name": "typing-extensions"
+        }
+      ],
+      "first_upload": "2026-09-05",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [],
+        "record_bytes": 534969
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "4.15.1",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 132079,
+        "windows_x64": null
+      }
+    },
+    "ast-serialize": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 57,
+      "dependencies": [],
+      "first_upload": "2026-09-13",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [
+          "ast_serialize/ast_serialize.pyd"
+        ],
+        "record_bytes": 2710984
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.7",
+      "version": "0.11.2",
+      "wheel_bytes": {
+        "linux_x64": 1301941,
+        "portable": null,
+        "windows_x64": 1156828
+      }
+    },
+    "bandit": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "marker": "sys_platform == 'win32'",
+          "name": "colorama"
+        },
+        {
+          "name": "pyyaml"
+        },
+        {
+          "name": "rich"
+        },
+        {
+          "name": "stevedore"
+        }
+      ],
+      "first_upload": "2026-02-25",
+      "installed": {
+        "license_expression": null,
+        "native_files": [
+          "../../Scripts/bandit-baseline.exe",
+          "../../Scripts/bandit-config-generator.exe",
+          "../../Scripts/bandit.exe"
+        ],
+        "record_bytes": 545139
+      },
+      "license": "Apache-2.0",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "1.9.4",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 134741,
+        "windows_x64": null
+      }
+    },
+    "certifi": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-11-20",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 231460
+      },
+      "license": "MPL-2.0",
+      "optional": {},
+      "requires_python": ">=3.7",
+      "version": "2026.11.20",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 127913,
+        "windows_x64": null
+      }
+    },
+    "cffi": {
+      "advisories": [],
+      "area": "rendering",
+      "checked_files": 88,
+      "dependencies": [
+        {
+          "marker": "implementation_name != 'PyPy'",
+          "name": "pycparser"
+        }
+      ],
+      "first_upload": "2026-08-03",
+      "installed": {
+        "license_expression": "MIT-0",
+        "native_files": [
+          "../../Scripts/cffi-gen-src.exe",
+          "_cffi_backend.cp312-win_amd64.pyd"
+        ],
+        "record_bytes": 612271
+      },
+      "license": "MIT-0",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "2.1.1",
+      "wheel_bytes": {
+        "linux_x64": 217807,
+        "portable": null,
+        "windows_x64": 185096
+      }
+    },
+    "charset-normalizer": {
+      "advisories": [],
+      "area": "rendering",
+      "checked_files": 140,
+      "dependencies": [],
+      "first_upload": "2026-08-15",
+      "installed": {
+        "license_expression": null,
+        "native_files": [
+          "../../Scripts/normalizer.exe",
+          "charset_normalizer/cd.cp312-win_amd64.pyd",
+          "charset_normalizer/md.cp312-win_amd64.pyd"
+        ],
+        "record_bytes": 604160
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.7",
+      "version": "3.5.1",
+      "wheel_bytes": {
+        "linux_x64": 248801,
+        "portable": 68658,
+        "windows_x64": 199295
+      }
+    },
+    "click": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-08-26",
+      "installed": {
+        "license_expression": "BSD-3-Clause",
+        "native_files": [],
+        "record_bytes": 446081
+      },
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "8.5.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 125251,
+        "windows_x64": null
+      }
+    },
+    "colorama": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2022-10-25",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 76299
+      },
+      "license": "BSD License",
+      "optional": {},
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7",
+      "version": "0.4.6",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 25335,
+        "windows_x64": null
+      }
+    },
+    "coverage": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 107,
+      "dependencies": [],
+      "first_upload": "2026-09-13",
+      "installed": {
+        "license_expression": null,
+        "native_files": [
+          "../../Scripts/coverage-3.12.exe",
+          "../../Scripts/coverage.exe",
+          "../../Scripts/coverage3.exe",
+          "coverage/tracer.cp312-win_amd64.pyd"
+        ],
+        "record_bytes": 887247
+      },
+      "license": "Apache-2.0",
+      "optional": {
+        "toml": [
+          {
+            "marker": "python_full_version <= '3.11'",
+            "name": "tomli"
+          }
+        ]
+      },
+      "requires_python": ">=3.10",
+      "version": "7.16.1",
+      "wheel_bytes": {
+        "linux_x64": 254624,
+        "portable": 215264,
+        "windows_x64": 225879
+      }
+    },
+    "cryptography": {
+      "advisories": [],
+      "area": "rendering",
+      "checked_files": 46,
+      "dependencies": [
+        {
+          "marker": "platform_python_implementation != 'PyPy'",
+          "name": "cffi"
+        }
+      ],
+      "first_upload": "2026-08-25",
+      "installed": {
+        "license_expression": "Apache-2.0 OR BSD-3-Clause",
+        "native_files": [
+          "cryptography/hazmat/bindings/_rust.pyd"
+        ],
+        "record_bytes": 10495981
+      },
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "optional": {},
+      "requires_python": "!=3.9.0,!=3.9.1,>=3.9",
+      "version": "50.0.1",
+      "wheel_bytes": {
+        "linux_x64": 4697300,
+        "portable": null,
+        "windows_x64": 3824006
+      }
+    },
+    "customtkinter": {
+      "advisories": [],
+      "area": "devices",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "darkdetect"
+        },
+        {
+          "name": "packaging"
+        }
+      ],
+      "first_upload": "2026-06-24",
+      "installed": null,
+      "license": "Creative Commons Zero v1.0 Universal",
+      "optional": {},
+      "requires_python": ">=3.7",
+      "version": "6.0.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 302166,
+        "windows_x64": null
+      }
+    },
+    "darkdetect": {
+      "advisories": [],
+      "area": "devices",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2022-12-16",
+      "installed": null,
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.6",
+      "version": "0.8.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 8955,
+        "windows_x64": null
+      }
+    },
+    "defusedxml": {
+      "advisories": [],
+      "area": "documents",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2021-03-08",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 67382
+      },
+      "license": "PSFL",
+      "optional": {},
+      "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+      "version": "0.7.1",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 25604,
+        "windows_x64": null
+      }
+    },
+    "et-xmlfile": {
+      "advisories": [],
+      "area": "documents",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2024-10-25",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 58364
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "2.0.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 18059,
+        "windows_x64": null
+      }
+    },
+    "fastapi": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "annotated-doc"
+        },
+        {
+          "name": "pydantic"
+        },
+        {
+          "name": "starlette"
+        },
+        {
+          "name": "typing-extensions"
+        },
+        {
+          "name": "typing-inspection"
+        }
+      ],
+      "first_upload": "2026-07-29",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [
+          "../../Scripts/fastapi.exe"
+        ],
+        "record_bytes": 864465
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "0.141.1",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 131954,
+        "windows_x64": null
+      }
+    },
+    "greenlet": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 70,
+      "dependencies": [],
+      "first_upload": "2026-09-14",
+      "installed": null,
+      "license": "MIT AND PSF-2.0",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "3.5.6",
+      "wheel_bytes": {
+        "linux_x64": 621404,
+        "portable": null,
+        "windows_x64": 323317
+      }
+    },
+    "h11": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2025-04-24",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 102693
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "0.16.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 37515,
+        "windows_x64": null
+      }
+    },
+    "httpcore": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "certifi"
+        },
+        {
+          "name": "h11"
+        }
+      ],
+      "first_upload": "2025-04-24",
+      "installed": {
+        "license_expression": "BSD-3-Clause",
+        "native_files": [],
+        "record_bytes": 285071
+      },
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "1.0.9",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 78784,
+        "windows_x64": null
+      }
+    },
+    "httpx": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "anyio"
+        },
+        {
+          "name": "certifi"
+        },
+        {
+          "name": "httpcore"
+        },
+        {
+          "name": "idna"
+        }
+      ],
+      "first_upload": "2024-12-06",
+      "installed": {
+        "license_expression": null,
+        "native_files": [
+          "../../Scripts/httpx.exe"
+        ],
+        "record_bytes": 340186
+      },
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "0.28.1",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 73517,
+        "windows_x64": null
+      }
+    },
+    "idna": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-08-18",
+      "installed": {
+        "license_expression": "BSD-3-Clause",
+        "native_files": [
+          "../../Scripts/idna.exe"
+        ],
+        "record_bytes": 383149
+      },
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "3.19",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 68550,
+        "windows_x64": null
+      }
+    },
+    "iniconfig": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2025-10-18",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [],
+        "record_bytes": 17550
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "2.3.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 7484,
+        "windows_x64": null
+      }
+    },
+    "librt": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 109,
+      "dependencies": [],
+      "first_upload": "2026-08-07",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [
+          "librt/base64.cp312-win_amd64.pyd",
+          "librt/internal.cp312-win_amd64.pyd",
+          "librt/random.cp312-win_amd64.pyd",
+          "librt/strings.cp312-win_amd64.pyd",
+          "librt/threading.cp312-win_amd64.pyd",
+          "librt/time.cp312-win_amd64.pyd",
+          "librt/vecs.cp312-win_amd64.pyd"
+        ],
+        "record_bytes": 333719
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "0.15.0",
+      "wheel_bytes": {
+        "linux_x64": 516002,
+        "portable": null,
+        "windows_x64": 121228
+      }
+    },
+    "lxml": {
+      "advisories": [],
+      "area": "documents",
+      "checked_files": 125,
+      "dependencies": [],
+      "first_upload": "2026-09-02",
+      "installed": {
+        "license_expression": null,
+        "native_files": [
+          "lxml/_elementpath.cp312-win_amd64.pyd",
+          "lxml/builder.cp312-win_amd64.pyd",
+          "lxml/etree.cp312-win_amd64.pyd",
+          "lxml/html/_difflib.cp312-win_amd64.pyd",
+          "lxml/html/diff.cp312-win_amd64.pyd",
+          "lxml/objectify.cp312-win_amd64.pyd",
+          "lxml/sax.cp312-win_amd64.pyd"
+        ],
+        "record_bytes": 8937069
+      },
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "6.1.3",
+      "wheel_bytes": {
+        "linux_x64": 4322012,
+        "portable": null,
+        "windows_x64": 3511258
+      }
+    },
+    "macholib": {
+      "advisories": [],
+      "area": "distribution",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "altgraph"
+        }
+      ],
+      "first_upload": "2025-11-22",
+      "installed": null,
+      "license": "MIT",
+      "optional": {},
+      "requires_python": null,
+      "version": "1.16.4",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 38117,
+        "windows_x64": null
+      }
+    },
+    "markdown-it-py": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "mdurl"
+        }
+      ],
+      "first_upload": "2026-05-07",
+      "installed": {
+        "license_expression": null,
+        "native_files": [
+          "../../Scripts/markdown-it.exe"
+        ],
+        "record_bytes": 285225
+      },
+      "license": "MIT License",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "4.2.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 91687,
+        "windows_x64": null
+      }
+    },
+    "mdurl": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2022-08-14",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 22522
+      },
+      "license": "MIT License",
+      "optional": {},
+      "requires_python": ">=3.7",
+      "version": "0.1.2",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 9979,
+        "windows_x64": null
+      }
+    },
+    "mypy": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 46,
+      "dependencies": [
+        {
+          "name": "ast-serialize"
+        },
+        {
+          "marker": "platform_python_implementation != 'PyPy'",
+          "name": "librt"
+        },
+        {
+          "name": "mypy-extensions"
+        },
+        {
+          "name": "pathspec"
+        },
+        {
+          "name": "typing-extensions"
+        }
+      ],
+      "first_upload": "2026-08-15",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [
+          "../../Scripts/dmypy.exe",
+          "../../Scripts/mypy.exe",
+          "../../Scripts/mypyc.exe",
+          "../../Scripts/stubgen.exe",
+          "../../Scripts/stubtest.exe",
+          "08ae81f72d5a2b5fa9e0__mypyc.cp312-win_amd64.pyd",
+          "mypy/__init__.cp312-win_amd64.pyd",
+          "mypy/api.cp312-win_amd64.pyd",
+          "mypy/applytype.cp312-win_amd64.pyd",
+          "mypy/argmap.cp312-win_amd64.pyd",
+          "mypy/binder.cp312-win_amd64.pyd",
+          "mypy/build.cp312-win_amd64.pyd",
+          "mypy/build_worker/__init__.cp312-win_amd64.pyd",
+          "mypy/build_worker/worker.cp312-win_amd64.pyd",
+          "mypy/cache.cp312-win_amd64.pyd",
+          "mypy/checker.cp312-win_amd64.pyd",
+          "mypy/checker_shared.cp312-win_amd64.pyd",
+          "mypy/checker_state.cp312-win_amd64.pyd",
+          "mypy/checkexpr.cp312-win_amd64.pyd",
+          "mypy/checkmember.cp312-win_amd64.pyd",
+          "mypy/checkpattern.cp312-win_amd64.pyd",
+          "mypy/checkstrformat.cp312-win_amd64.pyd",
+          "mypy/config_parser.cp312-win_amd64.pyd",
+          "mypy/constant_fold.cp312-win_amd64.pyd",
+          "mypy/constraints.cp312-win_amd64.pyd",
+          "mypy/copytype.cp312-win_amd64.pyd",
+          "mypy/defaults.cp312-win_amd64.pyd",
+          "mypy/dmypy/__init__.cp312-win_amd64.pyd",
+          "mypy/dmypy/client.cp312-win_amd64.pyd",
+          "mypy/dmypy_os.cp312-win_amd64.pyd",
+          "mypy/dmypy_server.cp312-win_amd64.pyd",
+          "mypy/dmypy_util.cp312-win_amd64.pyd",
+          "mypy/erasetype.cp312-win_amd64.pyd",
+          "mypy/error_formatter.cp312-win_amd64.pyd",
+          "mypy/errorcodes.cp312-win_amd64.pyd",
+          "mypy/errors.cp312-win_amd64.pyd",
+          "mypy/evalexpr.cp312-win_amd64.pyd",
+          "mypy/expandtype.cp312-win_amd64.pyd",
+          "mypy/exprtotype.cp312-win_amd64.pyd",
+          "mypy/fastparse.cp312-win_amd64.pyd",
+          "mypy/find_sources.cp312-win_amd64.pyd",
+          "mypy/fixup.cp312-win_amd64.pyd",
+          "mypy/freetree.cp312-win_amd64.pyd",
+          "mypy/fscache.cp312-win_amd64.pyd",
+          "mypy/fswatcher.cp312-win_amd64.pyd",
+          "mypy/gclogger.cp312-win_amd64.pyd",
+          "mypy/git.cp312-win_amd64.pyd",
+          "mypy/graph_utils.cp312-win_amd64.pyd",
+          "mypy/indirection.cp312-win_amd64.pyd",
+          "mypy/infer.cp312-win_amd64.pyd",
+          "mypy/inspections.cp312-win_amd64.pyd",
+          "mypy/ipc.cp312-win_amd64.pyd",
+          "mypy/join.cp312-win_amd64.pyd",
+          "mypy/known_modules.cp312-win_amd64.pyd",
+          "mypy/literals.cp312-win_amd64.pyd",
+          "mypy/lookup.cp312-win_amd64.pyd",
+          "mypy/main.cp312-win_amd64.pyd",
+          "mypy/maptype.cp312-win_amd64.pyd",
+          "mypy/meet.cp312-win_amd64.pyd",
+          "mypy/memprofile.cp312-win_amd64.pyd",
+          "mypy/message_registry.cp312-win_amd64.pyd",
+          "mypy/messages.cp312-win_amd64.pyd",
+          "mypy/metastore.cp312-win_amd64.pyd",
+          "mypy/mixedtraverser.cp312-win_amd64.pyd",
+          "mypy/modulefinder.cp312-win_amd64.pyd",
+          "mypy/moduleinspect.cp312-win_amd64.pyd",
+          "mypy/modules_state.cp312-win_amd64.pyd",
+          "mypy/mro.cp312-win_amd64.pyd",
+          "mypy/nativeparse.cp312-win_amd64.pyd",
+          "mypy/nodes.cp312-win_amd64.pyd",
+          "mypy/operators.cp312-win_amd64.pyd",
+          "mypy/options.cp312-win_amd64.pyd",
+          "mypy/parse.cp312-win_amd64.pyd",
+          "mypy/partially_defined.cp312-win_amd64.pyd",
+          "mypy/patterns.cp312-win_amd64.pyd",
+          "mypy/plugin.cp312-win_amd64.pyd",
+          "mypy/plugins/attrs.cp312-win_amd64.pyd",
+          "mypy/plugins/common.cp312-win_amd64.pyd",
+          "mypy/plugins/constants.cp312-win_amd64.pyd",
+          "mypy/plugins/ctypes.cp312-win_amd64.pyd",
+          "mypy/plugins/dataclasses.cp312-win_amd64.pyd",
+          "mypy/plugins/default.cp312-win_amd64.pyd",
+          "mypy/plugins/enums.cp312-win_amd64.pyd",
+          "mypy/plugins/functools.cp312-win_amd64.pyd",
+          "mypy/plugins/proper_plugin.cp312-win_amd64.pyd",
+          "mypy/plugins/singledispatch.cp312-win_amd64.pyd",
+          "mypy/reachability.cp312-win_amd64.pyd",
+          "mypy/refinfo.cp312-win_amd64.pyd",
+          "mypy/renaming.cp312-win_amd64.pyd",
+          "mypy/report.cp312-win_amd64.pyd",
+          "mypy/scope.cp312-win_amd64.pyd",
+          "mypy/semanal.cp312-win_amd64.pyd",
+          "mypy/semanal_classprop.cp312-win_amd64.pyd",
+          "mypy/semanal_enum.cp312-win_amd64.pyd",
+          "mypy/semanal_infer.cp312-win_amd64.pyd",
+          "mypy/semanal_main.cp312-win_amd64.pyd",
+          "mypy/semanal_namedtuple.cp312-win_amd64.pyd",
+          "mypy/semanal_newtype.cp312-win_amd64.pyd",
+          "mypy/semanal_pass1.cp312-win_amd64.pyd",
+          "mypy/semanal_shared.cp312-win_amd64.pyd",
+          "mypy/semanal_typeargs.cp312-win_amd64.pyd",
+          "mypy/semanal_typeddict.cp312-win_amd64.pyd",
+          "mypy/server/astdiff.cp312-win_amd64.pyd",
+          "mypy/server/astmerge.cp312-win_amd64.pyd",
+          "mypy/server/aststrip.cp312-win_amd64.pyd",
+          "mypy/server/deps.cp312-win_amd64.pyd",
+          "mypy/server/mergecheck.cp312-win_amd64.pyd",
+          "mypy/server/objgraph.cp312-win_amd64.pyd",
+          "mypy/server/subexpr.cp312-win_amd64.pyd",
+          "mypy/server/target.cp312-win_amd64.pyd",
+          "mypy/server/trigger.cp312-win_amd64.pyd",
+          "mypy/server/update.cp312-win_amd64.pyd",
+          "mypy/sharedparse.cp312-win_amd64.pyd",
+          "mypy/solve.cp312-win_amd64.pyd",
+          "mypy/state.cp312-win_amd64.pyd",
+          "mypy/stats.cp312-win_amd64.pyd",
+          "mypy/strconv.cp312-win_amd64.pyd",
+          "mypy/stubgen.cp312-win_amd64.pyd",
+          "mypy/stubinfo.cp312-win_amd64.pyd",
+          "mypy/stubutil.cp312-win_amd64.pyd",
+          "mypy/subtypes.cp312-win_amd64.pyd",
+          "mypy/suggestions.cp312-win_amd64.pyd",
+          "mypy/test/visitors.cp312-win_amd64.pyd",
+          "mypy/traverser.cp312-win_amd64.pyd",
+          "mypy/treetransform.cp312-win_amd64.pyd",
+          "mypy/tvar_scope.cp312-win_amd64.pyd",
+          "mypy/type_visitor.cp312-win_amd64.pyd",
+          "mypy/typeanal.cp312-win_amd64.pyd",
+          "mypy/typeops.cp312-win_amd64.pyd",
+          "mypy/types.cp312-win_amd64.pyd",
+          "mypy/types_utils.cp312-win_amd64.pyd",
+          "mypy/typestate.cp312-win_amd64.pyd",
+          "mypy/typetraverser.cp312-win_amd64.pyd",
+          "mypy/typevars.cp312-win_amd64.pyd",
+          "mypy/typevartuples.cp312-win_amd64.pyd",
+          "mypy/util.cp312-win_amd64.pyd",
+          "mypy/visitor.cp312-win_amd64.pyd",
+          "mypyc/__init__.cp312-win_amd64.pyd",
+          "mypyc/analysis/__init__.cp312-win_amd64.pyd",
+          "mypyc/analysis/attrdefined.cp312-win_amd64.pyd",
+          "mypyc/analysis/blockfreq.cp312-win_amd64.pyd",
+          "mypyc/analysis/capsule_deps.cp312-win_amd64.pyd",
+          "mypyc/analysis/dataflow.cp312-win_amd64.pyd",
+          "mypyc/analysis/ircheck.cp312-win_amd64.pyd",
+          "mypyc/analysis/selfleaks.cp312-win_amd64.pyd",
+          "mypyc/annotate.cp312-win_amd64.pyd",
+          "mypyc/build.cp312-win_amd64.pyd",
+          "mypyc/codegen/__init__.cp312-win_amd64.pyd",
+          "mypyc/codegen/cstring.cp312-win_amd64.pyd",
+          "mypyc/codegen/emit.cp312-win_amd64.pyd",
+          "mypyc/codegen/emitclass.cp312-win_amd64.pyd",
+          "mypyc/codegen/emitfunc.cp312-win_amd64.pyd",
+          "mypyc/codegen/emitmodule.cp312-win_amd64.pyd",
+          "mypyc/codegen/emitwrapper.cp312-win_amd64.pyd",
+          "mypyc/codegen/literals.cp312-win_amd64.pyd",
+          "mypyc/common.cp312-win_amd64.pyd",
+          "mypyc/crash.cp312-win_amd64.pyd",
+          "mypyc/errors.cp312-win_amd64.pyd",
+          "mypyc/ir/__init__.cp312-win_amd64.pyd",
+          "mypyc/ir/class_ir.cp312-win_amd64.pyd",
+          "mypyc/ir/deps.cp312-win_amd64.pyd",
+          "mypyc/ir/func_ir.cp312-win_amd64.pyd",
+          "mypyc/ir/module_ir.cp312-win_amd64.pyd",
+          "mypyc/ir/ops.cp312-win_amd64.pyd",
+          "mypyc/ir/pprint.cp312-win_amd64.pyd",
+          "mypyc/ir/rtypes.cp312-win_amd64.pyd",
+          "mypyc/irbuild/__init__.cp312-win_amd64.pyd",
+          "mypyc/irbuild/ast_helpers.cp312-win_amd64.pyd",
+          "mypyc/irbuild/builder.cp312-win_amd64.pyd",
+          "mypyc/irbuild/callable_class.cp312-win_amd64.pyd",
+          "mypyc/irbuild/classdef.cp312-win_amd64.pyd",
+          "mypyc/irbuild/constant_fold.cp312-win_amd64.pyd",
+          "mypyc/irbuild/context.cp312-win_amd64.pyd",
+          "mypyc/irbuild/env_class.cp312-win_amd64.pyd",
+          "mypyc/irbuild/expression.cp312-win_amd64.pyd",
+          "mypyc/irbuild/for_helpers.cp312-win_amd64.pyd",
+          "mypyc/irbuild/format_str_tokenizer.cp312-win_amd64.pyd",
+          "mypyc/irbuild/function.cp312-win_amd64.pyd",
+          "mypyc/irbuild/generator.cp312-win_amd64.pyd",
+          "mypyc/irbuild/ll_builder.cp312-win_amd64.pyd",
+          "mypyc/irbuild/main.cp312-win_amd64.pyd",
+          "mypyc/irbuild/mapper.cp312-win_amd64.pyd",
+          "mypyc/irbuild/match.cp312-win_amd64.pyd",
+          "mypyc/irbuild/missingtypevisitor.cp312-win_amd64.pyd",
+          "mypyc/irbuild/nonlocalcontrol.cp312-win_amd64.pyd",
+          "mypyc/irbuild/prebuildvisitor.cp312-win_amd64.pyd",
+          "mypyc/irbuild/prepare.cp312-win_amd64.pyd",
+          "mypyc/irbuild/specialize.cp312-win_amd64.pyd",
+          "mypyc/irbuild/statement.cp312-win_amd64.pyd",
+          "mypyc/irbuild/targets.cp312-win_amd64.pyd",
+          "mypyc/irbuild/util.cp312-win_amd64.pyd",
+          "mypyc/irbuild/vec.cp312-win_amd64.pyd",
+          "mypyc/irbuild/visitor.cp312-win_amd64.pyd",
+          "mypyc/irbuild/vtable.cp312-win_amd64.pyd",
+          "mypyc/lower/__init__.cp312-win_amd64.pyd",
+          "mypyc/lower/int_ops.cp312-win_amd64.pyd",
+          "mypyc/lower/list_ops.cp312-win_amd64.pyd",
+          "mypyc/lower/misc_ops.cp312-win_amd64.pyd",
+          "mypyc/lower/registry.cp312-win_amd64.pyd",
+          "mypyc/lower/vec_ops.cp312-win_amd64.pyd",
+          "mypyc/namegen.cp312-win_amd64.pyd",
+          "mypyc/options.cp312-win_amd64.pyd",
+          "mypyc/primitives/__init__.cp312-win_amd64.pyd",
+          "mypyc/primitives/bytearray_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/bytes_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/dict_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/exc_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/float_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/generic_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/int_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/librt_random_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/librt_strings_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/librt_threading_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/librt_time_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/librt_vecs_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/list_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/misc_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/registry.cp312-win_amd64.pyd",
+          "mypyc/primitives/set_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/str_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/tuple_ops.cp312-win_amd64.pyd",
+          "mypyc/primitives/weakref_ops.cp312-win_amd64.pyd",
+          "mypyc/rt_expandtype.cp312-win_amd64.pyd",
+          "mypyc/rt_subtype.cp312-win_amd64.pyd",
+          "mypyc/sametype.cp312-win_amd64.pyd",
+          "mypyc/subtype.cp312-win_amd64.pyd",
+          "mypyc/transform/__init__.cp312-win_amd64.pyd",
+          "mypyc/transform/copy_propagation.cp312-win_amd64.pyd",
+          "mypyc/transform/exceptions.cp312-win_amd64.pyd",
+          "mypyc/transform/flag_elimination.cp312-win_amd64.pyd",
+          "mypyc/transform/ir_transform.cp312-win_amd64.pyd",
+          "mypyc/transform/log_trace.cp312-win_amd64.pyd",
+          "mypyc/transform/lower.cp312-win_amd64.pyd",
+          "mypyc/transform/refcount.cp312-win_amd64.pyd",
+          "mypyc/transform/spill.cp312-win_amd64.pyd",
+          "mypyc/transform/uninit.cp312-win_amd64.pyd"
+        ],
+        "record_bytes": 33629159
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "2.3.1",
+      "wheel_bytes": {
+        "linux_x64": 15100476,
+        "portable": 2754338,
+        "windows_x64": 11142615
+      }
+    },
+    "mypy-extensions": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2025-04-22",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [],
+        "record_bytes": 10142
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "1.1.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 4963,
+        "windows_x64": null
+      }
+    },
+    "openpyxl": {
+      "advisories": [],
+      "area": "documents",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "et-xmlfile"
+        }
+      ],
+      "first_upload": "2024-06-28",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 847316
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "3.1.5",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 250910,
+        "windows_x64": null
+      }
+    },
+    "packaging": {
+      "advisories": [],
+      "area": "distribution",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-08-04",
+      "installed": {
+        "license_expression": "Apache-2.0 OR BSD-2-Clause",
+        "native_files": [],
+        "record_bytes": 496842
+      },
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "26.3",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 129956,
+        "windows_x64": null
+      }
+    },
+    "pathspec": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-04-27",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 161503
+      },
+      "license": "Mozilla Public License 2.0 (MPL 2.0)",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "1.1.1",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 57328,
+        "windows_x64": null
+      }
+    },
+    "pdfminer-six": {
+      "advisories": [],
+      "area": "rendering",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "charset-normalizer"
+        },
+        {
+          "name": "cryptography"
+        }
+      ],
+      "first_upload": "2026-01-07",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [],
+        "record_bytes": 8536227
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "20260107",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 6592252,
+        "windows_x64": null
+      }
+    },
+    "pdfplumber": {
+      "advisories": [],
+      "area": "rendering",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "pdfminer-six"
+        },
+        {
+          "name": "pillow"
+        },
+        {
+          "name": "pypdfium2"
+        }
+      ],
+      "first_upload": "2026-06-15",
+      "installed": {
+        "license_expression": null,
+        "native_files": [
+          "../../Scripts/pdfplumber.exe"
+        ],
+        "record_bytes": 240341
+      },
+      "license": "MIT License",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "0.11.10",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 60047,
+        "windows_x64": null
+      }
+    },
+    "pefile": {
+      "advisories": [],
+      "area": "distribution",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2024-08-26",
+      "installed": null,
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.6.0",
+      "version": "2024.8.26",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 74766,
+        "windows_x64": null
+      }
+    },
+    "pillow": {
+      "advisories": [
+        {
+          "aliases": [
+            "CVE-2026-137940"
+          ],
+          "fixed_in": [],
+          "id": "GHSA-rr9w-vmjp-9cg9"
+        }
+      ],
+      "area": "rendering",
+      "checked_files": 83,
+      "dependencies": [],
+      "first_upload": "2026-10-16",
+      "installed": {
+        "license_expression": "MIT-CMU",
+        "native_files": [
+          "PIL/_avif.cp312-win_amd64.pyd",
+          "PIL/_imaging.cp312-win_amd64.pyd",
+          "PIL/_imagingcms.cp312-win_amd64.pyd",
+          "PIL/_imagingft.cp312-win_amd64.pyd",
+          "PIL/_imagingmath.cp312-win_amd64.pyd",
+          "PIL/_imagingmorph.cp312-win_amd64.pyd",
+          "PIL/_imagingtk.cp312-win_amd64.pyd",
+          "PIL/_webp.cp312-win_amd64.pyd"
+        ],
+        "record_bytes": 14875485
+      },
+      "license": "MIT-CMU",
+      "optional": {},
+      "requires_python": ">=3.11",
+      "version": "13.0.0",
+      "wheel_bytes": {
+        "linux_x64": 6043133,
+        "portable": null,
+        "windows_x64": 7272166
+      }
+    },
+    "playwright": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 9,
+      "dependencies": [
+        {
+          "name": "greenlet"
+        }
+      ],
+      "first_upload": "2026-12-18",
+      "installed": null,
+      "license": "Apache-2.0",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "1.66.1",
+      "wheel_bytes": {
+        "linux_x64": 54767847,
+        "portable": null,
+        "windows_x64": 42943590
+      }
+    },
+    "pluggy": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2025-05-15",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 64770
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "1.6.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 20538,
+        "windows_x64": null
+      }
+    },
+    "pycparser": {
+      "advisories": [],
+      "area": "rendering",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-01-21",
+      "installed": {
+        "license_expression": "BSD-3-Clause",
+        "native_files": [],
+        "record_bytes": 202719
+      },
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "3.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 48172,
+        "windows_x64": null
+      }
+    },
+    "pydantic": {
+      "advisories": [],
+      "area": "validation",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "annotated-types"
+        },
+        {
+          "name": "pydantic-core"
+        },
+        {
+          "name": "typing-extensions"
+        },
+        {
+          "name": "typing-inspection"
+        }
+      ],
+      "first_upload": "2026-08-28",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [],
+        "record_bytes": 1884608
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "2.13.5",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 472589,
+        "windows_x64": null
+      }
+    },
+    "pydantic-core": {
+      "advisories": [],
+      "area": "validation",
+      "checked_files": 92,
+      "dependencies": [
+        {
+          "name": "typing-extensions"
+        }
+      ],
+      "first_upload": "2026-08-28",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [
+          "pydantic_core/_pydantic_core.cp312-win_amd64.pyd"
+        ],
+        "record_bytes": 5503446
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "2.46.5",
+      "wheel_bytes": {
+        "linux_x64": 2062091,
+        "portable": null,
+        "windows_x64": 2020515
+      }
+    },
+    "pygments": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-08-17",
+      "installed": {
+        "license_expression": "BSD-2-Clause",
+        "native_files": [
+          "../../Scripts/pygmentize.exe"
+        ],
+        "record_bytes": 4639361
+      },
+      "license": "BSD-2-Clause",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "2.21.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 1250147,
+        "windows_x64": null
+      }
+    },
+    "pyinstaller": {
+      "advisories": [],
+      "area": "distribution",
+      "checked_files": 12,
+      "dependencies": [
+        {
+          "name": "altgraph"
+        },
+        {
+          "marker": "sys_platform == 'darwin'",
+          "name": "macholib"
+        },
+        {
+          "name": "packaging"
+        },
+        {
+          "marker": "sys_platform == 'win32'",
+          "name": "pefile"
+        },
+        {
+          "name": "pyinstaller-hooks-contrib"
+        },
+        {
+          "marker": "sys_platform == 'win32'",
+          "name": "pywin32-ctypes"
+        },
+        {
+          "name": "setuptools"
+        }
+      ],
+      "first_upload": "2026-09-12",
+      "installed": null,
+      "license": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+      "optional": {},
+      "requires_python": "<3.16,>=3.8",
+      "version": "6.22.3",
+      "wheel_bytes": {
+        "linux_x64": 763863,
+        "portable": null,
+        "windows_x64": 1454907
+      }
+    },
+    "pyinstaller-hooks-contrib": {
+      "advisories": [],
+      "area": "distribution",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "packaging"
+        }
+      ],
+      "first_upload": "2026-08-24",
+      "installed": null,
+      "license": "Apache Software License / GNU General Public License v2 (GPLv2)",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "2026.7",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 459445,
+        "windows_x64": null
+      }
+    },
+    "pypdfium2": {
+      "advisories": [],
+      "area": "rendering",
+      "checked_files": 22,
+      "dependencies": [],
+      "first_upload": "2026-08-13",
+      "installed": {
+        "license_expression": null,
+        "native_files": [
+          "../../Scripts/pypdfium2.exe",
+          "pypdfium2_raw/pdfium.dll"
+        ],
+        "record_bytes": 7899457
+      },
+      "license": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "optional": {},
+      "requires_python": ">=3.6",
+      "version": "5.13.0",
+      "wheel_bytes": {
+        "linux_x64": 3730077,
+        "portable": null,
+        "windows_x64": 3885553
+      }
+    },
+    "pyserial": {
+      "advisories": [],
+      "area": "devices",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2020-11-23",
+      "installed": null,
+      "license": "BSD",
+      "optional": {},
+      "requires_python": "",
+      "version": "3.5",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 90585,
+        "windows_x64": null
+      }
+    },
+    "pytesseract": {
+      "advisories": [],
+      "area": "rendering",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "packaging"
+        },
+        {
+          "name": "pillow"
+        }
+      ],
+      "first_upload": "2024-08-16",
+      "installed": null,
+      "license": "Apache License 2.0",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "0.3.13",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 14705,
+        "windows_x64": null
+      }
+    },
+    "pytest": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "marker": "sys_platform == 'win32'",
+          "name": "colorama"
+        },
+        {
+          "name": "iniconfig"
+        },
+        {
+          "name": "packaging"
+        },
+        {
+          "name": "pluggy"
+        },
+        {
+          "name": "pygments"
+        }
+      ],
+      "first_upload": "2026-06-19",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [
+          "../../Scripts/py.test.exe",
+          "../../Scripts/pytest.exe"
+        ],
+        "record_bytes": 1450583
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "9.1.1",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 386536,
+        "windows_x64": null
+      }
+    },
+    "pytest-cov": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "extra": [
+            "toml"
+          ],
+          "name": "coverage"
+        },
+        {
+          "name": "pluggy"
+        },
+        {
+          "name": "pytest"
+        }
+      ],
+      "first_upload": "2026-03-21",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [],
+        "record_bytes": 71719
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "7.1.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 22876,
+        "windows_x64": null
+      }
+    },
+    "python-multipart": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-06-04",
+      "installed": {
+        "license_expression": "Apache-2.0",
+        "native_files": [],
+        "record_bytes": 103149
+      },
+      "license": "Apache-2.0",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "0.0.32",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 30042,
+        "windows_x64": null
+      }
+    },
+    "pywin32-ctypes": {
+      "advisories": [],
+      "area": "distribution",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2024-08-14",
+      "installed": null,
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.6",
+      "version": "0.2.3",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 30756,
+        "windows_x64": null
+      }
+    },
+    "pyyaml": {
+      "advisories": [],
+      "area": "documents",
+      "checked_files": 48,
+      "dependencies": [],
+      "first_upload": "2025-09-25",
+      "installed": {
+        "license_expression": null,
+        "native_files": [
+          "yaml/_yaml.cp312-win_amd64.pyd"
+        ],
+        "record_bytes": 476485
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "6.0.3",
+      "wheel_bytes": {
+        "linux_x64": 789194,
+        "portable": null,
+        "windows_x64": 154003
+      }
+    },
+    "rich": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "markdown-it-py"
+        },
+        {
+          "name": "pygments"
+        }
+      ],
+      "first_upload": "2026-04-12",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 1237756
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.9.0",
+      "version": "15.0.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 310654,
+        "windows_x64": null
+      }
+    },
+    "ruff": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 18,
+      "dependencies": [],
+      "first_upload": "2026-09-10",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [
+          "../../Scripts/ruff.exe"
+        ],
+        "record_bytes": 26953466
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.7",
+      "version": "0.16.7",
+      "wheel_bytes": {
+        "linux_x64": 10370001,
+        "portable": null,
+        "windows_x64": 10593368
+      }
+    },
+    "setuptools": {
+      "advisories": [],
+      "area": "distribution",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-10-20",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [
+          "setuptools/cli-32.exe",
+          "setuptools/cli-64.exe",
+          "setuptools/cli-arm64.exe",
+          "setuptools/cli.exe",
+          "setuptools/gui-32.exe",
+          "setuptools/gui-64.exe",
+          "setuptools/gui-arm64.exe",
+          "setuptools/gui.exe"
+        ],
+        "record_bytes": 2968765
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "84.2.1",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 876263,
+        "windows_x64": null
+      }
+    },
+    "starlette": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "anyio"
+        },
+        {
+          "marker": "python_full_version < '3.13'",
+          "name": "typing-extensions"
+        }
+      ],
+      "first_upload": "2026-08-08",
+      "installed": {
+        "license_expression": "BSD-3-Clause",
+        "native_files": [],
+        "record_bytes": 262946
+      },
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "1.6.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 75969,
+        "windows_x64": null
+      }
+    },
+    "stevedore": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-08-20",
+      "installed": {
+        "license_expression": "Apache-2.0",
+        "native_files": [],
+        "record_bytes": 145726
+      },
+      "license": "Apache-2.0",
+      "optional": {},
+      "requires_python": ">=3.11",
+      "version": "5.9.1",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 54931,
+        "windows_x64": null
+      }
+    },
+    "tomli": {
+      "advisories": [],
+      "area": "verification",
+      "checked_files": 47,
+      "dependencies": [],
+      "first_upload": "2026-03-25",
+      "installed": null,
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.8",
+      "version": "2.4.1",
+      "wheel_bytes": {
+        "linux_x64": 243824,
+        "portable": 14583,
+        "windows_x64": 108084
+      }
+    },
+    "typing-extensions": {
+      "advisories": [],
+      "area": "validation",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2026-07-02",
+      "installed": {
+        "license_expression": "PSF-2.0",
+        "native_files": [],
+        "record_bytes": 182342
+      },
+      "license": "PSF-2.0",
+      "optional": {},
+      "requires_python": ">=3.9",
+      "version": "4.16.0",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 45571,
+        "windows_x64": null
+      }
+    },
+    "typing-inspection": {
+      "advisories": [],
+      "area": "validation",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "typing-extensions"
+        }
+      ],
+      "first_upload": "2026-08-12",
+      "installed": {
+        "license_expression": "MIT",
+        "native_files": [],
+        "record_bytes": 53756
+      },
+      "license": "MIT",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "0.4.4",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 14750,
+        "windows_x64": null
+      }
+    },
+    "uvicorn": {
+      "advisories": [],
+      "area": "network",
+      "checked_files": 2,
+      "dependencies": [
+        {
+          "name": "click"
+        },
+        {
+          "name": "h11"
+        }
+      ],
+      "first_upload": "2026-08-19",
+      "installed": {
+        "license_expression": "BSD-3-Clause",
+        "native_files": [
+          "../../Scripts/uvicorn.exe"
+        ],
+        "record_bytes": 310345
+      },
+      "license": "BSD-3-Clause",
+      "optional": {},
+      "requires_python": ">=3.10",
+      "version": "0.52.4",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 79871,
+        "windows_x64": null
+      }
+    },
+    "xlrd": {
+      "advisories": [],
+      "area": "documents",
+      "checked_files": 2,
+      "dependencies": [],
+      "first_upload": "2025-06-14",
+      "installed": {
+        "license_expression": null,
+        "native_files": [],
+        "record_bytes": 382712
+      },
+      "license": "BSD",
+      "optional": {},
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,>=2.7",
+      "version": "2.0.2",
+      "wheel_bytes": {
+        "linux_x64": null,
+        "portable": 96555,
+        "windows_x64": null
+      }
+    }
+  },
+  "python": "3.12.10",
+  "system": "Windows"
+}

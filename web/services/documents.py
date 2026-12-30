@@ -243,7 +243,7 @@ def compute_ini_packing_breakdown_from_csv(csv_text: str) -> dict[str, Any] | No
         return None
     try:
         ini_text, skipped = render_webdynsun_ini_from_rows(
-            data_rows, split_64bit=False, max_gap=4, max_read_regs=64
+            data_rows, split_64bit=True, compiler_layout=True, max_gap=4, max_read_regs=64
         )
     except ValueError:
         return None
@@ -554,41 +554,14 @@ def _convert_document(
     packing_breakdown: dict[str, Any] | None = None
     ini_path: Path | None = None
     if emit_classic_ini:
-        from DefFileGenerator.core.models import (
-            UNREPRESENTABLE_CLASSIC_SWAPS as _UNREPRESENTABLE_CLASSIC_SWAPS,
-        )
         from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
 
         ini_path = Path(os.path.dirname(output_path)) / "generated_definition.ini"
         ini_stats = {}
         try:
-            try:
-                convert_sunpm_csv_to_webdynsun_ini(
-                    Path(output_path), ini_path, split_64bit=True, optimize=True, stats=ini_stats
-                )
-            except ValueError as exc:
-                parsed_csv = list(
-                    csv.reader(
-                        io.StringIO(csv_content.lstrip("\ufeff"), newline=""),
-                        delimiter=";",
-                    )
-                )
-                has_bad_endian = any(
-                    len(r) > 3 and r[3].strip().upper() in _UNREPRESENTABLE_CLASSIC_SWAPS
-                    for r in parsed_csv[1:]
-                )
-                if has_bad_endian:
-                    raise ValueError(
-                        "Classic INI cannot represent non-native 16/32-bit byte swaps without data corruption"
-                    ) from exc
-                ini_stats = {}
-                convert_sunpm_csv_to_webdynsun_ini(
-                    Path(output_path),
-                    ini_path,
-                    split_64bit=False,
-                    optimize=True,
-                    stats=ini_stats,
-                )
+            convert_sunpm_csv_to_webdynsun_ini(
+                Path(output_path), ini_path, split_64bit=True, compiler_layout=True, optimize=True, stats=ini_stats
+            )
             ini_content = ini_path.read_bytes().decode("utf-8")
             ini_filename = out_filename.replace(".csv", ".ini")
             packing_breakdown = parse_ini_packing_breakdown(ini_content)

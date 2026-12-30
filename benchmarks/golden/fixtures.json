@@ -1,0 +1,18 @@
+{
+ "examples/sample_inverter_registers.xlsx": [
+  "729cef52fd89e35075a4cc9ee59ab713dc38500b4c329d041915e979a2405036",
+  5000
+ ],
+ "examples/template.csv": [
+  "3ff313b5bc6450790d9c2149f9089c6b31fa775ce7b13f2491623ea11c9feb62",
+  204
+ ],
+ "examples/type_synonyms.csv": [
+  "2874ff5ecfd61315ce1a811f56dcda0b2e51d21a17ab6456c228668c8fc4c084",
+  149
+ ],
+ "tests/fixtures/chint_dtsu666_sample.json": [
+  "a543e484ddc50062bede01e39f171bd4ab921eca33aa2a4281f4d68a2edbd50a",
+  10745
+ ]
+}

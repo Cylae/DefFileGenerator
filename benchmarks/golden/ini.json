@@ -1,0 +1,3946 @@
+{
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX200_GPS_Generic.ini": [
+  "a9f6999ff8cf3e89366449f7ba04c60160899e9c41dac1e55844baf56f1cb2ea",
+  813
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX200_Generic.ini": [
+  "eb694988a9a1a4d3dead984a07173e5961662ee084becae5411b99812dfa6985",
+  664
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX240_GPS_Generic.ini": [
+  "951cdea291fef786bfb7310f50219ebcdf0ebf74ef9be1e02af595500e14c789",
+  907
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX300_Generic.ini": [
+  "31463d4876b776450bdb689e0353d8b9e9b36bcc2991c6e4a15b6f2bb08094a2",
+  701
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX301_Generic.ini": [
+  "eb0d6d36a00d8aefa554174c2cd80361d9ced3022c94a273aed996991db14399",
+  743
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX500_GPS_Generic.ini": [
+  "efcea6a21ed9adb06d8ebf65b2ff855f1941ed3f2467a015b4b52e16c54c2c98",
+  960
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX500_Generic.ini": [
+  "3ea5ac7efbc7f78842c2cb03af1ae87614c02503d112ce2ce5fbdb35c16ea206",
+  810
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX501_GPS_Generic.ini": [
+  "a9acb71a60109136e8728ab45cf3baae7a35f66be96b607925a08ccb307dc55b",
+  1002
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX501_Generic.ini": [
+  "62dd898cbf776ea586a917d3f3f3c057e971f9309edc8eea6e2ee0557448219d",
+  852
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX550_GPS_Generic.ini": [
+  "5dddd27681fd293a66506ba65f1386a119669a46fed6bf4ab835e98370f6f412",
+  1053
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX550_Generic.ini": [
+  "e7362378fa903da4408abdaac7cfab0f27065715fc299028d1ab2198b0c5b2df",
+  903
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX551_GPS_Generic.ini": [
+  "1cae5bef44066173dd8ad3c9400ff899f06004dbeb0f099e6aa0a47cd9f9e165",
+  1095
+ ],
+ "catalog/Gill/SEN_Gill_MaxiMet_GMX551_Generic.ini": [
+  "6fc14fee72637a6ae3615df144c09f6ddb32b85e7898173ccc391c1d87487529",
+  945
+ ],
+ "catalog/IMT/SEN_IMT_Si_RS485TC_2T_MB_Generic.ini": [
+  "82bb48e3a14e3c7a7add38ea595b217c2105ca3aa92baba4a1779ef3d07f931e",
+  480
+ ],
+ "catalog/IMT/SEN_IMT_Si_RS485TC_2T_v_MB_Generic.ini": [
+  "607fde6066d99d3029b9f028f7a35b3664680d32b658247da2102b42b3b2d54b",
+  538
+ ],
+ "catalog/IMT/SEN_IMT_Si_RS485TC_3T_MB_Generic.ini": [
+  "9d69c885085948efc509ac16a7967f5dd56f1f4a81ac0982e0ad212305caacc7",
+  526
+ ],
+ "catalog/IMT/SEN_IMT_Si_RS485TC_T_MB_Generic.ini": [
+  "59d13c87d7335f8a5cced96d8fb0c7675e04ecf118d87e45a4d9409669b80716",
+  434
+ ],
+ "production/ABB/10.5/WebdynSun/INV_ABB_10.5_Generic.ini": [
+  "2ae66c17cc9dd7b7e314aeb6cb03c039a5b6709c4098fd806cd47120f8c03fc2",
+  949
+ ],
+ "production/ABB/ACS580_Drive/WebdynSun/OTH_ABB_ACS580_Drive_Generic.ini": [
+  "cce628d149412a98bcbc0f4cdde90f3a4aba295383f33b77cfe39ece0b44b6df",
+  1524
+ ],
+ "production/ABB/AURORA_CENTRAL/WebdynSun/INV_ABB_AURORA_CENTRAL_Generic.ini": [
+  "d1d2da175c02639ead0efe5daf9de29e93472c6f357525eb55b77b51b0ee6d97",
+  80908
+ ],
+ "production/ABB/B21_B23_B24/WebdynSun/MET_ABB_B21_B23_B24_Generic.ini": [
+  "19ec56a64f685dd82665011742de3e110d8337bebe9266eb21c626b7e5184dc4",
+  9091
+ ],
+ "production/ABB/LM1_SunSpec/WebdynSun/INV_ABB_LM1_SunSpec_Generic.ini": [
+  "3175df57fe916826e2a5db4e5d4a6a42bb604e7dd8e90970a876c5c56ae5a10a",
+  62204
+ ],
+ "production/ABB/M2M/WebdynSun/MET_ABB_M2M_Generic.ini": [
+  "38190feac2da3b257e8cfd0cf73968452352e1f94224e72b9f093a73747f2e86",
+  7419
+ ],
+ "production/ABB/M4M/WebdynSun/MET_ABB_M4M_Generic.ini": [
+  "9a997d1d4311a983f6617ea314f7feaa4f2539b6f74415c3d79ef48bdf25511d",
+  57985
+ ],
+ "production/ABB/MODBUS_POWERONE/WebdynSun/INV_ABB_MODBUS_POWERONE_Generic.ini": [
+  "fb08c5b9c78c2c1ad7d21933f27a8bc7dc508c14243528145a8da8702985df04",
+  3312
+ ],
+ "production/ABB/Modbus_ABB/WebdynSun/INV_ABB_Modbus_ABB_Generic.ini": [
+  "38a11408c55745f5ac9a7ead9dce6d324ef4c46165cbee4139b94af9179216f6",
+  37327
+ ],
+ "production/ABB/Modbus_PRO/WebdynSun/INV_ABB_Modbus_PRO_Generic.ini": [
+  "aa8070db201e5182999845e4ff771b62688f38b1d5148b3634509cb9d5643083",
+  2792
+ ],
+ "production/ABB/Modbus_PVI/WebdynSun/INV_ABB_Modbus_PVI_Generic.ini": [
+  "6cf4e44d4a00d4107d9dd2fb4b14db467e834e5ddc00b24f3d0e3d5e21339169",
+  953
+ ],
+ "production/ABB/Modbus_Ultra/WebdynSun/INV_ABB_Modbus_Ultra_Generic.ini": [
+  "30d8d233db3477119d7eb9c97c9af8333501133e8e00509822c26ff2f16fc066",
+  3322
+ ],
+ "production/ABB/PRO-33.0-TL/WebdynSun/INV_ABB_PRO-33.0-TL_Generic.ini": [
+  "4a6d52b7a0f6ed9c46ad112b82bd2b188c5e853e36bbb848dd9814aba56d81db",
+  2792
+ ],
+ "production/ABB/PVI-10.0_12.5/WebdynSun/INV_ABB_PVI-10.0_12.5_Generic.ini": [
+  "0317cb128a6a42918c492bbb45fe6d3113024609fb2dcfd0bf6c1e8e1830d0bb",
+  949
+ ],
+ "production/ABB/PVI-110_275/WebdynSun/INV_ABB_PVI-110_275_Generic.ini": [
+  "ab5defb1549db99adf46763fbc9000b7dcfcf48097a18763547fc817e4c9d73a",
+  22547
+ ],
+ "production/ABB/PVI-50_60/WebdynSun/INV_ABB_PVI-50_60_Generic.ini": [
+  "a5ca50f5869b03c267cf43758d26bba6d2bcef5195d97902474dd32b1ed696ea",
+  41112
+ ],
+ "production/ABB/PVS-10_12.5/WebdynSun/INV_ABB_PVS-10_12.5_Generic.ini": [
+  "36053e4fc45ff09f84672e395086b19817d3ae81c05deff184279887ca2c1358",
+  32688
+ ],
+ "production/ABB/PVS-175/WebdynSun/INV_ABB_PVS-175_Generic.ini": [
+  "709c1c5a9a0829a385102511d24dd79f9cb38e4887cd640f7ee09cd666330335",
+  36692
+ ],
+ "production/ABB/PVS-30-TL/WebdynSun/INV_ABB_PVS-30-TL_Generic.ini": [
+  "d4a2ce7c1227f765f30b42ef62d985976078e9d95ac47f01e32348db380f3d49",
+  61925
+ ],
+ "production/ABB/PVS100_120/WebdynSun/INV_ABB_PVS100_120_Generic.ini": [
+  "da8504381e8ca9160026b855ec32639773fbb5425bd7f0221aef08395c76dc37",
+  39889
+ ],
+ "production/ABB/PVS1xx/WebdynSun/INV_ABB_PVS1xx_Generic.ini": [
+  "b785f19c0819e15d7f576113dcc88cb2f73752e2381343484b48018063b13f60",
+  35650
+ ],
+ "production/ABB/PVS50_MODBUS/WebdynSun/INV_ABB_PVS50_MODBUS_Generic.ini": [
+  "af13d48dfea1d677d75126b38749f611da42bbc801c0753d1fdaed564943eb40",
+  3059
+ ],
+ "production/ABB/PVS800/WebdynSun/INV_ABB_PVS800_Generic.ini": [
+  "9be8ca298e29b5f2c4ac65183a4b63097970f4f3b3d2ea87dabab4c38f657788",
+  254615
+ ],
+ "production/ABB/PVS_100/WebdynSun/INV_ABB_PVS_100_Generic.ini": [
+  "e51b4d024ee368ae6aee62b219473d15f647d571813e3d239b608ecb2f65fb85",
+  5637
+ ],
+ "production/ABB/PVS_100_120_Strings/WebdynSun/INV_ABB_PVS_100_120_Strings.ini": [
+  "2269aeb2b8e4b97df0e8d279e8d4a1f0b9d44fc56760337e174534078dd77e25",
+  4628
+ ],
+ "production/ABB/PVS_100_120_SunSpec/WebdynSun/INV_ABB_PVS_100_120_SunSpec.ini": [
+  "9e379db1b8393dd2a9d7b9550ac6ada2d42f8cff9585a447e8d98a215389fc52",
+  6462
+ ],
+ "production/ABB/PVS_10_33_SunSpec/WebdynSun/INV_ABB_PVS_10_33_SunSpec.ini": [
+  "dbc48472604c4091d83dccc85d28fb73c1f82c3d262021d3ef2599140e2e8b5c",
+  5930
+ ],
+ "production/ABB/PVS_175_SunSpec/WebdynSun/INV_ABB_PVS_175_SunSpec.ini": [
+  "afd9a6380a7728619f38b9785459aad29a86111025f0db3eb83076fcd5b0d69c",
+  8648
+ ],
+ "production/ABB/PVS_50_60_SunSpec/WebdynSun/INV_ABB_PVS_50_60_SunSpec.ini": [
+  "02566292cd792a1fe42bbcd41ec8cca3d9e1cffca93c462773dbc4bf09cab73c",
+  5531
+ ],
+ "production/ABB/SUNSPEC_PVS1xx/WebdynSun/INV_ABB_SUNSPEC_PVS1xx_Generic.ini": [
+  "5db95af215953dc3e93e53cc91564907ac16bfd4c8e1cb5a8da2c20ae55a61f4",
+  40160
+ ],
+ "production/ABB/SunSpec_Controls/WebdynSun/INV_ABB_SunSpec_Controls.ini": [
+  "93babbbbc745746ad27addc47ed8f0dea2881613f2b55b92bd7e23d22d8ca41d",
+  1372
+ ],
+ "production/ABB/SunSpec_IM/WebdynSun/INV_ABB_SunSpec_IM_Generic.ini": [
+  "fd2367f9151a43d29dd55975a236f26580f588f6ae95844a6ce46f4e7001bc27",
+  5103
+ ],
+ "production/ABB/SunSpec_PVS/WebdynSun/OTH_ABB_SunSpec_PVS_Generic.ini": [
+  "d930b0d1b41c37db7740ea66d9e75a549088f544da8efaa44922c64c883445de",
+  33272
+ ],
+ "production/ABB/TRIO_20_27_6/WebdynSun/INV_ABB_TRIO_20_27_6_Generic.ini": [
+  "11939c2b9901078f06d94e57fd8e89afa062d7ffdb76fb1e164cd296f2322de6",
+  12547
+ ],
+ "production/ABB/TRIO_50/WebdynSun/INV_ABB_TRIO_50_Generic.ini": [
+  "ff3f6d0230cc084809d66175adc9332e1114a7a6db4ecd8f075044d98c169088",
+  31051
+ ],
+ "production/ABB/TRIO_50_SunSpec/WebdynSun/INV_ABB_TRIO_50_SunSpec.ini": [
+  "270a94345fc7e8296836d84d0f8a1db8ae714b700f5915df689e7d0e4078467d",
+  5506
+ ],
+ "production/ABB/Terra_AC_Charger/WebdynSun/OTH_ABB_Terra_AC_Charger_Generic.ini": [
+  "46cd4aad33b3fff1ae5f5677c31c1581b27eae8a5d7396363bab9a000b9a3945",
+  1672
+ ],
+ "production/ABB/Ultra_Inverter/WebdynSun/INV_ABB_Ultra_Inverter_Generic.ini": [
+  "b1644b89ff101b9229e98f0eb310a5105b14c5933e6f7e40007eb1cb07df548d",
+  3379
+ ],
+ "production/ABB/Velux_SunSpec/WebdynSun/INV_ABB_Velux_SunSpec_Generic.ini": [
+  "b765b33c532e5d740eec1ccd20411e0d5a6d8f4229eb8ce5b270a102931e128d",
+  44274
+ ],
+ "production/AEberle/14178-PM_MODBUS/WebdynSun/MET_AEberle_14178-PM_MODBUS_Generic.ini": [
+  "1ee50f4104df9c974a752774057b32e231887a4ba17f86a70eccd1caf55df4a9",
+  10592
+ ],
+ "production/AEberle/PQPlus/WebdynSun/MET_AEberle_PQPlus_Generic.ini": [
+  "b35bac4bc2856053c8412e5c945704258ad5f94e391e9f39a45f8a9aefa2210f",
+  3843
+ ],
+ "production/APsystems/Altenergy_Power/WebdynSun/INV_APsystems_Altenergy_Power_Generic.ini": [
+  "95d759e37778bbe0308c849dcc1699e8e747516779a57c500ea6cf3e959bccd0",
+  5769
+ ],
+ "production/Acrel/DTSD1352/WebdynSun/MET_Acrel_DTSD1352_Generic.ini": [
+  "b78260fdc3bc040403406089ecc069cab54678478a7b55b433325ee3009538bb",
+  18872
+ ],
+ "production/AdvancedEnergy/AE1000NX_SunSpec/WebdynSun/INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.ini": [
+  "f634967f9a4564700da3cdfd4c217d88cfda0cf165a7d4f58346aaac92fe9e6c",
+  7496
+ ],
+ "production/Advantech/6224/WebdynSun/OTH_Advantech_6224_Generic.ini": [
+  "f0a109150915a26699db413e5d54579d88511cb60c2f331488ce9d8b30d4dff1",
+  2186
+ ],
+ "production/Advantech/ADAM_6217/WebdynSun/SEN_Advantech_ADAM_6217_Generic.ini": [
+  "99481087675e6749e7c6cb517119b38249b6c5bc3ae47e57399d93b9b32f5f65",
+  7585
+ ],
+ "production/Advantech/ADAM_6250/WebdynSun/OTH_Advantech_ADAM_6250_Generic.ini": [
+  "0c0967e1c8c33811c25bf8c7fb64d735eb4822842834deb2741dc7f82f1ae280",
+  6299
+ ],
+ "production/Advantech/ADAM_6251/WebdynSun/OTH_Advantech_ADAM_6251_Generic.ini": [
+  "5d8fadb3870576cbca0918359eaba2fdefa1539b4fa7a3a8a40904601a4c038d",
+  6345
+ ],
+ "production/Advantech/ADAM_6256/WebdynSun/OTH_Advantech_ADAM_6256_Generic.ini": [
+  "42d41f1a16e3ad0ba2bea5e2f6a320688de6ddd200d9ee7ad3824329ef867185",
+  6895
+ ],
+ "production/Advantech/ADAM_6260/WebdynSun/OTH_Advantech_ADAM_6260_Generic.ini": [
+  "5010ceee5f52815bbf9149bca4e2dc7f7061d652eb10890da6fff0ae6f24784b",
+  3207
+ ],
+ "production/Advantech/ADAM_6266/WebdynSun/OTH_Advantech_ADAM_6266_Generic.ini": [
+  "a5b99a36eea891d815369f48919d0434eb68e5c41c076f36c43161d7b12a5980",
+  3906
+ ],
+ "production/Alan/india_Alan/WebdynSun/OTH_Alan_india_Alan_Generic.ini": [
+  "73390d8ba29b2670e684ad1ccfaac678c79fdc18cc709229295336e9fcc89691",
+  2206
+ ],
+ "production/Algodue/UPM209-309/WebdynSun/MET_Algodue_UPM209-309_Generic.ini": [
+  "a8cd5f8512733259a4569936c62d323b4225226bd6f2cb1e7475c2f79bd20fbe",
+  5366
+ ],
+ "production/Algodue/UPM209/WebdynSun/MET_Algodue_UPM209_Generic.ini": [
+  "75e8b4d64a61497a266115cf05dd2c3ba0e2b42ed00ff3329244d54235871394",
+  985
+ ],
+ "production/AlphaESS/SMILE_T30/WebdynSun/BAT_AlphaESS_SMILE_T30_Generic.ini": [
+  "c8550a5de1a9410186ae8c3a3b1f1fd57ff66c98cc8ac852cd8c9da4733f353b",
+  38764
+ ],
+ "production/AlroSolar/Alro/WebdynSun/BAT_AlroSolar_Alro_Generic.ini": [
+  "5f7f3d9cabf9f8913a7af5927d01cb1465cfe293d715120f11cf588e2a73f6cb",
+  12514
+ ],
+ "production/AlroSolar/Alro_PCS/WebdynSun/OTH_AlroSolar_Alro_PCS_Generic.ini": [
+  "77742a80046bff195b9ed145dec2c232dad76c75d5056c29499164a4a8276cc7",
+  27451
+ ],
+ "production/AlroSolar/BMS_Definition/WebdynSun/BAT_AlroSolar_BMS_Definition_Generic.ini": [
+  "894547ec0ad9480cf872c6cd7d698f51c012356300f2a5ad1d85b7f272791ea1",
+  11486
+ ],
+ "production/AlroSolar/EMS_Definition/WebdynSun/OTH_AlroSolar_EMS_Definition_Generic.ini": [
+  "d6621d5aaebd125c71424c38603f7f21cb2ae3393fcb31e4b87e011f6a8ff49e",
+  5614
+ ],
+ "production/AlroSolar/PCS_Definition/WebdynSun/OTH_AlroSolar_PCS_Definition_Generic.ini": [
+  "c6279531b56bd1aa35545b24086775791ddfdea3ae2f180bd399886c36dea0fb",
+  48556
+ ],
+ "production/Anexo/METER/WebdynSun/MET_Anexo_METER_Generic.ini": [
+  "8456b8d577afed651d10cb215069db59dcd98ff4bbef3d26f7d1d61fc9759c0e",
+  1375
+ ],
+ "production/AnswerDrives/2009_WebdynSunPM/WebdynSun/INV_AnswerDrives_2009_WebdynSunPM_Generic.ini": [
+  "e37369b8e9a6a5daef9d5bd63cb0dd21960426604ba4e270bdcb972a8405e9b3",
+  4445
+ ],
+ "production/AnswerDrives/Inverter/WebdynSun/INV_AnswerDrives_Inverter_Generic.ini": [
+  "8d921606f3c45db888ee9f21c05abe4ef04e2a16b855bb3c5d4da833b817b6c5",
+  7421
+ ],
+ "production/AnswerDrives/Solargate/WebdynSun/INV_AnswerDrives_Solargate_Generic.ini": [
+  "3e2dae991cc2444d9670435c040b6bb6f859f3700b19b3de401b2dc240e67c5c",
+  23144
+ ],
+ "production/Atersa/DATASOLMET/WebdynSun/SEN_Atersa_DATASOLMET_Generic.ini": [
+  "36e5f6b3121a9589c3966a6d568f07dc72ec2619d5e5cfaa22b5e95c996ab56e",
+  632
+ ],
+ "production/Atess/Generic/WebdynSun/INV_Atess_GENERIC_Generic.ini": [
+  "2ae9a622df06569641594925682e11b4f5de8c1ab3cdfac43bb6985e82c0c85b",
+  12524
+ ],
+ "production/Atmoce/Gateway_V1.2/WebdynSun/COM_Atmoce_Gateway_V1.2_Generic.ini": [
+  "287548992691ee7943c1385c704e3e28c91d99c9a792c9b690c865001094055d",
+  3680
+ ],
+ "production/Atmoce/MC-MG/WebdynSun/BAT_Atmoce_MC-MG_Generic.ini": [
+  "27b492148bd920a80f5f452d2e7b85bd83cf0404bcdb63326420b07bd5229a8a",
+  3630
+ ],
+ "production/Atmoce/MC100_MC100-T/WebdynSun/COM_Atmoce_MC100_MC100-T_Generic.ini": [
+  "c1f785d210b0cb0edef7afcf04b5679deca63b192a352b79f0804b74fac4e092",
+  3652
+ ],
+ "production/Autarco/Modbus_Table/WebdynSun/OTH_Autarco_Modbus_Table_Generic.ini": [
+  "1907c3892dc91529629c845400b9e89ecdd5c704e4034fcf9ad37fef44f63737",
+  3015
+ ],
+ "production/Autarco/Solis_table2023/WebdynSun/INV_Autarco_Solis_table2023_Generic.ini": [
+  "e2893e1f85b51c39667a15cc2f1df9386847ca663fccd2249be37b0cea90ecd7",
+  20591
+ ],
+ "production/Axun/SunSpecInformationModelReference/WebdynSun/OTH_Axun_SunSpecInformationModelReference_Generic.ini": [
+  "ce6431f408744d86a4c589681d08838a42a936b6c5db2f8bdf3b99ea10f0bb9c",
+  5394
+ ],
+ "production/BD/FUEL_SENSOR/WebdynSun/SEN_BD_FUEL_SENSOR_Generic.ini": [
+  "5d8468b6b496523f9688f30e7937ab25542e15ec0d26b4e929b2e3d2e1944457",
+  1078
+ ],
+ "production/Bender/ISO/WebdynSun/MET_Bender_ISO_Generic.ini": [
+  "60de0a167e1b304ee870c75756e60568680701f33f922c27468f212305eabd46",
+  1499
+ ],
+ "production/Bender/iso685/WebdynSun/MET_Bender_iso685_Generic.ini": [
+  "1dc6e840e438e97a27fdd0b9f30c74fc17437cfa422d4186f4e6de2a8476ea71",
+  11088
+ ],
+ "production/Blet/WINDSENSOR_ANEH5-US4MBP/WebdynSun/SEN_Blet_WINDSENSOR_ANEH5-US4MBP_Generic.ini": [
+  "05bf872320f4cc7ad2f045de7a2f050c76e304bda580f60515ecceac94b58bb6",
+  2158
+ ],
+ "production/BlueSun/Hybrid_Inverter/WebdynSun/INV_BlueSun_Hybrid_Inverter_Generic.ini": [
+  "d0f14e5e553f4e60c80a7be7c43c6b9e3a484371018edb99ba3c4a59500eba33",
+  714
+ ],
+ "production/Bonfiglioli/Generic/WebdynSun/INV_Bonfiglioli_Generic_Generic.ini": [
+  "335d251d1926052a3c226da49adb4cd7e1f29e384747451503cca44f6fe3de55",
+  5250
+ ],
+ "production/Bonfiglioli/Scada_Parameters/WebdynSun/MET_Bonfiglioli_Scada_Parameters_Generic.ini": [
+  "88097dbae6eb55a1b3c6c26d69f7eeba8fb099a13246bb511c935c61cd81660a",
+  2008
+ ],
+ "production/Bonfiglioli/inverter/WebdynSun/INV_Bonfiglioli_inverter_Generic.ini": [
+  "b9e4f812848e7d1d7e7458e183089dd4ed2fd044ad7a473238cf10c398d527fa",
+  356
+ ],
+ "production/CarloGavazzi/72RVV23XOSX/WebdynSun/MET_CarloGavazzi_72RVV23XOSX_Generic.ini": [
+  "83bda24979c4bb0acb7334ef63349178967f85dfa0a87b9a504735ff1bddd84e",
+  906
+ ],
+ "production/CarloGavazzi/EM11x_ET11x/WebdynSun/MET_CarloGavazzi_EM11x_ET11x_Generic.ini": [
+  "0fbe6d93837b445577354a05b001f5e9c68f81e9329bbb89bd248dbf99475297",
+  2240
+ ],
+ "production/CarloGavazzi/EM21/WebdynSun/MET_CarloGavazzi_EM21_Generic.ini": [
+  "27ebf18afae95092eaf2779514c0e3e67ca44526b848845a0c621b96961973ca",
+  1491
+ ],
+ "production/CarloGavazzi/EM210/WebdynSun/MET_CarloGavazzi_EM210_Generic.ini": [
+  "fe251e48e10682329234ca18ec8458fd0cfc994f901a6bac47324e91a0b46be9",
+  5871
+ ],
+ "production/CarloGavazzi/EM24_EM300/WebdynSun/MET_CarloGavazzi_EM24_EM300_Generic.ini": [
+  "f32cd204638df412500b4a021172ff49319b686ba714bffa9ae0a8da773aad02",
+  15834
+ ],
+ "production/CarloGavazzi/EM271/WebdynSun/MET_CarloGavazzi_EM271_Generic.ini": [
+  "c5eb2ac023463bb1083b012479e5978ee1571bf37bf7617ae1141f62b35cfe1c",
+  1283
+ ],
+ "production/CarloGavazzi/EM3xx_ET3xx/WebdynSun/MET_CarloGavazzi_EM3xx_ET3xx_Generic.ini": [
+  "158ed1fc4a643d24bdff93c847e084e83a4a22f14331fb83e6c6898ff184a391",
+  3067
+ ],
+ "production/CarloGavazzi/EM530_EM540/WebdynSun/MET_CarloGavazzi_EM530_EM540_Generic.ini": [
+  "4be25e0629ddbcb88feb07ea8ec5a3cecde23deee18f9f82b89392d36efd42ae",
+  6724
+ ],
+ "production/CarloGavazzi/WM15/WebdynSun/MET_CarloGavazzi_WM15_Generic.ini": [
+  "760d779a1a79a4aae5b147d7aba250651dc5016327fbe60dbb06fa066a7b18f6",
+  1493
+ ],
+ "production/CarloGavazzi/WM20/WebdynSun/MET_CarloGavazzi_WM20_Generic.ini": [
+  "569d09f0adee9bbb4fd139cc45f7c5ea1aab1417bee59672843a7bdd7b6c0c7c",
+  2118
+ ],
+ "production/CarloGavazzi/WM50/WebdynSun/MET_CarloGavazzi_WM50_Generic.ini": [
+  "4d2b65a6227cbb8318dbd1a73b58b4430b0238d43114013b5ac7ed438cbf182b",
+  13179
+ ],
+ "production/Cefem/DEF_GridMeterChauvinArnouxUlysTT/WebdynSun/MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_Generic.ini": [
+  "473ba78ac1ff2b41a4f1e0ff54e577be489f5fc8b7480bfb6dcececf0eaf7a3f",
+  1034
+ ],
+ "production/Cefem/DEF_InverterTrioSun/WebdynSun/INV_Cefem_DEF_InverterTrioSun_Generic.ini": [
+  "38b70d43e473b4638acef23a2ba7d62b4fca845b7cdd288ce3aabc74514737d5",
+  1927
+ ],
+ "production/Cefem/DEF_InverterTrioSun36KVA/WebdynSun/INV_Cefem_DEF_InverterTrioSun36KVA_Generic.ini": [
+  "b2d9d19ad36cbd0598b32c9960fdc2bbdb41cc1f2d239b8880c28ca2e8fb1d38",
+  2378
+ ],
+ "production/Cefem/Modbus_TrioSunTrioTop/WebdynSun/INV_Cefem_Modbus_TrioSunTrioTop_Generic.ini": [
+  "611d6d2d9e2ed68e00fd347f93fd820330b6caa6af6008c79b5f55ede7730549",
+  2971
+ ],
+ "production/Cefem/Table_Modbus/WebdynSun/INV_Cefem_Table_Modbus_Generic.ini": [
+  "dda3bd59b9574400c9cf7aafe88f86e0376ce358572616989cfc73b06dd2d6ac",
+  1775
+ ],
+ "production/ChauvinArnoux/ULYS-TT_M/WebdynSun/MET_ChauvinArnoux_ULYS-TT_M_Generic.ini": [
+  "dfda2379d149195959aec907273779d505fe3179141a5f426ecdf9bc25cc3b15",
+  1395
+ ],
+ "production/ChauvinArnoux/ULYS_FLEX/WebdynSun/MET_ChauvinArnoux_ULYS_FLEX_Generic.ini": [
+  "47680ea5a22c2432beae13e9c318ab7c6ee4c460a9e9ef94c9f018bf70a082f3",
+  6680
+ ],
+ "production/ChauvinArnoux/Ulys_TT-M/WebdynSun/MET_ChauvinArnoux_Ulys_TT-M_Generic.ini": [
+  "473ba78ac1ff2b41a4f1e0ff54e577be489f5fc8b7480bfb6dcececf0eaf7a3f",
+  1034
+ ],
+ "production/Chint/CPS_100_125K/WebdynSun/INV_Chint_CPS_100_125K_Generic.ini": [
+  "b8951a3c6fbbfcc9d138198b3c93c3682075298b9304e199a9522069c8ac0f9e",
+  12920
+ ],
+ "production/Chint/CPS_275K_12Boost/WebdynSun/INV_Chint_CPS_275K_12Boost_Generic.ini": [
+  "8b4a1c1e43d74d789c224adf4b99cee4fa56aaea554605da22ef9465d630c9ba",
+  17182
+ ],
+ "production/Chint/CPS_50_60K/WebdynSun/INV_Chint_CPS_50_60K_Generic.ini": [
+  "e26cac08d3109df3ec5e3bf9afbe3fb995d17ca278dcbf88279318093b92b806",
+  5169
+ ],
+ "production/Chint/DDSU666/WebdynSun/MET_Chint_DDSU666_Generic.ini": [
+  "b32323a429cea56ed8cc5d3a8f8fa0de9d7dd7a7a9aefee5d0255a84616f25d9",
+  1252
+ ],
+ "production/Chint/DTSU666/WebdynSun/MET_Chint_DTSU666_Generic.ini": [
+  "7576d43e5f88697c828c94b3ec949e358d05d6faa1bbb505d98e0626cec02c7d",
+  3172
+ ],
+ "production/Chint/DTSU666_H/WebdynSun/MET_Chint_DTSU666_H_Generic.ini": [
+  "f8e6bbc2ea3874552920b6432012a5055de6f741ae634aedfa418cb7ecac2548",
+  1417
+ ],
+ "production/Chint/NM8N_MCCB/WebdynSun/OTH_Chint_NM8N_MCCB_Generic.ini": [
+  "42fd1e1a669d044dcbfcd400f64e4a0686479d2bc856c473956495fdf344ef90",
+  2044
+ ],
+ "production/Circutor/CEM_C31/WebdynSun/MET_Circutor_CEM_C31_Generic.ini": [
+  "0accf01dec0ef0d42c4809ace22a1300fcff2860fb8d803610746900bc021926",
+  1906
+ ],
+ "production/Circutor/CVME3MINI/WebdynSun/MET_Circutor_CVME3MINI_Generic.ini": [
+  "7c2f588168f79c8f746813ef7027ef175f1116f4ca95f3a79ea9836a109bbb9f",
+  1630
+ ],
+ "production/Circutor/CVM_C10/WebdynSun/MET_Circutor_CVM_C10_Generic.ini": [
+  "4b4f83668cdc5976d21f4dc7622bc1116b139039bde228f25b4061d2ddb2792c",
+  2549
+ ],
+ "production/Circutor/MODBUS_PM/WebdynSun/MET_Circutor_MODBUS_PM_Generic.ini": [
+  "505f696a13c4213b48e682cd1b938ae8a4d3f761f42bba3cc79f564b74c053b3",
+  1779
+ ],
+ "production/CyberPower/1-Phase/WebdynSun/INV_CyberPower_1-Phase_Generic.ini": [
+  "8b42c8310f9331d433d1fabb038152f26e1645c62a99811a4db59bc3baedbff0",
+  3953
+ ],
+ "production/CyberPower/3-Phases/WebdynSun/INV_CyberPower_3-Phases_Generic.ini": [
+  "66f437081b906c3344352097b7226469269c825b56998e83e9f29b167cd8e5d1",
+  3611
+ ],
+ "production/CyberPower/50000ETL/WebdynSun/INV_CyberPower_50000ETL_Generic.ini": [
+  "54626c9d497dbd51aa070674ef945d682f4fd92e1ee8a984364b9c0ce11d4ccf",
+  3818
+ ],
+ "production/CyberPower/CPSHB6000/WebdynSun/INV_CyberPower_CPSHB6000_Generic.ini": [
+  "1a1b2136257db9beef98cf7b4bde60b3a630eebc0ddc48f43cf8086d23ca9206",
+  5314
+ ],
+ "production/CyberPower/CPSPV120K_140K/WebdynSun/INV_CyberPower_CPSPV120K_140K_Generic.ini": [
+  "ccb52063e640f2a2e2b13dfa8f0b085a83f07e0999fcf7d2215919aad60005e5",
+  11738
+ ],
+ "production/CyberPower/Cyberpower3Ph_50000ETL/WebdynSun/OTH_CyberPower_Cyberpower3Ph_50000ETL_Generic.ini": [
+  "c2cfce6362c73e6e531987aedd8dd95c84c5d0c598bbcfb3d82ac431977da5ad",
+  3756
+ ],
+ "production/CyberPower/GENERIC/WebdynSun/INV_CyberPower_GENERIC_Generic.ini": [
+  "dfc466dcd1dcb4ab708129d642e121e81cff7b11a86e867586863bb2863c6de0",
+  11733
+ ],
+ "production/DENT/PowerScout_3037/WebdynSun/MET_DENT_PowerScout_3037_Generic.ini": [
+  "6de9a0b587000fb07d0fd92304c70d49886b165bff56b33f9fd90d4b7badb2e0",
+  10287
+ ],
+ "production/Danfoss/VLT_FC_Series/WebdynSun/OTH_Danfoss_VLT_FC_Series_Generic.ini": [
+  "f32f559272b42e4c1abebab0735d4d000f782bbc2c86268e1eb01df89ebef546",
+  1590
+ ],
+ "production/Delta/1043_Ur/WebdynSun/INV_Delta_1043_Ur_Generic.ini": [
+  "83a09f2de9b20706aaae5937442f9a13c80561a2772949ea86095c19c0d8dc3b",
+  36600
+ ],
+ "production/Delta/2962CASTELSOLTISNERATPM_Delta/WebdynSun/INV_Delta_2962CASTELSOLTISNERATPM_Delta_Generic.ini": [
+  "68baa80c96e0622514e7f11bc2df4192be01adc917774f627f6b224839f5caea",
+  58870
+ ],
+ "production/Delta/6409FORSANS_SunSpec/WebdynSun/INV_Delta_6409FORSANS_SunSpec_Generic.ini": [
+  "8ddeffe672c0205b40f5ec272bbc751f55312790515eefcb90f2533d9b27c3ef",
+  53989
+ ],
+ "production/Delta/866LABATJ173PM_Delta/WebdynSun/INV_Delta_866LABATJ173PM_Delta_Generic.ini": [
+  "2d283316dd9ff3b7d7c004a8a62495d3581c330ccb3e27ec212230c765eec1a7",
+  58870
+ ],
+ "production/Delta/AIMAR11_inverter/WebdynSun/INV_Delta_AIMAR11_inverter_Generic.ini": [
+  "bdca1e5ac7802b6c96dc3dd269249aa52a84e1542dbf248941d5dc35728be8cd",
+  13853
+ ],
+ "production/Delta/ConfigModel/WebdynSun/OTH_Delta_ConfigModel_Generic.ini": [
+  "9fa2cca419f40ad87167617b40a1e2c63ba341112409be3d2659efbcc26032d1",
+  3983
+ ],
+ "production/Delta/M100A_280/WebdynSun/OTH_Delta_M100A_280_Generic.ini": [
+  "a588030c72a051afe7405b8f646ab8c33ca951b233ed267cc8ebef8329ace7a9",
+  43245
+ ],
+ "production/Delta/M100A_280_Strings/WebdynSun/INV_Delta_M100A_280_Strings.ini": [
+  "ff6f7d8fab98838c9ea58619d808c1220304a55a50b473e9b4df75322e3d5f9a",
+  2592
+ ],
+ "production/Delta/M100A_280_SunSpec/WebdynSun/INV_Delta_M100A_280_SunSpec.ini": [
+  "1ec75c49493fe1c637fd2c5e688ca896a47e7f476fcd6f701a3e345c946ff38f",
+  5077
+ ],
+ "production/Delta/M15A-flex_COM115/WebdynSun/OTH_Delta_M15A-flex_COM115_Generic.ini": [
+  "cf42467ba37ce0a0ad7dd970778b1f9d1ae35595c8b1de950ba8f4963d54421f",
+  40511
+ ],
+ "production/Delta/M15A_Flex_Strings/WebdynSun/INV_Delta_M15A_Flex_Strings.ini": [
+  "305846529d7ba8fdc752d57a849b02b41725d77485971d32f47f796fcb0933f6",
+  1030
+ ],
+ "production/Delta/M15A_M30A_Flex_SunSpec/WebdynSun/INV_Delta_M15A_M30A_Flex_SunSpec.ini": [
+  "2ee767c25fa0ce6f848212b4416c2a53c06b28705b73d21c5d605a6179883e84",
+  3996
+ ],
+ "production/Delta/M30A_COM147/WebdynSun/OTH_Delta_M30A_COM147_Generic.ini": [
+  "31acad90f1feb9c5a9a951e915dbced72143d0ea48b42e8ba7b715af14b8bdf8",
+  24275
+ ],
+ "production/Delta/M30A_Flex_Strings/WebdynSun/INV_Delta_M30A_Flex_Strings.ini": [
+  "f16bba8fe0bf7d1e86de76f30c7a5c811b8f520adabb4536b37097f83c35a815",
+  1288
+ ],
+ "production/Delta/M50A_COM139/WebdynSun/OTH_Delta_M50A_COM139_Generic.ini": [
+  "8b108786bae3ad6249d6a410e98f02338cfbaff4e81e409d63df2b5847574710",
+  23801
+ ],
+ "production/Delta/M50A_Flex_Strings/WebdynSun/INV_Delta_M50A_Flex_Strings.ini": [
+  "8b4d0707c22e7cbe015d9b9ae4fe2d4af528dd4be91c709c418b7c371d2c6b08",
+  2068
+ ],
+ "production/Delta/M50A_Flex_SunSpec/WebdynSun/INV_Delta_M50A_Flex_SunSpec.ini": [
+  "f69d46303db1c2f2689bd35f8dffb2db4cf2196de57dc6d622554d2b94718859",
+  4584
+ ],
+ "production/Delta/M70A_COM01.20/WebdynSun/OTH_Delta_M70A_COM01.20_Generic.ini": [
+  "d2a20f708e40f292b258dc2ffa8cb29589ac687ab9af060ed212a5863f2cde75",
+  42145
+ ],
+ "production/Delta/M70A_Flex_SunSpec/WebdynSun/INV_Delta_M70A_Flex_SunSpec.ini": [
+  "b36445548836f0f32923bf64f922cd6235c2ca1c3e353cc6943e6100d81d2e6d",
+  4590
+ ],
+ "production/Delta/M70A_Strings/WebdynSun/INV_Delta_M70A_Strings.ini": [
+  "04fdd56f663a1077ee8f4e7b58c81e7833c1777510cb0620f3b139822ea7b7a0",
+  2854
+ ],
+ "production/Delta/M70A_SunSpec/WebdynSun/INV_Delta_M70A_SunSpec.ini": [
+  "04f103f45bdea2d05ce7a10ed8301c03d2107d6335b7c7846a8e51c15f1606c4",
+  4456
+ ],
+ "production/Delta/MARKET_SunSpec/WebdynSun/INV_Delta_MARKET_SunSpec_Generic.ini": [
+  "3b03752d6e662933c9675b3ea16e205a868d67706c43c5c33098b8cfed88a3ef",
+  39385
+ ],
+ "production/Delta/MODBUS_DELTA/WebdynSun/INV_Delta_MODBUS_DELTA_Generic.ini": [
+  "25b864ca0a11bd257c74178f649a0e06ec0014a6cb46767eda9b7b0010bc559e",
+  22939
+ ],
+ "production/Delta/M_Series_Controls/WebdynSun/INV_Delta_M_Series_Controls.ini": [
+  "acbbb28e5ce08e1b61beace6644c081bd1383a539dc9d88f993a8c1621ef1ec6",
+  1048
+ ],
+ "production/Delta/RPI_M30A_SunSpec/WebdynSun/INV_Delta_RPI_M30A_SunSpec.ini": [
+  "030f43b1f5e0e9fc006d3de9c2872f49a4f1521cb31f332f883ca9ffce76df5c",
+  3586
+ ],
+ "production/Delta/RPI_M50A_Controls/WebdynSun/INV_Delta_RPI_M50A_Controls.ini": [
+  "cb2c82c62924d54b56f837f7706668d3d582b9af672aa9ea67189c990004f78a",
+  1036
+ ],
+ "production/Delta/RPI_M50A_SunSpec/WebdynSun/INV_Delta_RPI_M50A_SunSpec.ini": [
+  "f55d7540cc3df590ff7abb2adf895404e0065a967d0909354089eda92101359c",
+  3387
+ ],
+ "production/Delta/SunSpec_Inverter/WebdynSun/INV_Delta_SunSpec_Inverter_Generic.ini": [
+  "a5f41bbfcff7576b6efc4f8f899aece7c75e74ccc9bc3f221967f54f07bf90c5",
+  36684
+ ],
+ "production/Delta/Sunspec/WebdynSun/INV_Delta_Sunspec_Generic.ini": [
+  "9300721076af55a6804a742e70febca5e0dabdd2d534c0cc9b4a5006de2d4c05",
+  22111
+ ],
+ "production/Delta/Sunspec_Light/WebdynSun/INV_Delta_Sunspec_Light_Generic.ini": [
+  "d31729d7aec312194d4fa5de9bbab748ac01a94296ad9fc217018f8d8ac73b52",
+  3084
+ ],
+ "production/Delta/Sunspec_forM30-50AandM88H/WebdynSun/OTH_Delta_Sunspec_forM30-50AandM88H_Generic.ini": [
+  "9d8e8fc4df4c44beea6050e0f02f63abab41b55e49f188ed55b7c9a823e19f57",
+  1733
+ ],
+ "production/Delta/Sunspec_protocol/WebdynSun/OTH_Delta_Sunspec_protocol_Generic.ini": [
+  "84638cc67ebe22bf1f92487676d3fc6884d93fa369fc9bea61e46c790411e5c3",
+  5063
+ ],
+ "production/Delta/TechniqueSolaire_INI/WebdynSun/OTH_Delta_TechniqueSolaire_INI_Generic.ini": [
+  "c9a04521b5c194ccb2f494a5b40ce711296c6118797df4c2cd987d0a7ccc7066",
+  41730
+ ],
+ "production/Delta/protocol_v1.11/WebdynSun/OTH_Delta_protocol_v1.11_Generic.ini": [
+  "e70a0324793ed8aa3911fdd8fdcbdd844ba293275ac924f918221e6f8b73d4ab",
+  2882
+ ],
+ "production/Delta/protocol_v1/WebdynSun/OTH_Delta_protocol_v1_Generic.ini": [
+  "f65c9f61bc45e11555cba27975c3b8904a43bbba3c281727053bb082498cdce1",
+  1662
+ ],
+ "production/DeltaOhm/HD523D/WebdynSun/SEN_DeltaOhm_HD523D_Generic.ini": [
+  "d2ad69aa4ba077349f38de761394a24e569fb1eec28b4d2c7a3b0f79a5df7c0b",
+  1177
+ ],
+ "production/DeltaOhm/LP_PYRA/WebdynSun/SEN_DeltaOhm_LP_PYRA_Generic.ini": [
+  "73eddaa8430411ac0cfa4a7accdf3e846fb1f976f15683da3bf0ccc645778de6",
+  654
+ ],
+ "production/Deye/GENERICreg-1/WebdynSun/INV_Deye_GENERICreg-1_Generic.ini": [
+  "6847fd041c05f9e53f7bdcf380f5243e97de3f8fc50ca56978ad70487c73aa99",
+  4091
+ ],
+ "production/Deye/GENERICreg1/WebdynSun/INV_Deye_GENERICreg1_Generic.ini": [
+  "8cc64f1a78a11dbe78e9416b310c5fe45b85a8ea552264c80bce734149361272",
+  4092
+ ],
+ "production/Deye/Generic/WebdynSun/OTH_Deye_GENERIC_Generic.ini": [
+  "80780c20464a66fd41a3f7936b1edca1515abe8da02dc3f9bcaa87bab3025a82",
+  4091
+ ],
+ "production/Deye/Modbus_-Required/WebdynSun/MET_Deye_Modbus_-Required_Generic.ini": [
+  "262580d427fec622ae3a6a110b17894751671aadbfe796fd1dba39e543fccda4",
+  23278
+ ],
+ "production/Deye/SUN_0820_Controls/WebdynSun/INV_Deye_SUN_0820_Controls.ini": [
+  "1d7193e05c3f72cd55314ba2602235f87d7425e94004a87e996f01839c68ded1",
+  923
+ ],
+ "production/Deye/SUN_0820_SunSpec/WebdynSun/INV_Deye_SUN_0820_SunSpec.ini": [
+  "bde2ae6dcfa223371d7399aa65816d076be493152f53143724435decf79432fc",
+  3151
+ ],
+ "production/Deye/SUN_Hybrid_1Ph_V118/WebdynSun/INV_Deye_SUN_Hybrid_1Ph_V118_Generic.ini": [
+  "4c5c917bd92e4f40065e32612e11841d7f7fb52097c5271496109d6697382427",
+  6429
+ ],
+ "production/Deye/SUN_Microinverter_V118/WebdynSun/INV_Deye_SUN_Microinverter_V118_Generic.ini": [
+  "362a3aa5574c832fad072fb0b2d477d7693d019262a9397929345cf296ed7f5c",
+  2328
+ ],
+ "production/Deye/SUN_String_V118/WebdynSun/INV_Deye_SUN_String_V118_Generic.ini": [
+  "9a305c43755fb239303b9670bfef43aa08f9aa736b120d7b5a4701e3006d3223",
+  16780
+ ],
+ "production/Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSun/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.ini": [
+  "cf16983d8a4611c9fe50d5f7ac8dc5b0fbd69f7b65dfdd99199ccc83cebe2b15",
+  12566
+ ],
+ "production/Dyness/DH_Series/WebdynSun/BAT_Dyness_DH_Series_Generic.ini": [
+  "1802c1b5baf00ebc9a35e8052593fe7b047cfa1d613a35df3af915ade48fd4b2",
+  53818
+ ],
+ "production/EDMI/Mk6/WebdynSun/MET_EDMI_Mk6_Generic.ini": [
+  "cee6d7a2f951cbc45b8534cd5c432c2b274787b75d927b94c3336a86c07c6d26",
+  6490
+ ],
+ "production/EE_Elektronik/EE210_Float32/WebdynSun/SEN_EE_Elektronik_EE210_Float32_Generic.ini": [
+  "dcbc5221ea9c5565c76d03d8b2d7ad189237a2b248ecffc447e0e6a164014b10",
+  729
+ ],
+ "production/EE_Elektronik/EE210_Int16/WebdynSun/SEN_EE_Elektronik_EE210_Int16_Generic.ini": [
+  "f544c131ac284881151115c851cfbfbd4c0152f18ced2c4a711f9d952e7bb6bc",
+  752
+ ],
+ "production/EKO/MS40/WebdynSun/SEN_EKO_MS40_Generic.ini": [
+  "ed389d9469cbe2b488d965a51c7c3f545af98d75891cf61116fcd7409e88d301",
+  2689
+ ],
+ "production/EKO/MS80/WebdynSun/SEN_EKO_MS80_Generic.ini": [
+  "777092d0617eb236f93872926f55d57be513859cd609253a8686f255c2b2cdec",
+  2135
+ ],
+ "production/Eastron/SDM120_Modbus/WebdynSun/MET_Eastron_SDM120_Modbus_Generic.ini": [
+  "3d072e023f513a0927c4765223167e64781da22a248735a23f247720a967ac23",
+  1802
+ ],
+ "production/Eastron/SDM230_Modbus/WebdynSun/MET_Eastron_SDM230_Modbus_Generic.ini": [
+  "b568455a16d83fc4eb5dd3cd563ebb33ca9c58ffbb000dda9c25281f3984a292",
+  1941
+ ],
+ "production/Eastron/SDM630MCT/WebdynSun/MET_Eastron_SDM630MCT_Generic.ini": [
+  "eda47a1d1462c3f5f9071d7e54f12af2d5b4c695a863ce9bd3c534aaffd82b5d",
+  6307
+ ],
+ "production/Eastron/SDM630_Modbus_V2/WebdynSun/MET_Eastron_SDM630_Modbus_V2_Generic.ini": [
+  "f0ca2753711d76f9d05cee7e610219751c8c9023be7992f2fdf90c6cdb8ee195",
+  2299
+ ],
+ "production/Eastron/SDM72D_M/WebdynSun/MET_Eastron_SDM72D_M_Generic.ini": [
+  "6ecf052ff3152df43913864574381e54f1bbc40bf1d7a9291c8107b65fcda9c5",
+  2449
+ ],
+ "production/Eastron/SMART-X96-5E/WebdynSun/INV_Eastron_SMART-X96-5E_Generic.ini": [
+  "a6bd716e9c58cf9a8a1110b4e3ebac6653fd5f1f752687846409f689676ed7f9",
+  11076
+ ],
+ "production/EcoAdapt/MODBUS_PowerElec6/WebdynSun/MET_EcoAdapt_MODBUS_PowerElec6_Generic.ini": [
+  "4681dcbba54263798d9ae9d69b60219d74c696adb9f32ff51381e677af87a770",
+  27330
+ ],
+ "production/EcoAdapt/POWERELEC_6/WebdynSun/MET_EcoAdapt_POWERELEC_6_Generic.ini": [
+  "fb695d0a7f3eb2a1b15360028d4b9e7b01da04561c49e596e219ce9a3bad0784",
+  10962
+ ],
+ "production/EcsOptec/ECS_Generic/WebdynSun/MET_EcsOptec_ECS_GENERIC_Generic.ini": [
+  "e0d0d4ccb0ea3906bc09dffdd9530a0acde648f15fb1f7ea64e0b12945d142b0",
+  3891
+ ],
+ "production/Efacec/Efasolar/WebdynSun/INV_Efacec_Efasolar_Generic.ini": [
+  "76399f8a7342f64dfff9f9c63d3c079c6c3a7bc8edcdeace2184ff005b4eae95",
+  5390
+ ],
+ "production/Efacec/Exemplo_de/WebdynSun/OTH_Efacec_Exemplo_de_Generic.ini": [
+  "c2a9f06b9f5e9bb20e52b7cec2e19b47627fe44c000c2d65c6f16f4f28b6e55c",
+  1881
+ ],
+ "production/Efacec/PV250HE_PV375HE/WebdynSun/INV_Efacec_PV250HE_PV375HE_Generic.ini": [
+  "ed689e28ab3198c3761377696a04f4a829283af43105ac62490cf441d0a7d963",
+  6260
+ ],
+ "production/Efacec/PV550_Efacec/WebdynSun/INV_Efacec_PV550_Efacec_Generic.ini": [
+  "62dca2aff90065ee876b4ffc5e5b60cc12728f507cc93badf506f90b94f56bb9",
+  11554
+ ],
+ "production/Efacec/ntu-pv500.mbmap-0.2.3/WebdynSun/OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.ini": [
+  "d19479a41b0536c4696f9380277583a85c1fb258f05eaf99f026b64d5f042381",
+  8744
+ ],
+ "production/Eflex4u/OTMETRIC_EFLEX4U/WebdynSun/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.ini": [
+  "a7224ce1dc115e0d2c1e2e273746db8ffeb010cafbac9c4d48e2b360eff0173a",
+  19401
+ ],
+ "production/Elster/A1800/WebdynSun/MET_Elster_A1800_Generic.ini": [
+  "dc01b954a5fa5f8a37fbfffceb91b988354eb1cb1f357a15fc9e47706d219568",
+  6352
+ ],
+ "production/Emu/EMUELECTRONIC_EMUPROFESSIONAL/WebdynSun/MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL_Generic.ini": [
+  "272159546ca41767124a047a4bad418a0f7eaf2a967b1e863fe9a3b6de280342",
+  9643
+ ],
+ "production/Emu/PROFESIONNAL-II/WebdynSun/MET_Emu_PROFESIONNAL-II_Generic.ini": [
+  "773f000c2dcf18d027641dfd4009555e98d414ea44e46450aa48923ffd825c5a",
+  16437
+ ],
+ "production/Enerfox/FXM-210-XXX/WebdynSun/MET_Enerfox_FXM-210-XXX_Generic.ini": [
+  "56a2b3ba9dfe96d459ada0a0925e557f4ec677f0679493d72ffd4e4f16a418b1",
+  3641
+ ],
+ "production/Finder/7M24/WebdynSun/MET_Finder_7M24_Generic.ini": [
+  "9e512daaebce9619dfd17a211c1d09e1f453ec7aacc5125305451aaccd4e0473",
+  1351
+ ],
+ "production/Finder/7M38/WebdynSun/MET_Finder_7M38_Generic.ini": [
+  "decd6c5cd7231867ebad1751b5de6dffe9e82f01e7ffb0876e5acc92b0798423",
+  1682
+ ],
+ "production/FoxESS/Battery_HV_ECS_EP_Mira/WebdynSun/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.ini": [
+  "46e1d72b084527e993e663c6d6979f1d88f36dc1c4deb6c78c218aeccbbe0939",
+  3307
+ ],
+ "production/FoxESS/Commercial_V1_05/WebdynSun/INV_FoxESS_Commercial_V1_05_Generic.ini": [
+  "45d0758f46d348f8d8a26b352815b8be4eb878ef7d7400db0bde06dde7e0707e",
+  18866
+ ],
+ "production/FoxESS/G_MAX/WebdynSun/BAT_FoxESS_G_MAX_Generic.ini": [
+  "e5bc3f595df408dc03e07c8c48e699da587d075efc4111bd423025604ebb62be",
+  126971
+ ],
+ "production/FoxESS/H1_G1_AC1/WebdynSun/INV_FoxESS_H1_G1_AC1_Generic.ini": [
+  "33d72a614758a3821220c05984a3b9577eb40f3a7d498094dd7c88612a2ed6dc",
+  8382
+ ],
+ "production/FoxESS/H1_G2_P1/WebdynSun/INV_FoxESS_H1_G2_P1_Generic.ini": [
+  "8dc82c49903de96735a881a22ef5ce46a5093aeb95067fc79304ab4f97bf1870",
+  3759
+ ],
+ "production/FoxESS/H3/WebdynSun/INV_FoxESS_H3_Generic.ini": [
+  "dc7155d9ddd8c98ad3e8062934a7b79290e8dbfb46b98817a1d0a472f4a91b59",
+  3473
+ ],
+ "production/FoxESS/P3_H3_Pro/WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini": [
+  "4550aff1869e1a31e98576ef72878bbd24a7f203f17436643a9c0148d4f744d0",
+  95362
+ ],
+ "production/FoxESS/P3_H3_Smart_Common/WebdynSun/INV_FoxESS_P3_H3_Smart_Common_Generic.ini": [
+  "7c6ff97d5fabb9c61efb490e73c9e249ca6b165c9082aa3046f8b5db33bc2bc1",
+  9041
+ ],
+ "production/FoxESS/R_Series/WebdynSun/INV_FoxESS_R_Series_Generic.ini": [
+  "0d083734a6a88b6ad9cef3673e39b762c861d1737a404f67608f410e24ba1ae0",
+  39304
+ ],
+ "production/FoxESS/R_V_H3plus_GmaxPlus/WebdynSun/INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.ini": [
+  "2ba83b351fbbb75c6f6e147d7dabbd88ebe19cffd84c8c053e1f2eee69e92139",
+  5652
+ ],
+ "production/Fronius/Argeno_Controls/WebdynSun/INV_Fronius_Argeno_Controls.ini": [
+  "6ded011f642a51431c3454b987ceabcda7699744d00c4a45e1f24a8732fd0090",
+  1792
+ ],
+ "production/Fronius/Argeno_DER_700/WebdynSun/INV_Fronius_Argeno_DER_700.ini": [
+  "a34d386c7caddc3eee4b42d94bea261544b50c6248be8d51ad5d08bd2c35e5f9",
+  12123
+ ],
+ "production/Fronius/Argeno_Register/WebdynSun/OTH_Fronius_Argeno_Register_Generic.ini": [
+  "eb530cbf31071a690f2100f001e46c4732916023d611157219ff9b3196b4bec8",
+  90963
+ ],
+ "production/Fronius/Argeno_SunSpec_Float/WebdynSun/INV_Fronius_Argeno_SunSpec_Float.ini": [
+  "34713eb249bddaeb9ee5ad449b139a1a5d11ac75a8086b1c3e2b31548b29288c",
+  10136
+ ],
+ "production/Fronius/Argeno_SunSpec_IntSF/WebdynSun/INV_Fronius_Argeno_SunSpec_IntSF.ini": [
+  "e082bee89cb9369daf5760356cfed515447aa3eb9e01bb47b676b37d82602ef6",
+  10541
+ ],
+ "production/Fronius/Card/WebdynSun/SEN_Fronius_Card_Generic.ini": [
+  "c843b7a35ded771946eec881e313f06678b8733ef46ae9114f1f9767d7b6b7a4",
+  1987
+ ],
+ "production/Fronius/ECO_Series/WebdynSun/INV_Fronius_ECO_Series_Generic.ini": [
+  "e1920493475811de0be9ed74c0b9d9afc5e943e336f036a71ea3b1355cc994af",
+  8032
+ ],
+ "production/Fronius/Gen24_Primo_Float/WebdynSun/INV_Fronius_Gen24_Primo_Float.ini": [
+  "b781a097575fd4d574e6ba3c99fb8740d102805dd166ae7ca33002c7e816cbe1",
+  4650
+ ],
+ "production/Fronius/Gen24_Primo_IntSF/WebdynSun/INV_Fronius_Gen24_Primo_IntSF.ini": [
+  "e2b8612f9722352f09e11e084d305597b7932c42a97f5bffe2fa30bce294be9e",
+  5025
+ ],
+ "production/Fronius/Gen24_Primo_Symo_Storage_Float/WebdynSun/INV_Fronius_Gen24_Primo_Symo_Storage_Float.ini": [
+  "f0a8d07e8683aa004de12645092ba05f316fcd70ec2f6deac8b0cf1913caa38a",
+  2537
+ ],
+ "production/Fronius/Gen24_Primo_Symo_Storage_IntSF/WebdynSun/INV_Fronius_Gen24_Primo_Symo_Storage_IntSF.ini": [
+  "2024975701fda6ebf7c7dca7781364fc5bfa2fbdb64e8e92460df22ef36775b4",
+  2537
+ ],
+ "production/Fronius/Gen24_Symo_Float/WebdynSun/INV_Fronius_Gen24_Symo_Float.ini": [
+  "bc57337e1fa3f5d4b1a64521bd1a44c7d3f6964245fe45e4b73495db21b476ce",
+  4870
+ ],
+ "production/Fronius/Gen24_Symo_IntSF/WebdynSun/INV_Fronius_Gen24_Symo_IntSF.ini": [
+  "865dd49f3ac8161d7a60c99243b99fcaba98db35ea2896089353d2da4d2d366a",
+  5180
+ ],
+ "production/Fronius/IG_Sensor_Card_SunSpec/WebdynSun/SEN_Fronius_IG_Sensor_Card_SunSpec.ini": [
+  "68e0d605697a1dc25b84c4f6a99921a490e017fde72e4215335e80171f7c5cea",
+  1165
+ ],
+ "production/Fronius/IG_String/WebdynSun/OTH_Fronius_IG_String_Generic.ini": [
+  "d0611855f1984b4ec18780e606da0d9b5b0c747debad1df4a0e752f3457095d9",
+  2919
+ ],
+ "production/Fronius/IG_String_Control_SunSpec/WebdynSun/OTH_Fronius_IG_String_Control_SunSpec.ini": [
+  "473ecd92f7b4d643524678d1c302c6196c5f029752e1b4eeb3214efbced8e028",
+  2168
+ ],
+ "production/Fronius/Register_Map/WebdynSun/MET_Fronius_Register_Map_Generic.ini": [
+  "c8cc34ff92080279d8a55d5a11d5745ff1045e9c7452c89f75838acbaf854a8e",
+  5346
+ ],
+ "production/Fronius/SmartMeter_TS/WebdynSun/MET_Fronius_SmartMeter_TS_Generic.ini": [
+  "1345e675604f4b1d088804884e333a6110ff0547a6feb8217cdf4246eec8e7a0",
+  5283
+ ],
+ "production/Fronius/Smart_Meter/WebdynSun/MET_Fronius_Smart_Meter_Generic.ini": [
+  "19eea25dc85abf14a988faf5b06867af9572fe677441b27dbc1c222c54f1b2d4",
+  8320
+ ],
+ "production/Fronius/Smart_Meter_1Ph_Float/WebdynSun/MET_Fronius_Smart_Meter_1Ph_Float.ini": [
+  "17685cbce5287011e97bed39ff0612730e1060ba07e272dca292b1022a0e9e90",
+  1862
+ ],
+ "production/Fronius/Smart_Meter_3Ph_Float/WebdynSun/MET_Fronius_Smart_Meter_3Ph_Float.ini": [
+  "4d89c269233b69320a1bffcdd2d8d065e5a567fd4493c2e81e29f7d21b4340dc",
+  2555
+ ],
+ "production/Fronius/SunSpec_Controls_Float/WebdynSun/INV_Fronius_SunSpec_Controls_Float.ini": [
+  "c5044f49e34bf702c5f7393e071c4674fe871ef18666eab19e248e8621c93fe4",
+  1356
+ ],
+ "production/Fronius/SunSpec_Controls_IntSF/WebdynSun/INV_Fronius_SunSpec_Controls_IntSF.ini": [
+  "3049514d5c0d2dfaea95b1a6f6bf8753736949ea0798c35ada058c70e15ffac7",
+  1356
+ ],
+ "production/Fronius/Sunspec/WebdynSun/INV_Fronius_Sunspec_Generic.ini": [
+  "40874dc2d46784141fe70a71634536a9b32561bba9fb29e8d50341f512949a24",
+  2114
+ ],
+ "production/Fronius/Symo_Primo_Gen24/WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini": [
+  "a5b2be2a92a3b3028b1d990e0ad9ade0fe6df9a71c1fb5a8687c90c855cedd03",
+  21793
+ ],
+ "production/Fronius/Tauro_50-3-D/WebdynSun/INV_Fronius_Tauro_50-3-D_Generic.ini": [
+  "ecdda3717fda7a51eb05169882f13dbd7e4db23983fc00f033a567e0626f8eb9",
+  6440
+ ],
+ "production/Fronius/Tauro_ECO/WebdynSun/INV_Fronius_Tauro_ECO_Generic.ini": [
+  "9880c7a8fe0cc9c8acdf1ba9895c3e095cd5f8c78a8f4c19de20497c88e677f5",
+  17111
+ ],
+ "production/Fronius/Tauro_ECO_Float/WebdynSun/INV_Fronius_Tauro_ECO_Float.ini": [
+  "73dac28a0e5ea9b87e1d91aa6ab0fb7f07bb23134ddbfcdde08658c2fbb671d4",
+  4531
+ ],
+ "production/Fronius/Tauro_ECO_IntSF/WebdynSun/INV_Fronius_Tauro_ECO_IntSF.ini": [
+  "6e1bcf04e642973009f460339a79ffcbd6ad953ae4c46ee779b6e5af02b15109",
+  4958
+ ],
+ "production/Fronius/Tauro_Inverter/WebdynSun/INV_Fronius_Tauro_Inverter_Generic.ini": [
+  "3ca34c3b4d67eec6b7a8c36c71cd389522b18c7307d6924420b3d3388f02e495",
+  8909
+ ],
+ "production/Fronius/Tauro_Verto_3MPPT_Float/WebdynSun/INV_Fronius_Tauro_Verto_3MPPT_Float.ini": [
+  "221b15c6385f7fc991df5281a999c8fe666b6baa424fb1a67c8d4d7701ddf3b0",
+  5228
+ ],
+ "production/Fronius/Tauro_Verto_3MPPT_IntSF/WebdynSun/INV_Fronius_Tauro_Verto_3MPPT_IntSF.ini": [
+  "cec0d7f519583109c82c5317988a5f599c7a5ff422c6a5f86890ca5b91b1f00b",
+  5538
+ ],
+ "production/Fronius/Verto_3MPPT_Storage_Float/WebdynSun/INV_Fronius_Verto_3MPPT_Storage_Float.ini": [
+  "c1a3aed1b5790d5fbb975cfe734b3d045f0fa955f85186c1fb55e80f810675c2",
+  2537
+ ],
+ "production/Fronius/Verto_3MPPT_Storage_IntSF/WebdynSun/INV_Fronius_Verto_3MPPT_Storage_IntSF.ini": [
+  "da955ce8f8d69be31e64d3217ee03b77e881b1f9456a68d2e34abe8bdef24670",
+  2537
+ ],
+ "production/Fronius/Verto_4MPPT_Float/WebdynSun/INV_Fronius_Verto_4MPPT_Float.ini": [
+  "bb37ca2ecab039fb1dd1d48dd85eb2e9957bcce7d9b02c96e31edb23047e8731",
+  5586
+ ],
+ "production/Fronius/Verto_4MPPT_IntSF/WebdynSun/INV_Fronius_Verto_4MPPT_IntSF.ini": [
+  "7736e4e449544fe99cabbb39250335325434b15b797ba9d283a580945936e95a",
+  5896
+ ],
+ "production/Fronius/Verto_4MPPT_Storage_Float/WebdynSun/INV_Fronius_Verto_4MPPT_Storage_Float.ini": [
+  "0826a526adbfa750bb6082935035f391ba34ddbb42def8bffe541b13a28fa417",
+  2537
+ ],
+ "production/Fronius/Verto_4MPPT_Storage_IntSF/WebdynSun/INV_Fronius_Verto_4MPPT_Storage_IntSF.ini": [
+  "72a9a812d7badf05a3e5510703b3d587ebe05ea20255f7c469c67c1810c81f23",
+  2537
+ ],
+ "production/Fronius/Verto_Inverter/WebdynSun/INV_Fronius_Verto_Inverter_Generic.ini": [
+  "25d4f0c458d4ec0323037d245ce83b99c6459d75bc6e5b6ecd7adae1c7fc4b95",
+  12843
+ ],
+ "production/Gamesa/Inverter100KW/WebdynSun/INV_Gamesa_Inverter100KW_Generic.ini": [
+  "f87fbb8a463f7cd414b0856f5dec5d99d593f1f202ccf61d6784ed3230eb2535",
+  1338
+ ],
+ "production/Generic/Generic/WebdynSun/INV_Generic_Generic_Generic.ini": [
+  "50806e76253421ae37694ad878743b0b080ceeaca5a6e20d47f2ab5f65d7613d",
+  4503
+ ],
+ "production/Generic/One/WebdynSun/OTH_Generic_One_Generic.ini": [
+  "cd492a08d00f53fcb37c5dc590d84bd2509370a5e1dddc82d98eaba3ca83d58c",
+  3025
+ ],
+ "production/Generic/modbus_meter/WebdynSun/MET_Generic_modbus_meter_Generic.ini": [
+  "ba6acf28be598d2fb0f8f6c411f07273c2feb0e8805ca1044bfcb21116d4668f",
+  666
+ ],
+ "production/Generic/star/WebdynSun/OTH_Generic_star_Generic.ini": [
+  "7bee3a86b007b3de12ba41ae8a9fe66b7393ad586ef7c52ac244362ada486aa5",
+  2052
+ ],
+ "production/GoodWe/ES-EM-SBP-BP/WebdynSun/INV_GoodWe_ES-EM-SBP-BP_Generic.ini": [
+  "d609eac615048a8be9c79e92207f355e766f05ab301d18a42eff4d5d7556a522",
+  3033
+ ],
+ "production/GoodWe/ES_EM/WebdynSun/INV_GoodWe_ES_EM_Generic.ini": [
+  "7f051bfe9eb01537828b4639ec0243068217fea916b0cbbbfd79eb649646cf32",
+  17270
+ ],
+ "production/GoodWe/ET_EH/WebdynSun/INV_GoodWe_ET_EH_Generic.ini": [
+  "3a244b9d71cd54341157850d4adc3459f027bfd57550a47b23b45b32919acc7f",
+  24830
+ ],
+ "production/GoodWe/ET_Series/WebdynSun/INV_GoodWe_ET_Series_Generic.ini": [
+  "182ee91b550caf91e0dbd43810f42c308f5db16ed6db69f55b45a958c04ac3a5",
+  4845
+ ],
+ "production/GoodWe/EzLogger_Pro/WebdynSun/COM_GoodWe_EzLogger_Pro_Generic.ini": [
+  "4892bd506b25e560daf9a886afb188d2aeba4ed1c5e47f74cceb924d69270b07",
+  1966
+ ],
+ "production/GoodWe/G3_Series/WebdynSun/INV_GoodWe_G3_Series_Generic.ini": [
+  "7c5b774a183217df134ede89e110769019523d3abf06acae797c9c7c29378ad6",
+  7398
+ ],
+ "production/GoodWe/GM1000_GM3000/WebdynSun/MET_GoodWe_GM1000_GM3000_Generic.ini": [
+  "37ce7f0e3485816c721d6807490cd0771ec2a8cf2b0c7c195e122d09f8230c95",
+  1181
+ ],
+ "production/GoodWe/GT-SERIES/WebdynSun/INV_GoodWe_GT-SERIES_Generic.ini": [
+  "e992fc3c765391a0944906936579b625701e89d189210b326938cc5fe13d37b0",
+  5167
+ ],
+ "production/GoodWe/HT1100/WebdynSun/INV_GoodWe_HT1100_Generic.ini": [
+  "77071fe6e6647165f47bd375b2e10fcbc8f84d22b400cceb44927d27dc6574d9",
+  16727
+ ],
+ "production/GoodWe/HT1500/WebdynSun/INV_GoodWe_HT1500_Generic.ini": [
+  "8b0f43390cd0ecc952f6564c59181d1c051952b6b02acc43ba5a9039ecc097a0",
+  17508
+ ],
+ "production/GoodWe/HT_Series/WebdynSun/INV_GoodWe_HT_Series_Generic.ini": [
+  "ad10740008e5325f8053f3fde14dec4845c2f5cd93c6e63181e5beb65ec963eb",
+  17886
+ ],
+ "production/GoodWe/Lynx_Home/WebdynSun/BAT_GoodWe_Lynx_Home_Generic.ini": [
+  "e68727d8fd655d343f2e57cc2b3769d997577e597b473deb0cd545252cacdc16",
+  1331
+ ],
+ "production/GoodWe/MS_DNS/WebdynSun/INV_GoodWe_MS_DNS_Generic.ini": [
+  "2f66557ace63b0e646095668237eb8897cec5b8879ec0dc39c2aa35a0143559a",
+  3246
+ ],
+ "production/GoodWe/MT/WebdynSun/INV_GoodWe_MT_Generic.ini": [
+  "04e3114b30f0ce4a1d5c830a96d902b5abf4a8b94fe507bc9a258a19f71f9a00",
+  5427
+ ],
+ "production/GoodWe/MT_SMT_SDT_G2_V1_1/WebdynSun/INV_GoodWe_MT_SMT_SDT_G2_V1_1_Generic.ini": [
+  "f75d53fb788a8160db5761c055ac1b6282b0fa7739bb231ec74dce97b0754716",
+  8363
+ ],
+ "production/GoodWe/MT_series/WebdynSun/INV_GoodWe_MT_series_Generic.ini": [
+  "68638e64a5f78e0848dcc0cb98efa494c5a2c1e0737f6119b257870b4f0184f1",
+  4110
+ ],
+ "production/GoodWe/Modbus/WebdynSun/INV_GoodWe_Modbus_Generic.ini": [
+  "0ead9ae346cf516a7a23757ad71716e4ec36e5cfc64ffe9bd1e6e92b40459795",
+  2143
+ ],
+ "production/GoodWe/SCB3000/WebdynSun/COM_GoodWe_SCB3000_Generic.ini": [
+  "747622bb789deaf8c02c0e8086c1ce93e2f4cd4cb82264edeba599ccb078958e",
+  2181
+ ],
+ "production/GoodWe/SDTG2/WebdynSun/INV_GoodWe_SDTG2_Generic.ini": [
+  "9f2533d6910e54c761f08b5b3ec2fa93681242933e80f4f6926d93b6366675b3",
+  6622
+ ],
+ "production/GoodWe/SDT_G2/WebdynSun/INV_GoodWe_SDT_G2_Generic.ini": [
+  "003cc193729ee9d110dc5d5a0e8d7c09f754c6fd74a1e3378e815498058fbbf3",
+  3740
+ ],
+ "production/GoodWe/SMT/WebdynSun/INV_GoodWe_SMT_Generic.ini": [
+  "22324e4cc349b3ca02935acabe260abca6681e5e31adddcc1157291f045f92ce",
+  6649
+ ],
+ "production/GoodWe/SMT50K_SMT60K/WebdynSun/INV_GoodWe_SMT50K_SMT60K_Generic.ini": [
+  "c9676e3bac39a56afcf0d116187361989279525d398e6b62154133bf3290e83c",
+  6837
+ ],
+ "production/GoodWe/ThreePhase/WebdynSun/INV_GoodWe_ThreePhase_Generic.ini": [
+  "eb122d718a001f1ff8316f1a115fe7b3ec85d2956a7547f44d838d691d0ea46d",
+  2157
+ ],
+ "production/GoodWe/ThreePhase_Controls/WebdynSun/INV_GoodWe_ThreePhase_Controls.ini": [
+  "642743d62e6f38c791f7cedd9f473bf0ed59a80d18a8a43d5ea89863d726d8d4",
+  990
+ ],
+ "production/GoodWe/ThreePhase_SunSpec/WebdynSun/INV_GoodWe_ThreePhase_SunSpec.ini": [
+  "7d0c78ec891104fd9b13246ae6b962d02b415d12d850817b1dade93fd2face34",
+  4049
+ ],
+ "production/Greenheiss/GH-IT_3-4-9M/WebdynSun/INV_Greenheiss_GH-IT_3-4-9M_Generic.ini": [
+  "7c409244a54bb96455b9baa64c5df05b3298e5aeb9c12f24d77ba5be9bc2823f",
+  16692
+ ],
+ "production/Greenheiss/GH-I_Style/WebdynSun/INV_Greenheiss_GH-I_Style_Generic.ini": [
+  "73cd6ed6f0b085bc6760cc8c58c71d02bfe0706e01104e6e99f1dbc36842a2cb",
+  21469
+ ],
+ "production/Growatt/125kw/WebdynSun/INV_Growatt_125kw_Generic.ini": [
+  "3524ab1f21b3995f30d8bb7c867696708ca31a17f652efeb70a5a95347fbaad3",
+  7003
+ ],
+ "production/Growatt/Generic/WebdynSun/INV_Growatt_Generic_Generic.ini": [
+  "bff3150c72305f60cd644d3fc581cadab06417a5804a604bb9ca110e2f6412c5",
+  41814
+ ],
+ "production/Growatt/MAX1500V_MAX-XLV/WebdynSun/INV_Growatt_MAX1500V_MAX-XLV_Generic.ini": [
+  "9e86a1fb1671359b40139693cf64a888712695ac8d2dedf8332e8182159d62fa",
+  23163
+ ],
+ "production/Growatt/MAX_Series/WebdynSun/INV_Growatt_MAX_Series_Generic.ini": [
+  "3112f2db8a15ea872b23391b44b6de310b2848c15e443e695f431a4089a68f06",
+  1841
+ ],
+ "production/Growatt/MOD_TL3-XH/WebdynSun/INV_Growatt_MOD_TL3-XH_Generic.ini": [
+  "8c3b88cbfcb9ade174c8007f17e55c9c78f5b4cd3fddcdc072d9e279d9aefff6",
+  20393
+ ],
+ "production/Growatt/Modbus/WebdynSun/INV_Growatt_Modbus_Generic.ini": [
+  "6055d1127c66f3acd7bf2c2bed6896c6d57b583447ed8531615878862ae0b7ef",
+  1149
+ ],
+ "production/Growatt/PM_5/WebdynSun/INV_Growatt_PM_5_Generic.ini": [
+  "a30a9049d6b4d83502960c55268518c4aa8ce3376548df91b262af0d10a60ee8",
+  9185
+ ],
+ "production/Growatt/PV_Inverter/WebdynSun/INV_Growatt_PV_Inverter_Generic.ini": [
+  "5d771c948927ee487e3b5f9f823ccaf6eb1fa31fb101a341701946310f887f33",
+  7317
+ ],
+ "production/Growatt/RTU_Protocol/WebdynSun/INV_Growatt_RTU_Protocol_Generic.ini": [
+  "3716e857c263b6049c27de2638a219bfc24b2b17cb83365b66ce2ee2c78f12aa",
+  3017
+ ],
+ "production/Growatt/TL-X_TL-XH/WebdynSun/INV_Growatt_TL-X_TL-XH_Generic.ini": [
+  "a39a81acf153a596027038062be80caf57f6a16d1248d47cdf4e5da636de0221",
+  21165
+ ],
+ "production/Growatt/TL3-X_Series/WebdynSun/INV_Growatt_TL3-X_Series_Generic.ini": [
+  "b2f6e12c485b39ba458ba1c05942ba6f9c4199f56d296949eb732f2fcc413612",
+  18640
+ ],
+ "production/Growatt/W_Growatt/WebdynSun/INV_Growatt_W_Growatt_Generic.ini": [
+  "eca5dee134643e500aac17e15c953213c9223c7c1e230e77fc5c3f48d56f5f3f",
+  41863
+ ],
+ "production/Hager/ECR140D_1P/WebdynSun/MET_Hager_ECR140D_1P_Generic.ini": [
+  "3353a4adc724b5f4f3199aa2a67b6a83614eb872b502e9c9bb42a5cf5a2f7aac",
+  3782
+ ],
+ "production/Hager/ECR180T_3x1P/WebdynSun/MET_Hager_ECR180T_3x1P_Generic.ini": [
+  "eaed7ed2136546ae665388f0a3b934c558236e10687c613a3661b03499ecf169",
+  8114
+ ],
+ "production/Hager/ECR380D_3P/WebdynSun/MET_Hager_ECR380D_3P_Generic.ini": [
+  "858a27f7a41ea4951160cd237816a79c3dd6da0bad7e10ee7d2194b33c4bd84b",
+  4206
+ ],
+ "production/Hager/Generic/WebdynSun/MET_Hager_Generic_Generic.ini": [
+  "c0afc1653a1088d48a49067c30f52b041c50d00548372f6d604514e7934a95e2",
+  4567
+ ],
+ "production/Hitachi/50_40/WebdynSun/INV_Hitachi_50_40_Generic.ini": [
+  "4d77280bbf61749ce41b82e84dccf2e951fabeff5889e60b3350bedcf9f645d4",
+  8632
+ ],
+ "production/Hopewind/Generic/WebdynSun/OTH_Hopewind_Generic_Generic.ini": [
+  "1b75ccdcc17a5d15605fc500b8131c7efaeb76cb034cb6f1a5fb26cee1adab11",
+  3852
+ ],
+ "production/Hoymiles/GENERIC/WebdynSun/COM_Hoymiles_GENERIC_Generic.ini": [
+  "4fc12e2aaa6a409de8f43ed63ecad717d29973c2369f06f1f20395be013d652e",
+  325039
+ ],
+ "production/Hoymiles/HoyUltra2/WebdynSun/BAT_Hoymiles_HoyUltra2_Generic.ini": [
+  "3e5916a0424632b7acfd6b1097f7994fc935624b0f672d863dda118e3f83048d",
+  6924
+ ],
+ "production/Hoymiles/METER/WebdynSun/MET_Hoymiles_METER_Generic.ini": [
+  "94d63aca9d9b0ada12131c1eccfd4ee420c3d1564525b11a7c63c79ac6417177",
+  19189
+ ],
+ "production/Hoymiles/MICRO/WebdynSun/INV_Hoymiles_MICRO_Generic.ini": [
+  "c6fadb3f778ee27aeb3ff4d46fbad0cd2cf4f31cbbff3eca1d8208c705a2c40e",
+  269435
+ ],
+ "production/Huawei/2345/WebdynSun/OTH_Huawei_2345_Generic.ini": [
+  "f125d2646eae8a118fbdf98287fe2f95b2998b9abee717e2ac79fb3cc37a771a",
+  2956
+ ],
+ "production/Huawei/364233-A/WebdynSun/INV_Huawei_364233-A_Generic.ini": [
+  "9bd0efb8aadf6376e0cd9fc41fb894e9143dc093209e4082c3a1f0b9b931bcb0",
+  10387
+ ],
+ "production/Huawei/364233-A_noBF/WebdynSun/INV_Huawei_364233-A_noBF_Generic.ini": [
+  "80f623198d3932fa7e37f8f6bfd9bbbc4298b793f340d6d8dcdb88103d718057",
+  10562
+ ],
+ "production/Huawei/60-HV/WebdynSun/OTH_Huawei_60-HV_Generic.ini": [
+  "f897b2434548fa8277793f5e1924ef2c488bbc325de29cda21b79e2d29f090e7",
+  15443
+ ],
+ "production/Huawei/7550606570-M0/WebdynSun/INV_Huawei_7550606570-M0_Generic.ini": [
+  "846ad654b1492846ab16a6dca8fb86068e7f51df5f6e5cda7980adcb8ae4304f",
+  3962
+ ],
+ "production/Huawei/81012141820/WebdynSun/INV_Huawei_81012141820_Generic.ini": [
+  "285ce632538c43bd212afb21b87f2fb5b36a3d2458bf9b4c633d27bc165e6429",
+  8672
+ ],
+ "production/Huawei/9095100105/WebdynSun/OTH_Huawei_9095100105_Generic.ini": [
+  "3fc03b5490b6a6f67887e915ffcc675caa08fe65f24696cddff93959acef8a9e",
+  4128
+ ],
+ "production/Huawei/DTSU666_H/WebdynSun/MET_Huawei_DTSU666_H_Generic.ini": [
+  "f8e6bbc2ea3874552920b6432012a5055de6f741ae634aedfa418cb7ecac2548",
+  1417
+ ],
+ "production/Huawei/Etude_Huawei/WebdynSun/OTH_Huawei_Etude_Huawei_Generic.ini": [
+  "20c2c855cbac31e88a9ed2eea6d9124b67f690c8394cc93e0f8b87e4cc18cdc0",
+  11583
+ ],
+ "production/Huawei/GENERIC/WebdynSun/INV_Huawei_GENERIC_Generic.ini": [
+  "bc5d272fae26b822b7e73a237823a476dc5377f8997550a77d31511fa837c131",
+  14322
+ ],
+ "production/Huawei/INV/WebdynSun/INV_Huawei_INV_Generic.ini": [
+  "5a2f68fa19f0e869bf7a24aa6d26f0ca48ea02709b131302c76a41eaa3e5b1ce",
+  42176
+ ],
+ "production/Huawei/Inverter/WebdynSun/INV_Huawei_Inverter_Generic.ini": [
+  "e506035afe09a6622b81eea99b0086358eaadf91a8595e6dd3f1bd48522d4b46",
+  3659
+ ],
+ "production/Huawei/LUNA2000/WebdynSun/BAT_Huawei_LUNA2000_Generic.ini": [
+  "bbad2e7e0d73ac5209ce3248f4ae57ee03993db75a16e74e42bebf1fe3b9e669",
+  35231
+ ],
+ "production/Huawei/LUNA2000C/WebdynSun/BAT_Huawei_LUNA2000C_Generic.ini": [
+  "c2446322d16ba99a18ff521d310b646b7a0fdb8c694b25a0060227dcf8c167c6",
+  3851
+ ],
+ "production/Huawei/Luna_2000/WebdynSun/BAT_Huawei_Luna_2000_Generic.ini": [
+  "854dfc90359e875ea4ea46c8c275a90e60ac24c15cd660c781d94b19abb6b981",
+  18887
+ ],
+ "production/Huawei/MODBUS_2345/WebdynSun/INV_Huawei_MODBUS_2345_Generic.ini": [
+  "00da8d645e1813a055b9f557de1f377c2c68806a65bead034408b5139ad0cc98",
+  2877
+ ],
+ "production/Huawei/MODBUS_60-HV/WebdynSun/INV_Huawei_MODBUS_60-HV_Generic.ini": [
+  "460171b07c35bae5c983ec17f40f89609843a188fff897d73863fcbab39ec802",
+  16063
+ ],
+ "production/Huawei/MODBUS_81012141820/WebdynSun/INV_Huawei_MODBUS_81012141820_Generic.ini": [
+  "26563fb0665220da3aa2767026dd61bbab705744aca3d9859d4cea00a73575b2",
+  15252
+ ],
+ "production/Huawei/Modbus/WebdynSun/INV_Huawei_Modbus_Generic.ini": [
+  "47a69984fbefbf43edaeb92aed7fbc759cf13817b6b4d6da9093c8dd1ceabf4a",
+  24575
+ ],
+ "production/Huawei/ModbusV3_small/WebdynSun/INV_Huawei_ModbusV3_small_Generic.ini": [
+  "000c82b543be9558b8de04e4e2c5f4e1845ecf7813027f6ff334af4737a9e0e0",
+  5245
+ ],
+ "production/Huawei/Modbus_364233-A/WebdynSun/INV_Huawei_Modbus_364233-A_Generic.ini": [
+  "e002cd294fac40e19c85553e1b4787faf3a03ffd43b6dc4faaee74ba7660220e",
+  10660
+ ],
+ "production/Huawei/Modbus_All/WebdynSun/INV_Huawei_Modbus_All_Generic.ini": [
+  "a290bf7bf92e23bd152aa24c7164d3663f7d3347eb8f9cd53212fd59bc40fe39",
+  5315
+ ],
+ "production/Huawei/Power/WebdynSun/MET_Huawei_Power_Generic.ini": [
+  "d7f4f3f9ad5bc9c69b6bda3b5115c9f2c7e051fa2cb01850bcadc9256a4f4391",
+  6334
+ ],
+ "production/Huawei/SL3000/WebdynSun/COM_Huawei_SL3000_Generic.ini": [
+  "d9c3c0373947b410146532197a1a2848411c3b0416cd7493f43864bfb27800f4",
+  4662
+ ],
+ "production/Huawei/SUN2000/WebdynSun/INV_Huawei_SUN2000_Generic.ini": [
+  "8f167518ffe9bb9d0f18eca5a9ffaa6e1116d5bfbc8226a0a70ececc97c227e2",
+  51533
+ ],
+ "production/Huawei/SUN2000LC/WebdynSun/INV_Huawei_SUN2000LC_Generic.ini": [
+  "19686519a641ce3daf2114447f520384cb6b4d5b26524d70009953aeca944832",
+  21457
+ ],
+ "production/Huawei/SUN2000L_2_5KTL/WebdynSun/INV_Huawei_SUN2000L_2_5KTL_Generic.ini": [
+  "f236383d7877cac602e1f0989d98816a43a03265e42290b761c847fa39d96a2e",
+  2096
+ ],
+ "production/Huawei/SUN2000MA_MB0/WebdynSun/INV_Huawei_SUN2000MA_MB0_Generic.ini": [
+  "667888545943edf6899e19533c8980554d83b851a746e762447b36de92eb0b9a",
+  20906
+ ],
+ "production/Huawei/SUN2000MC/WebdynSun/INV_Huawei_SUN2000MC_Generic.ini": [
+  "3e7d9d5141e300f823ba5035eb9f0651d51dca829e77f826617fc624defdbde8",
+  25185
+ ],
+ "production/Huawei/SUN2000_12_25K_MB0/WebdynSun/INV_Huawei_SUN2000_12_25K_MB0_Generic.ini": [
+  "a7bc3602a549917a10db2598b3718d50cfbbbe64df1455c08f206de6c3b5ef45",
+  23093
+ ],
+ "production/Huawei/SUN2000_8_10KTL_LC0/WebdynSun/INV_Huawei_SUN2000_8_10KTL_LC0_Generic.ini": [
+  "144e533653eb2646c682342e2f18a06e1896eceae8564658b588651ee14c9906",
+  23353
+ ],
+ "production/Huawei/SmartLogger/WebdynSun/INV_Huawei_SmartLogger_Generic.ini": [
+  "e19ce95094b499761144f9e490b7be712d58b0894722ec9c3e0570f1e4470c53",
+  11928
+ ],
+ "production/Huawei/V2/WebdynSun/INV_Huawei_V2_Generic.ini": [
+  "bc06de9075d9681d8fee47cbfcc4a1f137c709a9f6106dbf646710d039e5700a",
+  12774
+ ],
+ "production/Huawei/V3/WebdynSun/INV_Huawei_V3_Generic.ini": [
+  "1d2efe1d59fa6eb8a1c3bbc5a99f7443827886fa0b087a17c0e4839249e05f07",
+  9867
+ ],
+ "production/Huawei/V4/WebdynSun/INV_Huawei_V4_Generic.ini": [
+  "d35c7630b4f8d8243097b67706eac0f5bce047fce9e9ed881eee6082c7b8ec84",
+  30925
+ ],
+ "production/Huawei/Work/WebdynSun/OTH_Huawei_Work_Generic.ini": [
+  "8edf132546acfdba7a1b4813b63d1747065748c179982630830369ec557a9905",
+  13630
+ ],
+ "production/Hukseflux/Generic/WebdynSun/SEN_Hukseflux_Generic_Generic.ini": [
+  "8d6b7b3fac16876aa3c3043dccd3973639079fb517467460952c63435bd2c839",
+  2136
+ ],
+ "production/Hukseflux/SR20-D2/WebdynSun/SEN_Hukseflux_SR20-D2_Generic.ini": [
+  "47b220d54a8a542d99a94806f6ff08408eb9978cca87b3e297aa45b68c9f9a3e",
+  1029
+ ],
+ "production/Hukseflux/SR20_D2/WebdynSun/SEN_Hukseflux_SR20_D2_Generic.ini": [
+  "13232e3eda03e4e7a5f8a1cbc90262446ec95ada321bff3175d7502e684ef9f5",
+  1134
+ ],
+ "production/Hukseflux/SR30/WebdynSun/SEN_Hukseflux_SR30_Generic.ini": [
+  "0a227adbf4d6621b024a1751c5bfecb2a3c645b1130f5702a71ff761dd1514c6",
+  2212
+ ],
+ "production/Hypercharger/by_alpitronic/WebdynSun/OTH_Hypercharger_by_alpitronic_Generic.ini": [
+  "ad50ed45b7cd56c79c552d1b8bc18eccdfc2ac3ea958a285833af0f116cf8582",
+  4220
+ ],
+ "production/Hyxi/100-120K/WebdynSun/INV_Hyxi_100-120K_Generic.ini": [
+  "468d6c95c77d53b9dd82fd2b4f82c901b8ac71b2a0cb479521a4748ded0235ea",
+  13074
+ ],
+ "production/Hyxi/8-50K/WebdynSun/INV_Hyxi_8-50K_Generic.ini": [
+  "e790d7827bc670382a66a8a6677215a1195fbf0df45e5eb53810a5052721e2fd",
+  8954
+ ],
+ "production/Hyxi/8-50K_workinprogress/WebdynSun/INV_Hyxi_8-50K_workinprogress_Generic.ini": [
+  "20d025a2454696a49ffeaeb8e79fc2868da58270546ffae80c931691bfad4cd5",
+  8970
+ ],
+ "production/Hyxi/HYXIPOWER_100-120K/WebdynSun/INV_Hyxi_HYXIPOWER_100-120K_Generic.ini": [
+  "ac77c871b77495220e5d79761ffcaa03903c8e0c1ebe30e07e450dc3b3607cb5",
+  7209
+ ],
+ "production/Hyxi/HYXIPOWER_8-50K/WebdynSun/INV_Hyxi_HYXIPOWER_8-50K_Generic.ini": [
+  "ad3c4b933ea21228e8e4fcda481da76b83dd2a699e977e417a46df9eee574a70",
+  9328
+ ],
+ "production/ICPDAS/M-7000/WebdynSun/OTH_ICPDAS_M-7000_Generic.ini": [
+  "18678c866e6d6cdcaf177ab1057db51dca2f31ead91dbc55306b2df45a52dc3a",
+  4330
+ ],
+ "production/ICPDAS/M7028/WebdynSun/OTH_ICPDAS_M7028_Generic.ini": [
+  "599f9457000fa6c8d75f83c42c686ee3e1508957d540eb9798ab17339ff982f5",
+  4396
+ ],
+ "production/IME/CE4DF3DTMID/WebdynSun/MET_IME_CE4DF3DTMID_Generic.ini": [
+  "db4276831ee20661120a0440d5941c8e22c5ff4fdbec8d4e48aafb6175776e71",
+  4620
+ ],
+ "production/IME/CE4TBDTMID/WebdynSun/MET_IME_CE4TBDTMID_Generic.ini": [
+  "48ca20095105d8cbe4334910e750a21fff093d1df992389c4e5506f95240b249",
+  6034
+ ],
+ "production/IME/Generic/WebdynSun/MET_IME_GENERIC_Generic.ini": [
+  "745bd914f7c66fa1a0a26ad2b65a6806a569a9a016bad75441f8e193b548992b",
+  7775
+ ],
+ "production/IME/IM-MFD4ORFCDT1/WebdynSun/MET_IME_IM-MFD4ORFCDT1_Generic.ini": [
+  "2ead86dd002b694894e42bb5f80710d5749d46b295daed8725bf12c1492ef13a",
+  6217
+ ],
+ "production/IME/Nemo_96HD/WebdynSun/MET_IME_Nemo_96HD_Generic.ini": [
+  "85d7fcb8ddef71e6e9f0390c21de5331391a24d73474df3046ac55e10041a167",
+  6471
+ ],
+ "production/IME/Nemo_96HDLe/WebdynSun/MET_IME_Nemo_96HDLe_Generic.ini": [
+  "057d72e90a7510b6093718d11f1a7b7603dec39c8f20d56b3ff78c642e2773bc",
+  12023
+ ],
+ "production/INVT/Generic/WebdynSun/INV_INVT_Generic_Generic.ini": [
+  "5bd26b547d25f2fa8b27d18b0da69656ff209998bf580999f2af1763610e271e",
+  2246
+ ],
+ "production/INVT/ModbusRTU_INVT/WebdynSun/INV_INVT_ModbusRTU_INVT_Generic.ini": [
+  "ae3b47a4fb1235ed046b5798d0fdc5b91d1e2c01aaa08d411962d61fde58a3ca",
+  4175
+ ],
+ "production/Imesys/NEMO_96HDLe/WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini": [
+  "e376410c5c177263e6619816e064a9683bbf2e0f6bc302fe41f84b4d27de1c62",
+  117969
+ ],
+ "production/Imesys/PR139FR/WebdynSun/OTH_Imesys_PR139FR_Generic.ini": [
+  "f6de7862bf10b9a7db28265a0a6e6583589986da3e29135ad89ea5826a317484",
+  4485
+ ],
+ "production/Inaccess/MODBUS_Inaccess/WebdynSun/OTH_Inaccess_MODBUS_Inaccess_Generic.ini": [
+  "8507b25c5c2be4344ed0128538ffd494ef243b1301e8d65361f11ae8c6397369",
+  47872
+ ],
+ "production/Inepro/PRO380-MOD-CT/WebdynSun/MET_Inepro_PRO380-MOD-CT_Generic.ini": [
+  "0dcc76f32a1879663596b14a0f23cc6174520ca7fa62e486482cf69f8cf2644b",
+  1273
+ ],
+ "production/Inepro/PRO380-MOD-CT_Inepro/WebdynSun/MET_Inepro_PRO380-MOD-CT_Inepro_Generic.ini": [
+  "547faba243937e0caf451df214e2e4ebcb89c071917d3e31b4e30bf724a21a26",
+  2757
+ ],
+ "production/IngenieurBuro/MODBUS_Tx-RS485-MB/WebdynSun/SEN_IngenieurBuro_MODBUS_Tx-RS485-MB_Generic.ini": [
+  "ba37d3a740e94f62e772d2641296a74e80d43632deca5a4b50672f4271d91150",
+  629
+ ],
+ "production/IngenieurBuro/Si-RS485-TC-2T-v/WebdynSun/SEN_IngenieurBuro_Si-RS485-TC-2T-v_Generic.ini": [
+  "a10f786a42b3a6c21cae8c3002ed5c22adcf9568be8fca5c5bd77d7e98c10b9f",
+  630
+ ],
+ "production/IngenieurBuro/Si-RS485TC-2T-v-MB/WebdynSun/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.ini": [
+  "5e7076f8f888f792b204c144219ca4857bd2978d3bf6df4cd2212c9399e4473b",
+  640
+ ],
+ "production/IngenieurBuro/Si-RS485TC-3T-MB/WebdynSun/SEN_IngenieurBuro_Si-RS485TC-3T-MB_Generic.ini": [
+  "ad2ed843734e871fd1e6a63066297581468d81b491eeaa2d000ad5d64704daa0",
+  755
+ ],
+ "production/IngenieurBuro/TA-RS485-MB/WebdynSun/SEN_IngenieurBuro_TA-RS485-MB_Generic.ini": [
+  "babb89ed5619f3c91e68886f2806d8099174fb67e5ae41fcd18aa85c64f96b81",
+  605
+ ],
+ "production/IngenieurBuro/TM-RS485-MB/WebdynSun/SEN_IngenieurBuro_TM-RS485-MB_Generic.ini": [
+  "995f55942582538ced5e88f651371d5e0d1b7dd03be0b1b7c2e9af9ebdb84c25",
+  595
+ ],
+ "production/IngenieurBuro/Tx-RS485-MB/WebdynSun/SEN_IngenieurBuro_TX-RS485-MB_Generic.ini": [
+  "8a0aedc29f0c1c7b704a99a79320c93e38d79ee187e80634d5091b5948d41628",
+  797
+ ],
+ "production/Ingeteam/1play_ABE1000/WebdynSun/INV_Ingeteam_1play_ABE1000_Generic.ini": [
+  "02c369437988253ed2b2675de8a8f893c9be6cb376eff8562e8b728bf482f398",
+  2588
+ ],
+ "production/Ingeteam/1play_ABF1000/WebdynSun/INV_Ingeteam_1play_ABF1000_Generic.ini": [
+  "87ba9a05062eb7ec5344fe4527a2bd09a978708e905ee802222547280ab5d10c",
+  2474
+ ],
+ "production/Ingeteam/3Phases/WebdynSun/INV_Ingeteam_3Phases_Generic.ini": [
+  "af9481c1a360033578d3acb17d2c3dbd41f22c4c0dcb930f08f97f5dc7cf0585",
+  5182
+ ],
+ "production/Ingeteam/3play_ABI/WebdynSun/INV_Ingeteam_3play_ABI_Generic.ini": [
+  "65bfdcb02115f1ed4e17daa0d3bc906b45097c7454e18bd13a588518716b01ba",
+  3368
+ ],
+ "production/Ingeteam/3play_ABS1004/WebdynSun/INV_Ingeteam_3play_ABS1004_Generic.ini": [
+  "1d8ba81114b64123305a9293cffe946d9eadd1ce855718502dab907e76a983a1",
+  3288
+ ],
+ "production/Ingeteam/AAA0030IMB02/WebdynSun/INV_Ingeteam_AAA0030IMB02_Generic.ini": [
+  "6c31a22a21d4c12ac3f592edb03ae8b23c474d8c5ee006f7cea1c7a25f32972e",
+  7930
+ ],
+ "production/Ingeteam/MODBUS_INGETEAM/WebdynSun/OTH_Ingeteam_MODBUS_INGETEAM_Generic.ini": [
+  "c58438f8c17f0f93406e592f4c2246b43b764168e26b5eec6e8166d897ca0225",
+  2633
+ ],
+ "production/Ingeteam/Modbus_1play/WebdynSun/INV_Ingeteam_Modbus_1play_Generic.ini": [
+  "9c13b62987ac094f2b3be66e80af25148c6872209e82828aa132714ed56db89c",
+  2597
+ ],
+ "production/Ingeteam/Modbus_Map/WebdynSun/OTH_Ingeteam_Modbus_Map_Generic.ini": [
+  "308a892b2b8e66fd2bcdcceff9a5ba819059e4ba4bb0c738b427813d5028d5f3",
+  4584
+ ],
+ "production/Ingeteam/Modbus_PowerBlock/WebdynSun/INV_Ingeteam_Modbus_PowerBlock_Generic.ini": [
+  "7b9e53a4b857c9ff742944001d419a3b13dcfc25aa4420527002d502619f330d",
+  4194
+ ],
+ "production/Ingeteam/Modbus_PowerMax/WebdynSun/INV_Ingeteam_Modbus_PowerMax_Generic.ini": [
+  "9749e8ec6994d72b3bec21b25e24e8cdacb02a765e9f629094f10f6962b27cb4",
+  1494
+ ],
+ "production/Ingeteam/PowerBlock_ABK1000/WebdynSun/INV_Ingeteam_PowerBlock_ABK1000_Generic.ini": [
+  "596eae8c411c81cbc7738fe8975d9baa910dcecea054d3796faa8ab8996e9d6b",
+  4195
+ ],
+ "production/Ingeteam/Rapid_Fusion_EVSE/WebdynSun/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.ini": [
+  "d9861e0178cb7e48608dd7f59ac7f4cd2aae038eee2c4aadec521d6d55901a90",
+  4299
+ ],
+ "production/Intelec/annunciator_Annunciator/WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini": [
+  "732b983a6ca238da0885321e2b0db6c25c38bc63fc5aa64d4b531c3c0663b8ff",
+  659
+ ],
+ "production/Janitza/Generic/WebdynSun/MET_Janitza_GENERIC_Generic.ini": [
+  "edd087304aa3b5a668af26a5e5620fadcc4a4c624119ef20fc74002a3a684f41",
+  2357
+ ],
+ "production/Janitza/UMG-604/WebdynSun/MET_Janitza_UMG-604_Generic.ini": [
+  "76133025631ab5ea8d6190b1f86e17b637e9b1fdc58bfb35587bfa24976c7bf5",
+  504
+ ],
+ "production/Janitza/UMG104/WebdynSun/MET_Janitza_UMG104_Generic.ini": [
+  "50db08fcb5e36721ffc4de97fcfe29cd1f3e5e8598427b65b5c8081fc393f711",
+  2232
+ ],
+ "production/Janitza/UMG604-PRO/WebdynSun/MET_Janitza_UMG604-PRO_Generic.ini": [
+  "e978b652485a6752cbf62c36ee96d3776458616982ba9c6f1c3b3587a300f851",
+  4327
+ ],
+ "production/Janitza/UMG604/WebdynSun/MET_Janitza_UMG604_Generic.ini": [
+  "034b9ee0c2f5448556c64e710f19090a13cf0a05fbefd565d1bfeddf3cc37f9c",
+  2477
+ ],
+ "production/Janitza/UMG604PRO_COMPLET/WebdynSun/MET_Janitza_UMG604PRO_COMPLET_Generic.ini": [
+  "635070b4255b706d66d80c08fb798434af880cd3a0c4d3bfc62d8486c91daeb5",
+  389043
+ ],
+ "production/Janitza/UMG96-PA/WebdynSun/MET_Janitza_UMG96-PA_Generic.ini": [
+  "58be807e1d4fd5fc1128bcba68b1639fe466732363b971d2dd8d728e8f028620",
+  1947
+ ],
+ "production/Janitza/UMG96RM/WebdynSun/MET_Janitza_UMG96RM_Generic.ini": [
+  "50db08fcb5e36721ffc4de97fcfe29cd1f3e5e8598427b65b5c8081fc393f711",
+  2232
+ ],
+ "production/Janitza/W_Janitza/WebdynSun/MET_Janitza_W_Janitza_Generic.ini": [
+  "2702b59e015095f94d4ac390285446f76bc8e2c0175fd8708d5dc0dccc558c74",
+  2377
+ ],
+ "production/Jema/Generic/WebdynSun/INV_Jema_Generic_Generic.ini": [
+  "e4747f1a23dc037cac1ae44722c4c769275450ecb4248ba76c8a3bfa91ddc729",
+  3760
+ ],
+ "production/Jema/Generic_revG/WebdynSun/INV_Jema_Generic_revG_Generic.ini": [
+  "8c26dfcbe029b273d5f98e7343b986ed36f516de05d48a045c0ff89f5e28f86c",
+  7194
+ ],
+ "production/Jema/IFX3_1050/WebdynSun/INV_Jema_IFX3_1050_Generic.ini": [
+  "e6047301cb78b61322708a51690b7f67b64c97d59de4048d38f7a41285af7853",
+  4549
+ ],
+ "production/Jema/Inverter/WebdynSun/INV_Jema_Inverter_Generic.ini": [
+  "fb6ae7e29afccaeba2f59352340d1da74470ff1e3ac391dab03b85197470fe5a",
+  3318
+ ],
+ "production/KEBA/KeContact_P30/WebdynSun/OTH_KEBA_KeContact_P30_Generic.ini": [
+  "51bac1b2c534545730ea8b1fcd72f7575fdb3c1c05dce6347d7adb24a1560ec4",
+  2187
+ ],
+ "production/Kaco/95308-LOGNON_SunSpec/WebdynSun/INV_Kaco_95308-LOGNON_SunSpec_Generic.ini": [
+  "6ddfc172739a69bafeb70119382006ac3876d9d4f865792301815a73ea9e86c0",
+  37053
+ ],
+ "production/Kaco/97636-CARTOUX_SunSpec/WebdynSun/INV_Kaco_97636-CARTOUX_SunSpec_Generic.ini": [
+  "418f200a2bef4f1d8868702e3f3493b79473778063723825d8411ae0bd5b02b0",
+  37053
+ ],
+ "production/Kaco/CHAZE_SunSpec/WebdynSun/INV_Kaco_CHAZE_SunSpec_Generic.ini": [
+  "45943f67d69a4ba24c4c688c652d3a8bd2047a8817a60fe89304e2051d55f5ff",
+  4533
+ ],
+ "production/Kaco/CHRISTIAENS_SunSpec/WebdynSun/INV_Kaco_CHRISTIAENS_SunSpec_Generic.ini": [
+  "554cdcdf98462ae9314c9ab6914e975f7a1e090b74785d30068742ff8c54bd7f",
+  4535
+ ],
+ "production/Kaco/GOUSSARD_SunSpec/WebdynSun/INV_Kaco_GOUSSARD_SunSpec_Generic.ini": [
+  "9ee1dd56d4d2186b2a65964e0befce2fee1b4e8b330272eeb53dd1f095f358b4",
+  24841
+ ],
+ "production/Kaco/MOURLON_SunSpec/WebdynSun/INV_Kaco_MOURLON_SunSpec_Generic.ini": [
+  "20d23bb58775865330ec872263d85c2099fa5b439aabff786d3961c461282d24",
+  43933
+ ],
+ "production/Kaco/NX1-NX3_Modbus/WebdynSun/INV_Kaco_NX1-NX3_Modbus_Generic.ini": [
+  "cd8fa80f6162ac78b6963e4fda9c8c1abbfa010951c0c550249ea47c061a9394",
+  11365
+ ],
+ "production/Kaco/NX1-NX3_Series/WebdynSun/INV_Kaco_NX1-NX3_Series_Generic.ini": [
+  "60579fa08e423c33685c7ad696b26624650b63ceffb8a306339fe5d871fbf66d",
+  11333
+ ],
+ "production/Kaco/NX1/WebdynSun/INV_Kaco_NX1_Generic.ini": [
+  "3ec6cc13e57f55205af71d0a4508413ae227396e1734bd994ec8e3afda976500",
+  12679
+ ],
+ "production/Kaco/NX3_G2/WebdynSun/INV_Kaco_NX3_G2_Generic.ini": [
+  "4eaf32834cb4c11eed4bcd5bc0a812205923d5de287b7292f9e0f2137532d79f",
+  20152
+ ],
+ "production/Kaco/NX3_G2_G3_Controls/WebdynSun/INV_Kaco_NX3_G2_G3_Controls.ini": [
+  "64cc8be7b0da1868f5ffc99215e9665ffdeb5211ffaa1a1d9f55348f72ed2d52",
+  915
+ ],
+ "production/Kaco/NX3_G2_G3_SunSpec/WebdynSun/INV_Kaco_NX3_G2_G3_SunSpec.ini": [
+  "8ec19710a3b0450ae7379e70baf842763fecd4fb04a1f734f07ef10c1e1ecc87",
+  4460
+ ],
+ "production/Kaco/Powador_60.0/WebdynSun/INV_Kaco_Powador_60.0_Generic.ini": [
+  "b13ce642e978199218b74dc5edc97c4234f14fcac591a715323c2ff71bd4f6b4",
+  4535
+ ],
+ "production/Kaco/SUNSPEC_NX3/WebdynSun/OTH_Kaco_SUNSPEC_NX3_Generic.ini": [
+  "bec310b19ec528ca174add834ba4e779a40676ba127401ba05eb2f4c4ce9f9a9",
+  19959
+ ],
+ "production/Kaco/SunSpec_inverter/WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini": [
+  "de7321da08370d7c79e60e2881f343ab54d5cee3386b7de031af2a103e42e1ad",
+  36275
+ ],
+ "production/Kaco/Sunspec/WebdynSun/INV_Kaco_Sunspec_Generic.ini": [
+  "403e3e962f5b3da67ac9784a393c96be042bf5b61d2b11ea4f06fc07b8750247",
+  4683
+ ],
+ "production/Kaco/Sunspec_11/WebdynSun/INV_Kaco_Sunspec_11_Generic.ini": [
+  "42ecec66f53edb89d6afe24e91e94cb7bcd8247c739da454a47a7b7a45d1df90",
+  4608
+ ],
+ "production/Kaco/blueplanet_100/WebdynSun/INV_Kaco_blueplanet_100_Generic.ini": [
+  "2650c0492e0835b565fdbb6e9ae8918d30a473cc6149361987fcc7c1ead828de",
+  36275
+ ],
+ "production/Kaco/blueplanet_125/WebdynSun/INV_Kaco_blueplanet_125_Generic.ini": [
+  "c6272716c557e8cdb55b740ac8d59b10d79c3522dbba3553764f2ea8b5d74dfe",
+  37053
+ ],
+ "production/Kaco/blueplanet_15.0/WebdynSun/INV_Kaco_blueplanet_15.0_Generic.ini": [
+  "bb2c1aefbce860bec0aabbfa874ff0687d626dbea72fcccea616b679495d83d7",
+  39856
+ ],
+ "production/Kaco/blueplanet_50.0/WebdynSun/INV_Kaco_blueplanet_50.0_Generic.ini": [
+  "e768dbf8a17933c167d24c35d934f8f6bded8a963e6ac2c538f3eea20ebe771e",
+  24853
+ ],
+ "production/Kaco/sunspec_information/WebdynSun/INV_Kaco_sunspec_information_Generic.ini": [
+  "a39b476bb8b1a2b64d1aad56f3b2996ad2e796b9e49dba90a117bc7a57aeac94",
+  4912
+ ],
+ "production/Kamstrup/MULTICAL_403_603_803/WebdynSun/MET_Kamstrup_MULTICAL_403_603_803_Generic.ini": [
+  "07af3f39289a4c4cef7db20b6a44049d8e2612f073d78f52c69ca1dbc8412f09",
+  6709
+ ],
+ "production/Kamstrup/MULTICAL_803_Extended/WebdynSun/MET_Kamstrup_MULTICAL_803_Extended_Generic.ini": [
+  "f1563b83a35984a4b155ec85387e76f6478f90b7492eb7b1da39749920398ac9",
+  9634
+ ],
+ "production/Kehua/Modbus_SinglePhase/WebdynSun/INV_Kehua_Modbus_SinglePhase_Generic.ini": [
+  "ec24e33ec1333cd6d761388dc2c2a9ddb2ce7c774fe1ad9af2117cbcfc654d4f",
+  9062
+ ],
+ "production/Kehua/Modbus_ThreePhase/WebdynSun/INV_Kehua_Modbus_ThreePhase_Generic.ini": [
+  "ba917b285836bc6ddae9fa72430094f23154c847a9d360acbf1a31083f270a6b",
+  1905
+ ],
+ "production/Kehua/SPI100-250K-B/WebdynSun/INV_Kehua_SPI100-250K-B_Generic.ini": [
+  "e1372e7966ce6f55959d15a1ea0734b9138d0547867fe4524418ed1006e61772",
+  21694
+ ],
+ "production/Kehua/SPI5-60B-K_Work/WebdynSun/OTH_Kehua_SPI5-60B-K_Work_Generic.ini": [
+  "2e8ce033e48788d8d9b088ea554f4ce1b7a736af7e4d52b080468bd38713d1b2",
+  10760
+ ],
+ "production/Kehua/SPI_100K-250K-B/WebdynSun/INV_Kehua_SPI_100K-250K-B_Generic.ini": [
+  "6bfb640fb60cbf405721388537fa974f34f36a01b56b12cc1523bf35afe95e93",
+  11535
+ ],
+ "production/Kehua/SinglePhase/WebdynSun/INV_Kehua_SinglePhase_Generic.ini": [
+  "0b4f2ac25d0b78b36b03f8b1138d7e1355dd136a9abd0d9a260d2453cafcb6f8",
+  9062
+ ],
+ "production/Kehua/SinglePhase_Work/WebdynSun/OTH_Kehua_SinglePhase_Work_Generic.ini": [
+  "5394197e3ae89e1d57e7cde920efbf9b2c64bddddf61611afb165289afe37264",
+  7144
+ ],
+ "production/Kehua/ThreePhase/WebdynSun/INV_Kehua_ThreePhase_Generic.ini": [
+  "6ba4178df954722c972c46f6a0a29aa62f970f0c2751710c53d53e83c0cb7add",
+  10554
+ ],
+ "production/Kehua/ThreePhase_nondefinitif/WebdynSun/INV_Kehua_ThreePhase_nondefinitif_Generic.ini": [
+  "2a2225d4511444fcdd2bdf9b718c0c4c993bf6e45540c185bc82118cf504c7d6",
+  4522
+ ],
+ "production/Kerneli/Sistemi_ST1/WebdynSun/OTH_Kerneli_Sistemi_ST1_Generic.ini": [
+  "000508607a6f2a13ac90b63c6f04f8bc43a062bbd12ac5b0a60f786c88bfff3f",
+  6510
+ ],
+ "production/Kerneli/Sistemi_ST124-22/WebdynSun/INV_Kerneli_Sistemi_ST124-22_Generic.ini": [
+  "b6b405b3c25e010adc57be098b79f40640a0b9bd37e8e8a4e05b376d16b381f4",
+  21718
+ ],
+ "production/KippZonen/DustIQ/WebdynSun/SEN_KippZonen_DustIQ_Generic.ini": [
+  "91223b708acc6bec9463ae4474482502cd074644b0762fc9c75c9a91a7e420b5",
+  1199
+ ],
+ "production/KippZonen/IDsite_SMP/WebdynSun/SEN_KippZonen_IDsite_SMP_Generic.ini": [
+  "b1d7674efd9394fe8aef281f308a0496d3ba0e60d1d738fc9ef7f69aa44c1023",
+  544
+ ],
+ "production/KippZonen/K_SMP12/WebdynSun/SEN_KippZonen_K_SMP12_Generic.ini": [
+  "19596c4d276c031bdec7607e7483125e70b0423b9384bb7ff19808aca21de074",
+  2571
+ ],
+ "production/KippZonen/RT1/WebdynSun/SEN_KippZonen_RT1_Generic.ini": [
+  "7850f50642a98737ee019b111e9406f039d4926defcb3c6a893519547fff5ada",
+  951
+ ],
+ "production/KippZonen/SMP10/WebdynSun/SEN_KippZonen_SMP10_Generic.ini": [
+  "6572f8b4a0551c97cca81332f08aa135148b917011cd173572f74aa91e3d12d3",
+  1769
+ ],
+ "production/KippZonen/SMP12/WebdynSun/SEN_KippZonen_SMP12_Generic.ini": [
+  "06961b91b560792b2dc022323a7382184f9edfaed87d72bee877b141a3f34856",
+  2433
+ ],
+ "production/KippZonen/SMP_full/WebdynSun/SEN_KippZonen_SMP_full_Generic.ini": [
+  "afe650940172d48f70de517bc3d06a32207666121bc144ca4a886596c12e4794",
+  1760
+ ],
+ "production/Kostal/Modbus/WebdynSun/INV_Kostal_Modbus_Generic.ini": [
+  "9d636d5057db16213df45f2a1cef42ab1f37ab61570087365e4337601e0abf25",
+  4898
+ ],
+ "production/Kostal/PIKOCI/WebdynSun/INV_Kostal_PIKOCI_Generic.ini": [
+  "5b349445c0b2d2b8bba7633fdbca22bab4ff4ddcd1cc579c4c5a2f374423827a",
+  4662
+ ],
+ "production/Kostal/PIKO_CI/WebdynSun/INV_Kostal_PIKO_CI_Generic.ini": [
+  "77e33a13537df7334e281f9d1489f80376a3c8f89af8d5635c8a6cd0bf5b0887",
+  4760
+ ],
+ "production/Kostal/PLENTICORE/WebdynSun/INV_Kostal_PLENTICORE_Generic.ini": [
+  "e435328b2b371a1289772fbfff06bad1dc3de7751e8fe915bb462c335a6ec0a2",
+  10065
+ ],
+ "production/Kostal/SunSpec/WebdynSun/INV_Kostal_SunSpec_Generic.ini": [
+  "0f6e80d5d24f5f3620abb7f6c5bfd302bc848b819cfa798c0b5bf03513c3d31b",
+  7502
+ ],
+ "production/Kostal/SunSpecInformationModelReference/WebdynSun/OTH_Kostal_SunSpecInformationModelReference_Generic.ini": [
+  "ce6431f408744d86a4c589681d08838a42a936b6c5db2f8bdf3b99ea10f0bb9c",
+  5394
+ ],
+ "production/Kstar/Generic/WebdynSun/INV_Kstar_Generic_Generic.ini": [
+  "b03d011313f260c2d977091428351b721cb5d91626dc2a8a7782b83916809903",
+  2856
+ ],
+ "production/Kstar/HYBRID/WebdynSun/INV_Kstar_HYBRID_Generic.ini": [
+  "6f551379552b8c05294b121a4308067570c5ec3d9cc0fdcdb0aecfa53f9cab19",
+  8247
+ ],
+ "production/Kstar/KIG1-250K/WebdynSun/INV_Kstar_KIG1-250K_Generic.ini": [
+  "764b929041955e09b1aae4c61e6f9ee184b85cb3b477d005eabf19435dea934b",
+  13250
+ ],
+ "production/Kstar/KSG1-250K/WebdynSun/INV_Kstar_KSG1-250K_Generic.ini": [
+  "62e11e667d16916f2955fe6a2858f226ebc292c65bedec021e38aec799521387",
+  13137
+ ],
+ "production/Kstar/KSG_1_60K/WebdynSun/INV_Kstar_KSG_1_60K_Generic.ini": [
+  "8d9cfa9cc8b59da210fa7b90f541a405801e2f17c0b7cd4ca32b31be4334c906",
+  3290
+ ],
+ "production/Kstar/Modbus/WebdynSun/INV_Kstar_Modbus_Generic.ini": [
+  "7bee3a86b007b3de12ba41ae8a9fe66b7393ad586ef7c52ac244362ada486aa5",
+  2052
+ ],
+ "production/Kstar/power_reduction/WebdynSun/INV_Kstar_power_reduction_Generic.ini": [
+  "2dcccde94a6caa31964d930eb403e1ef2eff0cead26c93eb453613294aa3ae45",
+  2074
+ ],
+ "production/LSI/DPA870_873/WebdynSun/SEN_LSI_DPA870_873_Generic.ini": [
+  "383d1095edaab041f1fa442315e4d39035467ed2f6681111b82157efa7979fe7",
+  2043
+ ],
+ "production/LSI/SRL_LSILASTEM/WebdynSun/SEN_LSI_SRL_LSILASTEM_Generic.ini": [
+  "93d0d09ba3f69aad63f10d7df390752f4fd1d88cbbd83312a8caafaf695e38a1",
+  4132
+ ],
+ "production/Lacecal/ITR2_0/WebdynSun/MET_Lacecal_ITR2_0_Generic.ini": [
+  "7a80e6998e6fe64fa2c2650406c0e9cb9a9afee866094ec4f3bdfe3015de7272",
+  6472
+ ],
+ "production/Lambrecht/uSonic_Modbus/WebdynSun/SEN_Lambrecht_uSonic_Modbus_Generic.ini": [
+  "0d9873cd65861dc6855c89f68e3d4cfb973315d81599a76162ddb21bea6d6a0c",
+  916
+ ],
+ "production/Legrand/60177710/WebdynSun/MET_Legrand_60177710_Generic.ini": [
+  "9fdb45372c24abd569d7a3b591075ae32d87062401fb5ce4b4af5ecd609e4040",
+  6074
+ ],
+ "production/Legrand/CF/WebdynSun/MET_Legrand_CF_Generic.ini": [
+  "35bb6745b2198776a0102a3ce7de3c90d66bbd08610aff71b2b87f4ff2fbc543",
+  806
+ ],
+ "production/Legrand/EMDX/WebdynSun/MET_Legrand_EMDX_Generic.ini": [
+  "f30d4e70bc0463f5406153a0d67eaef176b992067c23d9b5e9f6dd9a216fad17",
+  31528
+ ],
+ "production/Legrand/EMSCX3/WebdynSun/MET_Legrand_EMSCX3_Generic.ini": [
+  "9936f6ec0d7e0e3982634ccbb29e53c0d69f7cc48a85eea0e933834507b3ae99",
+  6587
+ ],
+ "production/Legrand/EMS_414922-24-25-27/WebdynSun/MET_Legrand_EMS_414922-24-25-27_Generic.ini": [
+  "6df815e67a62ca5466ccb69bb4fc472a83ca3f7ebf2692d93641e2259dbd979a",
+  5650
+ ],
+ "production/Legrand/IME_CE4DF3DTMID/WebdynSun/MET_Legrand_IME_CE4DF3DTMID_Generic.ini": [
+  "db4276831ee20661120a0440d5941c8e22c5ff4fdbec8d4e48aafb6175776e71",
+  4620
+ ],
+ "production/Legrand/LEG412052/WebdynSun/MET_Legrand_LEG412052_Generic.ini": [
+  "fd89f75a0630f8fd100be7a046f871e209f3b95e9fc119aee3eca22d72e573a2",
+  31716
+ ],
+ "production/Legrand/LG412041/WebdynSun/MET_Legrand_LG412041_Generic.ini": [
+  "10a3ec8e887464ed07f151778e32b2effcde5668724a50da5139c31f51ae2eb5",
+  6106
+ ],
+ "production/Legrand/Nemo96HDLe/WebdynSun/MET_Legrand_Nemo96HDLe_Generic.ini": [
+  "e476be1a22e2d38f77719eea080d7b45fc3f3dd2e973c59d9a02da0ac10ad4fc",
+  19362
+ ],
+ "production/Legrand/Nemo_Work/WebdynSun/OTH_Legrand_Nemo_Work_Generic.ini": [
+  "164b30da7f7cf329c9288606f720e6388685257ba0b94814e07e5415dfbf7fb3",
+  12169
+ ],
+ "production/Legrand/Trimod/WebdynSun/INV_Legrand_Trimod_Generic.ini": [
+  "0bcda8f35a6849b92b5a4dc471943e23ceeaec1958d6762fd776300cbf2e2f00",
+  2340
+ ],
+ "production/Lettel/MAP4-34RJ/WebdynSun/MET_Lettel_MAP4-34RJ_Generic.ini": [
+  "826320c7bb74711d606d6395776f2c934d311f784d1507726b18359d6470f5dc",
+  16653
+ ],
+ "production/Lettel/MAP4_345M/WebdynSun/MET_Lettel_MAP4_345M_Generic.ini": [
+  "2cb843dc4b6a31c8e3a1ad6bceb3e7dfe945b06d584d9398c7c5ef16c92eae59",
+  19185
+ ],
+ "production/Lettel/MCT4-45/WebdynSun/MET_Lettel_MCT4-45_Generic.ini": [
+  "06c5ffba0f123b085d5a7d14e0b021175ca23a5ae35f1fd02488fabec69ccc97",
+  2461
+ ],
+ "production/Lettel/MCX2/WebdynSun/MET_Lettel_MCX2_Generic.ini": [
+  "fa5d1bf46a2023c22f0df2777abe4be1ac4e38b2a2dfb3c30db9c8ab711622d5",
+  4237
+ ],
+ "production/Lettel/MCX4-34/WebdynSun/MET_Lettel_MCX4-34_Generic.ini": [
+  "fba037a988ecd1bb0a35e20b32563dab04c597e8d27bbc2cdadfe4e2f2a84b10",
+  9188
+ ],
+ "production/Lettel/MCX4-34V/WebdynSun/MET_Lettel_MCX4-34V_Generic.ini": [
+  "10178074f1fb0a263d308a51a48c43f1c275da2231f166faceb16977e470fbcd",
+  8535
+ ],
+ "production/Lettel/MCX4_34V/WebdynSun/MET_Lettel_MCX4_34V_Generic.ini": [
+  "72c124c3fab4edc81e91b126207eea59d4632a3c3292a4009c127dcd2efd0ebb",
+  9632
+ ],
+ "production/Lettel/MODBUS_LETTEL/WebdynSun/MET_Lettel_MODBUS_LETTEL_Generic.ini": [
+  "5ae1390ab885f376326d8fb1d2d56a40f42d3372728eb064059c037f43501282",
+  20408
+ ],
+ "production/Lettel/W_Lettel/WebdynSun/MET_Lettel_W_Lettel_Generic.ini": [
+  "43656509a6dd876f4c2a23c9c519f5cdd23d15e2ea51fe8b1ab7625dd5b5b0dc",
+  14654
+ ],
+ "production/Lettel/map4-345m_table/WebdynSun/OTH_Lettel_map4-345m_table_Generic.ini": [
+  "fa46d4c2b333d17ca96acae0c2274491e8ffea5e34970577f149136bb0896d5c",
+  25131
+ ],
+ "production/Lovato/DMG_Series/WebdynSun/MET_Lovato_DMG_Series_Generic.ini": [
+  "5550afa65bf21da0f19d735b3c27e44aa78423313c7d2346b70759c13e0536a9",
+  2105
+ ],
+ "production/Lufft/WS10/WebdynSun/SEN_Lufft_WS10_Generic.ini": [
+  "1e0d84d44c1ac52420a452a273e7f83cd37b0ed88eb239669b33c11b5e176fef",
+  1770
+ ],
+ "production/Lufft/WS100_UMB/WebdynSun/SEN_Lufft_WS100_UMB_Generic.ini": [
+  "c6c7cf578ec3ff6dd6ad96b3dca0bad8f998487e7bb3c18c84ca08ce2e5c9a43",
+  1150
+ ],
+ "production/Lufft/WS200_UMB/WebdynSun/SEN_Lufft_WS200_UMB_Generic.ini": [
+  "3ed1d280974afdd2587dec817aed19f66c0da736c7807d9d34852532a37ec687",
+  1274
+ ],
+ "production/Lufft/WS300_UMB/WebdynSun/SEN_Lufft_WS300_UMB_Generic.ini": [
+  "2f1fcc9ccaa708b62b5505b522f277d5c455917229be18e563bfb9aba76a4761",
+  2183
+ ],
+ "production/Lufft/WS301_UMB/WebdynSun/SEN_Lufft_WS301_UMB_Generic.ini": [
+  "ea4d37ba2cee47fc3634be9861ccfa3d4aacadcc98ea7fe42f7549de8718f2ee",
+  2454
+ ],
+ "production/Lufft/WS400_UMB/WebdynSun/SEN_Lufft_WS400_UMB_Generic.ini": [
+  "2e4b74a3d94c3131e1ef11ef1a6d8f2f625b2d9f66c093585553a3610b2c0034",
+  2542
+ ],
+ "production/Lufft/WS401_UMB/WebdynSun/SEN_Lufft_WS401_UMB_Generic.ini": [
+  "fd39058b9c625e33c07d336a0ece23ab0c9704f3a7c2ea11d31de8c56e3a3503",
+  2447
+ ],
+ "production/Lufft/WS500_UMB/WebdynSun/SEN_Lufft_WS500_UMB_Generic.ini": [
+  "7a30452a12d3dde91487fc676662dfc323810bb59fd70c44c87d53bd1e73655a",
+  3044
+ ],
+ "production/Lufft/WS501_UMB/WebdynSun/SEN_Lufft_WS501_UMB_Generic.ini": [
+  "052384be23681fd3eccde9cd454abe468be3801dc5a0b9d16d3c66ffb76c5d80",
+  3318
+ ],
+ "production/Lufft/WS600/WebdynSun/MET_Lufft_WS600_Generic.ini": [
+  "45da51657051ee404a867dac09f48fb4bd439902ff646fdf1ecc4134ded81d51",
+  3533
+ ],
+ "production/Lufft/WS601_UMB/WebdynSun/SEN_Lufft_WS601_UMB_Generic.ini": [
+  "ed49218ed6738c74c6825101644aca92e976d058be1025ea64abd459170f6b5b",
+  3214
+ ],
+ "production/Lufft/WS700_UMB/WebdynSun/SEN_Lufft_WS700_UMB_Generic.ini": [
+  "26a7230897ac811cb0acbb5be1283e5f2d0e4fbc97e7ec0c76f1a40b0d22b620",
+  3492
+ ],
+ "production/Lufft/WS800_UMB/WebdynSun/SEN_Lufft_WS800_UMB_Generic.ini": [
+  "f2d0cad86674d58ae763bcc3d477fc7ab25d91ccc9989382a740d70e126ac81b",
+  3648
+ ],
+ "production/MCI/RI-D140-C/WebdynSun/MET_MCI_RI-D140-C_Generic.ini": [
+  "ee3c117f2b18f94a154047fd43655a84963c76390988580cc2dac04dd6370a59",
+  4228
+ ],
+ "production/MCI/contax_1m/WebdynSun/OTH_MCI_contax_1m_Generic.ini": [
+  "cbdf9819437c6adad2f9781425899c8dfcfe88399bf20fffab805d94b0c7cfe6",
+  2404
+ ],
+ "production/MCI/contax_d/WebdynSun/OTH_MCI_contax_d_Generic.ini": [
+  "79729be7e32d7c0c3fc79a7e3c4d2c4cf16e4f16aeb8315357cbee1442f2f75b",
+  2682
+ ],
+ "production/MarsRenewable/LocalController_AirCooling/WebdynSun/OTH_MarsRenewable_LocalController_AirCooling_Generic.ini": [
+  "bcdadfc6c7e55d651d3f8e925f928ef4c45211286bf73871bd33f621fecbc20c",
+  1135
+ ],
+ "production/MarsRenewable/LocalController_EMS/WebdynSun/COM_MarsRenewable_LocalController_EMS_Generic.ini": [
+  "96c03e624f86f0e6860af1b04df3f4d098ef0b74161d825d51e9a296dad78007",
+  1089
+ ],
+ "production/MarsRenewable/LocalController_LiquidCooling/WebdynSun/OTH_MarsRenewable_LocalController_LiquidCooling_Generic.ini": [
+  "a358a9e8dc4ccc5d090eba2c58e61849fac50eb8746587a8b79f632076edd1fb",
+  1477
+ ],
+ "production/MarsRenewable/LocalController_Meter/WebdynSun/MET_MarsRenewable_LocalController_Meter_Generic.ini": [
+  "9b3e04be785d1aff301394710a53769e4312fff3f6d551479fe4dea1ae19ca27",
+  964
+ ],
+ "production/MarsRenewable/LocalController_PCS_Bank/WebdynSun/BAT_MarsRenewable_LocalController_PCS_Bank_Generic.ini": [
+  "452253e0e202f0bb5f7bc1e421372798efa200cb4ffd6c0b81486a5e646c11e8",
+  4665
+ ],
+ "production/MarsRenewable/LocalController_PV/WebdynSun/INV_MarsRenewable_LocalController_PV_Generic.ini": [
+  "dc9639127e12a081cbab46b06a13516ba182b04cdbf1fb1a8353c1044a611171",
+  2806
+ ],
+ "production/MarsRenewable/LocalController_Rack_Cell/WebdynSun/BAT_MarsRenewable_LocalController_Rack_Cell_Generic.ini": [
+  "3c98b6b7a661ac09cdbe87d811ec2dd08c965ad4e1052bcd993fea91b758d4ec",
+  2142
+ ],
+ "production/MarsRenewable/LocalController_Unit1/WebdynSun/BAT_MarsRenewable_LocalController_Unit1_Generic.ini": [
+  "877ef740bdb344c593e422fbbd1bc84aabb6b7beb9c48a0d04cc7ca59df7ebb8",
+  10013
+ ],
+ "production/Maximet/GMX600/WebdynSun/SEN_Maximet_GMX600_Generic.ini": [
+  "a148fe9ce257b3c1095eac641f3bd64cc61648f4d73133424a7251cf6943f782",
+  1402
+ ],
+ "production/MeierNT/ADL-SR/WebdynSun/SEN_MeierNT_ADL-SR_Generic.ini": [
+  "635e450703dbc45133ed34112da8c7061dcc2e0a5a3ea56b3018dff424a4cbe4",
+  1551
+ ],
+ "production/MeierNT/MEIER_ADL-SR/WebdynSun/SEN_MeierNT_MEIER_ADL-SR_Generic.ini": [
+  "86acd46622d7e24cb22ee01c23d488fd3656e7e80377fcdb54bcb2dcba9fcdfe",
+  2213
+ ],
+ "production/MitsubishiElectric/FR_E800_VFD/WebdynSun/OTH_MitsubishiElectric_FR_E800_VFD_Generic.ini": [
+  "c4b1498e475064d18a685515356c114bf92891a47927abe3c4e8cd3d7e8d8321",
+  1380
+ ],
+ "production/Monichek/CombinerBox/WebdynSun/OTH_Monichek_CombinerBox_Generic.ini": [
+  "7cbac2eb2f88887f5e5bedf600414507f2f03c117b06b7e1f4129cb65cf31256",
+  31200
+ ],
+ "production/Moxa/ioLogik_E1210/WebdynSun/OTH_Moxa_ioLogik_E1210_Generic.ini": [
+  "5d9f61c2664be716433914b408878c51ddc08d87be988d7a479d3c29616baf3f",
+  752
+ ],
+ "production/Moxa/ioLogik_E1212/WebdynSun/OTH_Moxa_ioLogik_E1212_Generic.ini": [
+  "3cd34a6c532f37d538d24152bffeb98368700a3084fc5f95bac461c916c20fce",
+  1816
+ ],
+ "production/Moxa/ioLogik_E1213/WebdynSun/OTH_Moxa_ioLogik_E1213_Generic.ini": [
+  "70e89a4dd9a71c4282f839a24477115aec869de18fccf1152ec08e7c624566ac",
+  1557
+ ],
+ "production/Moxa/ioLogik_E1214/WebdynSun/OTH_Moxa_ioLogik_E1214_Generic.ini": [
+  "35f3dfa511565da4c036534fe971f6fd01ca2ac8d246903fe7ad6848ea3992a6",
+  1758
+ ],
+ "production/Moxa/ioLogik_E1240/WebdynSun/OTH_Moxa_ioLogik_E1240_Generic.ini": [
+  "35f38a507cf5f21a93579d92a0725b623f5c9681d2b81886238fda30c72f4c5b",
+  839
+ ],
+ "production/Moxa/ioLogik_E1241/WebdynSun/OTH_Moxa_ioLogik_E1241_Generic.ini": [
+  "70de31babca0b64300393fa717f700f0cd292d3ea9c518ea6268c6c72b55c155",
+  1092
+ ],
+ "production/Moxa/ioLogik_E1242/WebdynSun/OTH_Moxa_ioLogik_E1242_Generic.ini": [
+  "3de6247ef193d7afc360ef1a04882656e37f700abac6e646c688154b6a7e4b44",
+  1702
+ ],
+ "production/Moxa/ioLogik_E1260/WebdynSun/OTH_Moxa_ioLogik_E1260_Generic.ini": [
+  "b227287ec50ba9e9bd48a106a547bcd50c9189ebf098f29eb496a895a549f4e0",
+  1235
+ ],
+ "production/Moxa/ioLogik_E1262/WebdynSun/OTH_Moxa_ioLogik_E1262_Generic.ini": [
+  "bd5479d7a33c1da4f932a493943d7c8770f1b85d8b851407e4945b8545345605",
+  1395
+ ],
+ "production/NIBE/F2040_HeatPump/WebdynSun/OTH_NIBE_F2040_HeatPump_Generic.ini": [
+  "e0821e6dd64281c50afc3253a22154ced63dd3e8a63fe3a459e12c7f7a5cb83c",
+  4111
+ ],
+ "production/NIBE/S1155_S1255_HeatPump/WebdynSun/OTH_NIBE_S1155_S1255_HeatPump_Generic.ini": [
+  "f82ddc8865618c4aca07b19f1932a1b872617f60b0e532d97be7f6fcdabf4ed9",
+  3775
+ ],
+ "production/NIBE/SMO_S40_Controller/WebdynSun/COM_NIBE_SMO_S40_Controller_Generic.ini": [
+  "65cb13b50f08365da197c8771dcd66a4d37d937c0d5af68849fa3991e3ce5551",
+  3056
+ ],
+ "production/Nidec/Solargate/WebdynSun/INV_Nidec_Solargate_Generic.ini": [
+  "00ea21b2d5ead9f75b819e5f1ad30c0419d0b060a5b4735a84c2a8ef447fb6c0",
+  4265
+ ],
+ "production/OG/NHEOBOX_OG/WebdynSun/MET_OG_NHEOBOX_OG_Generic.ini": [
+  "c38cf6c5522a3392c66135368ead1b437bba95bcd0da7cc7972e769a485a567b",
+  6046
+ ],
+ "production/ORNO/OR_WE_514_515/WebdynSun/MET_ORNO_OR_WE_514_515_Generic.ini": [
+  "4d42b8acdba9512c25390e286987b035bff125149342fa8fd5d2fd026ba2be3b",
+  3180
+ ],
+ "production/PDL/Elite440/WebdynSun/MET_PDL_Elite440_Generic.ini": [
+  "9a19201fe4b69bba257bf0886ce49f75885294ab0821f121d7e1a3f02a08c09d",
+  22125
+ ],
+ "production/PQPlus/UMD96/WebdynSun/MET_PQPlus_UMD96_Generic.ini": [
+  "85caa647f70defef2a859711b37598369422bbd609c8ee4a010a728a5e808916",
+  7329
+ ],
+ "production/Panasonic/AKW8115/WebdynSun/MET_Panasonic_AKW8115_Generic.ini": [
+  "b36fe339d436e4113d24936c45f81098df1945f0605e7945bdc6168f5d03fff1",
+  1695
+ ],
+ "production/PhoenixContact/EEM-MA600/WebdynSun/MET_PhoenixContact_EEM-MA600_Generic.ini": [
+  "9bba05ed3c897dd768c2644d1f9296cd9343e680629ba24b203b91dfcf95d34b",
+  10179
+ ],
+ "production/PhoenixContact/EEM_EM375/WebdynSun/MET_PhoenixContact_EEM_EM375_Generic.ini": [
+  "401b3d90ad25920efe8a77834227b04c0da6c3a3badea3953a660e8d9dc105f4",
+  2112
+ ],
+ "production/Pixii/PowerShaper/WebdynSun/BAT_Pixii_PowerShaper_Generic.ini": [
+  "6881d39295f23c2d1d4f9802f1f29d253b44457ad58f89093972e7f3783c106d",
+  25862
+ ],
+ "production/Polier/MTR5LMOD/WebdynSun/MET_Polier_MTR5LMOD_Generic.ini": [
+  "496eb31c66347f5cab04b006d5b5c296ca4f32c364554e4cabbeaae8edb47317",
+  3724
+ ],
+ "production/Polier/MTROGMOD/WebdynSun/MET_Polier_MTROGMOD_Generic.ini": [
+  "cca1e4066aae120f74ea84d0593f4408325c60cc120aaa23301b0bc256d1ce9e",
+  18752
+ ],
+ "production/Polier/PROMOD380/WebdynSun/MET_Polier_PROMOD380_Generic.ini": [
+  "1eb64adbddf631fcac20d270395cdef3b398a8beaa47c4ceaba41e39e381fcc2",
+  4232
+ ],
+ "production/PowerElectronics/Freesun_INV/WebdynSun/INV_PowerElectronics_Freesun_INV_Generic.ini": [
+  "9ddc45b820cc3ee9178973181fa616fb83222564eeda527e63b04960ce9d8d75",
+  14272
+ ],
+ "production/PowerElectronics/Freesun_MODBUS/WebdynSun/INV_PowerElectronics_Freesun_MODBUS_Generic.ini": [
+  "13ea9e8c7ddaf6b3ba3387b849f19b52d0d5e0cb824030df3fe31fd641fc9f8a",
+  1421
+ ],
+ "production/PowerElectronics/Freesun_POWER/WebdynSun/INV_PowerElectronics_Freesun_POWER_Generic.ini": [
+  "c6a0b56ec1daf1c3a5ace47c0b47afffc62ddcb22cb1b01829464fd2acb642a4",
+  13366
+ ],
+ "production/Refusol/Generic/WebdynSun/INV_Refusol_GENERIC_Generic.ini": [
+  "3709b021a22e4feb4d9c99a58bdff6c176d248278af01127bade3b66392631f7",
+  26255
+ ],
+ "production/Refusol/REFU-Modbus_Protocol/WebdynSun/OTH_Refusol_REFU-Modbus_Protocol_Generic.ini": [
+  "df9642b97952525bfb7ad6b49b60d01750ed0628eac995daa769487240c9aa3d",
+  18493
+ ],
+ "production/Riello/AROS/WebdynSun/OTH_Riello_AROS_Generic.ini": [
+  "524191af4177c3c7753fa9aa9334d6eed0556428e2c04e20de8276e2228ca15e",
+  3195
+ ],
+ "production/Robestec/BESS/WebdynSun/BAT_Robestec_BESS_Generic.ini": [
+  "51a802592ff7f81bd1fe05fb8e9d6676803a11d47c528af15290dc535bd2b164",
+  132109
+ ],
+ "production/Robestec/SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1/WebdynSun/COM_Robestec_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_Generic.ini": [
+  "83b89afe266c5afafe2b2b4a3984af9f263acc78bf8e672680f672a0b9e292ad",
+  82078
+ ],
+ "production/SAJ/C6/WebdynSun/INV_SAJ_C6_Generic.ini": [
+  "54ca49449cce518512e8a7121982190967544f64c5b9eaae284cd54b81a66732",
+  17403
+ ],
+ "production/SAJ/CM2-/WebdynSun/OTH_SAJ_CM2-_Generic.ini": [
+  "e7d9e58207567547b3937199c85be62af8f8bc6639455a90d8cb1ae0c9684316",
+  3139
+ ],
+ "production/SAJ/Generic/WebdynSun/INV_SAJ_Generic_Generic.ini": [
+  "285e83a403e9056405e2a9b4a8640ca025dfe0602e9327910587b057db7eb168",
+  3268
+ ],
+ "production/SAJ/H2_3_6K_S2/WebdynSun/INV_SAJ_H2_3_6K_S2_Generic.ini": [
+  "8e9183088f8e90b26d9ebf395930e7e1db3058feed356d2399062d9ba54797b5",
+  25940
+ ],
+ "production/SAJ/Modbus_protocol/WebdynSun/OTH_SAJ_Modbus_protocol_Generic.ini": [
+  "5f284520755c94328741830b2b0162814f9afa244aafd34f0ab1ee74225470fe",
+  3712
+ ],
+ "production/SAJ/PLUS_R5/WebdynSun/INV_SAJ_PLUS_R5_Generic.ini": [
+  "d5d01116aeba7774fab8fe363f31b531cc27c0160d7b6759aeabdc293fdcee9f",
+  9182
+ ],
+ "production/SAJ/R5_R6/WebdynSun/INV_SAJ_R5_R6_Generic.ini": [
+  "76956d0172ffbf57e86b4cd0146427ee629ec1a8b9f3d6c6b5504eefd47ab3a4",
+  55274
+ ],
+ "production/SAJ/R6/WebdynSun/INV_SAJ_R6_Generic.ini": [
+  "593f9c055014c04088e22746cb116c7298bd9c5920cf2f86bd7df80e22488e15",
+  40169
+ ],
+ "production/SAJ/SunUno-Trio/WebdynSun/INV_SAJ_SunUno-Trio_Generic.ini": [
+  "f626a42f274dda106ddabcfe8ff0a95290298c0e9e46ccf836b1c5060e4ffc0d",
+  8259
+ ],
+ "production/SAJ/Sununo_Plus/WebdynSun/INV_SAJ_Sununo_Plus_Generic.ini": [
+  "95cdd094692d50f800fe5ea173a5f99412b44b28113708cd193712160d670ce9",
+  8264
+ ],
+ "production/SAJ/sunTrioTL/WebdynSun/INV_SAJ_sunTrioTL_Generic.ini": [
+  "9f5591580a4ebf16830423cf8bf490d5d65b499101135a73a1b69d88fb6dc094",
+  3237
+ ],
+ "production/SESAutomation/WT-485-PRO/WebdynSun/SEN_SESAutomation_WT-485-PRO_Generic.ini": [
+  "1ae120c6c08b18cbb39b25991cf743c13c19e548cfe307255b06989c57c072f8",
+  886
+ ],
+ "production/SLEnergy/Battery/WebdynSun/BAT_SLEnergy_Battery_Generic.ini": [
+  "3b3806d8bda264f5415e026648e3da16107ea7fc000c59b7a66ca7714155673c",
+  11076
+ ],
+ "production/SLEnergy/Conso/WebdynSun/MET_SLEnergy_Conso_Generic.ini": [
+  "d952b73b1ef783a303f5d7a31ab4e60721ff340ced9b2cbbd03913f89548bdc5",
+  505
+ ],
+ "production/SLEnergy/DG/WebdynSun/INV_SLEnergy_DG_Generic.ini": [
+  "d77ecb8ac185c5dd692993789ffd9038cdcf381285268baa8b8564e462f0a620",
+  34106
+ ],
+ "production/SLEnergy/Generator/WebdynSun/BAT_SLEnergy_Generator_Generic.ini": [
+  "a5838e24051dd81fa0a94ab3df3ad38c7a9299cbfd87df93d883f4cfb6db10a4",
+  950
+ ],
+ "production/SLEnergy/Grid/WebdynSun/MET_SLEnergy_Grid_Generic.ini": [
+  "0e56cebe85bec19c51f0b447f6a2e9904efe27c8ee75fa7318e14cd08f24f0e9",
+  3505
+ ],
+ "production/SLEnergy/Inverter/WebdynSun/INV_SLEnergy_Inverter_Generic.ini": [
+  "a11f075e14c564956ff958719fe353f942d051136f57bfd8771965dc6748afb5",
+  15572
+ ],
+ "production/SLEnergy/OffGrid/WebdynSun/MET_SLEnergy_OffGrid_Generic.ini": [
+  "37f307c138abac70ccb770f8140ec5c4273b7ca9e9633eb7738db94d4d023436",
+  1937
+ ],
+ "production/SLEnergy/PCS/WebdynSun/BAT_SLEnergy_PCS_Generic.ini": [
+  "3a995214d1fc4f3d0a6639e0e5ffd5e1778576601efd2dfc1e5a1babc0decfa6",
+  38236
+ ],
+ "production/SLEnergy/SL_Energy/WebdynSun/INV_SLEnergy_SL_Energy_Generic.ini": [
+  "826440138d580d1ccc767c4c3393417f87c9e15849a7d262e29d8b3b04ca31c3",
+  33078
+ ],
+ "production/SLEnergy/Work/WebdynSun/OTH_SLEnergy_Work_Generic.ini": [
+  "71af0285081be990ed1e0f64f84927281a8a700e93a20fcfceccd1c556c56b93",
+  39443
+ ],
+ "production/SLEnergy/bms5_p1/WebdynSun/BAT_SLEnergy_bms5_p1_Generic.ini": [
+  "a8c6437c985af6c6ec3b05f33ee815b3b9ba53c32ad4bcb6b969a0f79a489a88",
+  14289
+ ],
+ "production/SMA/CORE2_STP_110_60_Controls/WebdynSun/INV_SMA_CORE2_STP_110_60_Controls.ini": [
+  "4bbec42126928d3a0a82a355482034dd6c755d1662af4bdc2c8c7e729837947b",
+  1134
+ ],
+ "production/SMA/CORE2_STP_110_60_SunSpec/WebdynSun/INV_SMA_CORE2_STP_110_60_SunSpec.ini": [
+  "234142ff1733b1b29404345d11f9871953dae24f3d25484b59b55226c2adca73",
+  4540
+ ],
+ "production/SMA/ClusterController/WebdynSun/COM_SMA_ClusterController_Generic.ini": [
+  "9bcfd00765dcf0d17913d2692a04100edbdcffd498c85924536588d91c1ede8e",
+  2039
+ ],
+ "production/SMA/ComGateway/WebdynSun/COM_SMA_ComGateway_Generic.ini": [
+  "b5dc7649b6d8163a6332d06239f35ac100aeab98e46ac1da65c9eef01b26a408",
+  1875
+ ],
+ "production/SMA/DataManager_M/WebdynSun/COM_SMA_DataManager_M_Generic.ini": [
+  "186fbaff84dde0c669070d25d7b0167995c4084560d170435f746d9396fec3c9",
+  2368
+ ],
+ "production/SMA/Energy/WebdynSun/MET_SMA_Energy_Generic.ini": [
+  "ffd0eb2847f975b7bd887a8a3e8705c577e787a8f046ff0df38c34f4718d189c",
+  1953
+ ],
+ "production/SMA/Generic/WebdynSun/INV_SMA_Generic_Generic.ini": [
+  "3bbd039769895b8afe0cd0c8af91ce0881ddeb6b77a14bef7074f9d8700bc82b",
+  55574
+ ],
+ "production/SMA/MODBUS_SMA/WebdynSun/INV_SMA_MODBUS_SMA_Generic.ini": [
+  "6678cc306534b90df7b356b8f302b010b5e78679e51ec34f72e4fc62505684d8",
+  2397
+ ],
+ "production/SMA/Modbus/WebdynSun/INV_SMA_Modbus_Generic.ini": [
+  "26d3a08d284626260d829356432d56ca6870a87746785a885fc7d620ef6dfd68",
+  1771
+ ],
+ "production/SMA/Revised/WebdynSun/OTH_SMA_Revised_Generic.ini": [
+  "8a4cf2b50151a24d56d6875c5640051ae2c187509672df9edc13479dcbbd8950",
+  1900
+ ],
+ "production/SMA/SBS2_5_1VL_40/WebdynSun/BAT_SMA_SBS2_5_1VL_40_Generic.ini": [
+  "2e15a59e5bb19ace74f8b4a3a7789180124b7d9c7b53d16a34a4c226f3b092a3",
+  21753
+ ],
+ "production/SMA/SB_3600_5000SE_10/WebdynSun/BAT_SMA_SB_3600_5000SE_10_Generic.ini": [
+  "8752e2695709a915d7c06b3e8c1b539090af19e9d8966f2a024800ab213bae3c",
+  10866
+ ],
+ "production/SMA/SB_n000TL_JP_22/WebdynSun/INV_SMA_SB_n000TL_JP_22_Generic.ini": [
+  "2315f83ddc8812551284397b2c512e374915530f952c8a7ea8783ade5e49c193",
+  9665
+ ],
+ "production/SMA/SB_n000TL_US_22/WebdynSun/INV_SMA_SB_n000TL_US_22_Generic.ini": [
+  "b4aa7a1db0d16e5b7c9f24cb207359397ccb05d53478d749ae5f1db72955a7ca",
+  16977
+ ],
+ "production/SMA/SB_nn00TLST_21/WebdynSun/INV_SMA_SB_nn00TLST_21_Generic.ini": [
+  "24f4ff1087711bccdcf3665ce88ec677cac1adb9e28bd39ddc7e0772ec463eeb",
+  9886
+ ],
+ "production/SMA/SB_nn00TL_21/WebdynSun/INV_SMA_SB_nn00TL_21_Generic.ini": [
+  "1d0a909e642b2aac49adb25dd633cde86965b8f71af8b3c48018766428723190",
+  16441
+ ],
+ "production/SMA/SBn_n_1AV_40/WebdynSun/INV_SMA_SBn_n_1AV_40_Generic.ini": [
+  "e5011dc1ba24b8e7635ecab9d932d22161c90d5bfd4f3d14a92e6c61b8074625",
+  13786
+ ],
+ "production/SMA/SBn_n_1SP_US_40/WebdynSun/INV_SMA_SBn_n_1SP_US_40_Generic.ini": [
+  "bfc865afe6abaa8f19141d6d77de45671d85267697906f1653bbac4c36da9e36",
+  19960
+ ],
+ "production/SMA/SBn_n_1VL_40/WebdynSun/INV_SMA_SBn_n_1VL_40_Generic.ini": [
+  "563ca3698d0b28bb0df483c2d7a6fe54938f8b5c085ffbe20d14c24db5b45242",
+  18063
+ ],
+ "production/SMA/SI_30_80H_11/WebdynSun/BAT_SMA_SI_30_80H_11_Generic.ini": [
+  "f3eb5bbad2fa40c593457f0077f1ae0df92f5823bd9813e9c0f67b1232fc48cc",
+  20007
+ ],
+ "production/SMA/STP_125_70/WebdynSun/INV_SMA_STP_125_70_Generic.ini": [
+  "17cc6f3da4f4cfdd59e40a4188d367866c82bc59daa84a490949a4c25fc2b7db",
+  49706
+ ],
+ "production/SMA/STP_50_41/WebdynSun/INV_SMA_STP_50_41_Generic.ini": [
+  "35b3804ff3cd91c7675e30876fe15e5a32939a879a95ed99b5a705825179ec99",
+  67646
+ ],
+ "production/SMA/STP_nn000TLEE_10/WebdynSun/INV_SMA_STP_nn000TLEE_10_Generic.ini": [
+  "05f6a15870fd60381f56a310785d081712027c428a0730fcf7de457de6b5f393",
+  10384
+ ],
+ "production/SMA/STP_nn000TLEE_JP10_11/WebdynSun/INV_SMA_STP_nn000TLEE_JP10_11_Generic.ini": [
+  "1e5efc5891ef90b5c2837881067fb91d492ca374bcfe78516f14f7eebab5d5bc",
+  10233
+ ],
+ "production/SMA/STP_nn000TL_10/WebdynSun/INV_SMA_STP_nn000TL_10_Generic.ini": [
+  "fc014f019a9494a65d53a3442638d52cb6a516c15c593eb8aae87882a0d6c8f0",
+  10566
+ ],
+ "production/SMA/STP_nn000TL_20/WebdynSun/INV_SMA_STP_nn000TL_20_Generic.ini": [
+  "fcbbcfe917a043d442f213d7e78e7cb89869123890da4952a20c83b1b4c57bb8",
+  15858
+ ],
+ "production/SMA/STP_nn000TL_30/WebdynSun/INV_SMA_STP_nn000TL_30_Generic.ini": [
+  "129e91e23bb272861d2e64d7ee5cfdb9bf442b402f5443424029c058339b1d4b",
+  10376
+ ],
+ "production/SMA/STP_nn000TL_JP_30/WebdynSun/INV_SMA_STP_nn000TL_JP_30_Generic.ini": [
+  "06638a374f3fe6d60add7b28bcaa12f85e71f930849d0d7b4611fac735dff774",
+  10732
+ ],
+ "production/SMA/STP_nn000TL_US_10/WebdynSun/INV_SMA_STP_nn000TL_US_10_Generic.ini": [
+  "39dd9b73fc362529fc4f9a06d05e28cdfe3e6615d5960454efef778cc7870fd4",
+  16843
+ ],
+ "production/SMA/SUNNY_CENTRAL/WebdynSun/INV_SMA_Sunny_Central_Generic.ini": [
+  "3c2087d7a851b6660fda46d25e12204c5b6c569524349dd4d3d1029edc84f104",
+  3622
+ ],
+ "production/SMA/SunnyIsland/WebdynSun/INV_SMA_SunnyIsland_Generic.ini": [
+  "ac3c1f10dccf352888ddb0d947f4f04b4b64619d355369f4373c69d69704be05",
+  2584
+ ],
+ "production/SMA/Sunny_Boy/WebdynSun/INV_SMA_Sunny_Boy_Generic.ini": [
+  "4fabc78a66d25e02b8892635d59496abd23c4c85a23be9aac320e1466414c948",
+  2720
+ ],
+ "production/SMA/Sunny_Central_Storage/WebdynSun/INV_SMA_Sunny_Central_Storage_Generic.ini": [
+  "9a8b5ac4799636ad6da35189165fc35d6bdea560aa5bf2fa130a0501972d964f",
+  5026
+ ],
+ "production/SMA/Sunny_Tripower/WebdynSun/INV_SMA_Sunny_Tripower_Generic.ini": [
+  "5d2c7a89f41994cbe7ba292331d9699a9bb4c19416e4b9d64123d5ddce46c43f",
+  112436
+ ],
+ "production/SMA/Sunny_Tripower_Core1/WebdynSun/INV_SMA_Sunny_Tripower_Core1_Generic.ini": [
+  "44758077fa323532254520bb177a6a683e0d22aa3252e11768e77ee53932c908",
+  12947
+ ],
+ "production/SMA/Sunny_Tripower_Core2/WebdynSun/INV_SMA_Sunny_Tripower_Core2_Generic.ini": [
+  "814ba243fd21c22c16b9211156f7ae8f18e0e621eb694efc49a90af21ca9cee8",
+  62613
+ ],
+ "production/SMA/Sunny_Tripower_SHP/WebdynSun/INV_SMA_Sunny_Tripower_SHP_Generic.ini": [
+  "99da99c740e4d16a763d10e20c8ceb4e9a5a547f3e439cb53364f2ea46746f40",
+  33449
+ ],
+ "production/SMA/Sunny_Tripower_X/WebdynSun/INV_SMA_Sunny_Tripower_X_Generic.ini": [
+  "2032605d8341f33106468604963fe93af8b9180b17e2220768e0ff565bb43dc7",
+  90907
+ ],
+ "production/SMA/Webbox/WebdynSun/INV_SMA_Webbox_Generic.ini": [
+  "ceb680c1b123f20a38b6bd28140b757a94623daff0c79a3deac6f2cf98a970a7",
+  21168
+ ],
+ "production/SNEF/Modbus/WebdynSun/INV_SNEF_Modbus_Generic.ini": [
+  "c60651a9473afaf9e4e1e1e8913215376c9fc5c7f6beb9243e3b8d4c4bed9b74",
+  2155
+ ],
+ "production/SRegeltechnik/S_REGELTECHNIK/WebdynSun/SEN_SRegeltechnik_S_REGELTECHNIK_Generic.ini": [
+  "8cbeb146648beb52746726766fe84c6213fbbece176e4433098088917befe21c",
+  712
+ ],
+ "production/Saci/MDL3-MID_M1DL3T-MID/WebdynSun/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.ini": [
+  "80e9c25b00707f455540ae14484466eac57e560ab8375cc6e98ae6e2a5c31360",
+  5156
+ ],
+ "production/Salgueirinha/Modbus_Registers/WebdynSun/OTH_Salgueirinha_Modbus_Registers_Generic.ini": [
+  "b9afb2cd2c8f19f24bd5907ca196fd59def21b9df14796169ee37fac8c401c1a",
+  91212
+ ],
+ "production/Salicru/EQUINOX2/WebdynSun/INV_Salicru_EQUINOX2_Generic.ini": [
+  "e4c2d612dc6ce26f2972c33dd5fc385fec1b32838ceeaeeb506ce4197adff936",
+  13572
+ ],
+ "production/Satcon/Generic/WebdynSun/INV_Satcon_Generic_Generic.ini": [
+  "029c08cd26a8bb3b8f5325274da1ecf4afd24cff2bc2f09cc660bf1b0af0171d",
+  4399
+ ],
+ "production/Satcon/PowerGate/WebdynSun/INV_Satcon_PowerGate_Generic.ini": [
+  "164a5908faa702927f10f46d8ea143cdf9ecb0dbf42da488642b083f082c04b4",
+  4467
+ ],
+ "production/Schneider/30-33-50-CL/WebdynSun/INV_Schneider_30-33-50-CL_Generic.ini": [
+  "b3bce46207a0fbb4827cc7100f19a97e900460ed5648c9b80598ca7d9373ee0f",
+  4105
+ ],
+ "production/Schneider/3255lite/WebdynSun/OTH_Schneider_3255lite_Generic.ini": [
+  "dcceed10931ff7a78e96533ebe3fc77783b8a98e62f32d58951cb59d582cd39f",
+  3376
+ ],
+ "production/Schneider/CL30-33-50/WebdynSun/INV_Schneider_CL30-33-50_Generic.ini": [
+  "c6d0ac2dd0ff9c6cd5a2949015db5b8984d8701b63c5d1272c4630f555f0f466",
+  3116
+ ],
+ "production/Schneider/CONEXT_CORE/WebdynSun/INV_Schneider_CONEXT_CORE_Generic.ini": [
+  "af3bdd783afd2a0e9680ffb24ec4f5fb4cae6c9e4c7eeb4511429ada2a7ea778",
+  11329
+ ],
+ "production/Schneider/Conext_CL/WebdynSun/INV_Schneider_Conext_CL_Generic.ini": [
+  "1890f4e5e741cd63497d68cb943839419e2e59b1245b54df04ae7526d0a432c6",
+  3355
+ ],
+ "production/Schneider/DISPLAY_SCHNEIDER/WebdynSun/OTH_Schneider_DISPLAY_SCHNEIDER_Generic.ini": [
+  "9ec1e43b33d73fab2a6ab4a55d6ccce6a9d5d1710e817edabdba73e9cef08497",
+  439
+ ],
+ "production/Schneider/EM1200-EM1220/WebdynSun/MET_Schneider_EM1200-EM1220_Generic.ini": [
+  "0fa1f45f26af5f5123c210b4af7ea7a5160d01c88bb44a4df9a03283800821ff",
+  5643
+ ],
+ "production/Schneider/EM1200/WebdynSun/MET_Schneider_EM1200_Generic.ini": [
+  "3c194b3ab6a56ab54b5138e1315d7fd0c9d5908256de4fc3c3576d931ba06298",
+  5552
+ ],
+ "production/Schneider/EM6433/WebdynSun/MET_Schneider_EM6433_Generic.ini": [
+  "c90183a2855f7be8f57bb23df43153c4ef511a1c63f29a677f864ce2c3fa01ee",
+  2391
+ ],
+ "production/Schneider/Generic/WebdynSun/MET_Schneider_Generic_Generic.ini": [
+  "a3eba906505348ec2e54b86fb02751e9118a7cbc21f23f81836de7fa3ed50952",
+  26651
+ ],
+ "production/Schneider/IEM2050/WebdynSun/MET_Schneider_IEM2050_Generic.ini": [
+  "20cdc1deaacac014117d8f4ccbf6dbf6f491f49bb3632e2bac8131fdacb6c64d",
+  5015
+ ],
+ "production/Schneider/IEM_3xxx/WebdynSun/MET_Schneider_IEM_3xxx_Generic.ini": [
+  "df188750494925af633e91008c3bb2aebc15b114035501d05f27da5c48e15264",
+  3223
+ ],
+ "production/Schneider/ION9000_Modbus/WebdynSun/OTH_Schneider_ION9000_Modbus_Generic.ini": [
+  "c63cf007275ec53dd3d0deeef8202c53f8729f598dd3d74265f299a27755c727",
+  242554
+ ],
+ "production/Schneider/MODBUS_SCHNEIDER/WebdynSun/OTH_Schneider_MODBUS_SCHNEIDER_Generic.ini": [
+  "27a862c34b4ecdaa15e14092bbb539863b96930687f60c1f5a29681062a29d7d",
+  811
+ ],
+ "production/Schneider/Modbus_RL/WebdynSun/INV_Schneider_Modbus_RL_Generic.ini": [
+  "49359fd682fb2f90f80b0c5f333dee4dae16d47f2f4db6548b8a2f1469ceabfa",
+  1422
+ ],
+ "production/Schneider/PM5000_IEM3000/WebdynSun/MET_Schneider_PM5000_IEM3000_Generic.ini": [
+  "7e021a8c710d6d6807509847b60f0d29d09583feccf08d199ac5d3c075919549",
+  3260
+ ],
+ "production/Schneider/PM5110/WebdynSun/MET_Schneider_PM5110_Generic.ini": [
+  "cae85b49aa5412bf622cb42f4faf20d8f7999838b4467c7a34a34aefc53eeebf",
+  152930
+ ],
+ "production/Schneider/PM53xx/WebdynSun/MET_Schneider_PM53xx_Generic.ini": [
+  "b5701bede269aaa2b44e2ff6ff668246938e0febbe7af9c750235339bc2408cb",
+  185776
+ ],
+ "production/Schneider/PM5560_PM5563/WebdynSun/OTH_Schneider_PM5560_PM5563_Generic.ini": [
+  "18a647ddc52caf8429edd626f1a5036d91f7d089b25c2281f5bff7291e2de5c5",
+  1888
+ ],
+ "production/Schneider/PM5xxx/WebdynSun/MET_Schneider_PM5xxx_Generic.ini": [
+  "d51468caa9034a3b8c0192d00587395dd432af68a7f30dafb8af76b5976a1506",
+  2309
+ ],
+ "production/Schneider/PM5xxx_Series/WebdynSun/MET_Schneider_PM5xxx_Series_Generic.ini": [
+  "9a8c85e43aaa9ff28830e4f44af7324a013e58c7e2793defa0227414380ef393",
+  70314
+ ],
+ "production/Schneider/PM8000_Modbus/WebdynSun/OTH_Schneider_PM8000_Modbus_Generic.ini": [
+  "be68c361df5d07ef3e6a24c4d9a5200eb2e727b020cfec188cc62fabfa0f6545",
+  178798
+ ],
+ "production/Schneider/PM820_SERM/WebdynSun/MET_Schneider_PM820_SERM_Generic.ini": [
+  "03c19cebcf01723e3e677aca7cbe25a2755ea20b1b9fe26f3a2e20b02e22014b",
+  1432
+ ],
+ "production/Schneider/PMC/WebdynSun/MET_Schneider_PMC_Generic.ini": [
+  "063e9bff166f1536a5b831e97cce28da5adc20863120cf0fdfb55d8af82eccbd",
+  26127
+ ],
+ "production/Schneider/RELAYP5/WebdynSun/MET_Schneider_RELAYP5_Generic.ini": [
+  "196feb07044ea95ea77c2970c9746a3b5d812f9955d59c0eee9feffa2e7fd700",
+  2792
+ ],
+ "production/Schneider/SEPAM_S48/WebdynSun/MET_Schneider_SEPAM_S48_Generic.ini": [
+  "6ff489fcc943819c41f0fa9ca96be147d2162404f3bc959035fe77fb39f6f42d",
+  3363
+ ],
+ "production/Schneider/SE_EVSE/WebdynSun/OTH_Schneider_SE_EVSE_Generic.ini": [
+  "0879f07e795f31a21e633adf7ab5d14cd3bf153c46e72172b54ce88cbbab4628",
+  4688
+ ],
+ "production/Schneider/SunSpec/WebdynSun/INV_Schneider_SunSpec_Generic.ini": [
+  "4b999546aa0f8710fa82bf6e4d55f75b9dbcf16bf81e62e91d78b22e970cf6ad",
+  2109
+ ],
+ "production/Schneider/XANTREX/WebdynSun/OTH_Schneider_XANTREX_Generic.ini": [
+  "5da47ef768a9d5d9b54b936b9bdc5a541c916305a1359422633eb48676aeeb08",
+  12916
+ ],
+ "production/Schneider/iEM3400_3500/WebdynSun/MET_Schneider_iEM3400_3500_Generic.ini": [
+  "23586eb7985d5bf139d3ecf1b945a6eb53857eaf64c65352a035a3a1e6ac6597",
+  11163
+ ],
+ "production/Schneider/iEM3X00/WebdynSun/MET_Schneider_iEM3X00_Generic.ini": [
+  "169d2b792f7342736686833f6c7c86f58b9a11cb0d7ac94ca1a38e012cf87ec4",
+  1584
+ ],
+ "production/Schneider/iem3100/WebdynSun/MET_Schneider_iem3100_Generic.ini": [
+  "1f7f6ab1b171a0e2709cdd1178e49b774ef04e60cbd1f03df770d942274187ef",
+  3222
+ ],
+ "production/Schneider/iem3xxx/WebdynSun/MET_Schneider_iem3xxx_Generic.ini": [
+  "6cdfd1f16f6ac63c5abea6582858d06a9e762e5ef2bdfff0cd587710ac57a0c5",
+  6533
+ ],
+ "production/Schneider/new/WebdynSun/MET_Schneider_new_Generic.ini": [
+  "13c69e02fad0c8ea841abbd4c792e77ad92cabfe91fcadbc5990e44554152da7",
+  2275
+ ],
+ "production/Secure/Elite_440-/WebdynSun/OTH_Secure_Elite_440-_Generic.ini": [
+  "22d80c9d6b42ac92658ac1a4e82da8ca21fcaf10f01690d2ca3c2140c0b096b3",
+  12843
+ ],
+ "production/Seven/3S-IS/WebdynSun/SEN_Seven_3S-IS_Generic.ini": [
+  "cbd1864ce386f8255ee20aa3bdc088f1f41e556174dd27e29115f0f3f85bf866",
+  2392
+ ],
+ "production/Seven/3S-IS_8.0/WebdynSun/SEN_Seven_3S-IS_8.0_Generic.ini": [
+  "4c6e54f215d39a3c2ecd02b67ec7c3414ee11b5426774e2e03eb95f433b515d2",
+  2659
+ ],
+ "production/Seven/3S-IS_8/WebdynSun/SEN_Seven_3S-IS_8_Generic.ini": [
+  "d673bb5cf2afb4e4c642f167af88577fbfe91c28d84153167c0dfd783af54a70",
+  2636
+ ],
+ "production/Seven/SEVENSENSORSOLUTION_3SIS/WebdynSun/SEN_Seven_SEVENSENSORSOLUTION_3SIS_Generic.ini": [
+  "68e81095e51da2058c9ba4cac53d6ac48e37e81eff2a36526400266bdb009873",
+  826
+ ],
+ "production/Shelly/Pro_3EM/WebdynSun/MET_Shelly_Pro_3EM_Generic.ini": [
+  "afe40340fbc6d1c9faf9c039dc17e53dba65669d00c904e49f8f45642c57b742",
+  4052
+ ],
+ "production/Shelly/Pro_EM_50/WebdynSun/MET_Shelly_Pro_EM_50_Generic.ini": [
+  "b35e4895b7a299ef8200dd378c7e76f7964184258134a66c3d4e678130f02000",
+  2433
+ ],
+ "production/Shelly/Pro_Switch/WebdynSun/OTH_Shelly_Pro_Switch_Generic.ini": [
+  "7b9ddab12cf2ceba8bbafed22fdb129cf5bb07b86012ddcc7c1ad5a7b08f7571",
+  784
+ ],
+ "production/Siebert/XC4XX/WebdynSun/OTH_Siebert_XC4XX_Generic.ini": [
+  "c8b78c29db2e9f95b869f3ca50bd15cc73760ba1baf94d8032aabc0d78783893",
+  454
+ ],
+ "production/Siel/10TL/WebdynSun/INV_Siel_10TL_Generic.ini": [
+  "c8f3cba7eee5940a7c0aee7f41e7700b48c4e58fa55b2d67769433d4b48c9770",
+  881
+ ],
+ "production/Siel/DSP-DSPX/WebdynSun/INV_Siel_DSP-DSPX_Generic.ini": [
+  "530e1a462757745a4354f84a2930b77f136474bb53f6a0ea84ab390a5d764e5d",
+  1620
+ ],
+ "production/Siel/DSPX/WebdynSun/INV_Siel_DSPX_Generic.ini": [
+  "6c93140e732a4bd1d8002288f2727655e6cfa5a76c06f3e2561755734f8a033e",
+  961
+ ],
+ "production/Siel/FUEL_CELL/WebdynSun/INV_Siel_FUEL_CELL_Generic.ini": [
+  "02e745c9a3a43db87b8f02297f1e37d044ec3d873018cdd4539fe98d5019eaea",
+  1026
+ ],
+ "production/Siel/Monophase/WebdynSun/OTH_Siel_MONOPHASE_Generic.ini": [
+  "c33d6329073b72aaac7077169ade722f1868409306418281ae69eb6c058fe45f",
+  870
+ ],
+ "production/Siel/Nouveau_Feuille/WebdynSun/OTH_Siel_Nouveau_Feuille_Generic.ini": [
+  "52f01ca670b45b1c13dcd4211d527c6ea5a3329888c8579393d81e3624be0178",
+  750
+ ],
+ "production/Siel/RECTIFIERS/WebdynSun/INV_Siel_RECTIFIERS_Generic.ini": [
+  "ba3f75b6722e1786d72b5974aadc7c25c1d283f39d7740f170cc3628a44493be",
+  1442
+ ],
+ "production/Siel/STS/WebdynSun/INV_Siel_STS_Generic.ini": [
+  "b5728e20002d5dfcfc000e884bd1f364155e2d24117ef724ffa8c7d90bd5f122",
+  1054
+ ],
+ "production/Siel/Solar_Converters/WebdynSun/INV_Siel_Solar_Converters_Generic.ini": [
+  "e693af06fe47648284ff182ac54bdf004a5cc094ff44390ba54c4e3e07106dfd",
+  898
+ ],
+ "production/Siel/UPS_UNITS/WebdynSun/INV_Siel_UPS_UNITS_Generic.ini": [
+  "aa5ec09491246a02cedc17807941910caaf68327712df51bd0a0a0669bfc9163",
+  950
+ ],
+ "production/Siel/WINDWAVE/WebdynSun/INV_Siel_WINDWAVE_Generic.ini": [
+  "8d0c627f58730fa2ea0814e09a2bc81d36dad0f3d1358f460b41aa9c93dc244f",
+  975
+ ],
+ "production/Siemens/DCMonitor_Monichek/WebdynSun/OTH_Siemens_DCMonitor_Monichek_Generic.ini": [
+  "7770d1e75502e6f8b454298b33ee3a3f23767f48790bbd8677c3ca8482ba96f2",
+  391412
+ ],
+ "production/Siemens/GAMESA_Proteus/WebdynSun/INV_Siemens_GAMESA_Proteus_Generic.ini": [
+  "39a8668b3a15f8a46dc39ab6b9a87d1ec087caf7caf74730ca4fa6038fa8212c",
+  37431
+ ],
+ "production/Siemens/GD458914_R6/WebdynSun/OTH_Siemens_GD458914_R6_Generic.ini": [
+  "82b3eb1ba525d2819218f4211d9f9438ad15d2f407cc9430b66f12ee511217d1",
+  21556
+ ],
+ "production/Siemens/SENTRON_PAC4200/WebdynSun/MET_Siemens_SENTRON_PAC4200_Generic.ini": [
+  "9e98c8489211f823b5758d8c85924efc6b2d5575d8a43d96ebc53e8472012d4f",
+  3391
+ ],
+ "production/Sigenergy/Generic/WebdynSun/INV_Sigenergy_Generic_Generic.ini": [
+  "2261177691d83c360200b8067dde2442451ce4c426c8e3e4c77ebd774cc55b0a",
+  10901
+ ],
+ "production/Sigenergy/SigenStor_Plant_ESS/WebdynSun/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.ini": [
+  "8ba925c5ca61b66d79676197d82e20fed5dbb761a628e2b87d7fd35507a69eca",
+  2098
+ ],
+ "production/Sinapsi/TCP_Modbus_Server/WebdynSun/COM_Sinapsi_TCP_Modbus_Server_Generic.ini": [
+  "a7bf6864e8f69f182e6db4f0a86e70a7f0aa0cbaa39418755eb0f41fa59cf60d",
+  3595
+ ],
+ "production/Sineng/HYBRID/WebdynSun/INV_Sineng_HYBRID_Generic.ini": [
+  "44a0a69ec94cf5207aa2ce4c69c28a3e3e6156f39b539e5f7bcea6fdcf509161",
+  24272
+ ],
+ "production/Sineng/central_New/WebdynSun/OTH_Sineng_central_New_Generic.ini": [
+  "182725bb0acb0f39813ca9d2dbf0193883701fe0a3b7c953d577b1bb411cd90c",
+  2035
+ ],
+ "production/Smappee/Infinity/WebdynSun/MET_Smappee_Infinity_Generic.ini": [
+  "d091a5d4bf4d517602bf4521ebd2a03e6891f650dce678823c710dd0f357f945",
+  16805
+ ],
+ "production/Socomec/A10/WebdynSun/MET_Socomec_A10_Generic.ini": [
+  "04538fd50facf0f80689f166bb77c03c3e7a64a62e9dfac3a204e7d1cfa32678",
+  1227
+ ],
+ "production/Socomec/B10/WebdynSun/MET_Socomec_B10_Generic.ini": [
+  "963af05f05604815dc466c081a41631c14e25522179d44fcf5a0a994567116bc",
+  917
+ ],
+ "production/Socomec/B30/WebdynSun/MET_Socomec_B30_Generic.ini": [
+  "6bacbf5225c7fbd02b97fcb313a470310ed1c84cb7c226f7c2278960a717dcff",
+  2415
+ ],
+ "production/Socomec/Countis_E2x/WebdynSun/MET_Socomec_Countis_E2x_Generic.ini": [
+  "53b83f1a780d62aea72e70a4e88fb0fece6ab5b4de9563985ba1a0ec067df048",
+  10920
+ ],
+ "production/Socomec/Countis_E3x_E4x/WebdynSun/MET_Socomec_Countis_E3x_E4x_Generic.ini": [
+  "5bf3c1f9101d080b3adee9c1b962efe031737774185a91ec471f64df5b0c1893",
+  10502
+ ],
+ "production/Socomec/Countis_E5x/WebdynSun/MET_Socomec_Countis_E5x_Generic.ini": [
+  "ef4f4ee23f3a0854f48ac5e7a483a1028d78087c1b4ebc5875c478a4f3c308ee",
+  8985
+ ],
+ "production/Socomec/Countis_P44/WebdynSun/MET_Socomec_Countis_P44_Generic.ini": [
+  "d26347d0d040464387a109be52f2887cd492c41bad1c99dc1a8c2dcdef7e5963",
+  2434
+ ],
+ "production/Socomec/DIRIS_A20/WebdynSun/MET_Socomec_DIRIS_A20_Generic.ini": [
+  "8deeb1bdba90fc8dde9ca82bb0a2c5f41890238a5ca6dec7484754e1ef156224",
+  23059
+ ],
+ "production/Socomec/DIRIS_A30/WebdynSun/MET_Socomec_DIRIS_A30_Generic.ini": [
+  "6766e5951df184f6b42a819841e7dcc45b1aa6b853bbb2876e73b5bf4f0de428",
+  69240
+ ],
+ "production/Socomec/DIRIS_A40/WebdynSun/MET_Socomec_DIRIS_A40_Generic.ini": [
+  "4ebb7c1cb492e09bcbff8114bfb7d38eb65e2e137c84ce3a7c135437fdf216a2",
+  167066
+ ],
+ "production/Socomec/DIRIS_Digiware_I30AC_MID/WebdynSun/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.ini": [
+  "e2050413475b5fe0006f8ccd6268ee21f7f92ecbed95bc2aec3ac35eb556dfa3",
+  38051
+ ],
+ "production/Socomec/DIRIS_Digiware_I35DC/WebdynSun/MET_Socomec_DIRIS_Digiware_I35DC_Generic.ini": [
+  "6dd49c60c2438ed7fec9dd5174d7a38e378794e3b46a53ca06ae8ff7f99e0bba",
+  26144
+ ],
+ "production/Socomec/DIRIS_Digiware_U31DC/WebdynSun/MET_Socomec_DIRIS_Digiware_U31DC_Generic.ini": [
+  "1f499390f46417e93d48a18c12fe695ac9c5213371d87029159606064d96e655",
+  4345
+ ],
+ "production/Socomec/Diris_A/WebdynSun/MET_Socomec_Diris_A_Generic.ini": [
+  "5bdb28e7d85aba1ca4a26009488e3e4a6e950b4a917871773256cb17bdd42920",
+  23736
+ ],
+ "production/Socomec/Diris_B/WebdynSun/MET_Socomec_Diris_B_Generic.ini": [
+  "b7e859fefb287ff0d1a5aa453f57b7798d1331465dfcb1c425b2213050d6b4ed",
+  1645
+ ],
+ "production/Socomec/Diris_Digiware/WebdynSun/MET_Socomec_Diris_Digiware_Generic.ini": [
+  "a7e17645b3a6d37e71626da80bc87c26f1a076513f81dd9324ca0f52b9d725ca",
+  1756
+ ],
+ "production/Socomec/ECI2/WebdynSun/MET_Socomec_ECI2_Generic.ini": [
+  "e39a815046e8a5fca6e2e4d88345a0370d0af4c594d03bcfb7e069c26e3fc963",
+  613
+ ],
+ "production/Socomec/I30/WebdynSun/MET_Socomec_I30_Generic.ini": [
+  "e48ce2d57b43f5cf35cf0ad81c2813b09e0d57fb37d760c96a88cb38d7cd8346",
+  1190
+ ],
+ "production/Socomec/I33/WebdynSun/MET_Socomec_I33_Generic.ini": [
+  "702a4becabb324c50147db8f78816ed864c2e642b9c0947bca954ac55a47b147",
+  754
+ ],
+ "production/Socomec/Modbus_P100TR/WebdynSun/INV_Socomec_Modbus_P100TR_Generic.ini": [
+  "e36e65e2eb4b9867c32b5bc97560050d284206b6112521d66ffe3d30d553f2a3",
+  12456
+ ],
+ "production/Socomec/U20/WebdynSun/MET_Socomec_U20_Generic.ini": [
+  "24097054dd6fd07d5a84117bfb8be2f15c8c069c87b4662563868482b045f4a8",
+  561
+ ],
+ "production/Socorel/LINKY/WebdynSun/MET_Socorel_LINKY_Generic.ini": [
+  "73953ec855d410c2084b6dd80081292c41df0a49f2015bf8f1dd1561c241b511",
+  5171
+ ],
+ "production/Socorel/Table_modbus/WebdynSun/OTH_Socorel_Table_modbus_Generic.ini": [
+  "66a8d54753cae6db2e92cd4b7f6fecc8f03107e84090ed6d161fcefa3f45614c",
+  135991
+ ],
+ "production/SofarSolar/1-40KTL/WebdynSun/INV_SofarSolar_1-40KTL_Generic.ini": [
+  "15fa349f7847395e23bf58caf0fd1704db7140f3e712d557d331570789c876d7",
+  6607
+ ],
+ "production/SofarSolar/50-70KTL/WebdynSun/INV_SofarSolar_50-70KTL_Generic.ini": [
+  "1c22d452eaf6970bec5fd22d7031b1a8ad96e3ab3b75608c98cb4bb0f36c5e93",
+  9012
+ ],
+ "production/SofarSolar/GENERIC/WebdynSun/INV_SofarSolar_GENERIC_Generic.ini": [
+  "1b233857ef05b8f7a0f9dd88b2a6f7a48092b6d8559708ff1075a154b156c0b8",
+  25590
+ ],
+ "production/SofarSolar/HYDG3/WebdynSun/INV_SofarSolar_HYDG3_Generic.ini": [
+  "6c482af1c418b6d4f400b3772db97c07cac6d73e55942410e7232607436903ce",
+  25266
+ ],
+ "production/SofarSolar/HYD_G3/WebdynSun/INV_SofarSolar_HYD_G3_Generic.ini": [
+  "c5e2e6fb54a8bccd9dfeec95e1e97dd790f035901d2cec63da1b61809dbba522",
+  25293
+ ],
+ "production/SofarSolar/MODBUS_SofarSolar/WebdynSun/INV_SofarSolar_MODBUS_SofarSolar_Generic.ini": [
+  "4b13ef488d410a8b75fffb49ffac217c04988f76f84808ced29ef3082f9f87d4",
+  6607
+ ],
+ "production/SofarSolar/Modbus/WebdynSun/INV_SofarSolar_Modbus_Generic.ini": [
+  "54e41150ecf1f9860cb4dbcfe85cd7dd115828d8ac280339c70e25ab5cd90d8d",
+  21033
+ ],
+ "production/SofarSolar/SOFAR-G3.External.Modbus.Protocol-Engilsh-/WebdynSun/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.ini": [
+  "4ed8efbd07b1109039dfdc502e211fae1758afeef352505d1e229c8e553a9460",
+  4116
+ ],
+ "production/SofarSolar/SOFAR_Modbus/WebdynSun/INV_SofarSolar_SOFAR_Modbus_Generic.ini": [
+  "e036478f1e0bcbbda9317874ded72aca869c00b5dc0704292cbf8f98bdca33a2",
+  18568
+ ],
+ "production/SolaX/EMS1000-PRO/WebdynSun/INV_SolaX_EMS1000-PRO_Generic.ini": [
+  "8ec02173cc2227c67483c1ce42cebce5236bdc7be5f68039bae54efcf72faded",
+  18530
+ ],
+ "production/SolaX/FORTH-MEGA/WebdynSun/INV_SolaX_FORTH-MEGA_Generic.ini": [
+  "9dc4cdd07a4d2a98a1d2aefd0cb9f771b7ed34b17a36144b59f9e68b3e035c7f",
+  20644
+ ],
+ "production/SolaX/Generic/WebdynSun/INV_SolaX_Generic_Generic.ini": [
+  "9416209000fe446fb22e4192c2f403da895fad2d06566f48497fb410ed510089",
+  13124
+ ],
+ "production/SolaX/MICG2-PROG2/WebdynSun/INV_SolaX_MICG2-PROG2_Generic.ini": [
+  "8f0bbff8b4c9e3e36c7f1a673a24a614eb8667e77384e84089729b3b78444944",
+  3831
+ ],
+ "production/SolaX/TCP/WebdynSun/INV_SolaX_TCP_Generic.ini": [
+  "9559d88523d8103523f53a621cc27d81eb38e211381e559dc16516ec83b6648b",
+  7616
+ ],
+ "production/SolaX/Work_MODBUS/WebdynSun/INV_SolaX_Work_MODBUS_Generic.ini": [
+  "bfb55183957dde479600e655c4d6cf83753b068f94de641145999c619a6fde3f",
+  4722
+ ],
+ "production/SolaX/X1-X3/WebdynSun/INV_SolaX_X1-X3_Generic.ini": [
+  "21a2bec668391d7546eeacfacb0d23f0ba34204aa8ec5f4aec5ae5846ee7d3e8",
+  7712
+ ],
+ "production/SolaX/X1_Hybrid_G4/WebdynSun/INV_SolaX_X1_Hybrid_G4_Generic.ini": [
+  "add8febe96d7836f8f77c7bb04dd797bf39cbb3fdd6d45e969a5784d6fe7cd34",
+  32217
+ ],
+ "production/SolaX/X2/WebdynSun/INV_SolaX_X2_Generic.ini": [
+  "714580e876395b3338d24955b7f552eac307965da1bd51f989733bacd5b0d4f9",
+  2606
+ ],
+ "production/SolaX/X3_Hybrid_G4/WebdynSun/INV_SolaX_X3_Hybrid_G4_Generic.ini": [
+  "1d870a3197ea637f187a8e2b0527b90ecf71d22eae9ba7d2981ed574824b8a1c",
+  36156
+ ],
+ "production/SolarEdge/66KW/WebdynSun/INV_SolarEdge_66KW_Generic.ini": [
+  "0afa342b5a958424ce667b3c583d7d5c0b637dd482eeb44fb3ffee180c63a335",
+  3442
+ ],
+ "production/SolarEdge/ActivePowerControl/WebdynSun/INV_SolarEdge_ActivePowerControl_Generic.ini": [
+  "8cd6fa4d68170846fecc3ddee480b549807f0becd463933c5823c0bcd05dce6c",
+  2038
+ ],
+ "production/SolarEdge/EnhancedPowerControl/WebdynSun/INV_SolarEdge_EnhancedPowerControl_Generic.ini": [
+  "f2be501f90ce79a4ebe5b1e6ec3ec6bb59a8d3b2596125dc5c280cabcf55aa60",
+  1401
+ ],
+ "production/SolarEdge/EnhancedPowerControlBlock/WebdynSun/INV_SolarEdge_EnhancedPowerControlBlock_Generic.ini": [
+  "94747224891955a30ff3edd2277b0da6b6393ee2504ce8a0fe55512c4f56f78b",
+  2755
+ ],
+ "production/SolarEdge/FromIndia/WebdynSun/INV_SolarEdge_FromIndia_Generic.ini": [
+  "76e7f5d093eab049e405f14d1dbe4730270e1bc2427a9bed92c800d26930ec0b",
+  3358
+ ],
+ "production/SolarEdge/Modbus/WebdynSun/INV_SolarEdge_Modbus_Generic.ini": [
+  "63d049382d5c4400a1a53ddb7bfbfd96796b5f0149e684a8c12957955cc30caa",
+  2316
+ ],
+ "production/SolarEdge/SE-MTR-3Y-400V-A/WebdynSun/MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.ini": [
+  "e1e612db2e480cf28b418b8c58664e6f84e2d1dfd1f76e9bd4c7aac3daa123be",
+  12051
+ ],
+ "production/SolarEdge/SE25K/WebdynSun/INV_SolarEdge_SE25K_Generic.ini": [
+  "6c133e28070ceb0d02ff27f45a6bb3c926167f2eb7a78c53b3970bbf6095aa9a",
+  2339
+ ],
+ "production/SolarEdge/SE33.3K/WebdynSun/INV_SolarEdge_SE33.3K_Generic.ini": [
+  "4a55bb97b20826fdf49e48c263d1e02fc25c44848d95ed3403fe92e827c08363",
+  2872
+ ],
+ "production/SolarEdge/SE33.3K_SunSpec/WebdynSun/INV_SolarEdge_SE33.3K_SunSpec_Generic.ini": [
+  "25b51d31650cd23a71ff2ad90437b0f5e0e8fb538be4928e12185f081d80b893",
+  2872
+ ],
+ "production/SolarEdge/SE_Series/WebdynSun/INV_SolarEdge_SE_Series_Generic.ini": [
+  "333f9e648c91f368fc795a1502df5ca43ea79c5f741fa2b31bff9c2e772848ba",
+  2054
+ ],
+ "production/SolarEdge/STEPGUIDEL_SunSpec/WebdynSun/INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.ini": [
+  "a794993562596541d8b7a266f82b62cc668321d4960183983c58363a7669bd72",
+  2974
+ ],
+ "production/SolarLog/POLIER_PROMOD380/WebdynSun/MET_SolarLog_POLIER_PROMOD380_Generic.ini": [
+  "1eb64adbddf631fcac20d270395cdef3b398a8beaa47c4ceaba41e39e381fcc2",
+  4232
+ ],
+ "production/SolarLog/PRO380_WORK/WebdynSun/MET_SolarLog_PRO380_WORK_Generic.ini": [
+  "9526c25485b1d81336417d430ac50ed0a3984ec48676036622d49c53d566ab0e",
+  20593
+ ],
+ "production/SolarLog/SOLARLOG/WebdynSun/MET_SolarLog_SOLARLOG_Generic.ini": [
+  "5ef35604625b69262ac0b3541ff25d379e64f3f5adf1d781f3a64f9106d97514",
+  950
+ ],
+ "production/Solis/50_25/WebdynSun/INV_Solis_50_25_Generic.ini": [
+  "be86db064c71186fd6f2e4af4814296e6037f89de8e83b199bd62a189e27b15a",
+  2214
+ ],
+ "production/Solis/GENERIC/WebdynSun/INV_Solis_GENERIC_Generic.ini": [
+  "c2be51b1b6a6ed50a4176f2c23e1ec7dc856716b7bc7916492b9c66c9b51f9a6",
+  19344
+ ],
+ "production/Solis/GENERIC_GridTied/WebdynSun/INV_Solis_GENERIC_GridTied_Generic.ini": [
+  "1058a69cbcb2f70956c31c005f7f4176bf480018af585ea841d82564113a07b8",
+  33771
+ ],
+ "production/Solis/GENERIC_Work/WebdynSun/INV_Solis_GENERIC_Work_Generic.ini": [
+  "41bb86321a531f12d6fa76fca66d132e02062ab54bf48d961297683e04f74ba1",
+  42980
+ ],
+ "production/Solis/Inverter_Standard/WebdynSun/INV_Solis_Inverter_Standard_Generic.ini": [
+  "381e7685a2069fcc5450e0bee43ffbce6120370d4dd4b70d5cda19f0e520dcdd",
+  3959
+ ],
+ "production/Solis/MODBUS_solis/WebdynSun/INV_Solis_MODBUS_solis_Generic.ini": [
+  "671359b28b632b8d72118580fc65677ad5e34c37104c90870891dd29c64e75af",
+  2214
+ ],
+ "production/Solis/Modbus/WebdynSun/INV_Solis_Modbus_Generic.ini": [
+  "07ecb7f2cafd6a32a28bd7879eac823d407a500a8d43bffa2dc32685a87a9976",
+  2529
+ ],
+ "production/Solis/RHI_S6_Hybrid/WebdynSun/INV_Solis_RHI_S6_Hybrid_Generic.ini": [
+  "692f0afb65270dde1d9eb3bea986e894c33a6d30bb6c1f03843199ec95be4ef6",
+  101071
+ ],
+ "production/Solis/SOLIS_GENERIC/WebdynSun/INV_Solis_SOLIS_GENERIC_Generic.ini": [
+  "d273c7a1a1811e4db7093ba231473d66d0a6f409830019f1c8f627fb79965cd6",
+  33527
+ ],
+ "production/Solis/Solis/WebdynSun/INV_Solis_SOLIS_Generic.ini": [
+  "c05742b893de94e915297220a925ddab3f8931fb36212ea18c8a98cf01318098",
+  19192
+ ],
+ "production/Solis/Solis_25_66K_Controls/WebdynSun/INV_Solis_Solis_25_66K_Controls.ini": [
+  "39e56d353462059a56d8a45225ad0b903a817c2dff153671eacfb6a25b0477f6",
+  887
+ ],
+ "production/Solis/Solis_25_66K_SunSpec/WebdynSun/INV_Solis_Solis_25_66K_SunSpec.ini": [
+  "3621be9cf98fd2211e7d279485346c4e31c3eacf07fdc2ba656f83ae0c2d5968",
+  3822
+ ],
+ "production/Solis/SunSpec_25/WebdynSun/INV_Solis_SunSpec_25_Generic.ini": [
+  "047b31f3fd205a20b164be3b011811f9dd38b194eb27831c16d38a5fc7eb5513",
+  10822
+ ],
+ "production/Solis/table2023/WebdynSun/INV_Solis_table2023_Generic.ini": [
+  "ff70cc5fba65d7baf52f9f9677628a904f92983024d51d592f5f15a9a10bdc9a",
+  19266
+ ],
+ "production/Solplanet/AISWEIModbusProtocol_-/WebdynSun/OTH_Solplanet_AISWEIModbusProtocol_-_Generic.ini": [
+  "fce8b18b688ba9808f282c18a9679c31a299ca43652a638c920b1f6dfe9f1e34",
+  29595
+ ],
+ "production/Solplanet/ASW_Series/WebdynSun/INV_Solplanet_ASW_Series_Generic.ini": [
+  "e00f4ba6c24df91d420a3a0dcd70a7da62d00f832f4babf419ff7a9294dec056",
+  1700
+ ],
+ "production/Solplanet/Ai_Logger/WebdynSun/INV_Solplanet_Ai_Logger_Generic.ini": [
+  "e24b5f74e386acbfbc363dfccf0995b26b0b5dcd7970bf66c4e0e92b27624db5",
+  9500
+ ],
+ "production/Solplanet/Generic/WebdynSun/INV_Solplanet_GENERIC_Generic.ini": [
+  "83218861d2f208914cdf57ea6978de4537b6d0617d5021462455867855cf8ec8",
+  36140
+ ],
+ "production/Solplanet/v0.1/WebdynSun/INV_Solplanet_v0.1_Generic.ini": [
+  "2dfbd195229e3518b15b270407cc96f7eaf75b6b3e954ed6781276694415f9fd",
+  28520
+ ],
+ "production/Solplanet/v0.2/WebdynSun/INV_Solplanet_v0.2_Generic.ini": [
+  "887bf5c284ee07f7d09dd66684189dba916110b7fd17ed33d34217e37fc7df1b",
+  30027
+ ],
+ "production/Solplanet/v0.3/WebdynSun/INV_Solplanet_v0.3_Generic.ini": [
+  "b33fc3322f5cb0a1034fedbd25ddd7d6682f576866d1278d86e4c37d633a6fa9",
+  20842
+ ],
+ "production/Solplanet/v0.4/WebdynSun/OTH_Solplanet_v0.4_Generic.ini": [
+  "1a226cd98f9dcf88060643ed708dad72cbd3f7383072016956cfe20ca8c032ba",
+  21374
+ ],
+ "production/Solplanet/v0.5/WebdynSun/OTH_Solplanet_v0.5_Generic.ini": [
+  "ff22accbf5f1989d1c5d8bea8ec7cd1bb375ee82d1abb2576785bd5a89ed1a99",
+  6647
+ ],
+ "production/StiebelEltron/ISG_LWZ_Ventilation/WebdynSun/OTH_StiebelEltron_ISG_LWZ_Ventilation_Generic.ini": [
+  "0489bf706b392bab57aa235c9cfbef72ed68d2aaec41028652482acfa4bda899",
+  6053
+ ],
+ "production/StiebelEltron/ISG_WPM_G_HeatPump/WebdynSun/OTH_StiebelEltron_ISG_WPM_G_HeatPump_Generic.ini": [
+  "fda518920f45c747aedddd11ebfc78c10410d09b66ca8c48eed729a3ee77c08b",
+  10141
+ ],
+ "production/StiebelEltron/ISG_WPM_HeatPump/WebdynSun/OTH_StiebelEltron_ISG_WPM_HeatPump_Generic.ini": [
+  "ac5bebbfb8ad318c013741175831bbbaf764afbfcb9841f2e9332bf9d799667b",
+  22735
+ ],
+ "production/SunSpec/DER_700_Controls/WebdynSun/INV_SunSpec_DER_700_Controls_Generic.ini": [
+  "21f3cccaad5106e850dc0396680a89d24099efead2fdb08984118b06fd0b38d3",
+  8542
+ ],
+ "production/SunSpec/DER_700_Core/WebdynSun/INV_SunSpec_DER_700_Core_Generic.ini": [
+  "04567e15d179d545cdfd79947dc4f5e35d6b4eeb160eee4eec7f61a29e1d7ab2",
+  9167
+ ],
+ "production/SunSpec/DER_700_EnterService_703/WebdynSun/INV_SunSpec_DER_700_EnterService_703_Generic.ini": [
+  "bfa5c05485a27632953da291d6226a94e1d5db48cf9098d44f9321988323acac",
+  6410
+ ],
+ "production/SunSpec/DER_700_FreqDroop_711/WebdynSun/INV_SunSpec_DER_700_FreqDroop_711_Generic.ini": [
+  "2bd0914967e0bc9c3e9fda2be76d5e069c9da775f2c2c067cd2812e5202b2ba0",
+  7528
+ ],
+ "production/SunSpec/DER_700_Storage_713/WebdynSun/BAT_SunSpec_DER_700_Storage_713_Generic.ini": [
+  "82f1b696de78002e1bdc85c9e707e6118557446f80f347cdd7dbfb25024cdb9c",
+  5843
+ ],
+ "production/SunSpec/DER_700_TripHF_710/WebdynSun/INV_SunSpec_DER_700_TripHF_710_Generic.ini": [
+  "c1bec806a5914345268e66e25ad0bddf5590e83593e202823f6022a777616a1b",
+  11945
+ ],
+ "production/SunSpec/DER_700_TripHV_708/WebdynSun/INV_SunSpec_DER_700_TripHV_708_Generic.ini": [
+  "ea268b1fb76c40285dabc83561b9510e594e91a7826a0b2edc2b24e7f21b83cd",
+  11966
+ ],
+ "production/SunSpec/DER_700_TripLF_709/WebdynSun/INV_SunSpec_DER_700_TripLF_709_Generic.ini": [
+  "44f3638321c9a001fc8c50a7c0efc2ec415156874e35a507c00e5a7a3db47122",
+  11945
+ ],
+ "production/SunSpec/DER_700_TripLV_707/WebdynSun/INV_SunSpec_DER_700_TripLV_707_Generic.ini": [
+  "cd2e60b05f08ddc22717370f913ded9340fa311a91020e34860ef8559b3623a0",
+  11966
+ ],
+ "production/SunSpec/DER_700_VoltVar_705/WebdynSun/INV_SunSpec_DER_700_VoltVar_705_Generic.ini": [
+  "4c592d9537ee35ea2231760309a5c6fe34b77ec78d8dc6dcd59101ecfeb7310d",
+  8620
+ ],
+ "production/SunSpec/DER_700_VoltWatt_706/WebdynSun/INV_SunSpec_DER_700_VoltWatt_706_Generic.ini": [
+  "25ef38dc8dda0087377c67a0ac3c4cd22adbf2894399cb7dc1d9b96e2a5f32da",
+  7698
+ ],
+ "production/SunSpec/DER_700_WattVar_712/WebdynSun/INV_SunSpec_DER_700_WattVar_712_Generic.ini": [
+  "05f189bf54cec55ce439be2e042bf548e0be57387e7cc62f7ba8d0e7e5260342",
+  7649
+ ],
+ "production/SunSpec/FlowBattery_String_807/WebdynSun/BAT_SunSpec_FlowBattery_String_807_Generic.ini": [
+  "6e9986e13be5afcb0322ccc30d0a319d415c2af9974558c3353415490182b1bf",
+  5149
+ ],
+ "production/SunSpec/GPS_Location_305/WebdynSun/SEN_SunSpec_GPS_Location_305_Generic.ini": [
+  "88e397b3daa70505a27aba407f961aecc0635897ce208ae5acd24be5e57c2954",
+  1263
+ ],
+ "production/SunSpec/Inclinometer_304/WebdynSun/SEN_SunSpec_Inclinometer_304_Generic.ini": [
+  "9a54b31358b7333997b3adf5b6acfcb8e5a130d098e7a569bffbea4c07809cd4",
+  1185
+ ],
+ "production/SunSpec/Inverter_1Ph_101/WebdynSun/INV_SunSpec_Inverter_1Ph_101_Generic.ini": [
+  "27c5decb192a8838a48c9367fe72635a56b4a297b1bf69f2f3b14652c14e2ac6",
+  2740
+ ],
+ "production/SunSpec/Inverter_3Ph_103/WebdynSun/INV_SunSpec_Inverter_3Ph_103_Generic.ini": [
+  "42b3f4efea55fe228a7885528aff2dcba7f7e299cd3692fc0fbac30b58bd5ebe",
+  2740
+ ],
+ "production/SunSpec/Inverter_Controls_123/WebdynSun/INV_SunSpec_Inverter_Controls_123_Generic.ini": [
+  "1c9339a3ea334c1ca56da2e41c76341005bfbbf611cd67ca18a73f0ee1bd3f2f",
+  4695
+ ],
+ "production/SunSpec/Inverter_Float_1Ph_111/WebdynSun/INV_SunSpec_Inverter_Float_1Ph_111_Generic.ini": [
+  "db0f0c0c5fb2240570ab4ec6930797169f6eb26075e25246f57f440812feae01",
+  2311
+ ],
+ "production/SunSpec/Inverter_Float_3Ph_113/WebdynSun/INV_SunSpec_Inverter_Float_3Ph_113_Generic.ini": [
+  "0ab5f24901bafd2a83a8ddeee1cfdc18effb20607fe34f831fb9110bccd0c134",
+  2311
+ ],
+ "production/SunSpec/Inverter_Float_SplitPh_112/WebdynSun/INV_SunSpec_Inverter_Float_SplitPh_112_Generic.ini": [
+  "4e55856f17395dc4b400e927d3a23a2c27ed186036dfd979d717f9b652868d68",
+  2311
+ ],
+ "production/SunSpec/Inverter_MPPT_160/WebdynSun/INV_SunSpec_Inverter_MPPT_160_Generic.ini": [
+  "1f6ef2439c496b6358102deb26a9375aae0cb542821570cbb84fb1b4959245f8",
+  5450
+ ],
+ "production/SunSpec/Inverter_Settings_121/WebdynSun/INV_SunSpec_Inverter_Settings_121_Generic.ini": [
+  "271da5087e5ce8619dd2e91fb4b1a28863e7ba87ce2886b39ddde95773b419ba",
+  4695
+ ],
+ "production/SunSpec/Inverter_SplitPh_102/WebdynSun/INV_SunSpec_Inverter_SplitPh_102_Generic.ini": [
+  "67d6724a00d695b662424e45c25f31964fada2ddff2634e5ec1c8afee5bbad3f",
+  2740
+ ],
+ "production/SunSpec/Inverter_Status_122/WebdynSun/INV_SunSpec_Inverter_Status_122_Generic.ini": [
+  "b9ff2ccd92126a65279843db05e8852cbd877d3ded9f4f59b67fe9a2a75f722b",
+  4047
+ ],
+ "production/SunSpec/Inverter_Storage_124/WebdynSun/BAT_SunSpec_Inverter_Storage_124_Generic.ini": [
+  "7c708e5b9329fc1832b070f8128cb47ccaf1cb52a289021dfadfa3a7065cc5e7",
+  4409
+ ],
+ "production/SunSpec/Inverter_VoltVar_126/WebdynSun/INV_SunSpec_Inverter_VoltVar_126_Generic.ini": [
+  "130bb1f031c748ea5e7d931a796a5990a6aab040d926a4d61657932ee4c488e3",
+  10477
+ ],
+ "production/SunSpec/Inverter_VoltWatt_132/WebdynSun/INV_SunSpec_Inverter_VoltWatt_132_Generic.ini": [
+  "a265f7e903f39deaef4ebb6f9799eaf197c3f2212641ccd1bbff80b711d1d1ea",
+  10549
+ ],
+ "production/SunSpec/Inverter_WattPF_131/WebdynSun/INV_SunSpec_Inverter_WattPF_131_Generic.ini": [
+  "baf70f51e461de043cc8b00f0f2d21b7056527f2a787504847429eb5335f4ad8",
+  10449
+ ],
+ "production/SunSpec/Irradiance_302/WebdynSun/SEN_SunSpec_Irradiance_302_Generic.ini": [
+  "1852e77a384ba2cd34d2675b0fc918c5c9e1b14087f4ee136f1836ff6fd2615b",
+  1404
+ ],
+ "production/SunSpec/LiIon_Bank_803/WebdynSun/BAT_SunSpec_LiIon_Bank_803_Generic.ini": [
+  "77cf375a8e578103920a7cb1d0b031906ca0750c21661916f3b245caa8a310c4",
+  5684
+ ],
+ "production/SunSpec/LiIon_Module_805/WebdynSun/BAT_SunSpec_LiIon_Module_805_Generic.ini": [
+  "2941662963e2f10dbaccbc235224e5e75ffec18127eb6ca5616ac683a53fdec3",
+  2643
+ ],
+ "production/SunSpec/LiIon_String_804/WebdynSun/BAT_SunSpec_LiIon_String_804_Generic.ini": [
+  "a4278b50d68742b365ea0b54ba7109bec4e6a14cd7403eaf4af61877978826ac",
+  5069
+ ],
+ "production/SunSpec/Meteo_Station_307/WebdynSun/SEN_SunSpec_Meteo_Station_307_Generic.ini": [
+  "b6d5f207ad651835655d0899de65297705def77c3d2883d780566d6853e3bf99",
+  1416
+ ],
+ "production/SunSpec/Meter_1Ph_201/WebdynSun/MET_SunSpec_Meter_1Ph_201_Generic.ini": [
+  "fff57e68f406240b9ed981cf4be5751e9ad547922489bad7d0e453c84ee19223",
+  4999
+ ],
+ "production/SunSpec/Meter_3Ph_Delta_204/WebdynSun/MET_SunSpec_Meter_3Ph_Delta_204_Generic.ini": [
+  "e1c0c2280c50304a08a2f35ee71b6c2dcfaa422dd1b3fb0d2e2f1a369e8ad88a",
+  4999
+ ],
+ "production/SunSpec/Meter_3Ph_Wye_203/WebdynSun/MET_SunSpec_Meter_3Ph_Wye_203_Generic.ini": [
+  "113d4fd0a3b9830eee0f19bc3746da2b253e57c7ceb131d4e2e6b0dd3a30ba2c",
+  4999
+ ],
+ "production/SunSpec/Meter_Float_1Ph_211/WebdynSun/MET_SunSpec_Meter_Float_1Ph_211_Generic.ini": [
+  "2498746a4b27416153a08cf210088161401d01c1715e415d8e76c7bf666d27ac",
+  4637
+ ],
+ "production/SunSpec/Meter_Float_3Ph_Delta_214/WebdynSun/MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.ini": [
+  "c433d6212183bf61cd57dc295c3768237c468e5396e46b596a1afc5e50296136",
+  4637
+ ],
+ "production/SunSpec/Meter_Float_3Ph_Wye_213/WebdynSun/MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.ini": [
+  "df58c6cdf9e4e7737d92ff2fe7d943569c148bb0480671c0158d9a44f57ea268",
+  4637
+ ],
+ "production/SunSpec/Meter_Float_SplitPh_212/WebdynSun/MET_SunSpec_Meter_Float_SplitPh_212_Generic.ini": [
+  "ed0ec717909d6857e39cade709a861126fbabf1ee3f70706a05c7e9f6c4f9c6b",
+  4637
+ ],
+ "production/SunSpec/Meter_Secure_AC_220/WebdynSun/MET_SunSpec_Meter_Secure_AC_220_Generic.ini": [
+  "b774d934c7110bbcd8f7bbcd7bac06da958c362b8b729fc9e41e730fcd539c44",
+  2381
+ ],
+ "production/SunSpec/Meter_SplitPh_202/WebdynSun/MET_SunSpec_Meter_SplitPh_202_Generic.ini": [
+  "83eb636b484f8a5257ff43d0d94386439356c7d489ef57b047bcc954aafe83ea",
+  4999
+ ],
+ "production/SunSpec/Mini_Meteo_308/WebdynSun/SEN_SunSpec_Mini_Meteo_308_Generic.ini": [
+  "218217a3283ec53cd11c57838765a671eaf608f8b0a8d0f4aa5fe500060cccca",
+  1073
+ ],
+ "production/SunSpec/ModuleTemp_303/WebdynSun/SEN_SunSpec_ModuleTemp_303_Generic.ini": [
+  "9ef07f833dacfb455f36fd97af358fcd67855b259fc86631a94d89f034c80d6f",
+  994
+ ],
+ "production/SunSpec/Reference_Point_306/WebdynSun/SEN_SunSpec_Reference_Point_306_Generic.ini": [
+  "4a89a58ae8889eaf6ea056284732ae957c90fe22860a9c270456d13acd012fe5",
+  1059
+ ],
+ "production/SunSpec/SolarModule_501/WebdynSun/OTH_SunSpec_SolarModule_501_Generic.ini": [
+  "5a1175b5b3f128913fc369bbe73a2a295d9d4e213ef4f055c83c857b2f6b729b",
+  1670
+ ],
+ "production/SunSpec/SolarModule_502/WebdynSun/OTH_SunSpec_SolarModule_502_Generic.ini": [
+  "5009c2ec0cee386784bfc90f95decec4b9dfa83872e2678e0bec7256cf5347b4",
+  1805
+ ],
+ "production/SunSpec/Storage_Base_802/WebdynSun/BAT_SunSpec_Storage_Base_802_Generic.ini": [
+  "341375c3f736486fab500245449f3d1323abf605b9a67844da44ef600485635d",
+  3991
+ ],
+ "production/SunSpec/StringCombiner_401/WebdynSun/OTH_SunSpec_StringCombiner_401_Generic.ini": [
+  "24c68e2fedbaba883b3142edf9814baac6c187e524b1bc0a9a51ea7333391ff3",
+  1817
+ ],
+ "production/SunSpec/StringCombiner_402/WebdynSun/OTH_SunSpec_StringCombiner_402_Generic.ini": [
+  "b0787dd13e4848713417d60ed26089e5efe9e6ec5be3426eb2d2ec79c446a9c5",
+  2485
+ ],
+ "production/SunSpec/StringCombiner_Adv_403/WebdynSun/OTH_SunSpec_StringCombiner_Adv_403_Generic.ini": [
+  "a755137730adac6010951aaee33b7240540f44a0fbb6cf21a8a863c27f8d39e4",
+  1905
+ ],
+ "production/SunSpec/StringCombiner_Adv_404/WebdynSun/OTH_SunSpec_StringCombiner_Adv_404_Generic.ini": [
+  "ec8c42ec3117ecc12ac28539a10b12b9b425392a1e97d67a9ea302d158b8c0f0",
+  2722
+ ],
+ "production/SunSpec/Tracker_Controller_601/WebdynSun/OTH_SunSpec_Tracker_Controller_601_Generic.ini": [
+  "25f08645ff308f9c624dc4dbfe2e15d47dc65436f9af4362dd1034361b83c719",
+  2971
+ ],
+ "production/Sungrow/Battery/WebdynSun/INV_Sungrow_Battery_Generic.ini": [
+  "93de1a1f5d2369e061c315b1f398ee34099649aad770eb70c897bc1e3647b61c",
+  7786
+ ],
+ "production/Sungrow/EMS300CP/WebdynSun/COM_Sungrow_EMS300CP_Generic.ini": [
+  "f58282151ab213619ae622b3688a9f29cac1025214b1ebeeba99e4e189480a09",
+  32883
+ ],
+ "production/Sungrow/FullMap/WebdynSun/BAT_Sungrow_FullMap_Generic.ini": [
+  "e09fd52f4f84172a995e9819c2df4fb702a8c58048c76aff338f574ae50ab23f",
+  37086
+ ],
+ "production/Sungrow/Generic/WebdynSun/INV_Sungrow_Generic_Generic.ini": [
+  "59c1185e32d9744119596e90ed33ca47d4a3aa17fcf8bd2b14c70229d2768ef6",
+  9920
+ ],
+ "production/Sungrow/LC300/WebdynSun/COM_Sungrow_LC300_Generic.ini": [
+  "9c977bf70caf49c349c1c3cc540770000798b0ad6a32e8b72cc1133d238a5a88",
+  47967
+ ],
+ "production/Sungrow/LC3000/WebdynSun/BAT_Sungrow_LC3000_Generic.ini": [
+  "51e55886c77968dde8ed52749f92bb8a067969fec3b5f1b1a2de6a48f75a604f",
+  96674
+ ],
+ "production/Sungrow/Logger1000_3000/WebdynSun/COM_Sungrow_Logger1000_3000_Generic.ini": [
+  "47f326b7a272b55d4b9eeb3af43d7b040d502fe7dbbca07aa16b466d0f01670d",
+  3050
+ ],
+ "production/Sungrow/MODBUS_PM/WebdynSun/INV_Sungrow_MODBUS_PM_Generic.ini": [
+  "0132cde41d39707fa288483d6a6c9ab430db63aac20516b9c53913bfd2f2593a",
+  4839
+ ],
+ "production/Sungrow/MODBUS_SUNGROW/WebdynSun/COM_Sungrow_MODBUS_SUNGROW_Generic.ini": [
+  "ce8a80c65f3b5093212c8bc2de59f756479ea379c1aef80afea80d4be465b6bf",
+  3815
+ ],
+ "production/Sungrow/PVCombinerBox/WebdynSun/INV_Sungrow_PVCombinerBox_Generic.ini": [
+  "533983029d2b6da925d984629baa580d0d08292e44a2d1534915f21f83270e38",
+  3438
+ ],
+ "production/Sungrow/RTU_PM/WebdynSun/INV_Sungrow_RTU_PM_Generic.ini": [
+  "6bf071d393dfb4c315a16dda3f0d0ff3804328cc9b152ebf42ab9002186e850c",
+  3624
+ ],
+ "production/Sungrow/SG_Series/WebdynSun/INV_Sungrow_SG_Series_Generic.ini": [
+  "ef5c103b8611185ee9ac1b54a310995706c7d0ecd38a229d7d3f60e061cebe58",
+  10380
+ ],
+ "production/Sungrow/SH_Hybrid_V1.1.9/WebdynSun/INV_Sungrow_SH_Hybrid_V1.1.9_Generic.ini": [
+  "51d12fbbed4efca5df3e591a0f1f4047ff003a5af44377123d5c8f6ba36995a6",
+  10327
+ ],
+ "production/Sungrow/TI_20251013/WebdynSun/COM_Sungrow_TI_20251013_Generic.ini": [
+  "a8aa90f1558e3dd5323f5919e480d81f7cec5c26444e1331cc9a58eb49676641",
+  95641
+ ],
+ "production/Sungrow/Updated/WebdynSun/INV_Sungrow_Updated_Generic.ini": [
+  "e85d4457a700903d60e8f0a2eb6cb463a8201e3567da4939dbd9765b23e545cf",
+  3721
+ ],
+ "production/Sungrow/WORK_MODBUS/WebdynSun/INV_Sungrow_WORK_MODBUS_Generic.ini": [
+  "bcc0e4e7c7b4cdb8e69385dc3de4d144367e166d670f848bac6a446499cfc12a",
+  998
+ ],
+ "production/Sungrow/short/WebdynSun/INV_Sungrow_short_Generic.ini": [
+  "20ec7810501852b71ecba093b32440f4f2963c468b173176af65b1fc8b5838f8",
+  9410
+ ],
+ "production/Sungrow/v2/WebdynSun/INV_Sungrow_v2_Generic.ini": [
+  "d9da6a5f517b81959193ca14ef1c6c62d420e4fb64890fefd2390e51b6759ebb",
+  60289
+ ],
+ "production/Sungrow/v3/WebdynSun/BAT_Sungrow_v3_Generic.ini": [
+  "821905ab8c15011f0b180edc8488939faf8036b82c9c930fea748233c9c18046",
+  73314
+ ],
+ "production/Systemair/SAVECair_Ventilation/WebdynSun/OTH_Systemair_SAVECair_Ventilation_Generic.ini": [
+  "97ea8a9031eaeaf7aeb20345b45fb0dc77aaed5f75664c01d954998e8fd9fa2a",
+  23275
+ ],
+ "production/Systemair/SAVE_Classic_Ventilation/WebdynSun/OTH_Systemair_SAVE_Classic_Ventilation_Generic.ini": [
+  "cf52121d713ee95e86c529b2d3db801c8c57dc7a5cdb321d06352ca71186eb30",
+  41663
+ ],
+ "production/TMEIC/PVL_L1000E/WebdynSun/INV_TMEIC_PVL_L1000E_Generic.ini": [
+  "64f501d43043725ec8c5bd282c81346243fddb1da156f2b43114f7dd5578e597",
+  2810
+ ],
+ "production/Tata/Generic/WebdynSun/INV_Tata_Generic_Generic.ini": [
+  "52c5f2602264c3f5be8c60400811c4ad5ebc2531e8da3297328adfd9b3741353",
+  1137
+ ],
+ "production/Tbox/Acero_SCADA/WebdynSun/COM_Tbox_Acero_SCADA_Generic.ini": [
+  "e214a387abd729d5aea6a9314dc97b53109a32671a6654e2715910ec96ac5d5e",
+  22090
+ ],
+ "production/Teltonika/RUT200/WebdynSun/COM_Teltonika_RUT200_Generic.ini": [
+  "0c5470b92fe30ad2e63d2141331dbc193cad20e7781b6b1cd742779519cda31a",
+  3135
+ ],
+ "production/Teltonika/RUT240/WebdynSun/COM_Teltonika_RUT240_Generic.ini": [
+  "9a049e52097b7b347387e8cd832b0455626ac8dfd9d47039f4a0efefcc390cea",
+  2666
+ ],
+ "production/Teltonika/RUT241/WebdynSun/COM_Teltonika_RUT241_Generic.ini": [
+  "db2f3a607f6e163bfe7212fd4715d7467d6fa6e17db6678466d82c1fac129b33",
+  1481
+ ],
+ "production/Teltonika/RUT300/WebdynSun/COM_Teltonika_RUT300_Generic.ini": [
+  "49dab63285f96a44efee9adcaae257237c5cc3f492af60054ae8e62754c71cf5",
+  1113
+ ],
+ "production/Teltonika/RUT360/WebdynSun/COM_Teltonika_RUT360_Generic.ini": [
+  "dd5d200467cf0c374796e941d5a79309d39e9bb72a0f3fdf510eb426e36fa439",
+  3211
+ ],
+ "production/Teltonika/RUT901/WebdynSun/COM_Teltonika_RUT901_Generic.ini": [
+  "3d12b8314f1c72679dab4f30720e84a2568a4336d0195fccd9b1e91293df25a3",
+  4189
+ ],
+ "production/Teltonika/RUT906/WebdynSun/COM_Teltonika_RUT906_Generic.ini": [
+  "ed163c087b221be1952a4fe306b12e492ac62e1c14bfe8487c0b085e5a642fad",
+  4784
+ ],
+ "production/Teltonika/RUT950/WebdynSun/COM_Teltonika_RUT950_Generic.ini": [
+  "6008347128a449ce399ee9b55736ef944314962c0d23273c9a79aedd18d9b9a1",
+  3510
+ ],
+ "production/Teltonika/RUT955/WebdynSun/COM_Teltonika_RUT955_Generic.ini": [
+  "596854f0ad85f5004430a95ba2b8360e6fed9adc786ca1066ecc8cb8af3668ca",
+  4226
+ ],
+ "production/Teltonika/RUT956/WebdynSun/COM_Teltonika_RUT956_Generic.ini": [
+  "6e3b1a70cbc7cdb2b252079ec5a084fafc1dc7650996183ce95174b038166f72",
+  2477
+ ],
+ "production/Teltonika/RUTX09/WebdynSun/COM_Teltonika_RUTX09_Generic.ini": [
+  "6f934c090a386f64bd089fa08b0abd3baa76c387e205b8c86a8d0ba1a8eda7cd",
+  4383
+ ],
+ "production/Teltonika/RUTX10/WebdynSun/COM_Teltonika_RUTX10_Generic.ini": [
+  "a4a51c432e9310112feb22e915b8e2efeaa5771c35455cff2779a80c2ec7e72c",
+  1252
+ ],
+ "production/Teltonika/RUTX11/WebdynSun/COM_Teltonika_RUTX11_Generic.ini": [
+  "fe69fd9e0a2edef9695166c4a2ffb366391a435c5990fddc269c69cf129baab2",
+  1345
+ ],
+ "production/Teltonika/RUTX12/WebdynSun/COM_Teltonika_RUTX12_Generic.ini": [
+  "95e1978dc057d607e1c117aefedec4e07504f70231f3a94e99541498cc89aaca",
+  3542
+ ],
+ "production/Teltonika/RUTX14/WebdynSun/COM_Teltonika_RUTX14_Generic.ini": [
+  "da070d2ab37974f10ecc64420abf1276eb188b65117d71b1a82385e4d748e91f",
+  4596
+ ],
+ "production/Teltonika/RUTX50/WebdynSun/COM_Teltonika_RUTX50_Generic.ini": [
+  "da070d2ab37974f10ecc64420abf1276eb188b65117d71b1a82385e4d748e91f",
+  4596
+ ],
+ "production/Teltonika/TRB140/WebdynSun/COM_Teltonika_TRB140_Generic.ini": [
+  "1385f5e63579e05bd757821d782dc08305438ad87a53706d85733656a65591e2",
+  3070
+ ],
+ "production/Teltonika/TRB141/WebdynSun/COM_Teltonika_TRB141_Generic.ini": [
+  "c62cf676980c0ae0c3377867b2d141bec0c90a02c77b6e98318e125a48c6270d",
+  3440
+ ],
+ "production/Teltonika/TRB142/WebdynSun/COM_Teltonika_TRB142_Generic.ini": [
+  "c9ee9e300cdea8d7fa673a5ea21838cc28f047ae00d652378fb5428e9694f30f",
+  3006
+ ],
+ "production/Teltonika/TRB145/WebdynSun/COM_Teltonika_TRB145_Generic.ini": [
+  "db2f3a607f6e163bfe7212fd4715d7467d6fa6e17db6678466d82c1fac129b33",
+  1481
+ ],
+ "production/Teltonika/TRB245/WebdynSun/COM_Teltonika_TRB245_Generic.ini": [
+  "f3651f0059e0a19311407d3e1ccbd9bc09ee3049b9d8c441e62a0c280bfebc45",
+  4529
+ ],
+ "production/Termasgard/RTM1/WebdynSun/SEN_Termasgard_RTM1_Generic.ini": [
+  "0e099b115d971ee48896befa30e16f3ac90c37070aba3618a2a257fa4d251650",
+  614
+ ],
+ "production/Thermokon/AGS55/WebdynSun/SEN_Thermokon_AGS55_Generic.ini": [
+  "2fccbcf9fdd12004ce408b9996a8f947508a81bde7fcbbf861e7eaf8b9fc9df8",
+  7347
+ ],
+ "production/Thies/CLIMA/WebdynSun/SEN_Thies_CLIMA_Generic.ini": [
+  "f5164b9454785e2a17c14ccbf0d0ecdd8d827822634088b8719c34087bc2925c",
+  7781
+ ],
+ "production/Thies/Wind_Transmitter/WebdynSun/SEN_Thies_Wind_Transmitter_Generic.ini": [
+  "86ef71dffb88da48eed455d776889fd40c288d77e16c19771ac6b4b85c355d83",
+  7353
+ ],
+ "production/Ticmaster/ICE_SAPHIR/WebdynSun/MET_Ticmaster_ICE_SAPHIR_Generic.ini": [
+  "a183bde4473a38c77775dad3a7154fe90998c0ca71bb00b29b69bab1920f0b9b",
+  1282
+ ],
+ "production/Ticmaster/Mapping_-/WebdynSun/OTH_Ticmaster_Mapping_-_Generic.ini": [
+  "9b961fae60fd9708cad925377b1efe3cc661ad68882dfad58d1c0462afaeb99a",
+  7518
+ ],
+ "production/Ticmaster/PME-PMI/WebdynSun/MET_Ticmaster_PME-PMI_Generic.ini": [
+  "126823f42215219e60feeee969778d74ff03cd02540335062afe32d37cebded6",
+  650
+ ],
+ "production/Ticmaster/PME-PMI_VOIE2/WebdynSun/MET_Ticmaster_PME-PMI_VOIE2_Generic.ini": [
+  "f50b2fb356a892a79a229d2c485dbd0201df288dc967300f99a0758b3a0a5693",
+  650
+ ],
+ "production/Ticmaster/PME-PMI_VOIE3/WebdynSun/MET_Ticmaster_PME-PMI_VOIE3_Generic.ini": [
+  "7d4fe03e3d14a64aa4e0c5c216df4cd520c777efe503439f6976346e44915fde",
+  650
+ ],
+ "production/Trackso/SOZ03/WebdynSun/SEN_Trackso_SOZ03_Generic.ini": [
+  "9e6094e8750c9ca600e4817190d7ccac66bccd63572f0e4c56e178793b2379de",
+  411
+ ],
+ "production/Universal/Algodue_UPM209/WebdynSun/MET_Universal_Algodue_UPM209_Generic.ini": [
+  "956152e59a7e650b36458e3dfdd3b1bf00619aceefae0b224b451411126c008f",
+  10441
+ ],
+ "production/Vaisala/WXT530/WebdynSun/SEN_Vaisala_WXT530_Generic.ini": [
+  "24674299be9c5f7bed8480d928d976e5f218e7f0873b5a743d0abc04bfa40bfb",
+  1222
+ ],
+ "production/Vectron/RPS450TL/WebdynSun/INV_Vectron_RPS450TL_Generic.ini": [
+  "2ab5fd50406f88cd2eb19355e67f56024086708d8948bb4ae7fe5cc2dbbda00b",
+  4865
+ ],
+ "production/Victron/CCGX-Modbus-TCP-register-list-2.07/WebdynSun/OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.ini": [
+  "678b56983c4515ea221f25a00d200cacafec679f5cba0865f3c19cea3f04fefc",
+  14302
+ ],
+ "production/Victron/CCGX-Modbus-TCP-register-list-2.23/WebdynSun/OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.ini": [
+  "27bc3b323f39e59e62cf183f4726b668cf9d7caf2c922ad46e74af6c12e0f15b",
+  16200
+ ],
+ "production/Victron/CCGX-Modbus-TCP-register-list-2.80/WebdynSun/OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.ini": [
+  "c424ee8307614b1148479c3d0031b473e1e7215669656aab75586aee86069bda",
+  29660
+ ],
+ "production/Victron/EVCS_V1_3.9/WebdynSun/OTH_Victron_EVCS_V1_3.9.ini": [
+  "9e9438b247116fd77eb82d5fcd5b76e277b83f91ff8f3204f7e9901e68ed24ba",
+  1776
+ ],
+ "production/Victron/EVCS_V2_3.9/WebdynSun/OTH_Victron_EVCS_V2_3.9.ini": [
+  "70307fe5db50f95abc263f1235cb838d60a563d3e80c353e1a62eb40c764613d",
+  2069
+ ],
+ "production/Victron/GX_acload_2.80/WebdynSun/MET_Victron_GX_acload_2.80.ini": [
+  "3ecf0d30aa33ffdafe09f7d5d5977ee719a5a7c5bc0f2aec9e06e93d8d953df9",
+  715
+ ],
+ "production/Victron/GX_acload_3.81/WebdynSun/MET_Victron_GX_acload_3.81.ini": [
+  "7feee8b16a2523d4b2c7d13736c40ad13031eb2dcec229f6c4f89cc61832d442",
+  1231
+ ],
+ "production/Victron/GX_acsystem_3.81/WebdynSun/OTH_Victron_GX_acsystem_3.81.ini": [
+  "dff1a3cea250ae0eb0ba0e4de29d0ac7e5bb53184106762d071f027317828759",
+  1887
+ ],
+ "production/Victron/GX_alternator_2.80/WebdynSun/OTH_Victron_GX_alternator_2.80.ini": [
+  "26ecfae7680302e15b38325088b4af2c9e7a5c5344de665e8dd555197649e333",
+  825
+ ],
+ "production/Victron/GX_alternator_3.81/WebdynSun/OTH_Victron_GX_alternator_3.81.ini": [
+  "42201c8043e0debbcaecea4d6ab046a8174351ce93df96642b919a78d5a2923a",
+  1280
+ ],
+ "production/Victron/GX_battery_2.07/WebdynSun/BAT_Victron_GX_battery_2.07.ini": [
+  "6761449a0342273f695b630bb43fdb242c123d33dfb8c685933a5e9794b3bd7f",
+  3788
+ ],
+ "production/Victron/GX_battery_2.23_2.80/WebdynSun/BAT_Victron_GX_battery_2.23_2.80.ini": [
+  "248f10a981c4ec4e2d8988b10d31c430475bf3b93c73741663d2c1be1ef546fe",
+  4123
+ ],
+ "production/Victron/GX_battery_3.81/WebdynSun/BAT_Victron_GX_battery_3.81.ini": [
+  "6a375f79e302371d5a69cfac28c116134fac3505f32f55c589c0ae6cc23c2cab",
+  5501
+ ],
+ "production/Victron/GX_charger_2.07_2.23_2.80/WebdynSun/OTH_Victron_GX_charger_2.07_2.23_2.80.ini": [
+  "14696a8fa870e389fa6895338b6a50df75d8cdd7f7968e8950e835d9fa5f2a91",
+  1014
+ ],
+ "production/Victron/GX_charger_3.81/WebdynSun/OTH_Victron_GX_charger_3.81.ini": [
+  "c4a1fa758d49ce0013106ec88f9a8fde96a29f268f395dc2dca7240a82c0467e",
+  1072
+ ],
+ "production/Victron/GX_dcdc_3.81/WebdynSun/OTH_Victron_GX_dcdc_3.81.ini": [
+  "26e485ae1e9a9a928f15de2a9bde38f41bb734f68a8b7a29e5f581b70c2881fb",
+  858
+ ],
+ "production/Victron/GX_dcgenset_3.81/WebdynSun/OTH_Victron_GX_dcgenset_3.81.ini": [
+  "2cc2c0ec0ece78ea44de30f41736afb572400ae3d97e856ba05d9baa75a66d7d",
+  1881
+ ],
+ "production/Victron/GX_dcload_2.80/WebdynSun/OTH_Victron_GX_dcload_2.80.ini": [
+  "6ed1d9c8137eb8b25182deb2287c15e65ab5d6396548fa2841a4bb6cf6c672eb",
+  825
+ ],
+ "production/Victron/GX_dcload_3.81/WebdynSun/OTH_Victron_GX_dcload_3.81.ini": [
+  "689bfeedcc12cc71db665941633bad963eea7e909196520bb6422537ecfd8b77",
+  883
+ ],
+ "production/Victron/GX_dcsource_2.80/WebdynSun/OTH_Victron_GX_dcsource_2.80.ini": [
+  "6d389cc98dd29329b93396a92c60b8b2d3e1cd297c14f43717b7b4d797ee6561",
+  825
+ ],
+ "production/Victron/GX_dcsource_3.81/WebdynSun/OTH_Victron_GX_dcsource_3.81.ini": [
+  "160746c6e10e0001782fea5b8badbb5e2864f1c87799b5e9c836e85527664f94",
+  882
+ ],
+ "production/Victron/GX_dcsystem_2.80/WebdynSun/OTH_Victron_GX_dcsystem_2.80.ini": [
+  "564a37482da8e2c726bc0b5952ca0a1435955ee0bfcf2b275d57a389da716f52",
+  876
+ ],
+ "production/Victron/GX_dcsystem_3.81/WebdynSun/OTH_Victron_GX_dcsystem_3.81.ini": [
+  "5c37261e5be58d1e736d07905c6081b930b0c0d3b385cc3029686cf8973ab81c",
+  934
+ ],
+ "production/Victron/GX_digitalinput_2.23_2.80/WebdynSun/SEN_Victron_GX_digitalinput_2.23_2.80.ini": [
+  "7dc0a232c106d516dd35eb0069bd4e10e6e1677193deb55090abae86c17ae2dd",
+  439
+ ],
+ "production/Victron/GX_digitalinput_3.81/WebdynSun/SEN_Victron_GX_digitalinput_3.81.ini": [
+  "7d69b5979b9524c6b51604b4716a4a83329661fc7362552af50307e0bcfffb61",
+  496
+ ],
+ "production/Victron/GX_evcharger_2.80/WebdynSun/OTH_Victron_GX_evcharger_2.80.ini": [
+  "f7d0545e3bd56ec8de7b913f6de7656edd969cd7ec7cbbe6070a4b9f1a4c5873",
+  1028
+ ],
+ "production/Victron/GX_evcharger_3.81/WebdynSun/OTH_Victron_GX_evcharger_3.81.ini": [
+  "08232b78e4d1bbc69fb8d710fef2dfff1cab77b98116136099d589e8737210db",
+  1345
+ ],
+ "production/Victron/GX_fuelcell_2.80_3.81/WebdynSun/OTH_Victron_GX_fuelcell_2.80_3.81.ini": [
+  "08dba39e8fc1d9be0f9131032713b5991c0171bb9698b81bed485aec4622e599",
+  825
+ ],
+ "production/Victron/GX_generator_2.80/WebdynSun/OTH_Victron_GX_generator_2.80.ini": [
+  "f348f1449f6546c6f0c7480ccc0ccaf961dafe549de46d0614d660055cd14291",
+  708
+ ],
+ "production/Victron/GX_generator_3.81/WebdynSun/OTH_Victron_GX_generator_3.81.ini": [
+  "d63f88dadaf306919125e46cbcbfc9c18049dda69454ac4c76ac8ca92a0f1d4b",
+  866
+ ],
+ "production/Victron/GX_genset_2.07_2.23_2.80/WebdynSun/OTH_Victron_GX_genset_2.07_2.23_2.80.ini": [
+  "21adf129d6589b2ca05147d85156d3cabe43950c0ef1ff6f644236c19fd3ccb2",
+  1359
+ ],
+ "production/Victron/GX_genset_3.81/WebdynSun/OTH_Victron_GX_genset_3.81.ini": [
+  "a0e1c938a70e8b4eecc93904066b7d371f3aa8c04efb7102862aca86089f010d",
+  2537
+ ],
+ "production/Victron/GX_gps_2.07_2.23/WebdynSun/SEN_Victron_GX_gps_2.07_2.23.ini": [
+  "c28cf4731b14a7e7877f138b11257c8a0b6b72c9397d7249b0cc398807c2afc2",
+  575
+ ],
+ "production/Victron/GX_gps_2.80/WebdynSun/SEN_Victron_GX_gps_2.80.ini": [
+  "c86236bf511fbf7db24be24ad46ff61cab40ba70c1e3e5974218fcdc6df05806",
+  610
+ ],
+ "production/Victron/GX_gps_3.81/WebdynSun/SEN_Victron_GX_gps_3.81.ini": [
+  "7121c5bfcbfdf4f254cabc667e2a949d797a81fe9079f8e8f10d825ba6f16346",
+  608
+ ],
+ "production/Victron/GX_grid_2.07/WebdynSun/MET_Victron_GX_grid_2.07.ini": [
+  "1e1cd5899a046a318a3a2afa5000798c17ec3c9dd127782954a96802fb8e8d74",
+  806
+ ],
+ "production/Victron/GX_grid_2.23/WebdynSun/MET_Victron_GX_grid_2.23.ini": [
+  "7085a106f04a0322e12b6dc55852f04a6788d28c199bf7965e67d8449df74229",
+  1514
+ ],
+ "production/Victron/GX_grid_2.80/WebdynSun/MET_Victron_GX_grid_2.80.ini": [
+  "2112a2bd08ec99322da9b0f12c3dc715576fbdcba81bf1cd1d2824ff5e4423a1",
+  1612
+ ],
+ "production/Victron/GX_grid_3.81/WebdynSun/MET_Victron_GX_grid_3.81.ini": [
+  "0961c312189574a72a0ab12bcd0859db1410c2de28770ef96c43b02a42c27a22",
+  2064
+ ],
+ "production/Victron/GX_heatpump_3.81/WebdynSun/OTH_Victron_GX_heatpump_3.81.ini": [
+  "506eb69d321ad6e6b0f51ad7ea820324fd7176e6f8928fce003e78bb12ad2183",
+  702
+ ],
+ "production/Victron/GX_hub4_2.07_2.23/WebdynSun/COM_Victron_GX_hub4_2.07_2.23.ini": [
+  "c8fc297502569d8d8a2a2dbd13a182d7b297be5ae04d4a5ee3d3907c35159caf",
+  563
+ ],
+ "production/Victron/GX_hub4_2.80/WebdynSun/COM_Victron_GX_hub4_2.80.ini": [
+  "5a7d6b3cf88cf7cf319385f9f1789c788ff3f736d422636b659146ecb39894eb",
+  377
+ ],
+ "production/Victron/GX_hub4_3.81/WebdynSun/COM_Victron_GX_hub4_3.81.ini": [
+  "3329b27ac867a48cd8ed49b4678260964669310b5edec9bbc17047f06ecb4c07",
+  558
+ ],
+ "production/Victron/GX_inverter_2.07_2.23/WebdynSun/INV_Victron_GX_inverter_2.07_2.23.ini": [
+  "d232554d2e6c8c88eaf147fc182eb019b97df283b55433629e244f834b36b26e",
+  1026
+ ],
+ "production/Victron/GX_inverter_2.80/WebdynSun/INV_Victron_GX_inverter_2.80.ini": [
+  "573a58fdefecbd6979b50f3f0d1dd988e9517fd884865e781f5cbaab9e1f1823",
+  2865
+ ],
+ "production/Victron/GX_inverter_3.81/WebdynSun/INV_Victron_GX_inverter_3.81.ini": [
+  "c96dfaec65def31a5ffd1a4670a4dd15ecfd6e43921e04d0869a329d4ac52f1d",
+  3323
+ ],
+ "production/Victron/GX_meteo_2.80/WebdynSun/SEN_Victron_GX_meteo_2.80.ini": [
+  "2263e1847e0cff7d7ba70226172ed3683927347d8cb9022e16daa314cd7a6efe",
+  538
+ ],
+ "production/Victron/GX_meteo_3.81/WebdynSun/SEN_Victron_GX_meteo_3.81.ini": [
+  "90b9b93d1db9cb57f9c0be1225c73b9ba79d13ba8117fc8207c53780f9455d95",
+  671
+ ],
+ "production/Victron/GX_motordrive_2.07_2.23_2.80_3.81/WebdynSun/OTH_Victron_GX_motordrive_2.07_2.23_2.80_3.81.ini": [
+  "4798b835623c14be64e6f030e3e95e6bd2cfc884f7804c9c2bcee256c68312f1",
+  624
+ ],
+ "production/Victron/GX_multi_2.80/WebdynSun/INV_Victron_GX_multi_2.80.ini": [
+  "78ca5bf2bc5c2d50414b68ebd3b5fdab56a644b25b5de1fc1a72b4d7a59fad89",
+  3250
+ ],
+ "production/Victron/GX_multi_3.81/WebdynSun/INV_Victron_GX_multi_3.81.ini": [
+  "d196911df8e94d9ae014386b6c9fb8f6546b1d395acae8b9e438f07346ecc4b3",
+  5634
+ ],
+ "production/Victron/GX_platform_3.81/WebdynSun/COM_Victron_GX_platform_3.81.ini": [
+  "9d5c34d895ceedaed055eaf8522e2de5eeae8d525961513b6f9e42aab54d1353",
+  717
+ ],
+ "production/Victron/GX_pulsemeter_2.23_2.80/WebdynSun/MET_Victron_GX_pulsemeter_2.23_2.80.ini": [
+  "5237ed8342805d7e3adac7a23e50bcd327bff1e3d0c7fb902d9b2c1bfc14c88f",
+  439
+ ],
+ "production/Victron/GX_pulsemeter_3.81/WebdynSun/MET_Victron_GX_pulsemeter_3.81.ini": [
+  "314ad9d2db6cde6d6dab109b7eccc2483c19cdd31e0d9e0093d25f5bfa0e4b61",
+  496
+ ],
+ "production/Victron/GX_pump_3.81/WebdynSun/OTH_Victron_GX_pump_3.81.ini": [
+  "649fd21d2cf0aae0b1b20c4962ddd71c45258d05856049da5ecd53589830382b",
+  367
+ ],
+ "production/Victron/GX_pvinverter_2.07_2.23/WebdynSun/INV_Victron_GX_pvinverter_2.07_2.23.ini": [
+  "f076f2f57c069e87d329a4150efe404bcd43cd992021496ba5ca3ebb50ec3349",
+  847
+ ],
+ "production/Victron/GX_pvinverter_2.80/WebdynSun/INV_Victron_GX_pvinverter_2.80.ini": [
+  "372fbd69dc17fe297d876a97c08eb27e0eb7642d30cadef29b43977ea7de2874",
+  1035
+ ],
+ "production/Victron/GX_pvinverter_3.81/WebdynSun/INV_Victron_GX_pvinverter_3.81.ini": [
+  "6e0242173928d28716864ea8aa8fa9e7a1d5245892d34162fc5a544e1a1869db",
+  1268
+ ],
+ "production/Victron/GX_settings_2.07/WebdynSun/COM_Victron_GX_settings_2.07.ini": [
+  "b13490595043a27b9e2812fc00e28f1e52f1e289bc9d0ec1352dc86e91375711",
+  383
+ ],
+ "production/Victron/GX_settings_2.23/WebdynSun/COM_Victron_GX_settings_2.23.ini": [
+  "4f645e326acfeb1da1c7d44fd3851269c5c3880961ade9d840c5396a3ffe4743",
+  437
+ ],
+ "production/Victron/GX_settings_2.80/WebdynSun/COM_Victron_GX_settings_2.80.ini": [
+  "fa69ab8af1263a394aa011f9f3f84fc3ff0affe1c86f901e326d9a87a33a8e1f",
+  1128
+ ],
+ "production/Victron/GX_settings_3.81/WebdynSun/COM_Victron_GX_settings_3.81.ini": [
+  "7ec66a40db07ce3caf00174e971954d0a4267cab8d2dae45267fea859c07ff58",
+  2422
+ ],
+ "production/Victron/GX_solarcharger_2.07_2.23/WebdynSun/OTH_Victron_GX_solarcharger_2.07_2.23.ini": [
+  "a7a8666a201154d9692213aedab0f6d5362d101a695bc639faeff75500362372",
+  1161
+ ],
+ "production/Victron/GX_solarcharger_2.80/WebdynSun/OTH_Victron_GX_solarcharger_2.80.ini": [
+  "2924a031e1aa946b8e6c3bd079fa1a2e6f271e60726eec84452e5cb2750d3baa",
+  2508
+ ],
+ "production/Victron/GX_solarcharger_3.81/WebdynSun/OTH_Victron_GX_solarcharger_3.81.ini": [
+  "491f94ff88e9237d2163ce08ded660c159c521eb70c3931d022a5226e80ab2dc",
+  3054
+ ],
+ "production/Victron/GX_system_2.07/WebdynSun/COM_Victron_GX_system_2.07.ini": [
+  "8aae33ce30acfe3169b6bf751d466d5958c01bdf8faa0564f0ec6f0e7171cec2",
+  2009
+ ],
+ "production/Victron/GX_system_2.23_2.80/WebdynSun/COM_Victron_GX_system_2.23_2.80.ini": [
+  "4e041c53c24e0f8b34d6643f195cb6e96097d692b185fac89b4c7812b52c0d44",
+  2051
+ ],
+ "production/Victron/GX_system_3.81/WebdynSun/COM_Victron_GX_system_3.81.ini": [
+  "542a88216f8ed44fdabfb72634c1a491c1ab733fff5b549164771823d5a3073b",
+  4201
+ ],
+ "production/Victron/GX_tank_2.07/WebdynSun/SEN_Victron_GX_tank_2.07.ini": [
+  "3b6f051adff63c90d8a72ef1f6fa79776b43503579cc088afc5c8e07beedd020",
+  526
+ ],
+ "production/Victron/GX_tank_2.23_2.80/WebdynSun/SEN_Victron_GX_tank_2.23_2.80.ini": [
+  "7feec173a578f2f43c4d74e73fafcb7cfbd0480eb9969f35ed10f3e81c9c2a3f",
+  558
+ ],
+ "production/Victron/GX_tank_3.81/WebdynSun/SEN_Victron_GX_tank_3.81.ini": [
+  "e745eb670415ed0c7f13812ea3c478233f1cec0df403c146346322d0ab5313d5",
+  615
+ ],
+ "production/Victron/GX_temperature_2.23_2.80/WebdynSun/SEN_Victron_GX_temperature_2.23_2.80.ini": [
+  "86a0e3aec76d07a61913cf0e9474aefc7ed0db672368b32c7e5e07ca337ff5ca",
+  583
+ ],
+ "production/Victron/GX_temperature_3.81/WebdynSun/SEN_Victron_GX_temperature_3.81.ini": [
+  "0170c0ff1ad4d3a841d04feaa5103fc83443a5ab3fe251a239fdbba55509e53a",
+  997
+ ],
+ "production/Victron/GX_vebus_2.07/WebdynSun/INV_Victron_GX_vebus_2.07.ini": [
+  "a3f9e9c0549e80b4c250a6a289279eb45f66f30a6f67099fabc684b99bd680f0",
+  2990
+ ],
+ "production/Victron/GX_vebus_2.23/WebdynSun/INV_Victron_GX_vebus_2.23.ini": [
+  "0df42c6d62e65fc2b6229502a177f38d8cc54ec2ad8463f0aadcaa38660d5c1a",
+  3079
+ ],
+ "production/Victron/GX_vebus_2.80/WebdynSun/INV_Victron_GX_vebus_2.80.ini": [
+  "14ae7c43193a46cec9719974d8d15ee603608cc44a60080775305445d5ee1c38",
+  3602
+ ],
+ "production/Victron/GX_vebus_3.81/WebdynSun/INV_Victron_GX_vebus_3.81.ini": [
+  "920aaf71f33d1f1a6b5777ddbf0ece6cefaf30888003a741d4aa77edd910096f",
+  7289
+ ],
+ "production/Victron/Generic/WebdynSun/INV_Victron_Generic_Generic.ini": [
+  "62fc1c9a6c6d6b0fa0feb8955cc6ebaa61cf7c733aeb078f2c07ccc9c9d09168",
+  1105
+ ],
+ "production/Victron/Modbus_Vectron/WebdynSun/INV_Victron_Modbus_Vectron_Generic.ini": [
+  "6008f2e7b4824a769c51dc01ab15c612e61130a4d7fe1f49bf8e6678c71ff3ce",
+  9383
+ ],
+ "production/Waaree/new/WebdynSun/INV_Waaree_new_Generic.ini": [
+  "ba142b4088f266c4bdd25832458a470a8b39f3bfe107288a9f1f52bfc72aa2c4",
+  3671
+ ],
+ "production/Wago/750_362/WebdynSun/OTH_Wago_750_362_Generic.ini": [
+  "6d4e0e2f1e18ec2c66141c9980fa636d206b7c82a2b40b2d55c15c52c7fce3c7",
+  5015
+ ],
+ "production/Waveshare/Modbus_RTU_Analog_Input_8CH/WebdynSun/SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.ini": [
+  "b91e3ba274bf19c6f67b81b6c561e65c89469077b1c57ec33e2cc6b278deb3fd",
+  1320
+ ],
+ "production/Waveshare/Modbus_RTU_IO_8CH/WebdynSun/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.ini": [
+  "5daad990d2d3698ef1fba7c4ed36652cd4ce1057f61eb5889e02e77d2740224e",
+  1894
+ ],
+ "production/Waveshare/Modbus_RTU_Relay_16CH/WebdynSun/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.ini": [
+  "448b61d36be93d9c57bd199ff54cf4cc36a3d28b0c79b82526db97bb9ad47b24",
+  1358
+ ],
+ "production/Waveshare/Modbus_RTU_Relay_32CH/WebdynSun/OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.ini": [
+  "cb10bbdada16f0c590beda67fc4ef2facb327089a0a7117cd60242dc370f6eb0",
+  2318
+ ],
+ "production/Waveshare/Modbus_RTU_Relay_8CH/WebdynSun/OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.ini": [
+  "b38477f4189e401198b7aed56e8deb4f469e587ab8cd4e82581579fe79e5a389",
+  943
+ ],
+ "production/Webdyn/M200-03/WebdynSun/SEN_Webdyn_M200-03_Generic.ini": [
+  "2f77a67318d49840d5875902a0b113dd1ed695aea134324e9a8029437ce8ef36",
+  368
+ ],
+ "production/Webdyn/RK100-01/WebdynSun/SEN_Webdyn_RK100-01_Generic.ini": [
+  "7653937b168b187f6b735d535fc845739d9b88c5e373ab211d0fb24ba1d6cd59",
+  431
+ ],
+ "production/Webdyn/Sens_IO-8AI/WebdynSun/OTH_Webdyn_Sens_IO-8AI_Generic.ini": [
+  "c2b675d74db0c0653bce8eb3f5ccf4648218981399d0c4ebdc40ff2ba9debfab",
+  1665
+ ],
+ "production/Webdyn/Sens_IO/WebdynSun/OTH_Webdyn_Sens_IO_Generic.ini": [
+  "d180adbda9758a247ba104f34ba0cee9d8b0f796507bca5d18a0c6a4e00e5613",
+  6047
+ ],
+ "production/Webdyn/Sens_IOs/WebdynSun/OTH_Webdyn_Sens_IOs_Generic.ini": [
+  "85bba8f5e183da30039854e604ff66438d26df9c49c62087f8bc586baca29ecb",
+  1751
+ ],
+ "production/Webdyn/WebdynBridge_TableDesRegistres/WebdynSun/OTH_Webdyn_WebdynBridge_TableDesRegistres_Generic.ini": [
+  "9aca92eecc82cb601d97d77e899ef327293319c2f965eef057f1d99f288eeb0e",
+  1407
+ ],
+ "production/Weidmuller/610/WebdynSun/MET_Weidmuller_610_Generic.ini": [
+  "b35fda55d42e12a3ae74e6609c2fc1d26962abe7ac89e4528c5321175db247d1",
+  14869
+ ],
+ "production/Weidmuller/Transclinic/WebdynSun/OTH_Weidmuller_Transclinic_Generic.ini": [
+  "fd6313e833e933214c90c3bc15c669799d1f5c8300cdc24b7f2b0a8578f78a2f",
+  2204
+ ],
+ "production/X7/X7_BESS/WebdynSun/BAT_X7_X7_BESS_Generic.ini": [
+  "60a0c00bf85c2c37bed386bf3d57706cc735157f70ca487ed8025563a48711d0",
+  54966
+ ],
+ "production/YaskawaSolectria/XGI_1000/WebdynSun/INV_YaskawaSolectria_XGI_1000_Generic.ini": [
+  "2da7dfa06c113f7ecaf0a2b828a97d69e685ac1876eac092d31f12dd81513b9e",
+  13135
+ ],
+ "production/Zelec/EM3100PURSM/WebdynSun/MET_Zelec_EM3100PURSM_Generic.ini": [
+  "a2b7bf42296e86c253084680f028ce3d9fdd64a610d0ed25d8600094b3b2f42f",
+  6345
+ ],
+ "production/Zelec/EM35TCPURS/WebdynSun/MET_Zelec_EM35TCPURS_Generic.ini": [
+  "7a394e050de463ebdfe974d0d700a845530b86a7a238df534f413c6dd6d331d4",
+  9851
+ ],
+ "production/ZeverSolar/MODBUS_ZeverSolar/WebdynSun/INV_ZeverSolar_MODBUS_ZeverSolar_Generic.ini": [
+  "fa27e9d7d1e34fc3886b66986a160bf34afd5391046ded314d8125da41de96c3",
+  4238
+ ],
+ "production/ZeverSolar/Modbus/WebdynSun/INV_ZeverSolar_Modbus_Generic.ini": [
+  "af3ee1e1a0ad1e5b0cdba118f488077fc2a060b82f0a515865f72d8268e58a2f",
+  3483
+ ],
+ "production/ZeverSolar/ZeverSolar/WebdynSun/OTH_ZeverSolar_ZeverSolar_Generic.ini": [
+  "fad6fc91f41e6751b125bcb28d57745fa41b9ac5c92b6d8c1e823d3a989b429f",
+  2920
+ ],
+ "production/Zigor/STR120_250/WebdynSun/INV_Zigor_STR120_250_Generic.ini": [
+  "5ea61771278263fc677c28d20be707432118c636316a3871e4c6961fe516a49c",
+  130553
+ ],
+ "production/Zigor/STR20_50/WebdynSun/INV_Zigor_STR20_50_Generic.ini": [
+  "c01090b2a87842bbf1cae6ea7787322b3117c5ceae9f8e2f5827f9d2d36a39f9",
+  7513
+ ],
+ "production/Zucchetti/Azzuro-3PH/WebdynSun/INV_Zucchetti_Azzuro-3PH_Generic.ini": [
+  "e257ee872802ceb05b4066f7cd594b58e026a0bb50ec017df6ceab36b7016d43",
+  23665
+ ],
+ "production/Zucchetti/Centro_Sistemi/WebdynSun/INV_Zucchetti_Centro_Sistemi_Generic.ini": [
+  "fec177d2016ec76db86021a967cca6ffdb5bba231acf98cad4511f01f7c2ebe5",
+  122125
+ ],
+ "production/go-e/go_eCharger_API_v2/WebdynSun/OTH_go-e_go_eCharger_API_v2_Generic.ini": [
+  "ac119b3c84a3a0d1bce4b873514cfce0e3720ed6142aa326f12a0ba6f97120b2",
+  1652
+ ],
+ "production/go-e/go_eController/WebdynSun/MET_go-e_go_eController_Generic.ini": [
+  "a8f3bd0cd69ae1c5d408512cd4cda4e32cb737d1b63a546d0dceac7a647c1123",
+  8165
+ ]
+}
