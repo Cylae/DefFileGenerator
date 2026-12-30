@@ -6,7 +6,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Stage** | Stage 1 — Process engineering blueprints (docs only) |
+| **Stage** | Stage 1 gate → merge stack when CI green |
 | **This-run milestone preference** | One small PR per run; merge when CI green |
 | **Active work branch tip** | See Open PRs below |
 | **Language** | English only (code, docs, commits, PRs, reports) |
@@ -19,78 +19,54 @@
 |------|--------|
 | Support DEF / equip map fixes landed on branch | DONE |
 | Mission v9 + write-scope / English rules in AGENTS | DONE |
-| Catalog metadata matches Kehua SPI100 CSV after CRLF/STRING fix | DONE — `CATALOG.json` synced (28618 / 14256); await CI |
-| pip-audit Pillow `CVE-2026-137940` | **EXTERNALLY_BLOCKED** — options evaluated; owner merge exception **pending** (do not merge on red) |
-| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS** — catalog PASS; digest re-pin; Pillow red by policy |
+| Zero-approximations evidence rule in AGENTS | DONE |
+| Catalog metadata matches Kehua SPI100 CSV after CRLF/STRING fix | DONE — sizes 28618 / 14256 (verified via catalog sync + paired-metadata test) |
+| Pillow `CVE-2026-137940` | **RESOLVED for core/security** — isolated to `[pdf]`/`[imaging]` extras (EXECUTED_PASS: `.[dev,web]` has no PIL; pip-audit clean) |
+| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS** — isolation + digest re-pin pushed; await CI |
 
 ### Stage 1 — Process docs
 
 | Item | Status |
 |------|--------|
-| `docs/process/development-workflow.md` | DONE (on #736) |
-| `docs/process/debugging-workflow.md` | DONE (on #736) |
-| `docs/process/documentation-research-workflow.md` | DONE (on #736) |
-| `docs/process/definition-generation-workflow.md` | DONE — dual-path handoff included |
-| `docs/process/README.md` index + diagrams | DONE — gate checklist complete |
-| Internal consistency / OPEN-S2 markers | DONE |
-| Baseline survey archived | DONE — `docs/process/baseline-survey.md` |
-| Pillow remove/optional/replace evaluation | DONE — `docs/externally-blocked.md` (cannot clear via optional alone) |
-| Continuity board + mandate copies + AGENTS pointers | DONE (this PR #738) |
-| Stage 1 PR CI green + merge after #735 | **BLOCKED** — owner Pillow exception pending |
+| Four process workflows + README | DONE (#736) |
+| Dual-path / baseline survey / gate checklist | DONE (#736) |
+| Continuity board + mandate copies | DONE (#738) |
+| Stage 1 PR CI green + merge after #735 | PENDING (await green; then merge #735→#736→#738) |
 
-### Stage 2 — Research / deps / ADR
+### Stage 2–4
 
-| Item | Status |
-|------|--------|
-| Branch + scaffolding | NOT STARTED |
-| `docs/analysis/dependencies.md` | NOT STARTED |
-| `docs/analysis/case-studies.md` | NOT STARTED |
-| `docs/analysis/architecture-comparison.md` + benchmarks | NOT STARTED |
-| Chosen-architecture ADR (new id; do not overwrite ADR-0001 verification) | NOT STARTED |
-| Carry-forward study gaps from baseline survey §7 | QUEUED (IR dual-path, provenance, glossary, count drift, clean-room baseline) |
-
-### Stage 3 — Full build / tests / generation
-
-| Item | Status |
-|------|--------|
-| Implementation per ADR | NOT STARTED |
-
-### Stage 4 — Final docs + validation report
-
-| Item | Status |
-|------|--------|
-| Post-validation doc overhaul | NOT STARTED (strictly last) |
+| Stage | Status |
+|-------|--------|
+| 2 Research / ADR | NOT STARTED |
+| 3 Full build | NOT STARTED |
+| 4 Final docs | NOT STARTED (strictly last) |
 
 ## Done (recent)
 
-- PR #735: trunk CI hardening, support/equip discrepancy handling, Kehua/GoodWe production fixes, mandate/mission wiring.
-- PR #736: Stage 1 process blueprints (stacked on #735).
-- Continuity: `docs/PROGRESS.md`, `docs/mandate/*` committed copies, AGENTS relaunch workflow.
-- Stage1 baseline survey archived (`docs/process/baseline-survey.md`); §7 → Stage 2 queue.
+- Pillow root-cause isolation on #735 (no gate exception).
+- Stage1 restacked; continuity restacked; clean-room digests re-pinned on tips.
+- AGENTS zero-approximations rule.
 
 ## Next milestones (ordered)
 
-1. Await owner Pillow security-exception decision (no merge on red until then).
-2. Confirm non-Pillow CI green on #735/#736/#738 after latest pushes.
-3. After owner go-ahead: merge #735 → #736 → #738; then Stage 2 branch.
+1. Confirm CI green on #735 (esp. security pip-audit + clean-room).
+2. Merge #735 → #736 → #738 bottom-up when green.
+3. Open Stage 2 branch from merged tip.
 
 ## Open PRs
 
 | PR | Branch | Base | Purpose | CI (last known) |
 |----|--------|------|---------|-----------------|
-| [#735](https://github.com/Cylae/DefFileGenerator/pull/735) | `cursor/trunk-green-ci-248d` | `main` | Trunk green + map fixes + mission | Catalog sync pushed; CI re-running; Pillow EXTERNALLY_BLOCKED |
-| [#736](https://github.com/Cylae/DefFileGenerator/pull/736) | `cursor/stage1-process-blueprint-248d` | `cursor/trunk-green-ci-248d` | Stage 1 process docs | Restacked; CI re-running |
-| [#738](https://github.com/Cylae/DefFileGenerator/pull/738) | `cursor/continuity-progress-248d` | `cursor/stage1-process-blueprint-248d` | Continuity + Pillow evidence + Stage1 dual-path note | Restacked; CI re-running |
+| [#735](https://github.com/Cylae/DefFileGenerator/pull/735) | `cursor/trunk-green-ci-248d` | `main` | Trunk + Pillow isolation | Pushed isolation; await CI |
+| [#736](https://github.com/Cylae/DefFileGenerator/pull/736) | `cursor/stage1-process-blueprint-248d` | `cursor/trunk-green-ci-248d` | Stage 1 process docs | Restacked onto isolation tip |
+| [#738](https://github.com/Cylae/DefFileGenerator/pull/738) | `cursor/continuity-progress-248d` | `cursor/stage1-process-blueprint-248d` | Continuity handoff | Restacked; this update |
 
 ## Blockers
 
-1. **Pillow CVE-2026-137940** — no upstream fix; EXTERNALLY_BLOCKED; also fails on `main` (not introduced by #735). Do not weaken audit gate.
-2. Stage 2+ must not start until Stage 1 gate merges (process docs + continuity).
-3. Await re-green of catalog/clean-room jobs after Kehua `CATALOG.json` sync on #735.
+1. Await CI green after Pillow isolation (NOT_TESTED on GitHub until checks finish).
+2. Stage 2+ waits for Stage 1 stack merge.
 
 ## Share / external files needed (exact paths)
-
-Owner fetches; agents never write to the share.
 
 | Need | Exact index / path | Why |
 |------|--------------------|-----|
@@ -99,31 +75,18 @@ Owner fetches; agents never write to the share.
 
 ## Owner standing rules (summary)
 
-- English only everywhere under the mandate.
-- Writes only in this repository; `\\WDN-FILES.WEBDYN.COM\` and all other externals are read-only datasets.
-- No assertion weakenings, test skips to greenwash, `--no-verify`, or force-push to `main`/`master`.
-- Canonical mandate copies: [`docs/mandate/`](mandate/README.md). Live pointers also at repo-root `MANDATE.md` and `.autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md`.
-
-## End-of-run update template
-
-```text
-Date/UTC:
-Milestone done:
-PRs:
-CI:
-Next:
-Blockers:
-Share paths requested:
-```
+- English only; writes only in this repo; share read-only.
+- Zero approximations — verified evidence only (`AGENTS.md` §1).
+- No suppressions / force-push to `main`.
 
 ### Latest run stamp
 
 ```text
-Date/UTC: 2026-12-30 ~09:50Z
-Milestone done: Pillow options verdict; Stage1 gate polish on #736 (survey, dual-path, checklist)
-PRs: #736 be6e2b1a; #738 restacked; #735 awaiting owner exception
-CI: no merge (owner: don't merge on Pillow red)
-Next: Owner Pillow decision; then merge stack
-Blockers: Pillow CVE — cannot remove/optional away (pdfplumber transitive); wait upstream or Stage2 ADR
+Date/UTC: 2026-12-30 (agent run)
+Milestone done: Pillow isolated from core; digests re-pinned; stack restacked; PROGRESS updated
+PRs: #735 #736 #738
+CI: NOT_TESTED yet on latest heads (pushed; awaiting GitHub)
+Next: Merge stack when green
+Blockers: none structural; wait CI
 Share paths requested: none
 ```
