@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Huawei",
   "range": "LUNA2000",
-  "updated_at": "2026-12-08T15:08:35+00:00",
+  "updated_at": "2026-12-30T01:58:33+00:00",
   "sources": [
     {
       "filename": "LUNA2000C Modbus Port Definitions.pdf",
@@ -47,11 +47,11 @@
     "WebdynSun/BAT_Huawei_LUNA2000_Generic.ini": {
       "file": "WebdynSun/BAT_Huawei_LUNA2000_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "bbad2e7e0d73ac5209ce3248f4ae57ee03993db75a16e74e42bebf1fe3b9e669",
-      "size_bytes": 35231,
+      "version": "1.0.1",
+      "sha256": "8c10cfd5e6444599fc23cef2e5b52c8424a932c227f4a1f7c3f90289c6857e53",
+      "size_bytes": 34966,
       "register_count": 433,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "updated_at": "2026-12-30T01:58:33+00:00",
       "sources": [],
       "history": [
         {
@@ -66,6 +66,14 @@
             "Manuel d'utilisation Smart Power Control System LUNA2000-100KTL-M1.pdf",
             "Manuel d'utilisation Smart String ESS LUNA2000-(97KWH-1H1, 129KWH-2H1, 161KWH-2H1, 200KWH-2H1).pdf"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8c10cfd5e6444599fc23cef2e5b52c8424a932c227f4a1f7c3f90289c6857e53",
+          "size_bytes": 34966,
+          "register_count": 433,
+          "updated_at": "2026-12-30T01:58:33+00:00",
+          "sources": []
         }
       ]
     }

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Deye",
   "range": "Modbus_-Required",
-  "updated_at": "2026-12-08T15:08:34+00:00",
+  "updated_at": "2026-12-30T01:58:33+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/MET_Deye_Modbus_-Required_Generic.csv": {
@@ -44,11 +44,11 @@
     "WebdynSun/MET_Deye_Modbus_-Required_Generic.ini": {
       "file": "WebdynSun/MET_Deye_Modbus_-Required_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.2",
-      "sha256": "262580d427fec622ae3a6a110b17894751671aadbfe796fd1dba39e543fccda4",
-      "size_bytes": 23278,
+      "version": "1.0.3",
+      "sha256": "f452a1a64e457846cfe1ef7fba367c2bfbe2cb62822267770b3d0971717339fa",
+      "size_bytes": 23277,
       "register_count": 477,
-      "updated_at": "2026-12-08T15:08:34+00:00",
+      "updated_at": "2026-12-30T01:58:33+00:00",
       "sources": [],
       "history": [
         {
@@ -73,6 +73,14 @@
           "size_bytes": 23278,
           "register_count": 477,
           "updated_at": "2026-12-08T15:08:34+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "f452a1a64e457846cfe1ef7fba367c2bfbe2cb62822267770b3d0971717339fa",
+          "size_bytes": 23277,
+          "register_count": 477,
+          "updated_at": "2026-12-30T01:58:33+00:00",
           "sources": []
         }
       ]

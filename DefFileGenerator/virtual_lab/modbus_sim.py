@@ -1232,6 +1232,13 @@ def verify_definition_loopback(
     data_rows_slice = (
         csv_rows_all[1 : 1 + max_registers] if max_registers is not None else csv_rows_all[1:]
     )
+    from DefFileGenerator.webdynsun_ini import sanitize_ini_field
+
+    ini_label_by_csv_label: dict[str, str] = {}
+    for row_num, cols in enumerate(data_rows_slice, start=1):
+        if len(cols) == 11:
+            raw_label = cols[5].strip()
+            ini_label_by_csv_label[raw_label] = sanitize_ini_field(cols[5]) or f"Var_{row_num}"
     skipped_non_numeric = (
         sum(
             1
@@ -1268,9 +1275,10 @@ def verify_definition_loopback(
             dtype = _sunpm_dtype(cols)
             base = dtype.split("_", 1)[0]
             label = cols[5].strip()
+            ini_label = ini_label_by_csv_label.get(label, label)
             coeff = float(cols[7] or "1")
             offset = float(cols[8] or "0")
-            if base in {"U64", "I64", "S64", "F64"} and label not in split_names:
+            if base in {"U64", "I64", "S64", "F64"} and ini_label not in split_names:
                 final_is_unsplit64.add(label)
                 continue
             final_is_unsplit64.discard(label)
@@ -1338,13 +1346,14 @@ def verify_definition_loopback(
             for label, expected in expected_csv.items():
                 if isinstance(expected, str) or label in unsplit64_only_labels:
                     continue
-                if label not in polled_ini:
+                ini_label = ini_label_by_csv_label.get(label, label)
+                if ini_label not in polled_ini:
                     mismatches.append(f"INI missing expected signal {label!r}")
                     continue
                 if label not in synth.bit_slice_labels:
                     ini_signals_verified += 1
                     ini_exp: float = ini_fallback_expected.get(label, expected)
-                    actual = polled_ini[label]
+                    actual = polled_ini[ini_label]
                     if not _values_match(actual, ini_exp):
                         mismatches.append(f"INI {label}: expected {ini_exp!r}, got {actual!r}")
 

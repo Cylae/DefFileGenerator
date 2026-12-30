@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "R_Series",
-  "updated_at": "2026-12-08T11:33:27+00:00",
+  "updated_at": "2026-12-30T01:58:33+00:00",
   "sources": [
     {
       "filename": "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf",
@@ -78,11 +78,11 @@
     "WebdynSun/INV_FoxESS_R_Series_Generic.ini": {
       "file": "WebdynSun/INV_FoxESS_R_Series_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.4",
-      "sha256": "0d083734a6a88b6ad9cef3673e39b762c861d1737a404f67608f410e24ba1ae0",
-      "size_bytes": 39304,
+      "version": "1.0.5",
+      "sha256": "7cbcc4be6f94046376d75a8ea062526a6ca9ceac8d04bd55e6bb84180364222c",
+      "size_bytes": 39295,
       "register_count": 757,
-      "updated_at": "2026-12-08T11:33:27+00:00",
+      "updated_at": "2026-12-30T01:58:33+00:00",
       "sources": [],
       "history": [
         {
@@ -135,6 +135,14 @@
           "size_bytes": 39304,
           "register_count": 757,
           "updated_at": "2026-12-08T11:33:27+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "7cbcc4be6f94046376d75a8ea062526a6ca9ceac8d04bd55e6bb84180364222c",
+          "size_bytes": 39295,
+          "register_count": 757,
+          "updated_at": "2026-12-30T01:58:33+00:00",
           "sources": []
         }
       ]

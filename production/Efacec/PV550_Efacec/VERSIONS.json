@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Efacec",
   "range": "PV550_Efacec",
-  "updated_at": "2026-11-26T09:20:57+00:00",
+  "updated_at": "2026-12-30T01:58:33+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Efacec_PV550_Efacec_Generic.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_Efacec_PV550_Efacec_Generic.ini": {
       "file": "WebdynSun/INV_Efacec_PV550_Efacec_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "62dca2aff90065ee876b4ffc5e5b60cc12728f507cc93badf506f90b94f56bb9",
-      "size_bytes": 11554,
+      "version": "1.0.1",
+      "sha256": "125a6236128e3b8fabf08e1addfb39468fca2c6f9b9d127385d14d9cebf435aa",
+      "size_bytes": 11544,
       "register_count": 293,
-      "updated_at": "2026-11-26T09:20:57+00:00",
+      "updated_at": "2026-12-30T01:58:33+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 11554,
           "register_count": 293,
           "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "125a6236128e3b8fabf08e1addfb39468fca2c6f9b9d127385d14d9cebf435aa",
+          "size_bytes": 11544,
+          "register_count": 293,
+          "updated_at": "2026-12-30T01:58:33+00:00",
           "sources": []
         }
       ]

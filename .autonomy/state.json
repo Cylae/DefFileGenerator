@@ -46,7 +46,7 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Execute Stage 1 process-gate verification, then produce Stage 2 dependency audit, case studies and comparative architecture benchmarks with a signed-off ADR.",
+  "next_micro_task": "Run exhaustive one-by-one validation across all 969 production definitions (CSV/INI generation, 5-Pillar, loopback, rebuild pack), fix every discovered defect with regressions, then run the full repository gates and complete Stage 1-4 deliverables.",
   "work_log": [
     {
       "done": "Validate bundled range rules before caching. All 969 catalog filenames retain their manufacturer and range. Verified 624 source hashes and updated both developer guides. Full pytest passed 5295 tests, 8 skipped, 83.52% combined coverage. The skipped browser test passed separately with Playwright 1.66.1.",
@@ -228,6 +228,18 @@
       ],
       "commit": "fix(io): unify decoded NUL-byte screening across definition decode and Web Lab",
       "date": "2026-12-29"
+    },
+    {
+      "done": "Resynced 25 stale Classic companion INIs with their authoritative SunPM CSVs after INI field hardening, bumped their VERSIONS.json ledgers, exported sanitize_ini_field publicly, and mapped sanitized INI variable names back to CSV labels in the virtual-lab loopback with a falsifiable regression test. Verified catalog verify 969/969, regenerate-ini --check 969/969, rebuild_definitions.py 993 CSV / 986 INI / 130 split64, and full production+catalog loopback matrix PASS.",
+      "sources": [
+        "DefFileGenerator/webdynsun_ini.py",
+        "DefFileGenerator/virtual_lab/modbus_sim.py",
+        "tests/virtual_lab/test_closed_loop.py",
+        "production/*/VERSIONS.json (25 updated ledgers)",
+        "production/*/WebdynSun/*.ini (25 resynced companions)"
+      ],
+      "commit": "fix(catalog): resync hardened Classic INIs and map sanitized loopback names",
+      "date": "2026-12-30"
     }
   ],
   "vendor_watch": {
@@ -293,6 +305,6 @@
       }
     ]
   },
-  "commit_hash": "4d615b55",
-  "updated_at": "2026-12-30T01:55:00+00:00"
+  "commit_hash": "b8e0216c",
+  "updated_at": "2026-12-30T03:10:00+00:00"
 }

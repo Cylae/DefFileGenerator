@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "Commercial_V1_05",
-  "updated_at": "2026-12-25T19:13:03+00:00",
+  "updated_at": "2026-12-30T01:58:33+00:00",
   "sources": [
     {
       "filename": "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
@@ -48,11 +48,11 @@
     "WebdynSun/INV_FoxESS_Commercial_V1_05_Generic.ini": {
       "file": "WebdynSun/INV_FoxESS_Commercial_V1_05_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "45d0758f46d348f8d8a26b352815b8be4eb878ef7d7400db0bde06dde7e0707e",
-      "size_bytes": 18866,
+      "version": "1.0.2",
+      "sha256": "e3d0fc1a4c178885047c6811c07311c98f1a1ae61e9a033d11d4a245993a6c50",
+      "size_bytes": 18859,
       "register_count": 304,
-      "updated_at": "2026-12-25T19:13:03+00:00",
+      "updated_at": "2026-12-30T01:58:33+00:00",
       "sources": [
         "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
       ],
@@ -73,6 +73,16 @@
           "size_bytes": 18866,
           "register_count": 304,
           "updated_at": "2026-12-25T19:13:03+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "e3d0fc1a4c178885047c6811c07311c98f1a1ae61e9a033d11d4a245993a6c50",
+          "size_bytes": 18859,
+          "register_count": 304,
+          "updated_at": "2026-12-30T01:58:33+00:00",
           "sources": [
             "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
           ]

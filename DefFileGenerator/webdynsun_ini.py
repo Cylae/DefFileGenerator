@@ -112,7 +112,8 @@ class _SunVar:
 _INI_LINE_BREAK_RE = re.compile(r"[\r\n\x0b\x0c\x1c-\x1e\x85\u2028\u2029]+")
 
 
-def _sanitize_ini_field(text: str) -> str:
+def sanitize_ini_field(text: str) -> str:
+    """Make a CSV cell safe for a classic INI field without breaking its value."""
     cleaned = (
         _INI_LINE_BREAK_RE.sub(" ", text).replace(";", ",").replace("{", "(").replace("}", ")")
     )
@@ -122,6 +123,9 @@ def _sanitize_ini_field(text: str) -> str:
         if (ord(ch) >= 32 and not (0x7F <= ord(ch) <= 0x9F)) and not (0xD800 <= ord(ch) <= 0xDFFF)
     )
     return cleaned.strip().lstrip("[")
+
+
+_sanitize_ini_field = sanitize_ini_field
 
 
 def _map_action_to_webdynsun(raw_action: str) -> str:
@@ -327,7 +331,7 @@ def render_webdynsun_ini_from_rows(
         for number, row in enumerate(rows, start=1):
             if len(row) != 11:
                 continue
-            label = _sanitize_ini_field(row[5]) or f"Var_{number}"
+            label = sanitize_ini_field(row[5]) or f"Var_{number}"
             names.add(label)
             if not _TYPE64.fullmatch(row[3].strip().upper()):
                 occupied.add(label)
@@ -374,7 +378,7 @@ def render_webdynsun_ini_from_rows(
         elif info4 and split_64bit:
             skip(row_num, f"Row {row_num}: Classic cannot preserve Info4 {info4}")
             continue
-        name = _sanitize_ini_field(cols[5]) or f"Var_{row_num}"
+        name = sanitize_ini_field(cols[5]) or f"Var_{row_num}"
         split = bool(split_64bit and _TYPE64.fullmatch(dtype_u) and fc in {3, 4})
         if (
             split_64bit
@@ -427,7 +431,7 @@ def render_webdynsun_ini_from_rows(
                 f"{name} | addr={raw_addr} | fc={fc} | register count={reg_count}",
             )
             continue
-        unit = _sanitize_ini_field(cols[9])
+        unit = sanitize_ini_field(cols[9])
         metadata = None
         if split:
             split_name = name

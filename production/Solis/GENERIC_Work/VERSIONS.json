@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Solis",
   "range": "GENERIC_Work",
-  "updated_at": "2026-12-08T15:08:38+00:00",
+  "updated_at": "2026-12-30T01:58:35+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Solis_GENERIC_Work_Generic.csv": {
@@ -36,11 +36,11 @@
     "WebdynSun/INV_Solis_GENERIC_Work_Generic.ini": {
       "file": "WebdynSun/INV_Solis_GENERIC_Work_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "41bb86321a531f12d6fa76fca66d132e02062ab54bf48d961297683e04f74ba1",
-      "size_bytes": 42980,
+      "version": "1.0.2",
+      "sha256": "06a0a8dc0dc3e80a6c143bb8b647e1246ebdfc9080b4d8335c63f1829879dafc",
+      "size_bytes": 42933,
       "register_count": 630,
-      "updated_at": "2026-12-08T15:08:38+00:00",
+      "updated_at": "2026-12-30T01:58:35+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +57,14 @@
           "size_bytes": 42980,
           "register_count": 630,
           "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "06a0a8dc0dc3e80a6c143bb8b647e1246ebdfc9080b4d8335c63f1829879dafc",
+          "size_bytes": 42933,
+          "register_count": 630,
+          "updated_at": "2026-12-30T01:58:35+00:00",
           "sources": []
         }
       ]

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Huawei",
   "range": "SUN2000LC",
-  "updated_at": "2026-12-25T19:12:59+00:00",
+  "updated_at": "2026-12-30T01:58:33+00:00",
   "sources": [
     {
       "filename": "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf",
@@ -68,11 +68,11 @@
     "WebdynSun/INV_Huawei_SUN2000LC_Generic.ini": {
       "file": "WebdynSun/INV_Huawei_SUN2000LC_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.3",
-      "sha256": "19686519a641ce3daf2114447f520384cb6b4d5b26524d70009953aeca944832",
-      "size_bytes": 21457,
+      "version": "1.0.4",
+      "sha256": "b1bb3c63488595f438cef2392f04cd5b39c5f95a9f7c8d3aeb3c724edd1cfd7c",
+      "size_bytes": 21282,
       "register_count": 268,
-      "updated_at": "2026-12-25T19:12:59+00:00",
+      "updated_at": "2026-12-30T01:58:33+00:00",
       "sources": [
         "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
       ],
@@ -113,6 +113,16 @@
           "size_bytes": 21457,
           "register_count": 268,
           "updated_at": "2026-12-25T19:12:59+00:00",
+          "sources": [
+            "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
+          ]
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "b1bb3c63488595f438cef2392f04cd5b39c5f95a9f7c8d3aeb3c724edd1cfd7c",
+          "size_bytes": 21282,
+          "register_count": 268,
+          "updated_at": "2026-12-30T01:58:33+00:00",
           "sources": [
             "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
           ]
