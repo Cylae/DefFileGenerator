@@ -36,3 +36,8 @@ Welcome to the bilingual **DefFileGenerator** documentation hub. Choose your ent
 | [Development](development.md) | [Développement](fr/development.md) | Local dev setup, `scripts/dev_actions.py`, testing |
 | [Verification](verification.md) | [Vérification](verification.md) | 5-Pillar audit, independent oracles & coverage gates |
 | [Continuous integration](ci-workflows.md) | [Intégration continue](fr/ci-workflows.md) | GitHub Actions workflows & CI parity |
+| [Contributing](../CONTRIBUTING.md) | [Contribution](../CONTRIBUTING.fr.md) | Dev setup, tests, branch/PR rules, CI overview |
+| [Security policy](../SECURITY.md) | [Politique de sécurité](../SECURITY.md#politique-de-sécurité) | Supported versions & private vulnerability reporting |
+| [Release checklist](releasing.md) | [Checklist de publication](fr/releasing.md) | SemVer, changelog, Windows `.exe` GitHub Release |
+| [Maintainer runbook](maintainers.md) | [Runbook mainteneur](fr/maintainers.md) | Add a device or backend, validate catalog, bus-factor recovery |
+| [Roadmap (draft)](../ROADMAP.md) | [Feuille de route (brouillon)](../ROADMAP.md) | Owner-editable priorities from ADRs, skips, and open PRs |

@@ -111,4 +111,4 @@ Chaque dossier fabricant dispose de son propre **`README_DOC.md`** :
 - `scripts/` & `tests/` — outillage CI/catalogue/câblage et plus de **5 330** tests automatisés
 - `docs/` — guides bilingues EN/FR et **21** planches CAD HD (`docs/images/`)
 
-Distribué sous licence **MIT**. Consultez [`docs/index.md`](docs/index.md) et [`CHANGELOG.md`](CHANGELOG.md).
+Distribué sous licence **MIT**. Consultez [`docs/index.md`](docs/index.md), [`CONTRIBUTING.fr.md`](CONTRIBUTING.fr.md) pour proposer une modification, [`SECURITY.md`](SECURITY.md) pour un signalement privé, et [`CHANGELOG.md`](CHANGELOG.md).
