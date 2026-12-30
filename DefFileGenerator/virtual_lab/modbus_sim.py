@@ -17,6 +17,9 @@ from DefFileGenerator.virtual_lab.definition_pollers import (
 from DefFileGenerator.virtual_lab.definition_pollers import _sunpm_dtype as _sunpm_dtype
 from DefFileGenerator.virtual_lab.definition_pollers import poll_sunpm_csv as poll_sunpm_csv
 from DefFileGenerator.virtual_lab.definition_pollers import poll_webdynsun_ini as poll_webdynsun_ini
+from DefFileGenerator.virtual_lab.fault_injection import EXCEPTION_CODES as EXCEPTION_CODES
+from DefFileGenerator.virtual_lab.fault_injection import FaultInjector as FaultInjector
+from DefFileGenerator.virtual_lab.fault_injection import FaultMode as FaultMode
 from DefFileGenerator.virtual_lab.loopback_verify import SynthesizedUnit as SynthesizedUnit
 from DefFileGenerator.virtual_lab.loopback_verify import (
     _encode_synthetic_raw as _encode_synthetic_raw,

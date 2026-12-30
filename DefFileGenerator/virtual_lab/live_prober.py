@@ -77,3 +77,8 @@ from DefFileGenerator.virtual_lab.modbus_transport import (
     _validate_read_span as _validate_read_span,
 )
 from DefFileGenerator.virtual_lab.modbus_transport import _validate_timeout as _validate_timeout
+from DefFileGenerator.virtual_lab.register_codec import _parse_sunpm_address as _parse_sunpm_address
+from DefFileGenerator.virtual_lab.register_codec import (
+    _word_count_for_type as _word_count_for_type,
+)
+from DefFileGenerator.virtual_lab.register_codec import decode_registers as decode_registers
