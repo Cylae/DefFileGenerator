@@ -22,7 +22,7 @@
 | Zero-approximations evidence rule in AGENTS | DONE |
 | Catalog metadata matches Kehua SPI100 CSV after CRLF/STRING fix | DONE — sizes 28618 / 14256 (verified via catalog sync + paired-metadata test) |
 | Pillow `CVE-2026-137940` | **RESOLVED for core/security** — isolated to `[pdf]`/`[imaging]` extras (EXECUTED_PASS: `.[dev,web]` has no PIL; pip-audit clean) |
-| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS** — isolation + digest re-pin pushed; await CI |
+| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS** — clean-room extras fix pushed; await CI |
 
 ### Stage 1 — Process docs
 
@@ -44,6 +44,7 @@
 ## Done (recent)
 
 - Pillow root-cause isolation on #735 (no gate exception).
+- Clean-room red root cause fixed on #735: `cold()` syncs `--extra pdf --extra imaging` (CI: `ModuleNotFoundError: pdfplumber`; local EXECUTED_PASS extras regression).
 - Stage1 restacked; continuity restacked; clean-room digests re-pinned on tips.
 - AGENTS zero-approximations rule.
 
@@ -57,13 +58,13 @@
 
 | PR | Branch | Base | Purpose | CI (last known) |
 |----|--------|------|---------|-----------------|
-| [#735](https://github.com/Cylae/DefFileGenerator/pull/735) | `cursor/trunk-green-ci-248d` | `main` | Trunk + Pillow isolation | Pushed isolation; await CI |
-| [#736](https://github.com/Cylae/DefFileGenerator/pull/736) | `cursor/stage1-process-blueprint-248d` | `cursor/trunk-green-ci-248d` | Stage 1 process docs | Restacked onto isolation tip |
+| [#735](https://github.com/Cylae/DefFileGenerator/pull/735) | `cursor/trunk-green-ci-248d` | `main` | Trunk + Pillow isolation + clean-room extras | Await CI on tip |
+| [#736](https://github.com/Cylae/DefFileGenerator/pull/736) | `cursor/stage1-process-blueprint-248d` | `cursor/trunk-green-ci-248d` | Stage 1 process docs | Restacked onto trunk tip |
 | [#738](https://github.com/Cylae/DefFileGenerator/pull/738) | `cursor/continuity-progress-248d` | `cursor/stage1-process-blueprint-248d` | Continuity handoff | Restacked; this update |
 
 ## Blockers
 
-1. Await CI green after Pillow isolation (NOT_TESTED on GitHub until checks finish).
+1. Await CI green after clean-room `pdf`+`imaging` extras fix — conclusions NOT_TESTED until GitHub checks finish.
 2. Stage 2+ waits for Stage 1 stack merge.
 
 ## Share / external files needed (exact paths)
@@ -82,11 +83,11 @@
 ### Latest run stamp
 
 ```text
-Date/UTC: 2026-12-30 (agent run)
-Milestone done: Pillow isolated from core; digests re-pinned; stack restacked; PROGRESS updated
+Date/UTC: 2026-12-30
+Milestone done: clean-room pdf+imaging extras on #735; restack #736/#738; digests re-pinned
 PRs: #735 #736 #738
-CI: NOT_TESTED yet on latest heads (pushed; awaiting GitHub)
-Next: Merge stack when green
-Blockers: none structural; wait CI
+CI: NOT_TESTED on newest heads (await GitHub)
+Next: Merge #735→#736→#738 when green
+Blockers: none structural
 Share paths requested: none
 ```
