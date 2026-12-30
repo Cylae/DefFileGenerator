@@ -204,6 +204,17 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         "--report",
         help="Path to save cryptographic evidence ledger Markdown",
     )
+    parser_discover.add_argument(
+        "--allow-online",
+        action="store_true",
+        default=False,
+        help="Allow online manufacturer manual search and retrieval (offline by default)",
+    )
+    parser_discover.add_argument(
+        "--cache-dir",
+        default=None,
+        help="Override local discovery cache directory",
+    )
     parser_discover.add_argument("--force", action="store_true", help="Force overwrite output file")
 
     # Validate
@@ -932,7 +943,7 @@ def _run_cli(
         sys.exit(0)
 
     if not args.command:
-        parser.print_help()
+        parser.print_help(sys.stderr)
         sys.exit(2)
 
     setup_logging(verbose=getattr(args, "verbose", False), quiet=getattr(args, "quiet", False))

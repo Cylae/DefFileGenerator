@@ -38,12 +38,117 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from types import MappingProxyType
-from typing import Any
+from typing import Annotated, Any, Self
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import DefinitionIndex, iter_definition_csvs, staged_text_output
 from DefFileGenerator.production_governor import VALID_ACTIONS, verify_file_pillars
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, verify_webdynsun_ini
+
+
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def _portable_component(value: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,254}", value) or value.endswith("."):
+        raise ValueError("expected a single portable directory name")
+    if re.fullmatch(r"CON|PRN|AUX|NUL|(?:COM|LPT)[0-9]", value.split(".")[0], re.I):
+        raise ValueError("reserved device name")
+    return value
+
+
+_Component = Annotated[str, AfterValidator(_portable_component)]
+_Token = Annotated[str, Field(pattern=r"^\S(?:[^\r\n]*\S)?$")]
+_Tokens = Annotated[list[_Token], Field(min_length=1)]
+
+
+class _ConfigSection(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+
+class _FilenameOverride(_ConfigSection):
+    prefixes: _Tokens
+    manufacturer: _Component
+
+
+class _RangeRule(_ConfigSection):
+    range: _Component
+    # Omitted predicates stay absent in the original JSON used by the matcher.
+    any_of: _Tokens = Field(default_factory=list)
+    all_of: _Tokens = Field(default_factory=list)
+    all_any_of: _Tokens = Field(default_factory=list)
+    exact: _Tokens = Field(default_factory=list)
+    startswith: _Token = ""
+    endswith: _Token = ""
+    regex: _Token = ""
+
+    @model_validator(mode="after")
+    def check_predicates(self) -> Self:
+        predicates = self.model_fields_set - {"range"}
+        if not predicates:
+            raise ValueError("a range rule requires at least one predicate")
+        if self.all_any_of and predicates != {"all_of", "all_any_of"}:
+            raise ValueError("all_any_of must be paired exclusively with all_of")
+        if self.regex:
+            try:
+                re.compile(self.regex)
+            except (re.error, OverflowError, RecursionError) as exc:
+                raise ValueError(f"invalid regex: {exc}") from exc
+        return self
+
+
+_RangeRules = Annotated[list[_RangeRule], Field(min_length=1)]
+
+
+class _ConsolidatorConfig(_ConfigSection):
+    valid_prefixes: list[Annotated[str, Field(pattern=r"^[A-Z]+$")]]
+    legacy_range_prefix: _Component
+    prefix_priority: dict[str, Annotated[int, Field(gt=0, le=2**31 - 1)]]
+    prefix_to_category: dict[str, _Component]
+    category_to_prefix: dict[str, str]
+    manufacturer_aliases: dict[_Token, _Component] = Field(min_length=1)
+    unknown_manufacturer_tokens: _Tokens
+    filename_prefix_overrides: list[_FilenameOverride] = Field(min_length=1)
+    direct_manufacturer_ranges: dict[_Component, _Component] = Field(min_length=1)
+    extra_manufacturer_prefixes: _Tokens
+    foxess_range_rules: _RangeRules
+    mars_range_rules: _RangeRules
+    vendor_range_rules: dict[_Component, _RangeRules] = Field(min_length=1)
+    generic_range_rules: list[Annotated[tuple[_Token, _Component], Field(strict=False)]] = Field(
+        min_length=1
+    )
+    protected_intentional_ranges: dict[
+        _Component, Annotated[list[_Component], Field(min_length=1)]
+    ] = Field(min_length=1)
+    skip_model_tokens: _Tokens
+    preferred_subdirs: list[_Component] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_prefixes(self) -> Self:
+        prefixes = set(self.valid_prefixes)
+        if len(prefixes) != len(self.valid_prefixes) or "OTH" not in prefixes:
+            raise ValueError("valid_prefixes must be unique and include OTH")
+        if self.prefix_priority.keys() != prefixes or self.prefix_to_category.keys() != prefixes:
+            raise ValueError(
+                "prefix_priority and prefix_to_category must cover valid_prefixes exactly"
+            )
+        inverse = {category.lower(): p for p, category in self.prefix_to_category.items()}
+        if len(inverse) != len(prefixes):
+            raise ValueError("prefix_to_category categories must be unique ignoring case")
+        # A missing reverse entry for Other uses the existing OTH fallback.
+        if self.category_to_prefix != inverse:
+            del inverse[self.prefix_to_category["OTH"].lower()]
+            if self.category_to_prefix != inverse:
+                raise ValueError("category_to_prefix must invert prefix_to_category")
+        return self
 
 
 def _freeze_json(value: Any) -> Any:
@@ -61,7 +166,12 @@ def _load_consolidator_data() -> MappingProxyType[str, Any]:
         .joinpath("data/range_consolidator.json")
         .read_text(encoding="utf-8")
     )
-    frozen: MappingProxyType[str, Any] = _freeze_json(json.loads(raw))
+    try:
+        data = json.loads(raw, object_pairs_hook=_unique_object)
+        _ConsolidatorConfig.model_validate(data)
+    except ValueError as exc:
+        raise ValueError(f"Invalid range_consolidator.json: {exc}") from exc
+    frozen: MappingProxyType[str, Any] = _freeze_json(data)
     return frozen
 
 
@@ -431,7 +541,7 @@ def consolidate_range_csvs(
     # Keep anchor's functional prefix (never let a minor sub-file hijack an AllInOne/Generic anchor).
     # Only upgrade from OTH when a domain-specific prefix exists among siblings.
     anchor_prefix = anchor_path.stem.split("_", 1)[0].upper()
-    if anchor_prefix in ("INV", "BAT", "MET", "SEN", "COM"):
+    if anchor_prefix in VALID_PREFIXES and anchor_prefix != "OTH":
         best_prefix = anchor_prefix
     else:
         prefixes = [p.stem.split("_", 1)[0].upper() for _, p, _, _ in parsed]
@@ -784,9 +894,7 @@ def resolve_consolidated_source(
     if not safe_name or safe_name in (".", ".."):
         return None
     parts = Path(safe_name).stem.split("_")
-    req_prefix = (
-        parts[0] if parts and parts[0] in {"INV", "BAT", "MET", "SEN", "COM", "OTH"} else ""
-    )
+    req_prefix = parts[0] if parts and parts[0] in VALID_PREFIXES else ""
     raw_mfg = parts[1] if len(parts) > 1 else ""
     mfg_candidates: list[str] = []
     for candidate in (canonical_manufacturer(raw_mfg, filename=safe_name), raw_mfg):

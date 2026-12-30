@@ -518,6 +518,30 @@ def test_verify_definition_loopback_detects_missing_ini_signal(tmp_path: Path) -
     assert any("INI missing expected signal 'SignalB'" in msg for msg in report["mismatches"])
 
 
+def test_verify_definition_loopback_maps_sanitized_ini_signal_names(tmp_path: Path) -> None:
+    """Bracketed and brace-bearing CSV names still locate their sanitized INI variables."""
+    from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
+
+    csv_path = tmp_path / "OTH_VirtualLab_SanitizedNames.csv"
+    ini_path = tmp_path / "OTH_VirtualLab_SanitizedNames.ini"
+    csv_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus;Other;VirtualLab;SanitizedNames;;;;;;;",
+                "1;3;100;U16;;[Group] Signal A;;1.000000;0.000000;;4",
+                "2;3;101;U16;;Preventive alarm};;1.000000;0.000000;;4",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    ok, issues = convert_sunpm_csv_to_webdynsun_ini(csv_path, ini_path)
+    assert ok, issues
+    report = verify_definition_loopback(csv_path, ini_path, max_registers=None)
+    assert report["passed"] is True, report["mismatches"]
+    assert report["csv_signals_verified"] == 2
+    assert report["ini_signals_verified"] == 2
+
+
 @pytest.mark.parametrize(
     "bad_kwargs",
     [

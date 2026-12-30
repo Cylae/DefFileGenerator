@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Efacec",
   "range": "PV250HE_PV375HE",
-  "updated_at": "2026-12-23T04:41:23+00:00",
+  "updated_at": "2026-12-30T01:58:33+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Efacec_PV250HE_PV375HE_Generic.csv": {
@@ -52,11 +52,11 @@
     "WebdynSun/INV_Efacec_PV250HE_PV375HE_Generic.ini": {
       "file": "WebdynSun/INV_Efacec_PV250HE_PV375HE_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.2",
-      "sha256": "ed689e28ab3198c3761377696a04f4a829283af43105ac62490cf441d0a7d963",
-      "size_bytes": 6260,
+      "version": "1.0.3",
+      "sha256": "c080630147b9724a86628578703be7f803333360c0e704f50fdd21e1c49af77a",
+      "size_bytes": 6258,
       "register_count": 138,
-      "updated_at": "2026-12-23T04:41:23+00:00",
+      "updated_at": "2026-12-30T01:58:33+00:00",
       "sources": [],
       "history": [
         {
@@ -81,6 +81,14 @@
           "size_bytes": 6260,
           "register_count": 138,
           "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "c080630147b9724a86628578703be7f803333360c0e704f50fdd21e1c49af77a",
+          "size_bytes": 6258,
+          "register_count": 138,
+          "updated_at": "2026-12-30T01:58:33+00:00",
           "sources": []
         }
       ]

@@ -47,6 +47,7 @@ from DefFileGenerator.core.types_and_addresses import (
     normalize_address_val,
     normalize_type,
     validate_address,
+    validate_type,
 )
 from DefFileGenerator.discovery.models import (
     CanonicalEquipmentModel,
@@ -473,7 +474,9 @@ class IRModel(BaseModel):
 
     def to_json(self, *, indent: int = 2) -> str:
         """Serialize deterministically to Canonical IR v3 JSON."""
-        return json.dumps(self.model_dump(mode="json"), indent=indent, allow_nan=False)
+        return json.dumps(
+            self.model_dump(mode="json"), indent=indent, sort_keys=True, allow_nan=False
+        )
 
     @classmethod
     def from_json(cls, text: str) -> IRModel:
@@ -816,7 +819,31 @@ def ir_from_extracted_rows(
         if address_convention != "none":
             _, inferred_fc_str = resolve_modicon_address_str(raw_addr, address_convention)
         fc_source = raw_fc or inferred_fc_str or "3"
-        read_fc = int(determine_info1(fc_source))
+        fc_errors: list[str] = []
+
+        def _fc_diag(
+            _line: int,
+            code: str,
+            _field: str,
+            _msg: str,
+            *,
+            _errs: list[str] = fc_errors,
+            **_kw: Any,
+        ) -> None:
+            if code == "UNKNOWN_REGISTER_TYPE":
+                _errs.append(code)
+
+        read_fc = int(determine_info1(fc_source, line_num=idx, record_fn=_fc_diag))
+        if raw_fc and fc_errors:
+            unresolved.append(
+                {"row_index": idx, "reason": "invalid_function_code", "row": dict(raw_row)}
+            )
+            continue
+
+        raw_type_provided = bool(_pick_field(raw_row, "Info3", "Type", "type", default=""))
+        if raw_type_provided and not validate_type(raw_type):
+            unresolved.append({"row_index": idx, "reason": "invalid_type", "row": dict(raw_row)})
+            continue
 
         base_type, endianness = _extract_endianness_and_base_type(raw_type, byte_order)
         try:

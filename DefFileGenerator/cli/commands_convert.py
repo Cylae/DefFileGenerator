@@ -83,9 +83,10 @@ def _perform_extraction(
     mapping_path = getattr(args, "mapping", None)
     if mapping_path:
         try:
-            with open(mapping_path, encoding="utf-8") as f:
-                mapping = json.load(f)
-        except (OSError, ValueError) as e:
+            from DefFileGenerator.extractors.security import _read_document_data
+
+            mapping = json.loads(_read_document_data(mapping_path).decode("utf-8-sig"))
+        except (ExtractionError, OSError, UnicodeDecodeError, ValueError) as e:
             logging.error(f"Error reading mapping file: {e}")
             sys.exit(1)
 
@@ -932,14 +933,15 @@ def compile_command(args: argparse.Namespace) -> None:
     mapping_path = getattr(args, "mapping", None)
     if mapping_path:
         try:
-            with open(mapping_path, encoding="utf-8") as f:
-                loaded = json.load(f)
+            from DefFileGenerator.extractors.security import _read_document_data
+
+            loaded = json.loads(_read_document_data(mapping_path).decode("utf-8-sig"))
             if not isinstance(loaded, dict) or not all(
                 isinstance(v, str) and v.strip() for v in loaded.values()
             ):
                 raise ValueError("Expected mapping JSON object of field -> non-empty column name")
             mapping = loaded
-        except (OSError, ValueError) as exc:
+        except (ExtractionError, OSError, UnicodeDecodeError, ValueError) as exc:
             logging.error(f"Error reading mapping file: {exc}")
             sys.exit(1)
 

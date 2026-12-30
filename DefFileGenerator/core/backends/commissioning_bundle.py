@@ -27,13 +27,15 @@ def _esc(value: Any) -> str:
 def _render_wiring_png_b64(csv_text: str, stem: str) -> tuple[str | None, str | None]:
     """Generate a base64-encoded wiring diagram PNG using `wiring_illustrations.render`."""
     try:
+        from DefFileGenerator.io_utils import staged_bytes_output
         from DefFileGenerator.wiring_illustrations import render as render_wiring_png
 
         with tempfile.TemporaryDirectory(prefix="dfg_wiring_") as tmp_dir:
             tmp_root = Path(tmp_dir)
             csv_path = tmp_root / f"{stem}.csv"
             png_path = tmp_root / f"{stem}_wiring.png"
-            csv_path.write_bytes(csv_text.encode("utf-8"))
+            with staged_bytes_output(csv_path) as bfp:
+                bfp.write(csv_text.encode("utf-8"))
             render_wiring_png(csv_path, png_path, production_root=tmp_root, reuse_cached=False)
             if png_path.is_file():
                 return base64.b64encode(png_path.read_bytes()).decode("ascii"), None

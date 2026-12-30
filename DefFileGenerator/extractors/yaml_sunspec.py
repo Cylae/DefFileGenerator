@@ -180,6 +180,8 @@ def extract_sunspec_model_dict(
     rows: list[dict[str, Any]] = []
     sunssf_addresses: dict[str, str] = {}
     cursor = base_address
+    total_rows_counter = [0]
+    max_total_rows = 50_000
 
     def _walk_group(
         group: dict[str, Any],
@@ -200,6 +202,11 @@ def extract_sunspec_model_dict(
             raise ExtractionError("SunSpec group 'points' must be a list.")
 
         for pt in points:
+            total_rows_counter[0] += 1
+            if total_rows_counter[0] > max_total_rows:
+                raise ExtractionError(
+                    f"SunSpec model expansion exceeds maximum of {max_total_rows} points."
+                )
             if not isinstance(pt, dict):
                 raise ExtractionError("Expected a SunSpec point object.")
             _require_string_keys(pt, "SunSpec point")
@@ -439,6 +446,42 @@ def _extract_structured_mapping_rows(data: Any) -> Iterator[Iterator[dict[str, A
     yield _flat_iter()
 
 
+_MAX_YAML_ALIASES = 256
+_MAX_YAML_NODES = 100_000
+
+
+def _safe_load_bounded_yaml(yaml_mod: Any, text: str) -> Any:
+    """Load YAML via SafeLoader with strict alias and constructed-node bounds."""
+
+    class _BoundedSafeLoader(yaml_mod.SafeLoader):  # type: ignore[misc]
+        def __init__(self, stream: str) -> None:
+            super().__init__(stream)
+            self._alias_count = 0
+            self._node_count = 0
+
+        def compose_node(self, parent: Any, index: Any) -> Any:
+            if self.check_event(yaml_mod.AliasEvent):
+                self._alias_count += 1
+                if self._alias_count > _MAX_YAML_ALIASES:
+                    raise ExtractionError(f"YAML alias limit ({_MAX_YAML_ALIASES}) exceeded.")
+            self._node_count += 1
+            if self._node_count > _MAX_YAML_NODES:
+                raise ExtractionError(f"YAML node limit ({_MAX_YAML_NODES}) exceeded.")
+            return super().compose_node(parent, index)
+
+        def construct_object(self, node: Any, deep: bool = False) -> Any:
+            self._node_count += 1
+            if self._node_count > _MAX_YAML_NODES:
+                raise ExtractionError(f"YAML constructed node limit ({_MAX_YAML_NODES}) exceeded.")
+            return super().construct_object(node, deep=deep)
+
+    loader = _BoundedSafeLoader(text)
+    try:
+        return loader.get_single_data()
+    finally:
+        loader.dispose()
+
+
 def extract_from_yaml(filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
     """Extract bounded register tables from a YAML (.yaml/.yml) document using yaml.safe_load."""
     if importlib.util.find_spec("yaml") is None:
@@ -464,7 +507,7 @@ def extract_from_yaml(filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
             raise ExtractionError(f"YAML UTF-8 decoding failed in {filepath}: {exc}") from exc
 
         try:
-            data = yaml_mod.safe_load(text)
+            data = _safe_load_bounded_yaml(yaml_mod, text)
         except yaml_mod.YAMLError as exc:
             raise ExtractionError(f"YAML parsing failed in {filepath}: {exc}") from exc
 

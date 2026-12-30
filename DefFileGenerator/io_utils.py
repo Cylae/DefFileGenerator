@@ -300,3 +300,39 @@ def atomic_copy_file(src: Path, dst: Path) -> None:
         return
     with open(src, "rb") as reader, staged_bytes_output(dst) as writer:
         shutil.copyfileobj(reader, writer, length=65536)
+
+
+def _nul_error(label: str) -> ValueError:
+    return ValueError(f"Binary NUL bytes detected in {label}.")
+
+
+def reject_nul_bytes(text: str, label: str = "definition file") -> None:
+    """Reject decoded definition text containing NUL characters."""
+    if "\x00" in text:
+        raise _nul_error(label)
+
+
+def decode_definition_bytes(raw_bytes: bytes, label: str = "definition file") -> str:
+    """Decode definition CSV/INI bytes losslessly (UTF-16 BOM, UTF-8-SIG, or Windows-1252)."""
+    if raw_bytes.startswith((b"\xff\xfe\x00\x00", b"\x00\x00\xfe\xff")):
+        raise ValueError(f"Unsupported UTF-32 encoding in {label}.")
+    if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
+        try:
+            text = raw_bytes.decode("utf-16")
+        except UnicodeDecodeError as exc:
+            raise ValueError(f"Invalid UTF-16 encoding in {label}: {exc}") from exc
+        reject_nul_bytes(text, label)
+        return text
+    if b"\x00" in raw_bytes:
+        raise _nul_error(label)
+    try:
+        text = raw_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        try:
+            text = raw_bytes.decode("windows-1252")
+        except UnicodeDecodeError as exc:
+            raise ValueError(
+                f"Unable to decode {label} losslessly as UTF-8 or Windows-1252: {exc}"
+            ) from exc
+    reject_nul_bytes(text, label)
+    return text

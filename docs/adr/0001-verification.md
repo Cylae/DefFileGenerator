@@ -2,6 +2,8 @@
 
 Accepted on 2026-12-13.
 
+> **Current status (2026-12-29):** The 70% branch coverage floor stated below is historical. The active requirement is **75%**, enforced by `--cov-fail-under=75` in `.github/workflows/ci.yml`, `.agent/skills/verification-and-e2e/scripts/verify_all.py` and `.autonomy/gatekeeper_main.py`, and by `pyproject.toml` (`branch = true`). The French paragraphs below are historical records; all new documentation is English.
+
 The checkout has three entry points, a setuptools build, a uv lock, a Python test suite, Node contracts and a production validator. The existing runner already enforces a branch coverage floor of 70%. Reuse that runner and add a machine-readable report. The gatekeeper runs a cold uv sync, builds an sdist and a wheel from a temporary copy, installs the wheel and exercises the CLI outside the checkout. The repository test run then pins imports to the checkout. The loopback servers use temporary state and synthetic inputs. No gateway or shared library is needed.
 
 An executable registry owns all command arguments. Test names and backlog entries cannot supply commands. A failed gate records a task and keeps the release blocked. A passing cold run certifies the exact candidate SHA and records test counts and coverage. The separate evidence commit avoids a self-referential hash.

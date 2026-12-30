@@ -1,21 +1,37 @@
-#!/usr/bin/env bash
+#!/usr/bin/env sh
 # DefFileGenerator - POSIX Developer Bootstrap Script
-set -euo pipefail
+set -eu
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 cd "$REPO_ROOT"
+COMMON_DIR="$(git rev-parse --git-common-dir 2>/dev/null || printf '%s/.git' "$REPO_ROOT")"
+COMMON_ROOT="$(cd "$COMMON_DIR/.." 2>/dev/null && pwd || printf '%s' "$REPO_ROOT")"
 
 if [ -d ".githooks" ]; then
     git config core.hooksPath .githooks
     echo "[+] Configured Git hooks path: .githooks"
 fi
 
-if [ -x "$REPO_ROOT/.venv/bin/python" ]; then
-    PY="$REPO_ROOT/.venv/bin/python"
-else
-    PY="$(command -v python3 || command -v python)"
+PY=""
+for candidate in \
+    "$REPO_ROOT/.venv/Scripts/python.exe" \
+    "$REPO_ROOT/.venv/bin/python" \
+    "$COMMON_ROOT/.venv/Scripts/python.exe" \
+    "$COMMON_ROOT/.venv/bin/python"; do
+    if [ -f "$candidate" ] && [ -x "$candidate" ]; then
+        PY="$candidate"
+        break
+    fi
+done
+
+if [ -z "$PY" ]; then
+    PY="$(command -v python3 || command -v python || true)"
+fi
+if [ -z "$PY" ]; then
+    echo "[ERROR] Python interpreter not found." >&2
+    exit 1
 fi
 
-"$PY" -m DefFileGenerator.main --version
-"$PY" scripts/dev_actions.py repo-hygiene
+PYTHONDONTWRITEBYTECODE=1 "$PY" -m DefFileGenerator.main --version
+PYTHONDONTWRITEBYTECODE=1 "$PY" scripts/dev_actions.py repo-hygiene
 echo "[SUCCESS] Environment & repository hygiene verified."

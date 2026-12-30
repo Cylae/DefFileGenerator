@@ -34,6 +34,7 @@ UPLOAD_PATHS = frozenset(
         "/api/sunspec/evaluate",
     }
 )
+BATCH_UPLOAD_PATHS = frozenset({"/api/convert/batch"})
 
 
 def _sanitize_upload_filename(raw_filename: str | None, *, allow_basename: bool = False) -> str:
@@ -121,7 +122,7 @@ class UploadBodyLimitMiddleware:
         upload_limit = self._max_upload_bytes()
         maximum = upload_limit
         detail = f"Request exceeds the {maximum} byte limit."
-        if scope["path"] in UPLOAD_PATHS:
+        if scope["path"] in UPLOAD_PATHS or scope["path"] in BATCH_UPLOAD_PATHS:
             maximum = upload_limit + self._max_multipart_overhead_bytes()
             detail = f"Upload request exceeds the {upload_limit // (1024 * 1024)} MiB limit plus bounded multipart metadata."
         elif scope["path"] == "/api/definition/revalidate":
@@ -204,8 +205,8 @@ class BrowserSecurityMiddleware:
                 headers["Content-Security-Policy"] = policy
             await send(message)
 
-        if scope["method"] == "POST" and (
-            scope["path"].startswith("/api/versions/") or scope["path"] == "/api/discovery/lookup"
+        if scope["method"] in ("POST", "PUT", "DELETE", "PATCH") and scope["path"].startswith(
+            "/api/"
         ):
             headers = Headers(scope=scope)
             origin = headers.get("origin")
@@ -223,11 +224,12 @@ class BrowserSecurityMiddleware:
                     "same-site",
                 )
             ):
-                detail = (
-                    "Cross-origin version changes are forbidden."
-                    if scope["path"].startswith("/api/versions/")
-                    else "Cross-origin discovery lookup requests are forbidden."
-                )
+                if scope["path"].startswith("/api/versions/"):
+                    detail = "Cross-origin version changes are forbidden."
+                elif scope["path"] == "/api/discovery/lookup":
+                    detail = "Cross-origin discovery lookup requests are forbidden."
+                else:
+                    detail = "Cross-origin API mutations are forbidden."
                 await JSONResponse(
                     status_code=403,
                     content={"detail": detail},
@@ -252,12 +254,23 @@ class UploadRoute(APIRoute):
                             status_code=413, detail="Only one uploaded file is allowed."
                         ) from None
                     raise
+            elif request.method == "POST" and request.url.path in BATCH_UPLOAD_PATHS:
+                try:
+                    await request.form(max_files=20, max_fields=60)
+                except StarletteHTTPException as exc:
+                    if "Too many files" in str(exc.detail):
+                        raise HTTPException(
+                            status_code=413,
+                            detail="Batch upload exceeds maximum of 20 files.",
+                        ) from None
+                    raise
             return await original_handler(request)
 
         return handler
 
 
 __all__ = [
+    "BATCH_UPLOAD_PATHS",
     "BrowserSecurityMiddleware",
     "MAX_EDIT_BYTES",
     "MAX_MULTIPART_OVERHEAD_BYTES",

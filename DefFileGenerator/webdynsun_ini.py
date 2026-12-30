@@ -25,6 +25,12 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.core.models import (
+    MAX_DOCUMENT_INPUT_BYTES,
+)
+from DefFileGenerator.core.models import (
+    UNREPRESENTABLE_CLASSIC_SWAPS as UNREPRESENTABLE_CLASSIC_SWAPS,
+)
 from DefFileGenerator.core.protocol_intel import VALID_BYTE_ORDERS, apply_byte_order
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import (
@@ -106,14 +112,20 @@ class _SunVar:
 _INI_LINE_BREAK_RE = re.compile(r"[\r\n\x0b\x0c\x1c-\x1e\x85\u2028\u2029]+")
 
 
-def _sanitize_ini_field(text: str) -> str:
-    cleaned = _INI_LINE_BREAK_RE.sub(" ", text).replace(";", ",")
+def sanitize_ini_field(text: str) -> str:
+    """Make a CSV cell safe for a classic INI field without breaking its value."""
+    cleaned = (
+        _INI_LINE_BREAK_RE.sub(" ", text).replace(";", ",").replace("{", "(").replace("}", ")")
+    )
     cleaned = "".join(
         ch
         for ch in cleaned
         if (ord(ch) >= 32 and not (0x7F <= ord(ch) <= 0x9F)) and not (0xD800 <= ord(ch) <= 0xDFFF)
     )
-    return cleaned.strip()
+    return cleaned.strip().lstrip("[")
+
+
+_sanitize_ini_field = sanitize_ini_field
 
 
 def _map_action_to_webdynsun(raw_action: str) -> str:
@@ -319,7 +331,7 @@ def render_webdynsun_ini_from_rows(
         for number, row in enumerate(rows, start=1):
             if len(row) != 11:
                 continue
-            label = _sanitize_ini_field(row[5]) or f"Var_{number}"
+            label = sanitize_ini_field(row[5]) or f"Var_{number}"
             names.add(label)
             if not _TYPE64.fullmatch(row[3].strip().upper()):
                 occupied.add(label)
@@ -350,21 +362,23 @@ def render_webdynsun_ini_from_rows(
         info4 = cols[4].strip()
         order = info4.upper()
         if order in VALID_BYTE_ORDERS:
-            base, _, suffix = dtype_u.partition("_")
+            base, _, order_suffix = dtype_u.partition("_")
             canonical = {"S32": "I32", "FLOAT32": "F32"}.get(base, base)
             ordered = apply_byte_order(canonical, order)
             if (
-                (suffix and dtype_u != base + ordered[len(canonical) :])
+                (order_suffix and dtype_u != base + ordered[len(canonical) :])
                 or (canonical in {"U32", "I32", "F32"} and order in {"BADC", "DCBA"})
                 or (canonical == "STRING" and order != "ABCD")
             ):
-                skip(row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} with Info4 {order}")
+                skip(
+                    row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} with Info4 {order}"
+                )
                 continue
             dtype_u = ordered
         elif info4 and split_64bit:
             skip(row_num, f"Row {row_num}: Classic cannot preserve Info4 {info4}")
             continue
-        name = _sanitize_ini_field(cols[5]) or f"Var_{row_num}"
+        name = sanitize_ini_field(cols[5]) or f"Var_{row_num}"
         split = bool(split_64bit and _TYPE64.fullmatch(dtype_u) and fc in {3, 4})
         if (
             split_64bit
@@ -417,7 +431,7 @@ def render_webdynsun_ini_from_rows(
                 f"{name} | addr={raw_addr} | fc={fc} | register count={reg_count}",
             )
             continue
-        unit = _sanitize_ini_field(cols[9])
+        unit = sanitize_ini_field(cols[9])
         metadata = None
         if split:
             split_name = name
@@ -740,8 +754,6 @@ def convert_sunpm_csv_to_webdynsun_ini(
     stats: dict[str, Any] | None = None,
 ) -> tuple[bool, list[str]]:
     """Convert a WebdynSunPM 11-column CSV file to a WebdynSun .ini file atomically."""
-    from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
-
     if Path(csv_path).is_file() and Path(csv_path).stat().st_size > MAX_DOCUMENT_INPUT_BYTES:
         raise ValueError(f"Source CSV exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes")
     ledger = version_ledger_path(ini_path)
@@ -798,6 +810,10 @@ def convert_sunpm_csv_to_webdynsun_ini(
 def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
     """Validate structure and field invariants of a WebdynSun .ini definition file."""
     try:
+        if ini_path.stat().st_size > MAX_DOCUMENT_INPUT_BYTES:
+            return False, [
+                f"{ini_path.name}: file exceeds maximum allowed size ({MAX_DOCUMENT_INPUT_BYTES} bytes)"
+            ]
         raw = ini_path.read_bytes()
     except OSError as exc:
         return False, [f"Cannot read {ini_path.name}: {exc}"]

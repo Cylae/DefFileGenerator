@@ -9,27 +9,27 @@ import logging
 import os
 import sys
 from dataclasses import asdict
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from DefFileGenerator.virtual_lab.live_prober import (
-    AddressFingerprintResult,
-    EndiannessFingerprintResult,
-    LiveProber,
-    ModbusProtocolError,
-    ModbusTransport,
-    OptionalDependencyError,
-    ReadOnlySafetyError,
-    RtuModbusTransport,
-    SunSpecDiscoveryResult,
-    TargetIdentity,
-    TcpModbusTransport,
-    verify_live_definition,
-)
+if TYPE_CHECKING:
+    from DefFileGenerator.virtual_lab.live_prober import (
+        AddressFingerprintResult,
+        EndiannessFingerprintResult,
+        ModbusTransport,
+        SunSpecDiscoveryResult,
+        TargetIdentity,
+    )
 
 
 def _create_target_and_transport(
     args: argparse.Namespace,
 ) -> tuple[TargetIdentity, ModbusTransport]:
+    from DefFileGenerator.virtual_lab.live_prober import (
+        RtuModbusTransport,
+        TargetIdentity,
+        TcpModbusTransport,
+    )
+
     host = getattr(args, "host", None)
     rtu_port = getattr(args, "rtu_port", None)
     unit_id = int(getattr(args, "unit_id", 1))
@@ -54,6 +54,14 @@ def _create_target_and_transport(
 
 def verify_live_command(args: argparse.Namespace) -> None:
     """Subcommand handler for 'verify-live': strictly read-only live CSV verification."""
+    from DefFileGenerator.virtual_lab.live_prober import (
+        LiveProber,
+        ModbusProtocolError,
+        OptionalDependencyError,
+        ReadOnlySafetyError,
+        verify_live_definition,
+    )
+
     definition_file = str(getattr(args, "definition_file", ""))
     as_json = bool(getattr(args, "json", False))
     max_registers = int(getattr(args, "max_registers", 250))
@@ -144,6 +152,13 @@ def verify_live_command(args: argparse.Namespace) -> None:
 
 def probe_command(args: argparse.Namespace) -> None:
     """Subcommand handler for 'probe': strictly read-only SunSpec & protocol fingerprinting."""
+    from DefFileGenerator.virtual_lab.live_prober import (
+        LiveProber,
+        ModbusProtocolError,
+        OptionalDependencyError,
+        ReadOnlySafetyError,
+    )
+
     as_json = bool(getattr(args, "json", False))
     want_sunspec = bool(getattr(args, "sunspec", False))
     want_fingerprint = bool(getattr(args, "fingerprint", False))

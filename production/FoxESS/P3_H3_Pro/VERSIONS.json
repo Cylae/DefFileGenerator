@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "P3_H3_Pro",
-  "updated_at": "2026-12-25T13:22:15+00:00",
+  "updated_at": "2026-12-30T01:58:33+00:00",
   "sources": [
     {
       "filename": "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md",
@@ -138,11 +138,11 @@
     "WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini": {
       "file": "WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.7",
-      "sha256": "4550aff1869e1a31e98576ef72878bbd24a7f203f17436643a9c0148d4f744d0",
-      "size_bytes": 95362,
+      "version": "1.0.8",
+      "sha256": "2fab166b1a0088ed3ada5a961b079d85876edf3c28c22a0571701c4825b42b73",
+      "size_bytes": 95355,
       "register_count": 1280,
-      "updated_at": "2026-12-25T13:22:15+00:00",
+      "updated_at": "2026-12-30T01:58:33+00:00",
       "sources": [],
       "history": [
         {
@@ -231,6 +231,14 @@
           "size_bytes": 95362,
           "register_count": 1280,
           "updated_at": "2026-12-25T13:22:15+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.8",
+          "sha256": "2fab166b1a0088ed3ada5a961b079d85876edf3c28c22a0571701c4825b42b73",
+          "size_bytes": 95355,
+          "register_count": 1280,
+          "updated_at": "2026-12-30T01:58:33+00:00",
           "sources": []
         }
       ]

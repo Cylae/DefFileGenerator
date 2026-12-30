@@ -47,6 +47,21 @@ All code modifications must pass the established quality gates with zero errors 
 
 ---
 
+### Range classification
+
+Edit the packaged [range rules](../DefFileGenerator/vendors/data/range_consolidator.json) in a source checkout. The first matching rule wins within each list. Put specific models before broad families. FoxESS matches the full uppercase filename stem. Most other vendors match the uppercase model after the equipment prefix and manufacturer have been removed.
+
+- Each object rule needs a destination `range` and at least one condition. Use nonempty arrays for `exact`, `any_of` and `all_of`. Use strings for `startswith`, `endswith` and `regex`. The simpler `generic_range_rules` entries are pairs of the form `[substring, range]`.
+- Conditions are alternatives. To require every token from one list **and** at least one from another, pair `all_of` with `all_any_of` only.
+- Use a single folder name for each destination. List ranges that must remain separate despite identical register data under `protected_intentional_ranges`.
+
+The module checks the JSON at import and caches it. Start a fresh process after each edit. The first command should print `H3` without moving any files. The second runs the regression tests, including generation in temporary directories.
+
+```bash
+python -c "from DefFileGenerator.range_consolidator import canonical_range; print(canonical_range('FoxESS', 'INV_FoxESS_H3.csv'))"
+python -m pytest -q tests/test_vendor_declarative_parity.py -k consolidator
+```
+
 ### Reproducible dependency installation
 
 The checked-in `uv.lock` records the resolved dependency versions. Use `uv sync --frozen --extra dev --extra web` to reproduce that environment, then run checks with `uv run --frozen`. Astral `uv` and `Ruff` are the primary package and lint/format tools (`GO`); Astral `ty` (`1.4.0`) was evaluated and rated `NO-GO` due to `customtkinter`, fallback import-ignore, and decorator false positives, so `mypy` (`>=1.10`, tested on `2.3.1`) remains the authoritative type checker. The `build` extra adds PyInstaller. Include `--extra gui` when building the themed desktop executable. The base CLI and the `web` extra work without CustomTkinter or darkdetect. Running the desktop command still requires Tk and uses standard Tk widgets when the `gui` extra is absent.

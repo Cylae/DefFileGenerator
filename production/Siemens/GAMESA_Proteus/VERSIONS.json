@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Siemens",
   "range": "GAMESA_Proteus",
-  "updated_at": "2026-11-26T09:21:00+00:00",
+  "updated_at": "2026-12-30T01:58:35+00:00",
   "sources": [
     {
       "filename": "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
@@ -45,11 +45,11 @@
     "WebdynSun/INV_Siemens_GAMESA_Proteus_Generic.ini": {
       "file": "WebdynSun/INV_Siemens_GAMESA_Proteus_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "39a8668b3a15f8a46dc39ab6b9a87d1ec087caf7caf74730ca4fa6038fa8212c",
+      "version": "1.0.1",
+      "sha256": "d7bab6118ba12d15bfae8f7c5c8b7378926f0801f11f8b0f48787c07d91a4ec9",
       "size_bytes": 37431,
       "register_count": 723,
-      "updated_at": "2026-11-26T09:21:00+00:00",
+      "updated_at": "2026-12-30T01:58:35+00:00",
       "sources": [
         "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
         "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx"
@@ -61,6 +61,17 @@
           "size_bytes": 37431,
           "register_count": 723,
           "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": [
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d7bab6118ba12d15bfae8f7c5c8b7378926f0801f11f8b0f48787c07d91a4ec9",
+          "size_bytes": 37431,
+          "register_count": 723,
+          "updated_at": "2026-12-30T01:58:35+00:00",
           "sources": [
             "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
             "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx"

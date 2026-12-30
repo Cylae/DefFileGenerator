@@ -11,7 +11,6 @@ import ipaddress
 import logging
 import math
 import socket
-from unittest.mock import Base as _MockBase
 
 import anyio
 import httpx
@@ -201,7 +200,10 @@ class DocumentFetcher:
 
         effective_online = self.allow_online if allow_online is None else allow_online
         if not effective_online:
-            http_mocked = isinstance(httpx.AsyncClient, _MockBase)
+            http_mocked = any(
+                cls.__module__.startswith("unittest.mock")
+                for cls in getattr(type(httpx.AsyncClient), "__mro__", ())
+            )
             if allow_online is False or not http_mocked:
                 return FetchResult(
                     outcome=FetchOutcome.ACCESS_RESTRICTED,

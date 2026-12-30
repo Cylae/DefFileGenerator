@@ -12,9 +12,13 @@ for candidate in \
     "$COMMON_ROOT/.venv/Scripts/python.exe" \
     "$COMMON_ROOT/.venv/bin/python"; do
     if [ -f "$candidate" ] && [ -x "$candidate" ]; then
-        exec "$candidate" .autonomy/gatekeeper --quick
+        PYTHONDONTWRITEBYTECODE=1 exec "$candidate" .autonomy/gatekeeper --quick
     fi
 done
 
-PY="$(command -v python3 || command -v python)"
-exec "$PY" .autonomy/gatekeeper --quick
+PY="$(command -v python3 || command -v python || true)"
+if [ -z "$PY" ]; then
+    echo "[ERROR] Python interpreter not found for pre-push gate." >&2
+    exit 1
+fi
+PYTHONDONTWRITEBYTECODE=1 exec "$PY" .autonomy/gatekeeper --quick

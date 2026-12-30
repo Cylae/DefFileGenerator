@@ -8,15 +8,12 @@ Les contrôles locaux se lancent depuis la racine du dépôt. Les tâches GitHub
 
 | Tâche | Déclenchement | Résultat attendu |
 |---|---|---|
-| [CI](../../.github/workflows/ci.yml) | Push et demande d’intégration vers `main` | Tests Ubuntu sous Python 3.11, 3.12 et 3.13, contrôles Windows, installation isolée, Ruff, Mypy, Bandit, `build_web_frontend.py --check`, `governance-audit`, contrats du Studio, validation du catalogue et couverture avec branches d’au moins 75 %. |
-| [Intégrité du catalogue](../../.github/workflows/catalog-integrity.yml) | Modifications des chemins surveillés, lundi à 04 h, lancement manuel | Vérification des paires, empreintes des manuels, planches, agencements FoxESS et X7, métadonnées et liens documentaires. |
+| [CI](../../.github/workflows/ci.yml) | Push et demande d’intégration vers `main` | Tests Ubuntu sous Python 3.11 à 3.14, contrôles Windows, `uv lock --check --offline`, installation isolée, Ruff, Mypy, Bandit, `build_web_frontend.py --check`, `governance-audit`, contrats du Studio, validation du catalogue et couverture avec branches d’au moins 75 %. |
 | [Sécurité et CodeQL](../../.github/workflows/security-and-codeql.yml) | Modifications des chemins surveillés, lundi à 05 h, lancement manuel | Cohérence du verrou uv, Bandit, pip-audit, contrôle des workflows et analyse CodeQL de Python et JavaScript. |
-| [Analyse des demandes](../../.github/workflows/pr-assistant.yml) | Ouverture, réouverture ou actualisation vers `main` | Résumé des domaines touchés, concordance des versions et vérification des fichiers compagnons. |
 | [Maintenance du catalogue](../../.github/workflows/catalog-maintenance.yml) | Lancement manuel | Rapport des doublons, reconstruction des index ou génération des schémas. La reconstruction sur `main` peut ouvrir une demande avec `open_pr=true`. |
 | [Performances](../../.github/workflows/performance-and-stress.yml) | Dimanche à 03 h ou lancement manuel | Essais de charge, grandes tables, mémoire et temps de validation. Deux modes sont disponibles, `quick` et `full`. |
-| [Préparation de version](../../.github/workflows/release-prepare.yml) | Lancement manuel | Validation SemVer, mise à jour facultative, distribution source, wheel et empreintes SHA-256. |
+| [Préparation de version](../../.github/workflows/release-prepare.yml) | Lancement manuel | Validation SemVer, mise à jour facultative, distribution source, wheel et empreintes SHA-256 (PR limitée à `main`). |
 | [Exécutables Windows](../../.github/workflows/build-exe.yml) | Push sur `main`, étiquette `v*` ou lancement manuel | Construction x64, essais de démarrage, archive ZIP et sommes de contrôle. Une étiquette de version déclenche la publication. |
-| [Fusion Jules](../../.github/workflows/jules-auto-merge.yml) | Fin réussie de la CI d’une demande du même dépôt | Active la fusion automatique par regroupement des commits pour les demandes admissibles du propriétaire portant le marqueur Jules. |
 
 ## Reproduire les contrôles
 

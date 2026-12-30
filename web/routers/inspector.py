@@ -41,13 +41,19 @@ def inspect_library_file(
 
     from DefFileGenerator.catalog_service import resolve_companion_ini_path
     from DefFileGenerator.core.compiler import compute_quality_scorecard
+    from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
+    from DefFileGenerator.io_utils import decode_definition_bytes
     from DefFileGenerator.production_governor import verify_file_pillars
     from DefFileGenerator.webdynsun_ini import analyze_webdynsun_ini
 
     pillars_valid, pillar_issues = verify_file_pillars(resolved_file_path, strict_crlf=True)
 
-    with open(resolved_file_path, encoding="utf-8-sig", errors="replace", newline="") as f:
-        csv_content = f.read()
+    if os.path.getsize(resolved_file_path) > MAX_DOCUMENT_INPUT_BYTES:
+        raise HTTPException(status_code=413, detail="Definition file exceeds size limit.")
+    try:
+        csv_content = decode_definition_bytes(resolved_file_path.read_bytes(), "definition file")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     rows = (row for row in csv.reader(io.StringIO(csv_content), delimiter=";") if row)
     header_cols = next(rows, None)
@@ -86,8 +92,12 @@ def inspect_library_file(
     ini_stats: dict[str, Any] | None = None
     try:
         ini_path = resolve_companion_ini_path(resolved_file_path)
-        if not ini_path.is_symlink() and ini_path.is_file():
-            ini_text = ini_path.read_text(encoding="utf-8-sig", errors="replace")
+        if (
+            not ini_path.is_symlink()
+            and ini_path.is_file()
+            and ini_path.stat().st_size <= MAX_DOCUMENT_INPUT_BYTES
+        ):
+            ini_text = decode_definition_bytes(ini_path.read_bytes(), "companion INI")
             ini_stats = analyze_webdynsun_ini(ini_text)
             packing_breakdown = _documents.parse_ini_packing_breakdown(ini_text)
     except (OSError, ValueError):

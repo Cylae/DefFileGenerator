@@ -242,11 +242,11 @@ class ConvertPreviewMixin:
                 if sys.platform == "win32":
                     os.startfile(self.last_generated_file)  # nosec: B606
                 elif sys.platform == "darwin":
-                    subprocess.run(["/usr/bin/open", self.last_generated_file], check=False)  # nosec: B603
+                    subprocess.Popen(["/usr/bin/open", self.last_generated_file])  # nosec: B603
                 else:
                     opener = shutil.which("xdg-open")
                     if opener:
-                        subprocess.run([opener, self.last_generated_file], check=False)  # nosec: B603
+                        subprocess.Popen([opener, self.last_generated_file])  # nosec: B603
             except OSError as exc:
                 messagebox.showerror("Open File Error", f"Could not open file:\n{exc}")
 
@@ -257,11 +257,11 @@ class ConvertPreviewMixin:
                 if sys.platform == "win32":
                     os.startfile(folder)  # nosec: B606
                 elif sys.platform == "darwin":
-                    subprocess.run(["/usr/bin/open", folder], check=False)  # nosec: B603
+                    subprocess.Popen(["/usr/bin/open", folder])  # nosec: B603
                 else:
                     opener = shutil.which("xdg-open")
                     if opener:
-                        subprocess.run([opener, folder], check=False)  # nosec: B603
+                        subprocess.Popen([opener, folder])  # nosec: B603
             except OSError as exc:
                 messagebox.showerror("Open Folder Error", f"Could not open folder:\n{exc}")
 

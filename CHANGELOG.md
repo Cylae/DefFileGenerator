@@ -13,6 +13,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Validate the bundled [range rules](docs/development.md#range-classification) before consolidation. Duplicate JSON keys, empty match conditions, invalid regular expressions, inconsistent prefix tables and unsafe folder names now stop loading.
+
 - **Phase 3: Web Studio v2 & Desktop GUI Parity (`11abe996`, `feat/v1.0.0`)**:
   - **Web Studio v2 Modular Routers & Interactive Workbenches (`web/routers/{convert,catalog,validation,inspector,lab,system}.py`, `web/services/`, `web/frontend/01..08_*.js`)**: Split FastAPI endpoints into 6 domain routers and added 8 bundled frontend modules (`219,563` bytes, `288` DOM IDs) featuring an inline spreadsheet register editor, Classic INI packing visualizer, Catalog Quality Observatory (LRU cached), Side-by-Side Diff Workbench, Batch & Virtual Modbus Lab tab, EN/FR i18n, WCAG 2.1 AA semantics, and Playwright E2E coverage (`tests/test_web_playwright_e2e.py`).
   - **Desktop GUI `DefinitionCompiler` Parity (`DefFileGenerator/gui_parts/`)**: Decomposed `convert_tab.py` into `convert_ui.py`, `convert_worker.py`, and `convert_preview.py`, and added `scorecard_panel.py` (`QualityScorecard`), `catalog_browser_tab.py` (`Catalog Browser`), and `wiring_preview_dialog.py` (`Wiring Preview`).

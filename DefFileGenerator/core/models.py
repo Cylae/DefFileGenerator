@@ -26,6 +26,24 @@ ACTION_WRITE_ONLY = "1"
 ACTION_READ_ONLY = "4"
 
 ALLOWED_ACTIONS = frozenset({"0", "1", "2", "4", "6", "7", "8", "9", "10"})
+UNREPRESENTABLE_CLASSIC_SWAPS: frozenset[str] = frozenset(
+    {
+        "U16_W",
+        "U16_WB",
+        "I16_W",
+        "I16_WB",
+        "U32_B",
+        "U32_WB",
+        "I32_B",
+        "I32_WB",
+        "S32_B",
+        "S32_WB",
+        "F32_B",
+        "F32_WB",
+        "FLOAT32_B",
+        "FLOAT32_WB",
+    }
+)
 _READ_ACTIONS = frozenset({"R", "READ", "RO", "READ-ONLY", "READ ONLY", "4"})
 _WRITE_ACTIONS = frozenset(
     {"RW", "W", "WRITE", "READ/WRITE", "READ-WRITE", "R/W", "WO", "WRITE-ONLY", "WRITE ONLY", "1"}

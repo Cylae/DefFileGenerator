@@ -269,7 +269,18 @@ def diff_command(args: argparse.Namespace) -> None:
     vc = DefinitionVersionControl(store_dir=getattr(args, "store_dir", None))
     cid_a = getattr(args, "commit_a", None) or vc.get_head()
     if not cid_a:
-        print("No definition commits found in history repository to diff.")
+        if getattr(args, "json", False):
+            print(
+                json.dumps(
+                    {
+                        "commits": [],
+                        "message": "No definition commits found in history repository to diff.",
+                    },
+                    indent=2,
+                )
+            )
+        else:
+            print("No definition commits found in history repository to diff.")
         return
 
     cid_b = getattr(args, "commit_b", None)
@@ -430,7 +441,10 @@ def catalog_command(args: argparse.Namespace) -> None:
                 f"missing_defs={len(src_res.missing_definitions)}"
             )
             for item in (
-                src_res.missing_files + src_res.hash_mismatches + src_res.missing_definitions
+                list(src_res.missing_files[:10])
+                + list(src_res.hash_mismatches[:10])
+                + list(src_res.unindexed_files[:10])
+                + list(src_res.missing_definitions[:10])
             )[:25]:
                 print(f"  - {item}")
         if not src_res.passed:
@@ -515,33 +529,6 @@ def catalog_command(args: argparse.Namespace) -> None:
             for err in regen_res.error_files[:25]:
                 print(f"  ! {err}")
         if regen_res.errors > 0 or (check_only and regen_res.stale > 0):
-            sys.exit(1)
-        return
-
-    if action == "check-sources":
-        sources_arg = getattr(args, "sources", None) or "sources"
-        sources_dir = Path(sources_arg)
-        catalog_arg = getattr(args, "path", None)
-        catalog_dir = Path(catalog_arg) if catalog_arg else None
-        src_res = verify_sources_manifest(sources_dir, catalog_dir=catalog_dir)
-        if as_json:
-            print(json.dumps(src_res.to_dict(), indent=2, ensure_ascii=False))
-        else:
-            status_tag = "PASS" if src_res.passed else "FAIL"
-            print(
-                f"[{status_tag}] Sources manifest: {src_res.verified_documents}/"
-                f"{src_res.manifest_documents} verified | missing={len(src_res.missing_files)} | "
-                f"drift={len(src_res.hash_mismatches)} | unindexed={len(src_res.unindexed_files)} | "
-                f"missing_defs={len(src_res.missing_definitions)}"
-            )
-            for item in (
-                list(src_res.missing_files[:10])
-                + list(src_res.hash_mismatches[:10])
-                + list(src_res.unindexed_files[:10])
-                + list(src_res.missing_definitions[:10])
-            ):
-                print(f"  ! {item}")
-        if not src_res.passed:
             sys.exit(1)
         return
 

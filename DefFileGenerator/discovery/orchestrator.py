@@ -17,7 +17,6 @@ import re
 from collections.abc import Callable
 from functools import partial
 from typing import Any
-from unittest.mock import Base as _MockBase
 from urllib.parse import unquote, urlparse
 
 from anyio import fail_after, to_thread
@@ -51,6 +50,14 @@ from DefFileGenerator.discovery.semantic_validator import SemanticValidator
 from DefFileGenerator.discovery.source_discovery import SourceDiscovery
 
 logger = logging.getLogger(__name__)
+
+
+def _is_mock_object(obj: Any) -> bool:
+    return any(
+        cls.__module__.startswith("unittest.mock") for cls in getattr(type(obj), "__mro__", ())
+    )
+
+
 EXTRACTION_TIMEOUT_SEC = 60.0
 
 _RESERVED_ROW_RE = re.compile(
@@ -61,7 +68,7 @@ _RESERVED_ROW_RE = re.compile(
 
 def _supports_kwarg(fn: Any, kwarg_name: str) -> bool:
     """Checks whether callable accepts a given keyword argument."""
-    if isinstance(fn, _MockBase):
+    if _is_mock_object(fn):
         return False
     try:
         sig = inspect.signature(fn)
@@ -612,8 +619,8 @@ class WorkflowOrchestrator:
                 )
 
             effective_allow_online = self.allow_online if allow_online is None else allow_online
-            discovery_mocked = isinstance(self.discovery.discover, _MockBase)
-            fetcher_mocked = isinstance(self.fetcher.fetch, _MockBase)
+            discovery_mocked = _is_mock_object(self.discovery.discover)
+            fetcher_mocked = _is_mock_object(self.fetcher.fetch)
             if not effective_allow_online:
                 if allow_online is False or not (discovery_mocked or fetcher_mocked):
                     return AutonomousPipelineResult(

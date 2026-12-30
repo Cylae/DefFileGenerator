@@ -108,9 +108,14 @@ def check_pyinstaller() -> None:
         except Exception as exc:
             print(f"[WARN] Virtualenv delegation failed: {exc}", file=sys.stderr)
 
-    print("[ERROR] PyInstaller is not installed in the current Python environment.")
-    print('   Please install it via: pip install pyinstaller or pip install -e ".[build]"')
-    print("   Or run directly via uv: uv run python build_exe.py")
+    print(
+        "[ERROR] PyInstaller is not installed in the current Python environment.", file=sys.stderr
+    )
+    print(
+        '   Please install it via: pip install pyinstaller or pip install -e ".[build]"',
+        file=sys.stderr,
+    )
+    print("   Or run directly via uv: uv run python build_exe.py", file=sys.stderr)
     sys.exit(1)
 
 
@@ -139,7 +144,11 @@ def run_pyinstaller(target: str) -> None:
     print(f"   Executing: {' '.join(cmd)}", flush=True)
     result = subprocess.run(cmd, cwd=str(REPO_ROOT), env=env, timeout=600)  # nosec: B603
     if result.returncode != 0:
-        print(f"[ERROR] PyInstaller build failed with exit code {result.returncode}", flush=True)
+        print(
+            f"[ERROR] PyInstaller build failed with exit code {result.returncode}",
+            file=sys.stderr,
+            flush=True,
+        )
         sys.exit(result.returncode)
 
     print("[OK] PyInstaller compilation finished successfully.", flush=True)
@@ -243,20 +252,23 @@ def create_zip_archive(version: str) -> Path:
     archive_path = DIST_DIR / archive_name
 
     print(f"\n[PACK] Packaging release archive: {archive_name}...")
-    files_to_pack = list(DIST_DIR.glob("*.exe"))
+    files_to_pack: list[tuple[Path, str]] = [(p, p.name) for p in DIST_DIR.glob("*.exe")]
     checksum_file = DIST_DIR / "SHA256SUMS.txt"
     if checksum_file.is_file():
-        files_to_pack.append(checksum_file)
+        files_to_pack.append((checksum_file, checksum_file.name))
 
     for doc in ["README.md", "docs/quickstart.md", "LICENSE"]:
         doc_path = REPO_ROOT / doc
         if doc_path.is_file():
-            files_to_pack.append(doc_path)
+            files_to_pack.append((doc_path, doc))
 
-    with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_DEFLATED) as zipf:
-        for file in files_to_pack:
-            zipf.write(file, arcname=file.name)
-            print(f"   Added to archive: {file.name}")
+    from DefFileGenerator.io_utils import staged_bytes_output
+
+    with staged_bytes_output(str(archive_path)) as out_fp:
+        with zipfile.ZipFile(out_fp, "w", zipfile.ZIP_DEFLATED) as zipf:
+            for file, arcname in files_to_pack:
+                zipf.write(file, arcname=arcname)
+                print(f"   Added to archive: {arcname}")
 
     archive_size_mb = archive_path.stat().st_size / (1024 * 1024)
     print(f"[OK] Created archive: {archive_path} ({archive_size_mb:.2f} MB)")

@@ -20,12 +20,9 @@ ISSUE_TEMPLATES_DIR = REPO_ROOT / ".github" / "ISSUE_TEMPLATE"
 EXPECTED_WORKFLOWS = {
     "ci.yml",
     "build-exe.yml",
-    "jules-auto-merge.yml",
-    "catalog-integrity.yml",
     "security-and-codeql.yml",
     "catalog-maintenance.yml",
     "performance-and-stress.yml",
-    "pr-assistant.yml",
     "release-prepare.yml",
 }
 

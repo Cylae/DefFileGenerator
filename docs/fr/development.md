@@ -26,6 +26,21 @@ git sparse-checkout set DefFileGenerator web docs examples scripts tests .agent 
 
 Ajouter un constructeur avec `git sparse-checkout add sources/FoxESS`. Exécuter `git sparse-checkout disable` avant la suite complète, les contrôles du catalogue ou l’audit des fichiers suivis. Ils requièrent l’inventaire intégral de `production/` et de `sources/`.
 
+## Classement par gamme
+
+Modifier les [règles de classement](../../DefFileGenerator/vendors/data/range_consolidator.json) dans une copie du dépôt. Dans chaque liste, la première règle qui correspond détermine la gamme. Placer les modèles précis avant les familles plus larges. Pour FoxESS, le moteur compare le nom de fichier complet en majuscules, sans extension. Pour la plupart des autres fabricants, il retire aussi le préfixe et le fabricant.
+
+- Chaque règle sous forme d’objet indique une gamme de destination (`range`) et au moins une condition. Utiliser des listes non vides pour `exact`, `any_of` et `all_of`, et des chaînes pour `startswith`, `endswith` et `regex`. Les entrées de `generic_range_rules` sont des paires `[sous-chaîne, gamme]`.
+- Une seule condition satisfaite suffit. Pour exiger tous les termes d’une liste **et** au moins un terme d’une autre, associer uniquement `all_of` et `all_any_of`.
+- Chaque destination doit être un nom de dossier simple. Inscrire dans `protected_intentional_ranges` les gammes qui doivent rester distinctes malgré des registres identiques.
+
+Le module vérifie le JSON à l’import et le conserve en mémoire. Relancer Python après chaque modification. La première commande doit afficher `H3` sans déplacer de fichiers. La seconde lance les tests de régression, y compris la génération dans des dossiers temporaires.
+
+```bash
+python -c "from DefFileGenerator.range_consolidator import canonical_range; print(canonical_range('FoxESS', 'INV_FoxESS_H3.csv'))"
+python -m pytest -q tests/test_vendor_declarative_parity.py -k consolidator
+```
+
 ## Contrôles locaux
 
 | Objectif | Commande depuis l’environnement activé |

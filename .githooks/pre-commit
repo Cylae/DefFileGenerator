@@ -19,7 +19,11 @@ for candidate in \
 done
 
 if [ -z "$PY" ]; then
-    PY="$(command -v python3 || command -v python)"
+    PY="$(command -v python3 || command -v python || true)"
+fi
+if [ -z "$PY" ]; then
+    echo "[ERROR] Python interpreter not found for pre-commit gate." >&2
+    exit 1
 fi
 
 PYTHONDONTWRITEBYTECODE=1 "$PY" .autonomy/gatekeeper --staged
