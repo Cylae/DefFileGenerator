@@ -20,8 +20,8 @@
 | Support DEF / equip map fixes landed on branch | DONE |
 | Mission v9 + write-scope / English rules in AGENTS | DONE |
 | Catalog metadata matches Kehua SPI100 CSV after CRLF/STRING fix | DONE — `CATALOG.json` synced (28618 / 14256); await CI |
-| pip-audit Pillow `CVE-2026-137940` | **EXTERNALLY_BLOCKED** — no fix version; same failure on `main` |
-| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS** — catalog PASS; clean-room digest re-pin pushed; Pillow still red |
+| pip-audit Pillow `CVE-2026-137940` | **EXTERNALLY_BLOCKED** — options evaluated; owner merge exception **pending** (do not merge on red) |
+| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS** — catalog PASS; digest re-pin; Pillow red by policy |
 
 ### Stage 1 — Process docs
 
@@ -30,12 +30,13 @@
 | `docs/process/development-workflow.md` | DONE (on #736) |
 | `docs/process/debugging-workflow.md` | DONE (on #736) |
 | `docs/process/documentation-research-workflow.md` | DONE (on #736) |
-| `docs/process/definition-generation-workflow.md` | DONE (on #736) |
-| `docs/process/README.md` index + diagrams | DONE (on #736) |
+| `docs/process/definition-generation-workflow.md` | DONE — dual-path handoff included |
+| `docs/process/README.md` index + diagrams | DONE — gate checklist complete |
 | Internal consistency / OPEN-S2 markers | DONE |
 | Baseline survey archived | DONE — `docs/process/baseline-survey.md` |
+| Pillow remove/optional/replace evaluation | DONE — `docs/externally-blocked.md` (cannot clear via optional alone) |
 | Continuity board + mandate copies + AGENTS pointers | DONE (this PR #738) |
-| Stage 1 PR CI green + merge after #735 | PENDING |
+| Stage 1 PR CI green + merge after #735 | **BLOCKED** — owner Pillow exception pending |
 
 ### Stage 2 — Research / deps / ADR
 
@@ -69,9 +70,9 @@
 
 ## Next milestones (ordered)
 
-1. Confirm #735 catalog/clean-room/quality CI green (Pillow security job remains EXTERNALLY_BLOCKED — documented in `docs/externally-blocked.md`).
-2. Merge stack bottom-up when eligible: #735 → #736 → #738 (owner-approved; Pillow may need protection exception — do not suppress audit).
-3. Open Stage 2 branch `cursor/stage2-research-adr-248d` from merged tip.
+1. Await owner Pillow security-exception decision (no merge on red until then).
+2. Confirm non-Pillow CI green on #735/#736/#738 after latest pushes.
+3. After owner go-ahead: merge #735 → #736 → #738; then Stage 2 branch.
 
 ## Open PRs
 
@@ -118,11 +119,11 @@ Share paths requested:
 ### Latest run stamp
 
 ```text
-Date/UTC: 2026-12-30 ~09:40Z
-Milestone done: Pillow evidence doc; Stage1 dual-path; Kehua catalog PASS; ledger digest re-pin; restack
-PRs: #735 #736 #738 — not merged yet (CI re-running; Pillow remains red by policy)
-CI: catalog PASS on #735; clean-room was digest-stale → re-pinned; Pillow EXTERNALLY_BLOCKED
-Next: Merge #735→#736→#738 when non-Pillow checks green (security exception may be required)
-Blockers: Pillow CVE-2026-137940 (documented, not suppressed)
+Date/UTC: 2026-12-30 ~09:50Z
+Milestone done: Pillow options verdict; Stage1 gate polish on #736 (survey, dual-path, checklist)
+PRs: #736 be6e2b1a; #738 restacked; #735 awaiting owner exception
+CI: no merge (owner: don't merge on Pillow red)
+Next: Owner Pillow decision; then merge stack
+Blockers: Pillow CVE — cannot remove/optional away (pdfplumber transitive); wait upstream or Stage2 ADR
 Share paths requested: none
 ```
