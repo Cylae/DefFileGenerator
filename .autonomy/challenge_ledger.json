@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "protocol": ".autonomy/CHALLENGE_PROTOCOL.md",
-  "updated": "2026-12-30T09:27:51Z",
+  "updated": "2026-12-30T09:29:19Z",
   "entries": [
     {
       "id": "CHG-2026-12-15-STREAM-A",
@@ -12,8 +12,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED across all 6 Challenge Rubric axes.",
@@ -35,8 +36,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Round 2 VETO 1 (BaseVendorDefinitionsEngine.VALID_ACTION_CODES vs ALLOWED_ACTIONS) fixed and verified in Round 3: Action=11 coerces to 4 and passes verify_file_pillars(..., strict_crlf=True).",
@@ -58,8 +60,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED; _confine_path forward-slash UNC // guard added and verified by tests/test_web_api.py.",
@@ -81,8 +84,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Round 2 VETO 2 fixed and verified in Round 3: web/versions_discovery.py and web/wiring_bundle.py added to REQUIRED_WHEEL_FILES in scripts/dev_actions.py, verify_all.py, and .github/workflows/ci.yml, with dynamic web/*.py audit in audit_governance.",
@@ -104,8 +108,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full passed all 12 gates: CLI Version, Repo Hygiene (0 issues), Web DOM Parity (213 IDs), Frontend JS Contracts, Ruff Lint, Ruff Format (304 files), Mypy (69 files, 0 issues), Bandit (0 medium/high), UV Lock Check, Production 5 Pillars (648/648), Wheel Packaging (def_file_generator-0.5.0-py3-none-any.whl), Pytest Full + Coverage (4067 passed, 0 failed, 7 external-env skipped, 82.49% branch coverage).",
@@ -127,8 +132,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "tests/test_massive_regeneration_matrix.py verified double-pass byte-for-byte determinism, 5-Pillars, Independent CSV/INI Oracle, and Virtual Modbus Lab roundtrip across all 18 vendor engines, 655 production/ INIs, 24 catalog/ pairs, and 394 sources/MANIFEST.json SHA-256 archives.",
@@ -150,8 +156,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "scripts/dev_actions.py refresh-wiring generated 655/655 unique PNGs (655 unique SHA-256 hashes, stamped with CSV SHA-256 prefix) in gitignored docs/images/ranges/; web/wiring_bundle.py renders missing range diagrams on demand; verified by tests/test_web_wiring_and_bundle.py and tests/test_definitions_redundancy.py (20 passed).",
@@ -173,8 +180,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "scripts/generate_wiring_atlas_plates.py regenerated all 6 HD CAD plates under docs/images/ synced to 152 Manufacturers / 655 Certified Production CSV/INI Pairs; .github/ISSUE_TEMPLATE/config.yml updated to 152-Manufacturer Sources Traceability Matrix.",
@@ -196,8 +204,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full passed all 12 gates (4706 passed, 10 skipped, 12 warnings, 85.37% coverage, 864/864 Production 5 Pillars, Ruff 586 files 0 issues, Mypy 79 files 0 issues, Bandit 0 medium/high, Web DOM 213 IDs, JS contracts PASS, UV lock PASS, Wheel PASS).",
@@ -219,8 +228,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full passed 12/12 gates (4710 passed, 7 skipped, 12 warnings, 85.37% coverage; 864/864 Production 5 Pillars; Ruff 586 files 0 issues; Mypy 79 files 0 issues; Bandit 0 medium/high; Web DOM 213 IDs; JS contracts PASS; UV lock PASS; Wheel PASS).",
@@ -242,8 +252,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Baseline on 0bdd0aa0: verify_all.py --full ran 11/12 gates PASS (4,802 passed, 1 pre-existing TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success failure, 7 skipped, 84.84% combined / 78.16% branch coverage, Ruff 629 files, Mypy 115 files, Bandit 47,814 LOC 0 high/medium, 864/864 Production 5 Pillars, 224/224 Web DOM IDs, Wheel PASS).",
@@ -265,8 +276,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full passed 12/12 gates on 28dc16eb: 4,853 passed, 0 failed, 10 skipped, 84.14% coverage, Ruff 659 files (0 issues), Mypy 141 source files (0 issues), Bandit 0 High/Medium, uv lock --check (62 packages), 864/864 Production 5 Pillars, Wheel def_file_generator-0.5.0-py3-none-any.whl PASS.",
@@ -288,8 +300,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full: 12/12 PASS (4,898 passed, 0 failed, 7 skipped, 84.48% coverage, Ruff 664 files, Mypy 144 source files, Bandit 0 High/Medium, uv lock --check 63 packages, 864/864 Production 5 Pillars, Wheel def_file_generator-0.5.0-py3-none-any.whl).",
@@ -313,8 +326,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "8f3c2acd453169984fcef4b0e3f46b7af0699a6ef38db5d07af717f64ad8daa3",
+      "candidate": "f1e4cc526dd67b08e81349d14a90a786ab3d67f10fdd5a10f6bda3fdc8cb4e36",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full on 11abe996: 12/12 PASS (4,924 passed, 0 failed, 7 skipped, 84.76% coverage; 288 DOM IDs; 8 frontend modules 01..08_*.js 219,563 bytes; Mypy 158 files / 31 Web+GUI files 0 issues; Bandit 0 High/Medium; 864/864 Production 5 Pillars; Wheel def_file_generator-0.5.0-py3-none-any.whl PASS).",
