@@ -47,6 +47,7 @@ def _require_imaging() -> None:
     ImageFont = _ImageFont
     PngInfo = _PngInfo
 
+
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTION = ROOT / "production"
 SIZE = (1200, 700)
