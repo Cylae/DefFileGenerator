@@ -184,4 +184,4 @@ DefFileGenerator/
 └── docs/               # Bilingual EN/FR manuals, ADRs & 21 HD CAD wiring plates (`docs/images/`)
 ```
 
-Licensed under the **MIT License**. See [`docs/index.md`](docs/index.md) for all bilingual manuals and [`CHANGELOG.md`](CHANGELOG.md) for release history.
+Licensed under the **MIT License**. See [`docs/index.md`](docs/index.md) for all bilingual manuals, [`CONTRIBUTING.md`](CONTRIBUTING.md) to propose a change, [`SECURITY.md`](SECURITY.md) for private vulnerability reports, and [`CHANGELOG.md`](CHANGELOG.md) for release history.
