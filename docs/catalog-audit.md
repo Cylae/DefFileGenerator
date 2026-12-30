@@ -1,10 +1,10 @@
 # Catalog audit · Audit du catalogue
 
-[Documentation](index.md) · 2026-12-25
+[Documentation](index.md) · 2026-12-30
 
 ## English
 
-The production catalog contains **222,852 CSV data rows** across **969 definitions** (**1,938 CSV/INI files** across **166 manufacturers**, passing `969 / 969` in `scripts/validate_production.py` and `deffilegen catalog verify` with zero `CMD_*` `Action=4` divergences and **0 genuine unresolved `ADDRESS_OVERLAP` defects**), backed by **543 SHA-256 archived documents** across **123 manufacturers** in `sources/MANIFEST.json` and **289 per-vendor `README_DOC.md` guides** (`123` in `sources/` + `166` in `production/`).
+The production catalog contains **222,933 CSV data rows** across **969 definitions** (**1,938 CSV/INI files** across **166 manufacturers**, passing `969 / 969` in `scripts/validate_production.py` and `deffilegen catalog verify` with zero `CMD_*` `Action=4` divergences and **0 genuine unresolved `ADDRESS_OVERLAP` defects**), backed by **624 SHA-256 archived documents** across **129 manufacturers** in `sources/MANIFEST.json` and **295 per-vendor `README_DOC.md` guides** (`129` in `sources/` + `166` in `production/`).
 
 All **1,938 files** match the SHA-256 values recorded in their range `VERSIONS.json` ledgers, and rebuilding every Classic `.ini` file in memory with the compatibility renderer reproduces identical bytes (`deffilegen catalog regenerate-ini --check`: `969/969 up_to_date, stale=0, errors=0`). Deterministic full-pack builds via `scripts/rebuild_definitions.py` output **993 CSV / 986 INI / 131 lossless `classic-split64/` variants** (`generated_definitions/webdyn-definitions.zip`). The paired catalog regression (`tests/test_paired_catalog_metadata.py`) verifies those properties, including file sizes and row counts in `production/CATALOG.json`.
 
@@ -16,7 +16,7 @@ The additional isolated generation check ran twice for 71 vendor outputs across 
 
 ## Français
 
-Le catalogue de production contient **222 852 lignes de données CSV** réparties sur **969 définitions** (**1 938 fichiers CSV/INI** pour **166 fabricants**, validés `969 / 969` par `scripts/validate_production.py` et `deffilegen catalog verify` avec zéro divergence `CMD_*` `Action=4` et **0 chevauchement `ADDRESS_OVERLAP` réel non résolu**), appuyés par **543 documents archivés SHA-256** sur **123 fabricants** dans `sources/MANIFEST.json` et **289 guides de traçabilité `README_DOC.md` par fabricant** (`123` dans `sources/` + `166` dans `production/`).
+Le catalogue de production contient **222 933 lignes de données CSV** réparties sur **969 définitions** (**1 938 fichiers CSV/INI** pour **166 fabricants**, validés `969 / 969` par `scripts/validate_production.py` et `deffilegen catalog verify` avec zéro divergence `CMD_*` `Action=4` et **0 chevauchement `ADDRESS_OVERLAP` réel non résolu**), appuyés par **624 documents archivés SHA-256** sur **129 fabricants** dans `sources/MANIFEST.json` et **295 guides de traçabilité `README_DOC.md` par fabricant** (`129` dans `sources/` + `166` dans `production/`).
 
 Les empreintes SHA-256 des **1 938 fichiers** correspondent aux historiques `VERSIONS.json` de gamme, et la régénération en mémoire des INI historiques reproduit exactement les octets publiés (`deffilegen catalog regenerate-ini --check` : `969/969` à jour, `0` obsolète, `0` erreur). La reconstruction complète via `scripts/rebuild_definitions.py` produit **993 CSV / 986 INI / 131 variantes sans perte `classic-split64/`** (`generated_definitions/webdyn-definitions.zip`). Le test de cohérence (`tests/test_paired_catalog_metadata.py`) vérifie aussi les tailles et les nombres de lignes de l’index `production/CATALOG.json`.
 
@@ -49,10 +49,10 @@ Every definition in `production/` (**969** files) and `catalog/` (**24** files) 
 
 | Catalog | Files | Avg Score | Min / Max | Grades (`A+` / `A` / `B` / `C` / `D` / `F`) | Genuine `ADDRESS_OVERLAP` | `VALID_BITFIELD_VIEW` |
 |---|---:|---:|---:|---|---:|---:|
-| `production/` | 969 | 82.32 | 70 / 98 | `31 / 169 / 759 / 10 / 0 / 0` | **0** | 782 |
+| `production/` | 969 | 82.31 | 70 / 98 | `30 / 169 / 760 / 10 / 0 / 0` | **0** | 782 |
 | `catalog/` (`Gill` + `IMT`) | 24 | 87.54 | 85 / 88 | `0 / 17 / 7 / 0 / 0 / 0` | **0** | 0 |
 
-- **Source Provenance Breakdown (`production/`)**: `verified_primary` (**799**), `sunspec_pics` (**89**), `datasheet_reference` (**10**), `legacy_unlinked` (**71** across `37` explicitly classified legacy vendors). All **24** `catalog/` definitions carry `verified_primary` provenance via hash-pinned `definitions.index.json` manifests.
+- **Source Provenance Breakdown (`production/`)**: `verified_primary` (**550**), `sunspec_pics` (**89**), `datasheet_reference` (**9**), `legacy_unlinked` (**321**, including definitions without a direct source link). All **24** `catalog/` definitions carry `verified_primary` provenance via hash-pinned `definitions.index.json` manifests.
 - **Phase 4.3B Expansion (+105 certified pairs, `864 -> 969`)**: Added **54** official SunSpec Alliance standard profiles (`101..807` from `sunspec/models`), **17** distinct Teltonika cellular/router profiles, **7** Huawei SUN2000/LUNA2000 profiles, **6** Advantech ADAM-62xx I/O & AI modules, **3** Deye V1.18 profiles, **2** IME Nemo 96HD/96HDLe profiles, **2** Schneider PM5110/PM53xx profiles, **2** SolaX G4 profiles, **2** SMA (`STP_125_70`, `STP_50_41`) profiles, and distinct verified ranges for `Bender/iso685`, `Eastron/SDM630MCT`, `FoxESS/Commercial_V1_05`, `GoodWe/MT_SMT_SDT_G2_V1_1`, `Kstar/KSG_1_60K`, `SAJ/H2_3_6K_S2`, `Socomec/DIRIS_Digiware_I35DC`, `Solis/RHI_S6_Hybrid`, `Sungrow/SH_Hybrid_V1.1.9`, and `Wago/750_362` (0 `ADDRESS_OVERLAP`, 0 `LEGACY_TAG`, 0 `CMD_* Action=4`, 100% loopback verified).
 
 ### 2. Overlap Audit Classification Across the 24 Baseline Files (944 Baseline Warnings -> 0 Genuine Overlaps)

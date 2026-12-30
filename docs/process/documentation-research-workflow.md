@@ -246,3 +246,9 @@ It cannot establish manual review, hardware behavior or deployment permission.
   fact](../../DefFileGenerator/core/ir.py) accepts missing digest and location.
   Compare a versioned evidence companion with extending the IR directly,
   measure completeness through splitting and test that truncation blocks approval.
+
+## OPEN-S2 study items
+
+- Automated MANIFEST completeness vs `production/*/VERSIONS.json` source lists (e.g. Polier MTROGMOD empty sources).
+- Fetch batch protocol for owner uploads (size budget &lt;100 MB, path list from index).
+- OCR pipeline policy when `.[ocr]` extra present (confidence thresholds).

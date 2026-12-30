@@ -146,6 +146,26 @@ def test_ir_v3_schema_and_json_round_trip() -> None:
     assert restored == ir
 
 
+def test_ir_json_is_independent_of_nested_key_order() -> None:
+    first = IRModel(metadata={"device": {"name": "Meter", "id": 0}})
+    second = IRModel(metadata={"device": {"id": 0, "name": "Meter"}})
+    assert first.to_json() == second.to_json()
+
+
+def test_ir_ingest_quarantines_explicit_invalid_fc_and_type() -> None:
+    rows = [
+        {"Address": "0", "RegisterType": "FC003", "Type": "U16"},
+        {"Address": "1", "RegisterType": "3", "Type": "UNSUPPORTED"},
+        {"Address": "2", "RegisterType": "FC04", "Type": "U16"},
+    ]
+    ir = ir_from_extracted_rows(rows)
+    assert [(reg.read_fc, reg.address) for reg in ir.registers] == [(4, 2)]
+    assert ir.unresolved_rows == [
+        {"row_index": 1, "reason": "invalid_function_code", "row": rows[0]},
+        {"row_index": 2, "reason": "invalid_type", "row": rows[1]},
+    ]
+
+
 def test_ir_v3_rejects_hostile_boundaries() -> None:
     with pytest.raises(ValidationError):
         IRRegister(
@@ -978,3 +998,28 @@ def test_compile_rows_sort_and_drop_preserve_source_fact_provenance() -> None:
     assert direct_ir.registers[1].source_fact is not None
     assert direct_ir.registers[1].source_fact.page_number == 12
     assert direct_ir.registers[1].source_fact.is_ocr is True
+
+
+def test_core_ir_facade_reexports_public_and_split_modules() -> None:
+    """Public IR import path stays stable after the ir.py module split."""
+    import DefFileGenerator.core.ir as ir_facade
+    from DefFileGenerator.core import (
+        ir_adapters,
+        ir_ingest,
+        ir_models,
+        ir_schema,
+        ir_types,
+        ir_webdyn,
+    )
+
+    for name in ir_facade.__all__:
+        assert hasattr(ir_facade, name), name
+    assert ir_facade.IRModel is ir_models.IRModel
+    assert ir_facade.IRRegister is ir_models.IRRegister
+    assert ir_facade.validate_ir_schema is ir_schema.validate_ir_schema
+    assert ir_facade.ir_from_extracted_rows is ir_ingest.ir_from_extracted_rows
+    assert ir_facade.ir_to_webdyn_rows is ir_webdyn.ir_to_webdyn_rows
+    assert ir_facade.ir_from_canonical_model is ir_adapters.ir_from_canonical_model
+    assert ir_facade.IR_SCHEMA_VERSION is ir_types.IR_SCHEMA_VERSION
+    assert Path(ir_models.__file__).name == "ir_models.py"
+    assert Path(ir_facade.__file__).name == "ir.py"

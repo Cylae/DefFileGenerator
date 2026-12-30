@@ -19,7 +19,7 @@
 
 | Metric | Verified Value | Where to Inspect |
 |---|---|---|
-| **Certified Production Definitions** | **969** CSV/INI pairs (**1,938** files · **222,852** CSV data rows) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
+| **Certified Production Definitions** | **969** CSV/INI pairs (**1,938** files · **222,933** CSV data rows) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
 | **Covered Manufacturers** | **166** equipment manufacturers | [`production/`](production/) |
 | **Archived Primary Sources** | **624** SHA-256 verified documents across **129** vendors | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
 | **Per-Vendor Provenance Guides** | **295** `README_DOC.md` files (`129` in `sources/` + `166` in `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |

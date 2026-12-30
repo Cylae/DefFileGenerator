@@ -19,7 +19,7 @@
 
 | Indicateur | Valeur vérifiée | Où consulter |
 |---|---|---|
-| **Définitions de production certifiées** | **969** couples CSV/INI (**1 938** fichiers · **222 852** lignes de données CSV) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
+| **Définitions de production certifiées** | **969** couples CSV/INI (**1 938** fichiers · **222 933** lignes de données CSV) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
 | **Équipementiers couverts** | **166** fabricants | [`production/`](production/) |
 | **Sources constructeurs archivées** | **624** documents vérifiés SHA-256 sur **129** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
 | **Guides de traçabilité par fabricant** | **295** fichiers `README_DOC.md` (`129` dans `sources/` + `166` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |

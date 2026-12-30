@@ -1,0 +1,151 @@
+name: Zero-Defect Hooks & CI Hygiene
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".githooks/**"
+      - ".github/workflows/**"
+      - "pyproject.toml"
+      - "uv.lock"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".githooks/**"
+      - ".github/workflows/**"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zero-defect-hygiene-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hooks-and-workflow-invariants:
+    name: Enforce Git Hooks & Workflow Invariants
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install PyYAML for strict workflow validation
+        run: python -m pip install --quiet PyYAML
+
+      - name: Verify Git hooks (POSIX sh -n, LF, mode 100755, worktree-safe venv)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for hook in .githooks/*; do
+            [ -f "$hook" ] || continue
+            sh -n "$hook"
+            if grep -q $'\r' "$hook"; then
+              echo "CRLF detected in $hook" >&2
+              exit 1
+            fi
+            if head -c 3 "$hook" | grep -q $'\xef\xbb\xbf'; then
+              echo "UTF-8 BOM detected in $hook" >&2
+              exit 1
+            fi
+            mode="$(git ls-files --stage -- "$hook" | awk '{print $1}')"
+            if [ "$mode" != "100755" ]; then
+              echo "Hook $hook must have git mode 100755 (got: ${mode:-untracked})" >&2
+              exit 1
+            fi
+            if ! grep -Fq "git-common-dir" "$hook"; then
+              echo "Hook $hook must resolve shared worktree .venv via --git-common-dir" >&2
+              exit 1
+            fi
+          done
+          echo "All .githooks/* passed POSIX, LF, 100755, and worktree-safe checks."
+
+      - name: Verify all GitHub Actions workflows against Zero-Defect invariants
+        run: |
+          python - <<'PY'
+          import pathlib
+          import re
+          import sys
+          import yaml
+
+          class StrictLoader(yaml.SafeLoader):
+              def construct_mapping(self, node, deep=False):
+                  seen = set()
+                  for key, _ in node.value:
+                      if isinstance(key, yaml.ScalarNode) and key.tag != "tag:yaml.org,2002:merge":
+                          if (key.tag, key.value) in seen:
+                              raise yaml.constructor.ConstructorError(
+                                  None, None, f"duplicate key '{key.value}'", key.start_mark
+                              )
+                          seen.add((key.tag, key.value))
+                  return super().construct_mapping(node, deep=deep)
+
+          UNSAFE_RE = re.compile(
+              r"\$\{\{\s*github\.(?:event\.(?:issue|pull_request|comment|discussion)\.(?:title|body)|head_ref)\s*\}\}"
+          )
+          BLIND_ADD_RE = re.compile(r"(?m)(?:^|[;&|])\s*git\s+add\s+(?:-A|--all|\.)(?:\s|$)")
+          FLOATING_REFS = {"main", "master", "latest", "head"}
+
+          errors = []
+          for wf in sorted(pathlib.Path(".github/workflows").iterdir()):
+              if not wf.is_file() or wf.suffix.lower() not in {".yml", ".yaml"}:
+                  continue
+              raw = wf.read_bytes()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  errors.append(f"{wf.name}: UTF-8 BOM forbidden")
+              if b"\r" in raw:
+                  errors.append(f"{wf.name}: CRLF/CR forbidden (LF only)")
+              try:
+                  doc = yaml.load(raw.decode("utf-8"), Loader=StrictLoader)
+              except Exception as exc:
+                  errors.append(f"{wf.name}: YAML parse error: {exc}")
+                  continue
+              if not isinstance(doc, dict):
+                  errors.append(f"{wf.name}: top-level must be a mapping")
+                  continue
+              perms = doc.get("permissions")
+              if perms is None:
+                  errors.append(f"{wf.name}: missing top-level permissions")
+              elif perms == "write-all":
+                  errors.append(f"{wf.name}: broad permissions: write-all forbidden")
+              if "concurrency" not in doc:
+                  errors.append(f"{wf.name}: missing top-level concurrency")
+              jobs = doc.get("jobs")
+              if not isinstance(jobs, dict) or not jobs:
+                  errors.append(f"{wf.name}: missing or empty jobs")
+                  continue
+              for jname, jcfg in jobs.items():
+                  if not isinstance(jcfg, dict):
+                      continue
+                  if "uses" not in jcfg and jcfg.get("timeout-minutes") is None:
+                      errors.append(f"{wf.name} ({jname}): missing timeout-minutes")
+                  if jcfg.get("permissions") == "write-all":
+                      errors.append(f"{wf.name} ({jname}): broad permissions: write-all forbidden")
+                  for idx, step in enumerate(jcfg.get("steps") or [], 1):
+                      if not isinstance(step, dict):
+                          continue
+                      uses = step.get("uses")
+                      if isinstance(uses, str) and "@" in uses and not uses.startswith("./"):
+                          if uses.rsplit("@", 1)[1].lower() in FLOATING_REFS:
+                              errors.append(f"{wf.name} ({jname} step #{idx}): floating ref {uses}")
+                      run_blk = step.get("run")
+                      if isinstance(run_blk, str):
+                          if UNSAFE_RE.search(run_blk):
+                              errors.append(f"{wf.name} ({jname} step #{idx}): unsafe GitHub expression in run:")
+                          if BLIND_ADD_RE.search(run_blk):
+                              errors.append(f"{wf.name} ({jname} step #{idx}): blind git add -A/. forbidden")
+
+          if errors:
+              for e in errors:
+                  print(f"ERROR: {e}", file=sys.stderr)
+              sys.exit(1)
+          print("All .github/workflows/*.yml passed Zero-Defect invariants.")
+          PY

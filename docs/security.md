@@ -22,6 +22,13 @@ DefFileGenerator treats all manufacturer documentation files, uploaded spreadshe
 - [🧩 Bitfield Slice Integrity (`BITS`)](#-bitfield-slice-integrity-bits)
 - [🌐 Web API Ingestion Boundaries (FastAPI)](#-web-api-ingestion-boundaries-fastapi)
 - [🤖 Hardened GitHub Actions Automation](#-hardened-github-actions-automation)
+- [Externally blocked supply-chain findings](#externally-blocked-supply-chain-findings)
+
+---
+
+## Externally blocked supply-chain findings
+
+See [the dependency and CodeQL availability notes](externally-blocked.md) for the scope of the security audit and the optional imaging dependencies.
 
 ---
 
@@ -35,7 +42,7 @@ DefFileGenerator treats all manufacturer documentation files, uploaded spreadshe
 | **Memory Exhaustion Denial of Service** | 128 MiB local / 10,000-page PDF / 10 MiB upload / 32 MiB JSON caps and Excel expansion limits | `web/app.py`, `web/middleware.py`, `DefFileGenerator/extractor.py` |
 | **HTTP Framing, Sniffing & Cross-Origin Defense** | Security response headers (`X-Frame-Options`, `X-Content-Type-Options`), library containment, and foreign-`Origin` rejection on history mutations | `web/app.py`, `web/middleware.py` |
 | **Information Disclosure (CWE-209)** | Sanitized client error messages masking internal exception traces | `web/app.py` |
-| **CI Automation Spoofing** | Head repo, author, branch, and explicit PR body marker checks in Jules | `.github/workflows/` |
+| **CI expression injection** | Pass event data to scripts through environment variables and quote arguments | `scripts/dev_actions.py security` |
 
 ---
 
@@ -116,10 +123,9 @@ The FastAPI web backend enforces defensive boundaries:
 
 ## 🤖 Hardened GitHub Actions Automation
 
-All GitHub Actions workflows run with explicit least-privilege `permissions: contents: read` at the top level, `uv.lock` verification (`uv lock --check --offline`), and strict expression-injection guards enforced by `scripts/dev_actions.py security` (binding `github.ref`, `github.event.*`, and `inputs.*` strictly via `env:` rather than inline `run:` interpolation).
-3. The pull request targets `main` and is not a draft.
-4. The pull request author is the verified repository owner.
-5. The explicit Jules PR body marker is present in pull request metadata (combined with same-repository and repository-owner checks).
+Workflows grant read access to repository contents by default. Maintenance and release jobs request write access for their specific actions. Only runs on `main` can open a maintenance or version preparation PR. Tagged releases require independent review of the tagged tree.
+
+Jobs check `uv.lock` with `uv lock --check --offline` before editable installs. Run `python scripts/dev_actions.py security` to check workflow permissions, shell expressions, installed dependencies and repository hygiene. The [CI guide](ci-workflows.md) lists triggers and optional dependencies.
 
 ---
 

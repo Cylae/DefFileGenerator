@@ -1110,3 +1110,26 @@ def test_verify_live_definition_cross_word_bits_matches_poll_sunpm_csv(tmp_path:
         assert check.scaled_value is not None and check.scaled_value > 0.0
         assert check.scaled_value == pytest.approx(float(polled[check.name]))
         assert check.scaled_value == pytest.approx(float(synth.expected_values[check.name]))
+
+
+def test_live_prober_facade_reexports_split_modules() -> None:
+    """Public live-prober import path stays stable after the live_prober.py split."""
+    import DefFileGenerator.virtual_lab.live_prober as live_facade
+    from DefFileGenerator.sunspec import models_registry
+    from DefFileGenerator.virtual_lab import (
+        live_engine,
+        live_errors,
+        live_results,
+        live_verify,
+        modbus_crc,
+        modbus_transport,
+    )
+
+    assert live_facade.LiveProber is live_engine.LiveProber
+    assert live_facade.get_sunspec_model is models_registry.get_sunspec_model
+    assert live_facade.ReadOnlySafetyError is live_errors.ReadOnlySafetyError
+    assert live_facade.TargetIdentity is modbus_transport.TargetIdentity
+    assert live_facade.TcpModbusTransport is modbus_transport.TcpModbusTransport
+    assert live_facade.crc16_modbus is modbus_crc.crc16_modbus
+    assert live_facade.verify_live_definition is live_verify.verify_live_definition
+    assert live_facade.LiveVerifyReport is live_results.LiveVerifyReport

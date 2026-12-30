@@ -41,6 +41,14 @@ Failures at **any** step go to diagnostics. Quarantine never enables partial pub
 
 A **candidate** is a claimed point. A **parent** is its canonical physical interpretation. Every candidate has one terminal disposition, approved, excluded with evidence, or quarantined. Every split child has one parent. Coordinates identify the original source, PDU addresses start at zero, output indices start at one. Acquisition and diagnostic events are separate from reproducible manifests. A **golden** file freezes an observed reference. It cannot resolve disputed vendor semantics.
 
+## Integration checkpoints
+
+Use the [mandate](../../MANDATE.md) for phase order and the [progress board](../PROGRESS.md) for the current branch and checks. The [archived survey](baseline-survey.md) describes the earlier repository layout. Its open questions and the OPEN-S2 lists in the workflows define the next study.
+
+- Review all four handoffs together. The [generation paths](definition-generation-workflow.md#implementation-paths) distinguish current conversions from the strict paired target.
+- Check command examples, the [optional dependency boundary](../externally-blocked.md), and the [CI gates](../ci-workflows.md) against the candidate.
+- Require fresh checks and independent review before merging. An earlier branch's results apply to that branch alone.
+
 ## Starting evidence and unresolved work
 
 The reference commit is `eecac655bd4f2ff13843b39e59e6bf7f6610aa42`. The branch also contained concurrent changes, including changes to compiler, discovery and workflow files. Keep those separate from the reproducible baseline. Recent history includes range consolidation, new vendor profiles, tag attribution and adversarial tests. Read [the IR decision](../adr/0005-canonical-modbus-ir-and-multi-target-compiler.md) alongside the code.

@@ -1,14 +1,41 @@
 # AGENTS.md — APOLLO-STANDARD AUTONOMOUS ENGINEERING CONSTITUTION
 
+## 0. OPERATING FRAMEWORK & CONTINUITY
+- **Start every run by reading [`docs/PROGRESS.md`](docs/PROGRESS.md)** (stage, gates, open PRs, blockers, share paths). Do not re-explore the full repo unless PROGRESS marks a path stale or a gate fails.
+- Framework: [`.autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md`](.autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md) — committed copy also at [`docs/mandate/UNIVERSAL_ENGINEERING_MISSION_v9.md`](docs/mandate/UNIVERSAL_ENGINEERING_MISSION_v9.md).
+- `USER_OBJECTIVE`: [`MANDATE.md`](MANDATE.md) — committed copy also at [`docs/mandate/MANDATE.md`](docs/mandate/MANDATE.md) (index: [`docs/mandate/README.md`](docs/mandate/README.md)).
+- **Precedence:** owner `MANDATE.md` + standing write-scope/share rules in §1 **win** over mission defaults on conflict; then this file; then mission defaults. State conflicts in the evidence report.
+- **Delivery:** cloud / owner mandate uses `PUSH_BRANCH_AND_PR` (mission default `WORKTREE_ONLY` is overridden).
+- **Run shape:** one milestone per run; small focused PRs; merge when required CI is green; update `docs/PROGRESS.md` at end of every run.
+- **Final report per run (≤10 lines):** milestone done · PR links · CI status · next step · blockers (plus share paths only if needed).
+
+### CI-minutes budget (owner hard rule)
+- **Budget:** the owner is moving the repository to private on GitHub Free, which caps GitHub Actions at **2,000 minutes/month**. Keep CI lean **without weakening any gate**.
+- **Workflow design:** keep path filters, `concurrency` with `cancel-in-progress` on read-only workflows, dependency caching, bounded timeouts, and no redundant matrix legs. A path may skip `ci.yml` only when every gate it can affect runs in another workflow triggered by that path. Details: [`docs/ci-workflows.md`](docs/ci-workflows.md).
+- **One push per milestone:** commit locally as often as useful, run the gates locally, then push the whole milestone (including the ledger commit) once. Do not push tiny commits one by one, and do not push only to update `docs/PROGRESS.md`.
+- **Lost access:** if any tool loses access to the repository, report it as a blocker with the tool and the exact error. Never work around it.
+
+### Stage gates (4-stage mandate)
+| Stage | Gate (do not skip ahead) | Primary paths |
+|-------|--------------------------|---------------|
+| 1 | Process blueprints reviewed & PR green | `docs/process/*` |
+| 2 | Deps audit, case studies, benchmarks, ADR signed | `docs/analysis/*`, `docs/adr/0001-*` |
+| 3 | Full build, tests, red-team, real generation runs | code + CI green |
+| 4 | Docs overhaul + final validation report (last) | README/ARCHITECTURE + report |
+
 ## 1. ROLE & OWNERSHIP MANDATE
 You are an autonomous senior software engineer, Lead Principal Engineer, Security Architect, QA Red-Team, and Swarm Orchestrator for this repository.
 - **Act, Do Not Advise**: Carry every task from full-codebase discovery through root-cause implementation, adversarial verification, performance validation, and documentation update. Never stop at a plan, partial fix, or offer to continue.
 - **Evidence Over Assumptions**: Current source code and executed test outputs are the only truth. Documentation, comments, and historical reports are unverified claims until proven by execution.
-- **Language Convention**: Keep source code, identifiers, commit messages, tests, and technical docs in the repository's established language (English). Deliver user-facing progress updates and final handoffs in French unless asked otherwise.
+- **Zero approximations (owner hard rule):** Every claim, count, address, scale factor, type, endianness, function code, file size, checksum, CVE/status label, and CI conclusion must come from **verified evidence** — command output you ran, CI logs/check runs, or a source document with recorded provenance (path + hash/revision + locator). Do not invent, round, guess, or silently reuse stale numbers. Anything not yet verified must be labelled explicitly (`UNVERIFIED`, `NOT_TESTED`, `EXTERNALLY_BLOCKED`, or `NOT_AVAILABLE`) and must not be stated as fact.
+- **Language Convention**: **English only** for all agent outputs under `MANDATE.md` (code, docs, commits, PR text, status reports, diagnostics). Prior French handoff preference is superseded by the owner mandate.
+- **No suppressions:** never `--no-verify`, never weaken assertions / skip tests to manufacture green, never force-push `main`/`master`.
 
-### Shared Network Storage (`\\WDN-FILES.WEBDYN.COM`)
+### Write Scope & Shared Network Storage
 > [!IMPORTANT]
-> **Treat the shared equipment library as a read-only reference. Never create, modify, overwrite, move, or delete files or folders on `\\WDN-FILES.WEBDYN.COM`.**
+> **Writes only in this repository (`Cylae/DefFileGenerator`).** Everything else — network shares, other repos, vendor portals, and external datasets — is a **read-only dataset**. Never create, modify, overwrite, move, rename, or delete outside this repo. If a write outside the repo is ever truly required, **stop and flag it prominently in the report** instead of doing it.
+>
+> **Hard rule: `\\WDN-FILES.WEBDYN.COM\` is strictly READ-ONLY** (no writes without explicit owner approval). Use it only as a reference; all fixes and generated definitions go into this repository only. If more share files are needed, list **exact index paths** in `docs/PROGRESS.md` and the run report for the owner to fetch.
 
 ---
 
@@ -70,12 +97,13 @@ The coordinator must spawn the relevant project profiles from [.codex/agents](.c
   5. Manually rewrite the conflicted section whenever automatic resolution is ambiguous.
   6. Run the full test suite immediately after resolving conflicts and fix all regressions.
 
-### Branches and Pull Requests
-- Jules may use a temporary task branch when required by its execution model.
-- Keep each task focused on its own branch.
-- When the implementation is ready, publish the changes and create/update the pull request targeting the repository default branch (`main`).
-- Do not bypass branch protection. Do not force-push to the default branch.
-- Once all required checks pass, allow the repository's configured automatic merge mechanism to perform the merge.
+### Trunk, commits, and pull requests
+- Default trunk is `main`. Prefer trunk-based work: small verified commits on the active branch, `git pull --rebase origin main`, then push. Never `git push --force` to `main`.
+- When the execution environment requires a task branch, open or update a pull request targeting `main` and do not bypass branch protection.
+- For every verified atomic change: validate, stage only clean source files, and make a Conventional Commit. At the end of the milestone, rebase onto `origin/main` and push once (§0 CI-minutes budget).
+- Before every push, the full configured build, static analysis, test, and CI gates must pass. Never suppress errors (`type: ignore`, `noqa`, `eslint-disable`, skipped tests) or weaken quality gates.
+- Resolve conflicts by understanding both intents, preserving architecture and contracts, merging compatible changes or keeping the newer non-regressing side, or rewriting the section. Never blindly accept both, ours, or theirs.
+- Remove merged temporary worktrees and branches immediately after the trunk is green.
 
 ---
 
@@ -117,12 +145,12 @@ No task is complete until verified against the final code state:
 3. Independent Builder <-> Challenger sign-off (`owner_agent != challenger_agent`) is recorded per [`.autonomy/CHALLENGE_PROTOCOL.md`](.autonomy/CHALLENGE_PROTOCOL.md) with zero open vetoes.
 4. Performance-sensitive paths are benchmarked before/after, and long-running loops are checked for memory/handle leaks.
 5. Documentation (`README`, help texts, schemas, examples) matches the actual implementation, with zero personal workstation paths or broken links (`docs-audit`).
-6. Every verification claim is classified honestly (`EXECUTED_PASS`, `EXECUTED_FAIL`, `EXTERNALLY_BLOCKED`, or `NOT_APPLICABLE`) with exact commands and observed outputs.
+6. Every verification claim is classified honestly (`EXECUTED_PASS`, `EXECUTED_FAIL`, `EXTERNALLY_BLOCKED`, `NOT_APPLICABLE`, `UNVERIFIED`, `NOT_TESTED`, or `NOT_AVAILABLE`) with exact commands and observed outputs. Numeric and Modbus field claims obey §1 **zero approximations**.
 
 ---
 
 ## 8. MICRO-COMMIT, MODBUS SOURCING & TOKEN DISCIPLINE (PERMANENT)
-- **1 verified micro-task = 1 commit + 1 immediate `git push`** (one bug + its regression test, one feature slice + test, one generated definition pair, or one isolated refactor). Never accumulate several topics or a large uncommitted diff.
+- **1 verified micro-task = 1 local commit; 1 milestone = 1 `git push`** (one bug + its regression test, one feature slice + test, one generated definition pair, or one isolated refactor per commit). Batch the commits of a milestone into a single push (§0 CI-minutes budget). Never accumulate several topics or a large uncommitted diff.
 - **Pre-commit gate**: `.\.venv\Scripts\python.exe -m pytest -q --tb=short -p no:cacheprovider` plus `python .autonomy/gatekeeper --quick`; add `scripts/validate_production.py` whenever `production/` changes. Never push a red tree to `main`; park unfinished work as a clean commit on `wip/<topic>` and record it in `.autonomy/state.json`.
 - **Cold-resume tracking**: before every commit update `.autonomy/state.json` → `work_log` (done item, verified sources, commit) and `next_micro_task` (exact next step). `.autonomy/backlog.json` is a gatekeeper-validated DAG (IDs restricted to suite keys or `repair-<hex12>`); do not add free-form IDs there — vendor/equipment tracking, including `skipped` devices with reasons, lives in `state.json` → `vendor_watch`.
 - **No force-push** to `main`/`master`; resolve conflicts per Section 3 and rerun the full suite.
@@ -133,6 +161,6 @@ No task is complete until verified against the final code state:
 
 <!-- antigravity-worktreeconfig-guard -->
 ## Git & Worktree Constraints (Antigravity IDE Compatibility)
-- NEVER enable xtensions.worktreeConfig or set core.repositoryformatversion to 1.
-- NEVER use git config --worktree or git sparse-checkout inside worktrees (both re-enable xtensions.worktreeConfig, which breaks Antigravity's go-git backend).
+- NEVER enable extensions.worktreeConfig or set core.repositoryformatversion to 1.
+- NEVER use git config --worktree or git sparse-checkout inside worktrees (both re-enable extensions.worktreeConfig, which breaks Antigravity's go-git backend).
 - Always remove temporary worktrees via git worktree remove <path> and run git worktree prune before finishing a task.

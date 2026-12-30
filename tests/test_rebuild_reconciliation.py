@@ -27,6 +27,19 @@ def test_independent_reconciliation() -> None:
         assert reconcile(CSV, wrong) == (1, 1)
 
 
+def test_reconcile_classic_labels_and_units_without_masking_drift() -> None:
+    source = CSV.replace("Temperature", "[Sensor] Alarm}").replace("degC", "[degC]")
+    target = INI.replace("Temperature", "Sensor] Alarm)").replace("degC", "degC]")
+    assert reconcile(source, target) == (0, 0)
+    for wrong in (
+        target.replace("Alarm)", "Alarm}"),
+        target.replace("degC]", "degC"),
+        target.replace("Sensor]", "[Sensor]"),
+        target.replace("0.01", "0.1"),
+    ):
+        assert reconcile(source, wrong) == (1, 1)
+
+
 def test_explicit_cdab_roundtrip(tmp_path):
     import pytest
 

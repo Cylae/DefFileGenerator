@@ -85,8 +85,16 @@ ERROR_CODE_CATALOG: dict[str, ErrorCodeSpec] = {
         severity="ERROR",
         subsystem="def_gen",
         rule_id="MATH-001",
-        summary="CoefA scaling multiplier is non-numeric, NaN, Infinity, or zero.",
+        summary="CoefA scaling multiplier is non-numeric, NaN, or Infinity.",
         remediation="Provide a finite non-zero decimal multiplier in CoefA.",
+    ),
+    "ZERO_COEF_A": ErrorCodeSpec(
+        code="ZERO_COEF_A",
+        severity="WARNING",
+        subsystem="def_gen",
+        rule_id="MATH-003",
+        summary="A zero CoefA hides changes in the measured register.",
+        remediation="Check the scaling rule against the source protocol before using the reading.",
     ),
     "INVALID_OFFSET": ErrorCodeSpec(
         code="INVALID_OFFSET",

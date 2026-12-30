@@ -1,0 +1,108 @@
+name: Catalog, Sources & Docs Integrity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "production/**"
+      - "sources/**"
+      - "docs/**"
+      - "scripts/**"
+      - "README.md"
+      - "README.fr.md"
+      - "AGENTS.md"
+      - "CHANGELOG.md"
+      - ".agent/skills/**"
+      - ".autonomy/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - "DefFileGenerator/catalog_service.py"
+      - "DefFileGenerator/versioning.py"
+      - "DefFileGenerator/vendors/**"
+      - "DefFileGenerator/core/**"
+      - "DefFileGenerator/semantics/**"
+      - "DefFileGenerator/sunspec/**"
+      - "catalog/**"
+      - "DefFileGenerator/production_governor.py"
+      - "DefFileGenerator/webdynsun_ini.py"
+      - "PROGRESS.md"
+      - "CLAUDE.md"
+      - "MANDATE.md"
+      - ".github/workflows/catalog-integrity.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "production/**"
+      - "sources/**"
+      - "docs/**"
+      - "scripts/**"
+      - "README.md"
+      - "README.fr.md"
+      - "AGENTS.md"
+      - "CHANGELOG.md"
+      - ".agent/skills/**"
+      - ".autonomy/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - "DefFileGenerator/catalog_service.py"
+      - "DefFileGenerator/versioning.py"
+      - "DefFileGenerator/vendors/**"
+      - "DefFileGenerator/core/**"
+      - "DefFileGenerator/semantics/**"
+      - "DefFileGenerator/sunspec/**"
+      - "catalog/**"
+      - "DefFileGenerator/production_governor.py"
+      - "DefFileGenerator/webdynsun_ini.py"
+      - "PROGRESS.md"
+      - "CLAUDE.md"
+      - "MANDATE.md"
+      - ".github/workflows/catalog-integrity.yml"
+  schedule:
+    # Weekly integrity audit every Monday at 04:00 UTC
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Separate groups per event so a scheduled or manual run cannot cancel a pending sign-off.
+  group: catalog-integrity-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalog-provenance-and-docs:
+    name: 5-Pillar Catalog, Deduplicated Sources & Docs Links
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install uv==0.13.1
+          uv lock --check --offline
+          python -m pip install -e ".[dev,web,pdf,imaging]"
+
+      # ci.yml skips documentation-only changes, so these gates must run here.
+      - name: Verify independent review sign-off for this tree
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: python .autonomy/gatekeeper --check signoff
+
+      - name: Verify formatting, governance, secrets and documentation contracts
+        run: |
+          # Ruff also checks Python code blocks inside Markdown.
+          ruff format --check .
+          python scripts/dev_actions.py governance-audit
+          python -m pytest -p no:cacheprovider -q tests/test_dev_actions_and_workflows.py tests/test_gatekeeper.py tests/test_error_codes.py
+
+      - name: Verify 5-Pillar production catalog, manifest SHA-256 & source deduplication
+        run: python scripts/dev_actions.py catalog
+
+      - name: Verify zero personal workstation paths & zero broken local Markdown links
+        run: python scripts/dev_actions.py docs-audit

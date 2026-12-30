@@ -197,13 +197,13 @@ Index;Info1;Info2;Info3;Info4;Name;Tag;CoefA;CoefB;Unit;Action
 - **Info1**: Modbus function code (`1`=Coil, `2`=Discrete Input, `3`=Holding Register, `4`=Input Register).
 - **Info2**: Normalized Modbus address (e.g. `40001`, `30001_0_1`).
 - **Info3**: Normalized Webdyn type code (e.g. `U16`, `F32`, `BITS`).
-- **Info4**: Reserved field (always empty `""`).
+- **Info4**: Optional wire-order or scale-factor reference. Empty means the default ABCD order. Valid orders are `ABCD`, `CDAB`, `BADC`, and `DCBA`.
 - **Name**: Clear variable description.
 - **Tag**: Unique variable identifier (canonical UPPERCASE SunPM tag such as `P_AC`, `E_TOT`, `U_AC_1`, `CMD_ON`, or lowercase ASCII custom identifier).
 - **CoefA**: Multiplier factor formatted to 6 decimal places.
 - **CoefB**: Offset addition bias formatted to 6 decimal places.
 - **Unit**: Engineering measurement unit (`V`, `A`, `W`, `°C`...).
-- **Action**: Webdyn action code (`4` read-only telemetry, `1` command/write, `9` alarm/status, `10` constant, `0` reserved, `8` parameter/setting).
+- **Action**: Webdyn action code (`0` reserved, `1` command/write, `2` 1-minute periodic, `4` telemetry read, `8` parameter/setting, `9` alarm/status, `10` constant). `CMD_*` tags accept only `0` or `1`.
 
 ---
 

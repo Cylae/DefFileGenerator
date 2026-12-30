@@ -436,10 +436,10 @@ def render_webdynsun_ini_from_rows(
         if split:
             split_name = name
             high, low = f"{split_name}_HI", f"{split_name}_LO"
-            suffix = row_num
+            collision_index = row_num
             while split_name in occupied or high in names or low in names:
-                split_name = f"{name}_{suffix}"
-                suffix += 1
+                split_name = f"{name}_{collision_index}"
+                collision_index += 1
                 high, low = f"{split_name}_HI", f"{split_name}_LO"
             occupied.update((split_name, high, low))
             names.update((split_name, high, low))

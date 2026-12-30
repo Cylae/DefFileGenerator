@@ -19,7 +19,7 @@ Generated from [`DefFileGenerator/error_codes.py`](../DefFileGenerator/error_cod
 | `INI_VARIABLE_INVALID` | `ERROR` | `webdynsun_ini` | `INI-006` | Classic .ini variable row has invalid varType, varSigned, varPosition, or varAction. | Use valid WebdynSun Classic variable types (1..10), signedness (1..2), and actions (0,1,2,4,8). |
 | `INVALID_ACTION` | `ERROR` | `def_gen` | `ACTION-001` | Action code (col 11) is outside allowed WebdynSunPM action codes. | Use valid WebdynSunPM action codes (0, 1, 2, 4, 6, 7, 8, 9, 10; 0..12 in production). |
 | `INVALID_ADDRESS` | `ERROR` | `def_gen` | `MODBUS-002` | Info2 address is empty, non-decimal, out of 0..65535 bounds, or overflows with register width. | Normalize to 0..65535 decimal (or valid compound <addr>_<len> / <addr>_<bit>_<len>). |
-| `INVALID_COEF` | `ERROR` | `def_gen` | `MATH-001` | CoefA scaling multiplier is non-numeric, NaN, Infinity, or zero. | Provide a finite non-zero decimal multiplier in CoefA. |
+| `INVALID_COEF` | `ERROR` | `def_gen` | `MATH-001` | CoefA scaling multiplier is non-numeric, NaN, or Infinity. | Provide a finite non-zero decimal multiplier in CoefA. |
 | `INVALID_HEADER` | `ERROR` | `def_gen` | `SCHEMA-001` | CSV header row is missing, has != 11 columns, or uses a deprecated protocol. | Use 'Modbus;<Category>;<Manufacturer>;<Model>;<ForcedWrite>;;;;;;'. |
 | `INVALID_INFO1` | `ERROR` | `def_gen` | `MODBUS-001` | Info1 Modbus function code is not in {1, 2, 3, 4}. | Map register space strictly to FC 1 (Coil), 2 (Discrete), 3 (Holding), or 4 (Input). |
 | `INVALID_OFFSET` | `ERROR` | `def_gen` | `MATH-002` | CoefB additive offset is non-numeric, NaN, or Infinity. | Provide a finite decimal offset in CoefB (default 0.000000). |
@@ -33,3 +33,4 @@ Generated from [`DefFileGenerator/error_codes.py`](../DefFileGenerator/error_cod
 | `PILLAR_NAMING_PATTERN` | `ERROR` | `production_governor` | `PILLAR-001` | Production filename violates <PREFIX>_<Manufacturer>_<Model>.csv naming rules. | Rename to <INV|MET|SEN|BAT|COM|OTH>_<Manufacturer>_<Model>.csv without double underscores or draft suffixes. |
 | `PILLAR_PARSE_ERROR` | `ERROR` | `production_governor` | `PILLAR-008` | CSV stream could not be parsed cleanly. | Check quoting, delimiters, and control characters. |
 | `PILLAR_UTF8_BOM` | `ERROR` | `production_governor` | `PILLAR-002` | File starts with a prohibited UTF-8 BOM (EF BB BF). | Re-encode strictly as UTF-8 without BOM. |
+| `ZERO_COEF_A` | `WARNING` | `def_gen` | `MATH-003` | A zero CoefA hides changes in the measured register. | Check the scaling rule against the source protocol before using the reading. |

@@ -8,12 +8,25 @@ Les contrôles locaux se lancent depuis la racine du dépôt. Les tâches GitHub
 
 | Tâche | Déclenchement | Résultat attendu |
 |---|---|---|
-| [CI](../../.github/workflows/ci.yml) | Push et demande d’intégration vers `main` | Tests Ubuntu sous Python 3.11 à 3.14, contrôles Windows, `uv lock --check --offline`, installation isolée, Ruff, Mypy, Bandit, `build_web_frontend.py --check`, `governance-audit`, contrats du Studio, validation du catalogue et couverture avec branches d’au moins 75 %. |
-| [Sécurité et CodeQL](../../.github/workflows/security-and-codeql.yml) | Modifications des chemins surveillés, lundi à 05 h, lancement manuel | Cohérence du verrou uv, Bandit, pip-audit, contrôle des workflows et analyse CodeQL de Python et JavaScript. |
+| [CI](../../.github/workflows/ci.yml) | Push et demande d’intégration vers `main` (sauf chemins exclus ci-dessous), lancement manuel | Installation à neuf sous Python 3.12, tests Ubuntu sous Python 3.11 et 3.14, contrôles Windows, installation isolée, Ruff, Mypy, Bandit, `build_web_frontend.py --check`, `governance-audit`, contrats du Studio, validation du catalogue et couverture avec branches d’au moins 75 %. |
+| [Intégrité du catalogue](../../.github/workflows/catalog-integrity.yml) | Modifications des chemins surveillés, lundi à 04 h, lancement manuel | Vérification des paires, empreintes des manuels, planches, agencements FoxESS et X7, métadonnées, liens documentaires, approbation de revue, gouvernance et tests des contrats documentaires. |
+| [Sécurité et CodeQL](../../.github/workflows/security-and-codeql.yml) | Modifications des chemins surveillés, lundi à 05 h, lancement manuel | Cohérence du verrou uv, Bandit, pip-audit, contrôle des workflows et analyse CodeQL de Python et JavaScript (dépôt public ou `CODEQL_ENABLED=true`). |
+| [Analyse des demandes](../../.github/workflows/pr-assistant.yml) | Ouverture, réouverture ou actualisation vers `main` touchant la version ou `production/` | Résumé des domaines touchés, concordance des versions et vérification des fichiers compagnons. |
 | [Maintenance du catalogue](../../.github/workflows/catalog-maintenance.yml) | Lancement manuel | Rapport des doublons, reconstruction des index ou génération des schémas. La reconstruction sur `main` peut ouvrir une demande avec `open_pr=true`. |
 | [Performances](../../.github/workflows/performance-and-stress.yml) | Dimanche à 03 h ou lancement manuel | Essais de charge, grandes tables, mémoire et temps de validation. Deux modes sont disponibles, `quick` et `full`. |
-| [Préparation de version](../../.github/workflows/release-prepare.yml) | Lancement manuel | Validation SemVer, mise à jour facultative, distribution source, wheel et empreintes SHA-256 (PR limitée à `main`). |
-| [Exécutables Windows](../../.github/workflows/build-exe.yml) | Push sur `main`, étiquette `v*` ou lancement manuel | Construction x64, essais de démarrage, archive ZIP et sommes de contrôle. Une étiquette de version déclenche la publication. |
+| [Préparation de version](../../.github/workflows/release-prepare.yml) | Lancement manuel | Validation SemVer, mise à jour facultative, distribution source, wheel et empreintes SHA-256. Seule une exécution sur `main` peut ouvrir une demande de préparation. |
+| [Exécutables Windows](../../.github/workflows/build-exe.yml) | Push sur `main` touchant les entrées de construction, étiquette `v*` ou lancement manuel | Construction x64, essais de démarrage, archive ZIP et sommes de contrôle. Une étiquette de version déclenche la publication. |
+| [Hygiène des hooks et de la CI](../../.github/workflows/zero-defect-hygiene.yml) | Modification des hooks, workflows ou dépendances, lancement manuel | Contrôle des hooks Git et des invariants des workflows. |
+
+## Budget de minutes de CI
+
+Le [budget du projet](../../AGENTS.md) est de **2 000 minutes Actions par mois**.
+
+- Les modifications limitées aux chemins définis dans `paths-ignore` de `ci.yml` ne lancent pas la matrice complète. Le fichier `README.md` déclenche toujours la CI. Les contrôles concernés s’exécutent dans `catalog-integrity.yml`.
+- La matrice couvre Python 3.11 et 3.14, et l’installation à neuf couvre 3.12. Dans la matrice, les contrôles indépendants de la version s’exécutent une seule fois, sous 3.11.
+- Chaque installation en mode éditable est précédée de `uv lock --check --offline`. L’audit de sécurité couvre `.[dev,web]`. Les tests et les constructions utilisent aussi les options `pdf` et `imaging`.
+- Les workflows en lecture seule annulent les exécutions obsolètes. Les dépendances pip sont mises en cache, sauf pour l’installation à neuf.
+- Regrouper les commits d’un jalon en local et ne pousser qu’une fois.
 
 ## Reproduire les contrôles
 

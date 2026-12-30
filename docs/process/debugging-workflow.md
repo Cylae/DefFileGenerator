@@ -91,3 +91,15 @@ python -m pytest -q -p no:cacheprovider tests/test_definition_compiler.py tests/
 ```
 
 For a loss-of-data control take one read-only U64 at FC03 address 20. Require a dedicated Classic request covering 20 through 23 and variables at positions 1 and 3. Add a row requiring an unsupported Classic representation. Either both rows are proven representable or the whole operation must fail with no new approved files. Compare actual parsed variables with the declared splits. For persistence faults inject failure before replacement, race two writers, cancel before commit, and inspect the previous generation, lock state, temp files and reported outcome. Stop all queued publication on failure. After a successful commit never retry an external action merely because later reporting failed.
+
+## Diagnostic tools
+
+Use [error codes](../error-codes.md) for CLI failures. For gateway discrepancies compare the CSV pillar report, Classic validator and the loopback result. Run fault injection only against the isolated simulator. Preserve the failing case, the matching control and any sibling paths affected by the same defect.
+
+Record each command, exit code and candidate. Use `EXECUTED_PASS` or `EXECUTED_FAIL` for observed results. Distinguish `EXTERNALLY_BLOCKED`, `NOT_TESTED` and `NOT_AVAILABLE` from successful checks.
+
+## OPEN-S2 study items
+
+- Unify correlation-id + JSON logging across CLI, web, and GUI workers.
+- Machine-readable quarantine manifest format next to generated outputs.
+- Automatic sibling-sweep checklist in PR template.

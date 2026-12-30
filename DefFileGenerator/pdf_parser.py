@@ -8,6 +8,8 @@ multiline header joining, page continuity tracking, and crash-resilient error ha
 
 from __future__ import annotations
 
+import importlib
+import importlib.util
 import io
 import logging
 import os
@@ -15,19 +17,14 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-try:
-    import pdfplumber
-
-    HAS_PDFPLUMBER = True
-except ImportError:
-    pdfplumber = None  # type: ignore[assignment]
-    HAS_PDFPLUMBER = False
-
 from DefFileGenerator.extractor import (
     ExtractionError,
     Extractor,
     _read_document_data,
 )
+
+HAS_PDFPLUMBER = importlib.util.find_spec("pdfplumber") is not None
+pdfplumber: Any = importlib.import_module("pdfplumber") if HAS_PDFPLUMBER else None
 
 
 class PDFModbusParser:

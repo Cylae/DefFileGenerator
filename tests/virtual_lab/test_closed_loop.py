@@ -518,6 +518,51 @@ def test_verify_definition_loopback_detects_missing_ini_signal(tmp_path: Path) -
     assert any("INI missing expected signal 'SignalB'" in msg for msg in report["mismatches"])
 
 
+def test_loopback_checks_renamed_split_counter_and_rejects_mismatched_metadata(
+    tmp_path: Path,
+) -> None:
+    csv_path = tmp_path / "Meter.csv"
+    ini_path = tmp_path / "Meter.ini"
+    csv_path.write_bytes(
+        b"Modbus;Meter;VirtualLab;Counter;;;;;;;\r\n"
+        b"1;3;100;U64;;Meter;;1;0;;4\r\n"
+        b"2;3;104;U16;;Meter_HI;;1;0;;4\r\n"
+    )
+    ok, issues = convert_sunpm_csv_to_webdynsun_ini(csv_path, ini_path, split_64bit=True)
+    assert ok, issues
+    content = ini_path.read_bytes()
+    assert b'"name":"Meter_1"' in content
+    report = verify_definition_loopback(csv_path, ini_path, max_registers=None)
+    assert report["passed"] is True, report["mismatches"]
+    assert report["ini_signals_verified"] == 2
+
+    for changed in (
+        content.replace(b'"factor":"1"', b'"factor":"2"'),
+        content.replace(b'"factor":"1"', b'"factor":"1.00001"'),
+        content.replace(b'"offset":"0"', b'"offset":"1"'),
+        content.replace(b'"unit":""', b'"unit":"Wh"'),
+    ):
+        ini_path.write_bytes(changed)
+        report = verify_definition_loopback(csv_path, ini_path, max_registers=None)
+        assert report["passed"] is False
+        assert any("INI Meter: expected" in issue for issue in report["mismatches"])
+
+    for changed in (
+        content.replace(b'"index":"1"', b'"index":"2"'),
+        content.replace(b'"name":"Meter_1"', b'"name":"Other"'),
+        content.replace(b'"type":"U64"', b'"type":"I64"'),
+        content.partition(b"\r\n")[2],
+        b"# NOTE: Skipped unsupported WebdynSun type/address: Other | addr=100 | type=U64\r\n"
+        + content.partition(b"\r\n")[2],
+        b"".join(f"# NOTE: bad{n}\r\n".encode() for n in range(25))
+        + b"# NOTE: ... and 1 more skipped rows\r\n"
+        + content.partition(b"\r\n")[2],
+    ):
+        ini_path.write_bytes(changed)
+        with pytest.raises(ValueError, match="SPLIT64"):
+            verify_definition_loopback(csv_path, ini_path, max_registers=None)
+
+
 def test_verify_definition_loopback_maps_sanitized_ini_signal_names(tmp_path: Path) -> None:
     """Bracketed and brace-bearing CSV names still locate their sanitized INI variables."""
     from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
@@ -530,16 +575,17 @@ def test_verify_definition_loopback_maps_sanitized_ini_signal_names(tmp_path: Pa
                 "Modbus;Other;VirtualLab;SanitizedNames;;;;;;;",
                 "1;3;100;U16;;[Group] Signal A;;1.000000;0.000000;;4",
                 "2;3;101;U16;;Preventive alarm};;1.000000;0.000000;;4",
+                "3;3;102;U64;;[Group] Energy};;1.000000;0.000000;;4",
             ]
         ).encode("utf-8")
         + b"\r\n"
     )
-    ok, issues = convert_sunpm_csv_to_webdynsun_ini(csv_path, ini_path)
+    ok, issues = convert_sunpm_csv_to_webdynsun_ini(csv_path, ini_path, split_64bit=True)
     assert ok, issues
     report = verify_definition_loopback(csv_path, ini_path, max_registers=None)
     assert report["passed"] is True, report["mismatches"]
-    assert report["csv_signals_verified"] == 2
-    assert report["ini_signals_verified"] == 2
+    assert report["csv_signals_verified"] == 3
+    assert report["ini_signals_verified"] == 3
 
 
 @pytest.mark.parametrize(
@@ -626,3 +672,30 @@ def test_skip_non_numeric_skips_fc01_fc02_on_register_only_banks(tmp_path: Path)
     assert rep_full["passed"] is True, rep_full["mismatches"]
     assert rep_full["csv_signals_verified"] == 4
     assert rep_full["skipped_non_numeric"] == 0
+
+
+def test_modbus_sim_facade_reexports_split_lab_modules() -> None:
+    """Public virtual-lab import path stays stable after the modbus_sim.py split."""
+    import DefFileGenerator.virtual_lab.modbus_sim as sim_facade
+    from DefFileGenerator.core import protocol_intel
+    from DefFileGenerator.virtual_lab import (
+        definition_pollers,
+        loopback_verify,
+        register_codec,
+        sim_client,
+        sim_self_test,
+        sim_server,
+    )
+
+    assert sim_facade.VirtualModbusServer is sim_server.VirtualModbusServer
+    assert sim_facade.VALID_BYTE_ORDERS is protocol_intel.VALID_BYTE_ORDERS
+    assert sim_facade.apply_byte_order is protocol_intel.apply_byte_order
+    assert sim_facade.EquipmentUnit is sim_server.EquipmentUnit
+    assert sim_facade.encode_u16 is register_codec.encode_u16
+    assert sim_facade.decode_registers is register_codec.decode_registers
+    assert sim_facade.read_registers is sim_client.read_registers
+    assert sim_facade.poll_sunpm_csv is definition_pollers.poll_sunpm_csv
+    assert sim_facade.verify_definition_loopback is loopback_verify.verify_definition_loopback
+    assert sim_facade.run_self_test is sim_self_test.run_self_test
+    assert sim_facade._word_count_for_type is register_codec._word_count_for_type
+    assert sim_facade._parse_sunpm_address is register_codec._parse_sunpm_address

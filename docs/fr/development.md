@@ -7,12 +7,12 @@
 Depuis la racine du dépôt, utiliser Python 3.11 ou supérieur, Git, uv et Node.js. Node.js 22 ou supérieur permet d’exécuter le client des tests de navigateur. Pour reproduire les versions du fichier `uv.lock`, exécuter les commandes suivantes.
 
 ```bash
-uv sync --locked --extra dev --extra web --extra build
+uv sync --locked --extra dev --extra web --extra build --extra pdf --extra imaging
 uv run --frozen python -m DefFileGenerator.main --version
 git config core.hooksPath .githooks
 ```
 
-Le groupe `build` apporte PyInstaller pour les exécutables Windows. Activer ensuite le répertoire virtuel avec `source .venv/bin/activate` sous Linux ou macOS, ou `.\.venv\Scripts\Activate.ps1` dans PowerShell. Pour une installation modifiable avec pip, créer d’abord l’environnement avec `python -m venv .venv`, l’activer puis lancer `python -m pip install -e ".[dev,web,build]"`. Cette dernière méthode résout les versions selon les contraintes du projet.
+Le groupe `build` apporte PyInstaller pour les exécutables Windows. Les extras `pdf` et `imaging` couvrent `pdfplumber` (cartes constructeurs PDF) et Pillow (illustrations de câblage) ; le job sécurité CI reste sur `.[dev,web]` sans Pillow. Activer ensuite le répertoire virtuel avec `source .venv/bin/activate` sous Linux ou macOS, ou `.\.venv\Scripts\Activate.ps1` dans PowerShell. Pour une installation modifiable avec pip, créer d’abord l’environnement avec `python -m venv .venv`, l’activer puis lancer `python -m pip install -e ".[dev,web,build,pdf,imaging]"`. Cette dernière méthode résout les versions selon les contraintes du projet.
 
 ## Copie de travail légère
 

@@ -7,7 +7,7 @@
 Depuis la racine du dépôt, avec Python 3.11 ou plus récent et `uv`, installez les dépendances verrouillées. Activez ensuite l’environnement dans le terminal utilisé pour la suite.
 
 ```powershell
-uv sync --locked --extra web --extra dev --extra build
+uv sync --locked --extra web --extra dev --extra build --extra pdf --extra imaging
 .\.venv\Scripts\Activate.ps1
 deffilegen --version
 ```

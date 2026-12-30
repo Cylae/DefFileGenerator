@@ -34,13 +34,14 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: pyproject.toml
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install uv==0.13.1
           uv lock --check --offline
-          python -m pip install -e ".[dev,web]"
+          python -m pip install -e ".[dev,web,pdf,imaging]"
 
       - name: Run stress & catalog benchmarks
         run: python scripts/dev_actions.py stress --json-out build/benchmarks/stress_metrics.json

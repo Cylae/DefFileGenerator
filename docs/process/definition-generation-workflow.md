@@ -35,6 +35,17 @@ flowchart TD
 | Verified set | Verification | Publication | Independent reparse, `N + K` count and identity check, double-run manifest |
 | Failure | Any stage | [Debugging workflow](debugging-workflow.md) | Correlated diagnostic, preserved prior approved generation, zero partial release |
 
+## Implementation paths
+
+| Entry point | Handoff and limits |
+|---|---|
+| `def_gen.Generator` | Legacy generation can reach CSV and Classic rendering without constructing IR v3. |
+| `DefinitionCompiler.compile_file` and `compile_rows` | The compiler converts extracted rows and reconstructs IR from CSV. Validate the original evidence before this boundary. |
+| Discovery | `ir_from_canonical_model` adapts a canonical model. Check which exporter runs before assuming the adapter was used. |
+| Vendor engines | A curated map can bypass generic extraction. Require the same catalog and protocol checks on its outputs. |
+
+The public `core.ir` facade exposes the model, schema, ingestion and conversion APIs. For debugging, start in `ir_ingest.py` for row quarantine, `ir_models.py` for typed fields and `ir_adapters.py` for discovery conversions. Use [the domain guide](../../.agent/skills/deffilegen-domain-standards/SKILL.md) and [the survey](baseline-survey.md) to trace compatibility behavior.
+
 ## Handoffs and decisions
 
 1. **Acquire.** Follow the [research workflow](documentation-research-workflow.md). Bind the exact source SHA-256, revision and firmware scope to each document. Open only bounded, verified bytes. A filename, manufacturer match or marketing mention cannot establish the map.
@@ -188,3 +199,12 @@ Modbus_VariablesTables={
 At the starting checkout, enumerating tracked `production/**/*.csv` and `production/**/*.ini` with `git ls-files`, reading PM via a semicolon CSV reader, then counting Info3 base types U64, I64 and F64 gave 2,333 of 222,852 rows across 146 of 969 PM files. Of 969 Classic files, 146 had a skip comment identifying one of these types and none had a `# SPLIT64` comment. Compare the [ABB PM map](../../production/ABB/B21_B23_B24/WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv) and [ABB Classic map](../../production/ABB/B21_B23_B24/WebdynSun/MET_ABB_B21_B23_B24_Generic.ini) at 20480. Freeze these legacy bytes and classify changes separately.
 
 Stage 2 must compare the cost and fidelity of preserving typed evidence through lowering, pin supported subsets for Classic swaps, PM-only actions, variable-length types and SF references, and select atomic publication and deterministic coefficient formatting. It must also reconcile the official v5.05 `Action` table above with the repository's compatibility shorthand and `ALLOWED_ACTIONS` set, and decide whether strict paired approval rejects or neutralizes spreadsheet-formula triggers. Treat unproven combinations as unsupported. Existing split, dynamic-SF rejection and address-boundary cases in [the Classic tests](../../tests/test_webdynsun_ini.py) provide compatibility checks alongside independent specification vectors.
+
+## OPEN-S2 study items
+
+- Unify call sites so IR v3 is mandatory on all greenfield paths (survey §7).
+- Published addressing matrix (0/1/Modicon) per major vendor family.
+- Define how callers select compatibility output or strict splitting. Strict pairs must preserve every approved counter.
+- Quarantine manifest sidecar schema.
+- Benchmark harness inputs for Stage 2 architecture spikes.
+- Register-level provenance backfill for `legacy_unlinked` production CSVs.

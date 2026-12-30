@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kehua",
   "range": "SPI_100K-250K-B",
-  "updated_at": "2026-11-27T12:59:47+00:00",
+  "updated_at": "2026-12-30T09:08:55+00:00",
   "sources": [
     {
       "filename": "KEHUA SPI threephased series communication protocol.pdf",
@@ -29,11 +29,11 @@
     "WebdynSunPM/INV_Kehua_SPI_100K-250K-B_Generic.csv": {
       "file": "WebdynSunPM/INV_Kehua_SPI_100K-250K-B_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "140bb72f3f7da5c0735bb39c2b984a87186fbac47aa89a6aebb8f944a139c283",
-      "size_bytes": 14193,
+      "version": "1.0.4",
+      "sha256": "0f154961c89250beb5b5fd470fd52d83846a8bfd6c8284953745f4fa90c37a8c",
+      "size_bytes": 14256,
       "register_count": 238,
-      "updated_at": "2026-11-27T12:59:47+00:00",
+      "updated_at": "2026-12-30T09:08:55+00:00",
       "sources": [
         "KEHUA SPI threephased series communication protocol.pdf",
         "manual_SPI-B_Series_5k-20k.pdf",
@@ -66,17 +66,56 @@
             "SPI 50-60K monitoring protocol.pdf",
             "SPI-B (Central Inverter) Modbus Communication Protocol 002.pdf"
           ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "e5af056b05eab17e3b0f21e3052eb46794442295770c0a4ed8226b37eff51ea6",
+          "size_bytes": 14040,
+          "register_count": 238,
+          "updated_at": "2026-12-30T09:06:47+00:00",
+          "sources": [
+            "KEHUA SPI threephased series communication protocol.pdf",
+            "manual_SPI-B_Series_5k-20k.pdf",
+            "SPI 50-60K monitoring protocol.pdf",
+            "SPI-B (Central Inverter) Modbus Communication Protocol 002.pdf"
+          ]
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "d73fa48042e0febcec68802696ffb7b1e521d89342337fa43be2ba15a665281a",
+          "size_bytes": 14017,
+          "register_count": 238,
+          "updated_at": "2026-12-30T09:07:26+00:00",
+          "sources": [
+            "KEHUA SPI threephased series communication protocol.pdf",
+            "manual_SPI-B_Series_5k-20k.pdf",
+            "SPI 50-60K monitoring protocol.pdf",
+            "SPI-B (Central Inverter) Modbus Communication Protocol 002.pdf"
+          ]
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "0f154961c89250beb5b5fd470fd52d83846a8bfd6c8284953745f4fa90c37a8c",
+          "size_bytes": 14256,
+          "register_count": 238,
+          "updated_at": "2026-12-30T09:08:55+00:00",
+          "sources": [
+            "KEHUA SPI threephased series communication protocol.pdf",
+            "manual_SPI-B_Series_5k-20k.pdf",
+            "SPI 50-60K monitoring protocol.pdf",
+            "SPI-B (Central Inverter) Modbus Communication Protocol 002.pdf"
+          ]
         }
       ]
     },
     "WebdynSun/INV_Kehua_SPI_100K-250K-B_Generic.ini": {
       "file": "WebdynSun/INV_Kehua_SPI_100K-250K-B_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "6bfb640fb60cbf405721388537fa974f34f36a01b56b12cc1523bf35afe95e93",
-      "size_bytes": 11535,
+      "version": "1.0.2",
+      "sha256": "edcc87f5bea20852d9877ef05b6e5c102dc9fc72a37b530ee583c1c5b7763be0",
+      "size_bytes": 11620,
       "register_count": 238,
-      "updated_at": "2026-11-27T12:59:47+00:00",
+      "updated_at": "2026-12-30T09:06:47+00:00",
       "sources": [
         "KEHUA SPI threephased series communication protocol.pdf",
         "manual_SPI-B_Series_5k-20k.pdf",
@@ -103,6 +142,19 @@
           "size_bytes": 11535,
           "register_count": 238,
           "updated_at": "2026-11-27T12:59:47+00:00",
+          "sources": [
+            "KEHUA SPI threephased series communication protocol.pdf",
+            "manual_SPI-B_Series_5k-20k.pdf",
+            "SPI 50-60K monitoring protocol.pdf",
+            "SPI-B (Central Inverter) Modbus Communication Protocol 002.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "edcc87f5bea20852d9877ef05b6e5c102dc9fc72a37b530ee583c1c5b7763be0",
+          "size_bytes": 11620,
+          "register_count": 238,
+          "updated_at": "2026-12-30T09:06:47+00:00",
           "sources": [
             "KEHUA SPI threephased series communication protocol.pdf",
             "manual_SPI-B_Series_5k-20k.pdf",

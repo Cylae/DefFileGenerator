@@ -13,6 +13,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Keep legacy imports for the Modbus IR and virtual lab while validating register types and function codes during ingestion.
+- Route documentation checks through the catalog workflow and limit executable builds to relevant changes. See [CI workflows](docs/ci-workflows.md).
+- Include `unittest` in the frozen executable so GUI and discovery imports work at startup.
+- Install the `pdf` and `imaging` extras for PDF extraction and wiring diagrams.
 - Validate the bundled [range rules](docs/development.md#range-classification) before consolidation. Duplicate JSON keys, empty match conditions, invalid regular expressions, inconsistent prefix tables and unsafe folder names now stop loading.
 
 - **Phase 3: Web Studio v2 & Desktop GUI Parity (`11abe996`, `feat/v1.0.0`)**:

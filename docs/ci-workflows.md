@@ -1,6 +1,6 @@
 # GitHub Actions & Developer Workflows Guide
 
-DefFileGenerator runs **6 specialized GitHub Actions workflows** backed by one unified local command runner ([`scripts/dev_actions.py`](../scripts/dev_actions.py)) so every quality, catalog, security, benchmark, and release action executes identically locally and in CI.
+Nine workflows use [the local action runner](../scripts/dev_actions.py) and the [gatekeeper](../.autonomy/gatekeeper) to check code, documentation, catalog files and release artifacts.
 
 ---
 
@@ -8,12 +8,30 @@ DefFileGenerator runs **6 specialized GitHub Actions workflows** backed by one u
 
 | Workflow | File | Triggers | What It Verifies / Produces |
 |---|---|---|---|
-| **CI** | [`ci.yml`](../.github/workflows/ci.yml) | Push & PR to `main` | Python `3.11` / `3.12` / `3.13` / `3.14` Ubuntu matrix + Windows smoke + `uv lock --check --offline`: Ruff lint/format, Mypy, Bandit, CLI zero-warning startup, `repo-hygiene`, `docs-audit`, `governance-audit`, Production 5 Pillars, `build_web_frontend.py --check`, Web DOM parity, JS frontend contracts, wheel isolation smoke, full pytest + branch coverage (`>=75%`). |
-| **Security, CodeQL & Supply Chain** | [`security-and-codeql.yml`](../.github/workflows/security-and-codeql.yml) | Push/PR on code/deps/workflows, weekly Mon `05:00 UTC`, manual | `uv lock --check --offline`, Bandit (`DefFileGenerator`, `web`, `scripts`), `pip-audit` dependency CVE scan, workflow security hygiene guard, and GitHub CodeQL analysis (`python` & `javascript-typescript`). |
-| **On-Demand Catalog & Atlas Maintenance** | [`catalog-maintenance.yml`](../.github/workflows/catalog-maintenance.yml) | Manual (`workflow_dispatch`) | Runs `audit-and-duplicates-report`, `refresh-catalog`, or `refresh-wiring` (`uv lock --check --offline`). Uploads reports and generated range diagrams as workflow artifacts. A catalog refresh on `main` can optionally open a PR with the regenerated indexes (`open_pr=true`). |
+| **CI** | [`ci.yml`](../.github/workflows/ci.yml) | Push & PR to `main` except the paths listed below, manual | Clean-room on Python `3.12`, Ubuntu matrix `3.11` / `3.14`, Windows smoke. `3.11`: Ruff lint/format, Mypy, Bandit, `repo-hygiene`, `docs-audit`, `governance-audit`, `build_web_frontend.py --check`, Web DOM parity, JS frontend contracts, wheel isolation smoke, full pytest + branch coverage (`>=75%`). `3.14`: full pytest. Both run the CLI startup check, Production 5 Pillars, catalog verify, oracle and fuzz tests. |
+| **Catalog, Sources & Docs Integrity** | [`catalog-integrity.yml`](../.github/workflows/catalog-integrity.yml) | Push/PR on catalog/docs/scripts/autonomy, weekly Mon `04:00 UTC`, manual | Validates production CSV/INI pairs, archived source hashes, checked-in wiring plates, FoxESS/X7 layouts, catalog metadata, and documentation paths. Also runs review sign-off (push/PR), `ruff format --check`, `governance-audit`, and the workflow, gatekeeper and error-code contract tests. |
+| **Security, CodeQL & Supply Chain** | [`security-and-codeql.yml`](../.github/workflows/security-and-codeql.yml) | Push/PR on code/deps/workflows, weekly Mon `05:00 UTC`, manual | `uv lock --check --offline`, Bandit (`DefFileGenerator`, `web`, `scripts`), `pip-audit` dependency CVE scan, workflow security hygiene guard, and GitHub CodeQL analysis (`python` & `javascript-typescript`) on public repositories or with `CODEQL_ENABLED=true`. |
+| **PR Impact & Governance Check** | [`pr-assistant.yml`](../.github/workflows/pr-assistant.yml) | PR opened/synchronized/reopened on `main` touching `_version.py`, `pyproject.toml` or `production/` | Classifies touched domains, verifies `_version.py` <-> `pyproject.toml` parity, verifies companion `.ini` existence (`WebdynSun/<stem>.ini`) when `production/` CSVs change, and writes a structured Job Summary. |
+| **On-Demand Catalog & Atlas Maintenance** | [`catalog-maintenance.yml`](../.github/workflows/catalog-maintenance.yml) | Manual (`workflow_dispatch`) | Runs `audit-and-duplicates-report`, `refresh-catalog`, or `refresh-wiring`. Uploads reports and generated range diagrams as workflow artifacts. A catalog refresh on `main` can optionally open a PR with the regenerated indexes (`open_pr=true`). |
 | **Stress, Fuzz & Performance Benchmarks** | [`performance-and-stress.yml`](../.github/workflows/performance-and-stress.yml) | Weekly Sun `03:00 UTC`, manual (`quick`/`full`) | Runs torture, gigantic (5,000-row), and synthetic stress batteries + `SemanticValidator` (1k & 4k) and 5-Pillar peak-memory benchmarks + Dyness definition & core optimization tests. |
-| **Release Candidate & Version Bump** | [`release-prepare.yml`](../.github/workflows/release-prepare.yml) | Manual (`workflow_dispatch`) | Validates SemVer, optionally bumps version across `_version.py` & `pyproject.toml`, builds wheel + sdist + `SHA256SUMS.txt`, runs packaging/regression checks, uploads artifacts, and optionally opens `release/vX.Y.Z` PR (restricted to `main`). |
-| **Build Windows Executables** | [`build-exe.yml`](../.github/workflows/build-exe.yml) | Push to `main`, tags `v*`, manual (`all`/`gui`/`cli`) | Builds standalone Windows x64 `DefFileGenerator-GUI.exe` + `deffilegen.exe` + ZIP + `SHA256SUMS.txt`, runs smoke tests, and publishes a GitHub Release on `v*` tags. |
+| **Release Candidate & Version Bump** | [`release-prepare.yml`](../.github/workflows/release-prepare.yml) | Manual (`workflow_dispatch`) | Validates SemVer, optionally bumps version across `_version.py` & `pyproject.toml`, builds wheel + sdist + `SHA256SUMS.txt`, runs packaging/regression checks, uploads artifacts, and optionally opens a `release/vX.Y.Z` PR from a run on `main`. |
+| **Build Windows Executables** | [`build-exe.yml`](../.github/workflows/build-exe.yml) | Push to `main` touching build inputs, tags `v*`, manual (`all`/`gui`/`cli`) | Builds standalone Windows x64 `DefFileGenerator-GUI.exe` + `deffilegen.exe` + ZIP + `SHA256SUMS.txt`, runs smoke tests, and publishes a GitHub Release on `v*` tags. |
+| **Zero-Defect Hooks & CI Hygiene** | [`zero-defect-hygiene.yml`](../.github/workflows/zero-defect-hygiene.yml) | Push/PR on hooks/workflows/deps, manual | Checks Git hooks and workflow invariants (permissions, concurrency, timeouts, pinned refs). |
+
+### CI-minutes budget
+
+The project targets **2,000 Actions minutes per month** under [the CI budget rule](../AGENTS.md).
+
+- **Path filters.** `ci.yml` ignores `docs/**/*.md`, `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `PROGRESS.md`, `MANDATE.md`, `README.fr.md`, `.autonomy/challenge_ledger.json` and `.autonomy/state.json`. Any other changed file starts full CI. `README.md` is package metadata, so it always starts full CI. Every ignored path triggers `catalog-integrity.yml`, which runs the gates those files can affect. `tests/test_dev_actions_and_workflows.py` fails if an ignored path is uncovered, if an ignored file name is invalid on Windows, or if a test outside that workflow names one of these paths literally. When a test starts reading these files another way, add it to `catalog-integrity.yml`.
+- **Matrix.** `3.11` and `3.14` bound the supported range and `3.12` runs the full suite with coverage in clean-room. The only interpreter-specific branch in first-party code is `>= 3.12` in `range_consolidator.py`. Within the matrix, version-independent checks run once, on `3.11`, which matches the Ruff and Mypy target.
+- **Cancellation.** Read-only workflows cancel superseded runs. Workflows that write to the repository and tag builds keep running.
+- **Dependency checks.** Before each editable install, validate `uv.lock` with `uv lock --check --offline` using the pinned uv release. The security job audits `.[dev,web]`. Tests and builds include the optional `pdf` and `imaging` extras. The clean-room job installs from the lock file.
+- **Caching.** Dependency installs use the pip cache keyed on `pyproject.toml`. Clean-room stays uncached by design. `ci.yml` artifacts are kept 14 days.
+- **Builds.** `build-exe.yml` runs on `main` only when a build input changes. Tags always build. The smoke-test step stops after 5 minutes.
+- **CodeQL.** See [externally blocked findings](externally-blocked.md).
+- **Push discipline.** Batch a milestone locally and push once.
+
+On large changes, check the workflow list for missing runs and use manual dispatch where needed. A skipped workflow can leave required checks pending.
 
 ---
 

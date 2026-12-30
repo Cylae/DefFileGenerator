@@ -17,7 +17,10 @@ from DefFileGenerator.catalog_service import (  # noqa: E402
     resolve_companion_ini_path,
 )
 from DefFileGenerator.def_gen import Generator  # noqa: E402
-from DefFileGenerator.webdynsun_ini import render_webdynsun_ini_from_rows  # noqa: E402
+from DefFileGenerator.webdynsun_ini import (  # noqa: E402
+    render_webdynsun_ini_from_rows,
+    sanitize_ini_field,
+)
 from scripts.rebuild_definitions import _check_path, check_indexed_files  # noqa: E402
 
 
@@ -56,8 +59,8 @@ def reconcile(sunpm: str, classic: str) -> tuple[int, int]:
         expected[
             fc,
             address[0],
-            row[5].strip(),
-            row[9].strip(),
+            sanitize_ini_field(row[5]),
+            sanitize_ini_field(row[9]),
             action,
             action == 1 and fc in {1, 3},
             (address[1] + 1) // 2 if kind in {"STRING", "RAW"} else None,

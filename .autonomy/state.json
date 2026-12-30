@@ -1,7 +1,7 @@
 {
-  "phase": "IN_PROGRESS",
-  "branch": "refactor/clean-slate-overhaul",
-  "commit": "4d615b55",
+  "phase": "STAGE_1_PROCESS",
+  "branch": "integration/cursor-overhaul",
+  "commit": "2fc2815fb",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -15,7 +15,7 @@
   "facts": [
     "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 75%",
     "CLI, CustomTkinter and FastAPI share DefinitionCompiler, extraction, and core/semantics packages",
-    "969 certified CSV/INI pairs across 166 manufacturers in production/ (222,852 CSV data rows; avg QualityScorecard 82.32, 0 genuine ADDRESS_OVERLAP)",
+    "969 production CSV/INI pairs across 166 manufacturers, 222,933 CSV data rows (production/CATALOG.json)",
     "24 indexed Gill and IMT profiles use 17 distinct Classic INIs. All 993 equipment profiles have distinct wiring diagrams.",
     "624 SHA-256 archived source documents across 129 manufacturers in sources/MANIFEST.json (plus 37 explicitly classified unlinked legacy vendors = 166/166 vendors accounted for)",
     "295 per-manufacturer README_DOC.md provenance guides (129 in sources/ + 166 in production/)",
@@ -27,7 +27,8 @@
     "docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md",
     "docs/adr/0003-stack-and-toolchain-decision.md",
     "docs/adr/0004-v2-modular-clean-architecture.md",
-    "docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md"
+    "docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md",
+    "docs/adr/0006-sources-corpus-storage.md"
   ],
   "retries": {
     "repair-cc5d3599b34f": 1,
@@ -46,8 +47,19 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Run exhaustive one-by-one validation across all 969 production definitions (CSV/INI generation, 5-Pillar, loopback, rebuild pack), fix every discovered defect with regressions, then run the full repository gates and complete Stage 1-4 deliverables.",
+  "next_micro_task": "Verify the integration candidate and its CI before merging. Compare engineering/verified-pairs against the integrated IR and catalog before importing Stage 2 results.",
   "work_log": [
+    {
+      "done": "Reconciled the Cursor stack through 65fa18cc8 with overhaul 2fc2815fb. Preserved catalog repairs, IR quarantine, Classic label matching and optional dependency boundaries.",
+      "sources": [
+        "docs/PROGRESS.md",
+        "DefFileGenerator/core/ir_ingest.py",
+        "DefFileGenerator/virtual_lab/loopback_verify.py",
+        ".github/workflows/ci.yml"
+      ],
+      "commit": "merge: integrate Cursor module split and verification gates with the overhaul",
+      "date": "2026-12-30"
+    },
     {
       "done": "Validate bundled range rules before caching. All 969 catalog filenames retain their manufacturer and range. Verified 624 source hashes and updated both developer guides. Full pytest passed 5295 tests, 8 skipped, 83.52% combined coverage. The skipped browser test passed separately with Playwright 1.66.1.",
       "sources": [
@@ -240,6 +252,90 @@
       ],
       "commit": "fix(catalog): resync hardened Classic INIs and map sanitized loopback names",
       "date": "2026-12-30"
+    },
+    {
+      "done": "Lean CI for the 2,000 min/month Actions budget; budget rule in AGENTS.md and docs/PROGRESS.md; stopped excluding unittest in DefFileGenerator.spec.",
+      "sources": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/catalog-integrity.yml",
+        "DefFileGenerator.spec",
+        "AGENTS.md",
+        "docs/PROGRESS.md"
+      ],
+      "commit": "cursor/lean-ci-budget-248d",
+      "date": "2026-12-30"
+    },
+    {
+      "done": "Continuity handoff: docs/PROGRESS.md, docs/mandate/{MANDATE,MISSION_v9,README}, AGENTS/CLAUDE relaunch rules (English, RO share, one milestone/run).",
+      "sources": [
+        "docs/PROGRESS.md",
+        "docs/mandate/",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "MANDATE.md"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "done": "Installed 4-stage MANDATE (English). Wrapped #735 mandate+digests. Started Stage1: docs/process/{README,development,debugging,documentation-research,definition-generation}-workflow.md",
+      "sources": [
+        "MANDATE.md",
+        "docs/architecture.md",
+        "docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md",
+        "AGENTS.md"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91→176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
+      "sources": [
+        "MANDATE.md",
+        ".autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md",
+        "AGENTS.md",
+        "sources/Kehua",
+        "sources/GoodWe",
+        "sources/SAJ",
+        "sources/Socomec"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "done": "Support DEF_PM_R&D audit (134 CSV: 0 exact/72 fuzzy/62 missing; 0 pillars OK; Suivi pending HYXI/OTMETRIC/POLIER/…). CI trunk fixes: ruff format, mypy collision_index, deployment_warning frontend+contracts, Info4/Action docs, AGENTS trunk/zero-hack policy. Pillow CVE EXTERNALLY_BLOCKED (no 13.1.0 on PyPI).",
+      "sources": [
+        "/tmp/support_def/DEF_PM_R&D",
+        "Suivi_fichiers_def.xlsx",
+        ".scratch/support-def-crosscheck-2026-12-30.md",
+        "DefFileGenerator/webdynsun_ini.py",
+        "AGENTS.md"
+      ],
+      "commit": "c69d73ed",
+      "date": "2026-12-30"
+    },
+    {
+      "done": "Synced production/CATALOG.json Kehua SPI100 size_bytes (28160\to28618 and sibling 14017\to14256).",
+      "sources": [
+        "production/CATALOG.json",
+        "production/Kehua"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91\to176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
+      "sources": [
+        "MANDATE.md",
+        ".autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md",
+        "AGENTS.md",
+        "sources/Kehua",
+        "sources/GoodWe",
+        "sources/SAJ",
+        "sources/Socomec"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
     }
   ],
   "vendor_watch": {
@@ -303,8 +399,16 @@
         "target": "37 unlinked_legacy_vendors (Alan, AlroSolar, Anexo, AnswerDrives, Atersa, BlueSun, Bonfiglioli, ChauvinArnoux, EcoAdapt, EDMI, Gamesa, Generic, Hitachi, Hopewind, Inaccess, Intelec, INVT, Monichek, Nidec, OG, PowerElectronics, Riello, Robestec, Salgueirinha, Satcon, Secure, SESAutomation, Siebert, Sineng, SLEnergy, SNEF, Socorel, Tata, TMEIC, Trackso, Waaree, ZeverSolar)",
         "reason": "Explicitly classified in sources/MANIFEST.json (unlinked_legacy_vendors) & production/SOURCES.md: portal/NDA/support-restricted, proprietary OEM/customer tables, site-specific legacy profiles, generic baselines, or defunct/unreachable URLs; 0 unclassified vendors across all 164 production manufacturers."
       }
-    ]
+    ],
+    "support_def_pm_rd_2026_12_30": {
+      "status": "audited",
+      "support_csv": 134,
+      "exact": 0,
+      "fuzzy": 72,
+      "missing": 62,
+      "note": "Do not blind-import; normalize via DefFileGenerator. Request Protocoles/FileFormat + Equipementiers for Suivi pending."
+    }
   },
-  "commit_hash": "b8e0216c",
-  "updated_at": "2026-12-30T03:10:00+00:00"
+  "commit_hash": "2fc2815fb",
+  "updated_at": "2026-12-30T16:38:50+00:00"
 }

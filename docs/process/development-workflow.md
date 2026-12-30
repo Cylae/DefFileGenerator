@@ -69,7 +69,7 @@ Use a full checkout. Resolve Python from the selected environment and verify its
 
 ```sh
 git config core.hooksPath .githooks
-uv sync --locked --extra web --extra dev --extra build
+uv sync --locked --extra web --extra dev --extra build --extra pdf --extra imaging
 uv run --no-sync python .autonomy/gatekeeper --quick
 uv run --no-sync python scripts/dev_actions.py governance-audit
 uv run --no-sync python scripts/dev_actions.py docs-audit
@@ -81,7 +81,9 @@ uv run --no-sync python .autonomy/gatekeeper --full
 
 Check the exit code of each command before relying on its output. Run strict mypy on product modules, Ruff lint and format checks, Bandit, dependency integrity and advisory checks, JS bundle and DOM parity, independent catalog oracles and fuzz cases. Save coverage totals including covered and total branches. Require at least 75% with branch measurement and report branch-only coverage separately. Verify clean installation from sdist through wheel outside the checkout. Compare required assets with the PyInstaller spec, exercise entry points, and record untested OS and optional features. A passing package integrity check cannot replace a vulnerability scan.
 
-Local and CI setups must prove the same `uv.lock` digest and execute the same quality, catalog, security and test assertions; they may differ only in environment construction. The active CI `quality-and-tests` job validates the lock with `uv lock --check --offline`, installs `pip install -e ".[dev,web]"`, and runs the full pytest suite with `--cov-fail-under=75` on the Python 3.11–3.14 matrix with Node 22+. The `uv sync --locked --extra web --extra dev --extra build` sequence above is the local cold-room equivalent. Optional `gui`, `ocr` and `rtu` extras and OS-specific PyInstaller checks are recorded separately. Where a local hook checks a partial index against a defective historical commit, repair the baseline defect in its own commit instead of bypassing the hook.
+Use the [CI workflow map](../ci-workflows.md) for job versions and triggers. Full verification requires PDF extraction and PNG rendering. The core dependency audit uses `.[dev,web]` and does not cover those extras. Check optional dependencies separately before distributing builds that bundle them.
+
+Keep changes local until the milestone passes validation. Batch approved commits and their review ledger into a single push. Preserve the existing Git repository format when using worktrees. Never enable worktree-specific configuration or sparse checkout in linked worktrees.
 
 The executable LF-only POSIX hooks run `--staged` before commit and `--quick` before push. Run `python scripts/dev_actions.py repo-hygiene --staged` on the intended index. No hook bypasses. CI must use the same lock, interpreter matrix and assertions, with read-only permissions by default, minimal job-specific write grants, explicit timeouts and concurrency groups. Parse YAML, JSON and TOML, inspect expression interpolation in shell steps, pin actions to reviewed immutable revisions, and keep untrusted input in quoted environment variables. Never execute PR code in a privileged context. Match approval and merge to the reviewed commit. Record remote checks separately from local replay. **Baseline gap for Stage 2/3:** several workflows still use floating major action tags (`actions/checkout@v7`, `softprops/action-gh-release@v3`) and unpinned `pip-audit uv`; reconcile them against the immutable-revision requirement or record an explicit exception in the delivery report.
 
@@ -91,3 +93,9 @@ The executable LF-only POSIX hooks run `--staged` before commit and `--quick` be
 2. Keep version metadata, CLI, wheel and changelog consistent. Version incompatible public changes as breaking, backward-compatible additions as minor and fixes as patch. Identify the input corpus and target profile separately from the package version.
 3. On a committed candidate use `python .autonomy/gatekeeper --review-digest`. Require independent evidence for every active ledger entry tied to that digest. Commit the ledger alone. Historical approvals do not transfer. Recheck `--check signoff` then `--clean-room` from a clean disposable checkout. The cold runner updates tracked state after checking the candidate. Keep its reports attached to the original commit.
 4. Require the [generation checks](definition-generation-workflow.md), fresh CI, no open vetoes, no unresolved high or critical findings, and reviewed diffs before release. If a capability is unavailable, state that explicitly and keep the gate open. Do not tag a release, send artifacts externally or operate hardware on the strength of a local test.
+
+## OPEN-S2 study items
+
+- Compare isolation, replacement and supported version pins for dependencies without an upstream fix.
+- Whether `docs/fr/*` remains mirrored or English-only per mandate (translation lag risk).
+- Worktree automation vs Antigravity `go-git` constraints in CI agents.

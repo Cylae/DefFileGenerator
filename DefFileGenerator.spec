@@ -88,6 +88,13 @@ collected_hiddenimports = [
     "DefFileGenerator.core.compiler",
     "DefFileGenerator.core.csv_writer",
     "DefFileGenerator.core.ir",
+    "DefFileGenerator.core.ir_adapters",
+    "DefFileGenerator.core.ir_ingest",
+    "DefFileGenerator.core.ir_models",
+    "DefFileGenerator.core.ir_parse",
+    "DefFileGenerator.core.ir_schema",
+    "DefFileGenerator.core.ir_types",
+    "DefFileGenerator.core.ir_webdyn",
     "DefFileGenerator.core.models",
     "DefFileGenerator.core.protocol_intel",
     "DefFileGenerator.core.sanitization",
@@ -200,6 +207,19 @@ collected_hiddenimports = [
     "DefFileGenerator.virtual_lab.fault_injection",
     "DefFileGenerator.virtual_lab.live_prober",
     "DefFileGenerator.virtual_lab.modbus_sim",
+    "DefFileGenerator.virtual_lab.definition_pollers",
+    "DefFileGenerator.virtual_lab.live_constants",
+    "DefFileGenerator.virtual_lab.live_engine",
+    "DefFileGenerator.virtual_lab.live_errors",
+    "DefFileGenerator.virtual_lab.live_results",
+    "DefFileGenerator.virtual_lab.live_verify",
+    "DefFileGenerator.virtual_lab.loopback_verify",
+    "DefFileGenerator.virtual_lab.modbus_crc",
+    "DefFileGenerator.virtual_lab.modbus_transport",
+    "DefFileGenerator.virtual_lab.register_codec",
+    "DefFileGenerator.virtual_lab.sim_client",
+    "DefFileGenerator.virtual_lab.sim_self_test",
+    "DefFileGenerator.virtual_lab.sim_server",
     "DefFileGenerator.webdynsun_ini",
     "DefFileGenerator.wiring_illustrations",
     "tkinter",
@@ -245,7 +265,8 @@ datas_dedup = list({(src, dst): (src, dst) for src, dst in collected_datas}.valu
 binaries_dedup = list({(src, dst): (src, dst) for src, dst in collected_binaries}.values())
 hiddenimports_dedup = sorted(set(collected_hiddenimports))
 
-# Common exclusions to keep binary size lean and optimized
+# Common exclusions to keep binary size lean and optimized.
+# unittest stays bundled: gui_parts and discovery import unittest.mock at runtime.
 common_excludes = [
     "matplotlib",
     "scipy",
@@ -253,7 +274,6 @@ common_excludes = [
     "IPython",
     "pandas",
     "pytest",
-    "unittest",
     "sqlite3",
 ]
 

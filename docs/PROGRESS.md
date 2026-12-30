@@ -1,0 +1,107 @@
+# Continuity Progress Board
+
+> **Relaunch rule:** Read this file first on every run. Do not re-explore the whole repo unless a listed path is stale or a gate fails. Update this file at the end of every run.
+
+## Current focus
+
+| Field | Value |
+|-------|-------|
+| **Stage** | Stage 1 gate → stack is green and awaits merge |
+| **This-run milestone preference** | One small PR per run; merge when CI green |
+| **Active work branch tip** | See Open PRs below |
+| **Language** | English only (code, docs, commits, PRs, reports) |
+
+## Gate checklist
+
+### Stage 0 / Trunk wrap (PR #735)
+
+| Item | Status |
+|------|--------|
+| Support DEF / equip map fixes landed on branch | DONE |
+| Mission v9 + write-scope / English rules in AGENTS | DONE |
+| Zero-approximations evidence rule in AGENTS | DONE |
+| Catalog metadata matches Kehua SPI100 CSV after CRLF/STRING fix | DONE — sizes 28618 / 14256 (verified via catalog sync + paired-metadata test) |
+| Pillow `CVE-2026-137940` | **RESOLVED for core/security** — isolated to `[pdf]`/`[imaging]` extras (EXECUTED_PASS: `.[dev,web]` has no PIL; pip-audit clean) |
+| Required CI green on `cursor/trunk-green-ci-248d` | DONE — 13/13 checks passed on `390f8f41` |
+
+### Stage 1 — Process docs
+
+| Item | Status |
+|------|--------|
+| Four process workflows + README | DONE (#736) |
+| Dual-path / baseline survey / gate checklist | DONE (#736) |
+| Continuity board + mandate copies | DONE (#738) |
+| CI-minutes budget rule + lean CI | DONE on `cursor/lean-ci-budget-248d` (CI result: see the PR) |
+| Stage 1 PR CI green | DONE — 8/8 checks passed on #736 (`9768dac3`) and #738 (`6b72690d`) |
+| Merge #735→#736→#738 | PENDING — needs an owner-started turn or a manual merge |
+
+### Stage 2–4
+
+| Stage | Status |
+|-------|--------|
+| 2 Research / ADR | NOT STARTED |
+| 3 Full build | NOT STARTED |
+| 4 Final docs | NOT STARTED (strictly last) |
+
+## Done (recent)
+
+- Lean CI for the 2,000 min/month budget; CI-minutes budget rule in `AGENTS.md` §0.
+- Fixed `DefFileGenerator.spec` excluding `unittest` (frozen GUI crash).
+- Pillow root-cause isolation on #735 (no gate exception).
+- Clean-room red root cause fixed on #735: `cold()` syncs `--extra pdf --extra imaging` (CI: `ModuleNotFoundError: pdfplumber`; local EXECUTED_PASS extras regression).
+- Stage1 restacked; continuity restacked; clean-room digests re-pinned on tips.
+- AGENTS zero-approximations rule.
+
+## Next milestones (ordered)
+
+1. Merge #735 → #736 → #738 bottom-up (all green).
+2. Merge the lean CI PR when its checks pass.
+3. Open the Stage 2 branch from merged `main`.
+
+## Open PRs
+
+| PR | Branch | Base | Purpose | CI (last known) |
+|----|--------|------|---------|-----------------|
+| [#735](https://github.com/Cylae/DefFileGenerator/pull/735) | `cursor/trunk-green-ci-248d` | `main` | Trunk + Pillow isolation + clean-room extras | 13/13 passed on `390f8f41` |
+| [#736](https://github.com/Cylae/DefFileGenerator/pull/736) | `cursor/stage1-process-blueprint-248d` | `cursor/trunk-green-ci-248d` | Stage 1 process docs | 8/8 passed on `9768dac3` |
+| [#738](https://github.com/Cylae/DefFileGenerator/pull/738) | `cursor/continuity-progress-248d` | `cursor/stage1-process-blueprint-248d` | Continuity handoff | 8/8 passed on `6b72690d` |
+| [lean CI PR](https://github.com/Cylae/DefFileGenerator/pulls?q=is%3Apr+head%3Acursor%2Flean-ci-budget-248d) | `cursor/lean-ci-budget-248d` | `cursor/continuity-progress-248d` | Lean CI + budget rule | NOT_TESTED when written |
+
+## Blockers
+
+1. Merging #735 was refused by the merge tool because the turn was not started by the user. The owner must merge or confirm in a new turn.
+2. Stage 2+ waits for the Stage 1 stack merge.
+3. CodeQL is `EXTERNALLY_BLOCKED` once the repository is private ([details](externally-blocked.md)).
+
+## Share / external files needed (exact paths)
+
+| Need | Exact index / path | Why |
+|------|--------------------|-----|
+| Optional | `Polier\Modbus\Sources\MTRROGMOD Compteur électrique POLIER Table Modbus.pdf` | Polier meter map when/if expanding production |
+| Available (uploaded, RO) | `support_def.zip`, `vendor_proto_1-6.zip`, `equip_defs.zip` (+ `equipementiers_index.csv`) | Already used for discrepancy/equip audits |
+
+## Owner standing rules (summary)
+
+- English only; writes only in this repo; share read-only.
+- Zero approximations — verified evidence only (`AGENTS.md` §1).
+- No suppressions / force-push to `main`.
+
+### CI-minutes budget
+
+- The repository is going private on GitHub Free: **2,000 GitHub Actions minutes/month**.
+- Keep CI lean without weakening gates: path filters, `concurrency` cancel-in-progress, caching, no redundant matrix legs. See [`ci-workflows.md`](ci-workflows.md) and `AGENTS.md` §0.
+- Batch a milestone locally and push once. Do not push many tiny commits, and include this file's update in that same push.
+- If any tool loses repository access, report it. Never work around it.
+- Baseline before lean CI: run `52723808770` used 5,084 job-seconds. Cost after the change: NOT_TESTED until the first run finishes.
+
+### Latest run stamp
+
+```text
+Date/UTC: 2026-12-30
+Milestone done: lean CI + CI-minutes budget rule in AGENTS.md and docs/PROGRESS.md
+PRs: #735 #736 #738 + cursor/lean-ci-budget-248d
+CI: #735 #736 #738 all checks passed; lean CI NOT_TESTED when written
+Next: Merge #735→#736→#738, then the lean CI PR, then Stage 2
+Blockers: merge needs owner confirmation
+Share paths requested: none
+```

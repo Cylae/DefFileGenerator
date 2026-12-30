@@ -37,4 +37,6 @@ Les opérations synchrones de conversion et de validation passent par des fils d
 
 ## Automatisation GitHub Actions durcie
 
-Tous les workflows déclarent `permissions: contents: read` par défaut, vérifient `uv.lock` (`uv lock --check --offline`) et passent les variables de contexte (`github.ref`, `github.event.*`, `inputs.*`) par `env:` sous contrôle de `scripts/dev_actions.py security`.
+Les workflows accordent par défaut un accès en lecture au contenu du dépôt. Les tâches de maintenance et de publication demandent les droits supplémentaires nécessaires. Seules les exécutions sur `main` peuvent ouvrir une demande de maintenance ou de préparation de version. Les publications par étiquette exigent une revue indépendante.
+
+Les tâches vérifient `uv.lock` avant chaque installation en mode éditable. Lancer `python scripts/dev_actions.py security` pour contrôler les permissions, les expressions shell, les dépendances installées et l’hygiène du dépôt.
