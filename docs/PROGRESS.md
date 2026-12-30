@@ -69,18 +69,17 @@
 
 ## Next milestones (ordered)
 
-1. **Fix #735 catalog drift:** refresh `production/CATALOG.json` (+ VERSIONS) for Kehua SPI100 after CSV size change; push; confirm catalog job green.
-2. Re-record Pillow CVE as EXTERNALLY_BLOCKED in evidence (do not suppress pip-audit).
-3. Restack #736 onto updated #735 head; await CI; merge Stage 1 when green.
-4. Open Stage 2 branch `cursor/stage2-research-adr-248d` from merged Stage 1 tip.
+1. Confirm #735 catalog/clean-room/quality CI green (Pillow security job remains EXTERNALLY_BLOCKED — documented in `docs/externally-blocked.md`).
+2. Merge stack bottom-up when eligible: #735 → #736 → #738 (owner-approved; Pillow may need protection exception — do not suppress audit).
+3. Open Stage 2 branch `cursor/stage2-research-adr-248d` from merged tip.
 
 ## Open PRs
 
 | PR | Branch | Base | Purpose | CI (last known) |
 |----|--------|------|---------|-----------------|
-| [#735](https://github.com/Cylae/DefFileGenerator/pull/735) | `cursor/trunk-green-ci-248d` | `main` | Trunk green + map fixes + mission | Catalog FAIL; Security FAIL (Pillow CVE); other jobs mixed/in progress |
-| [#736](https://github.com/Cylae/DefFileGenerator/pull/736) | `cursor/stage1-process-blueprint-248d` | `cursor/trunk-green-ci-248d` | Stage 1 process docs | Stacked; restack after #735 catalog fix |
-| [#738](https://github.com/Cylae/DefFileGenerator/pull/738) | `cursor/continuity-progress-248d` | `cursor/trunk-green-ci-248d` (stack tip via #736) | Continuity handoff docs | Pushed; await CI |
+| [#735](https://github.com/Cylae/DefFileGenerator/pull/735) | `cursor/trunk-green-ci-248d` | `main` | Trunk green + map fixes + mission | Catalog sync pushed; CI re-running; Pillow EXTERNALLY_BLOCKED |
+| [#736](https://github.com/Cylae/DefFileGenerator/pull/736) | `cursor/stage1-process-blueprint-248d` | `cursor/trunk-green-ci-248d` | Stage 1 process docs | Restacked; CI re-running |
+| [#738](https://github.com/Cylae/DefFileGenerator/pull/738) | `cursor/continuity-progress-248d` | `cursor/stage1-process-blueprint-248d` | Continuity + Pillow evidence + Stage1 dual-path note | Restacked; CI re-running |
 
 ## Blockers
 
@@ -119,11 +118,11 @@ Share paths requested:
 ### Latest run stamp
 
 ```text
-Date/UTC: 2026-12-30 ~09:30Z
-Milestone done: Kehua CATALOG sync on #735; restack #736+#738
-PRs: #735 #736 #738
-CI: catalog fix pushed; Pillow still EXTERNALLY_BLOCKED (main too)
-Next: Confirm catalog CI green on #735
-Blockers: Pillow CVE only (external)
-Share paths requested: none new
+Date/UTC: 2026-12-30 ~09:35Z
+Milestone done: docs/externally-blocked.md (Pillow); Stage1 dual-path handoff; PROGRESS update
+PRs: #735 #736 #738 (Stage1 already on #736)
+CI: all three re-running after catalog sync; no new fails yet; Pillow will stay red
+Next: Merge stack when non-Pillow checks green (may need owner exception for security job)
+Blockers: Pillow CVE-2026-137940 EXTERNALLY_BLOCKED
+Share paths requested: none
 ```
