@@ -756,7 +756,9 @@ def test_dynamic_scale_is_diagnosed_in_legacy_and_blocks_complete_conversion(tmp
     assert target.read_bytes() == b"previous"
 
 
-@pytest.mark.parametrize(("order", "suffix"), [("ABCD", ""), ("CDAB", "_W"), ("BADC", "_B"), ("DCBA", "_WB")])
+@pytest.mark.parametrize(
+    ("order", "suffix"), [("ABCD", ""), ("CDAB", "_W"), ("BADC", "_B"), ("DCBA", "_WB")]
+)
 def test_split_info4_and_info3_orders_are_equivalent(order, suffix):
     row = ["1", "4", "65532", "I64", order, "Energy", "", "0.001", "-40", "Wh", "4"]
     expected = [*row[:3], "I64" + suffix, "", *row[5:]]
@@ -765,7 +767,9 @@ def test_split_info4_and_info3_orders_are_equivalent(order, suffix):
     assert (content, skipped) == render_webdynsun_ini_from_rows([expected], split_64bit=True)
 
 
-@pytest.mark.parametrize(("dtype", "order"), [("U64_B", "CDAB"), ("F32_W", "ABCD"), ("U32", "BADC"), ("F32", "DCBA")])
+@pytest.mark.parametrize(
+    ("dtype", "order"), [("U64_B", "CDAB"), ("F32_W", "ABCD"), ("U32", "BADC"), ("F32", "DCBA")]
+)
 def test_incompatible_info4_orders_never_silently_change_measurements(dtype, order):
     row = ["1", "3", "1", dtype, order, "Energy", "", "1", "0", "", "4"]
     for strict in (False, True):

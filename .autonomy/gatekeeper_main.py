@@ -313,6 +313,12 @@ class Run:
                 "dev",
                 "--extra",
                 "build",
+                # Full verification needs pdfplumber (vendor PDF maps) and Pillow
+                # (wiring wheel probe). Security CI stays on .[dev,web] without these.
+                "--extra",
+                "pdf",
+                "--extra",
+                "imaging",
                 "--python",
                 sys.executable,
             ],

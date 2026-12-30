@@ -358,7 +358,9 @@ def render_webdynsun_ini_from_rows(
                 or (canonical in {"U32", "I32", "F32"} and order in {"BADC", "DCBA"})
                 or (canonical == "STRING" and order != "ABCD")
             ):
-                skip(row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} with Info4 {order}")
+                skip(
+                    row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} with Info4 {order}"
+                )
                 continue
             dtype_u = ordered
         elif info4 and split_64bit:
@@ -422,10 +424,10 @@ def render_webdynsun_ini_from_rows(
         if split:
             split_name = name
             high, low = f"{split_name}_HI", f"{split_name}_LO"
-            suffix = row_num
+            collision_index = row_num
             while split_name in occupied or high in names or low in names:
-                split_name = f"{name}_{suffix}"
-                suffix += 1
+                split_name = f"{name}_{collision_index}"
+                collision_index += 1
                 high, low = f"{split_name}_HI", f"{split_name}_LO"
             occupied.update((split_name, high, low))
             names.update((split_name, high, low))

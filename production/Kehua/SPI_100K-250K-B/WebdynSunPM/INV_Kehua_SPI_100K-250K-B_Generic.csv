@@ -1,10 +1,10 @@
 Modbus;Inverter;Kehua;SPI_100K-250K-B Generic;;;;;;;
-1;3;10000;F32_W;;Manufacturer info_1;;1.000000;0.000000;;4
-2;3;10015;F32_W;;Model_1;;1.000000;0.000000;;4
-3;3;10025;F32_W;;Serial Number_1;;1.000000;0.000000;;4
+1;3;10000_30;STRING;;Manufacturer info;MANUFACTURER;1.000000;0.000000;;4
+2;3;10015_20;STRING;;Model;MODEL;1.000000;0.000000;;4
+3;3;10025_20;STRING;;Serial Number;SERIAL;1.000000;0.000000;;4
 4;3;10070;U16;;Device type_1;;1.000000;0.000000;;4
 5;3;10071;U16;;Protocol type_1;;1.000000;0.000000;;4
-6;3;10072;F32_W;;Protocol version_1;;1.000000;0.000000;;4
+6;3;10072_10;STRING;;Protocol version;;1.000000;0.000000;;4
 7;3;10077;U16;;Total PV array quantity_1;;1.000000;0.000000;;4
 8;3;10078;U16;;MPPT Number_1;;1.000000;0.000000;;4
 9;3;10079;U16;;Probation remaining_1;;1.000000;0.000000;hour;4
@@ -222,17 +222,17 @@ Modbus;Inverter;Kehua;SPI_100K-250K-B Generic;;;;;;;
 221;3;12500;U16;;Rated grid voltage;;1.000000;0.000000;V;4
 222;3;12501;U16;;Rated apparent power;;0.100000;0.000000;kVA;4
 223;3;12502;U16;;Rated power_1;;0.100000;0.000000;kW;4
-224;4;4800;F32_W;;Model;;1.000000;0.000000;;4
-225;4;4820;F32_W;;HMI software version;;1.000000;0.000000;;4
-226;4;4825;F32_W;;Serial Number;;1.000000;0.000000;;4
-227;4;4835;F32_W;;Version of control software 1;;1.000000;0.000000;;4
-228;4;4840;F32_W;;Version of control software 2;;1.000000;0.000000;;4
-229;4;4845;F32_W;;Version of control software 3;;1.000000;0.000000;;4
+224;4;4800_20;STRING;;Model;;1.000000;0.000000;;4
+225;4;4820_10;STRING;;HMI software version;;1.000000;0.000000;;4
+226;4;4825_20;STRING;;Serial Number;;1.000000;0.000000;;4
+227;4;4835_10;STRING;;Version of control software 1;;1.000000;0.000000;;4
+228;4;4840_10;STRING;;Version of control software 2;;1.000000;0.000000;;4
+229;4;4845_10;STRING;;Version of control software 3;;1.000000;0.000000;;4
 230;4;4850;U16;;Device type;;1.000000;0.000000;;4
 231;4;4851;U16;;MPPT Number;;1.000000;0.000000;;4
 232;4;4852;U16;;Protocol type;;1.000000;0.000000;;4
-233;4;4853;F32_W;;Protocol version;;1.000000;0.000000;;4
-234;4;4858;F32_W;;Manufacturer info;;1.000000;0.000000;;4
+233;4;4853_10;STRING;;Protocol version;;1.000000;0.000000;;4
+234;4;4858_30;STRING;;Manufacturer info;;1.000000;0.000000;;4
 235;4;4873;U16;;Total PV array quantity;;1.000000;0.000000;;4
 236;4;4874;U16;;Probation remaining;;1.000000;0.000000;;4
 237;4;5000;U16;;Inverter running status;;1.000000;0.000000;;4

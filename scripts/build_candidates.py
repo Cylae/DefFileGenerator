@@ -23,8 +23,11 @@ def main(out: Path | None = None) -> None:
         if not out.exists():
             stage.replace(out)
             return
-        stale = [p for p in out.rglob("*") if p.suffix.lower() in {".csv", ".ini"}
-                 and (p.parent != out or p.name not in expected)]
+        stale = [
+            p
+            for p in out.rglob("*")
+            if p.suffix.lower() in {".csv", ".ini"} and (p.parent != out or p.name not in expected)
+        ]
         if stale:
             raise ValueError(f"Unrelated definitions in trial directory: {stale}")
         for path in stage.iterdir():
@@ -242,7 +245,10 @@ def _write_profile(p: Path, cfg: CSVHeaderConfig, rows: list[dict[str, str]]) ->
         header, *data = csv.reader(stream, delimiter=";")
     fields = ("Info1", "Info2", "Info3", "Info4", "Name", "Tag", "CoefA", "CoefB", "Unit", "Action")
     expected = [[str(i), *(r[key] for key in fields)] for i, r in enumerate(rows, 1)]
-    if header != ["Modbus", cfg.category, cfg.manufacturer, cfg.model, *([""] * 7)] or data != expected:
+    if (
+        header != ["Modbus", cfg.category, cfg.manufacturer, cfg.model, *([""] * 7)]
+        or data != expected
+    ):
         raise ValueError(f"SunPM profile differs from source: {p.name}")
     check(p)
 

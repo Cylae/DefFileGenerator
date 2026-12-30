@@ -263,3 +263,20 @@ def test_digest_cannot_bypass_signoff(gate, monkeypatch):
     with pytest.raises(SystemExit) as exc:
         gate.main()
     assert exc.value.code == 2
+
+
+def test_clean_room_locked_deps_include_pdf_and_imaging(gate, tmp_path):
+    """Full verification needs [pdf]+[imaging]; security CI stays on .[dev,web] alone."""
+    seen: list[tuple[str, list[str]]] = []
+
+    def capture(self, name, cmd, *_args, **_kwargs):
+        seen.append((name, list(cmd)))
+        return False  # stop after first step
+
+    gate.Run.step = capture  # type: ignore[method-assign]
+    gate.Run("clean-room").cold(tmp_path)
+    assert seen, "cold() must invoke Locked dependencies"
+    name, cmd = seen[0]
+    assert name == "Locked dependencies"
+    extras = [cmd[i + 1] for i, token in enumerate(cmd) if token == "--extra"]
+    assert extras == ["web", "dev", "build", "pdf", "imaging"]
