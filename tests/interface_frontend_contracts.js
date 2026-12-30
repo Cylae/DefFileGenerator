@@ -305,16 +305,20 @@ async function main() {
     const sampleLibrary = [
         { filename: 'INV_Huawei_SUN2000.csv', category: 'Inverter', manufacturer: 'Huawei', model: 'SUN2000', size_kb: 12.5, pillars_valid: false },
         { filename: 'MET_ABB_B23.csv', category: 'Meter', manufacturer: 'ABB', model: 'B23', size_kb: 8.2,
-            source: 'definitions', relative_path: 'ABB/B23/WebdynSunPM/MET_ABB_B23.csv' }
+            source: 'definitions', relative_path: 'ABB/B23/WebdynSunPM/MET_ABB_B23.csv' },
+        { filename: 'COM_Sungrow_TI_20251013_Generic.csv', category: 'Logger', manufacturer: 'Sungrow', model: 'TI_20251013',
+            size_kb: 40.0, pillars_valid: true, deployment_warning: 'DO NOT DEPLOY - IEC 104 telemetry address 33303 in Modbus map' }
     ];
     app.context.fetch = async () => response(sampleLibrary);
     app.element('tabBtnLibrary').fire('click');
     // Allow promise tick
     await new Promise(r => setImmediate(r));
-    assert.equal(app.element('libraryCountBadge').textContent, '2 models');
-    assert.equal(app.element('libraryTableBody').children.length, 2);
+    assert.equal(app.element('libraryCountBadge').textContent, '3 models');
+    assert.equal(app.element('libraryTableBody').children.length, 3);
     assert.match(app.element('libraryTableBody').children[0].innerHTML, /5 Pillars Issues/);
     assert.doesNotMatch(app.element('libraryTableBody').children[1].innerHTML, /5 Pillars PASS/);
+    assert.match(app.element('libraryTableBody').children[2].innerHTML, /DO NOT DEPLOY/);
+    assert.doesNotMatch(app.element('libraryTableBody').children[2].innerHTML, /5 Pillars PASS/);
 
     // Search filter
     app.element('librarySearchInput').value = 'ABB';

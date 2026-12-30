@@ -14,6 +14,6 @@ Use a single context for Modbus definitions, with a root `GLOSSARY.md` when pres
 
 <!-- antigravity-worktreeconfig-guard -->
 ## Git & Worktree Constraints (Antigravity IDE Compatibility)
-- NEVER enable xtensions.worktreeConfig or set core.repositoryformatversion to 1.
-- NEVER use git config --worktree or git sparse-checkout inside worktrees (both re-enable xtensions.worktreeConfig, which breaks Antigravity's go-git backend).
+- NEVER enable extensions.worktreeConfig or set core.repositoryformatversion to 1.
+- NEVER use git config --worktree or git sparse-checkout inside worktrees (both re-enable extensions.worktreeConfig, which breaks Antigravity's go-git backend).
 - Always remove temporary worktrees via git worktree remove <path> and run git worktree prune before finishing a task.

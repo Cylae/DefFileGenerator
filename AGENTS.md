@@ -70,12 +70,13 @@ The coordinator must spawn the relevant project profiles from [.codex/agents](.c
   5. Manually rewrite the conflicted section whenever automatic resolution is ambiguous.
   6. Run the full test suite immediately after resolving conflicts and fix all regressions.
 
-### Branches and Pull Requests
-- Jules may use a temporary task branch when required by its execution model.
-- Keep each task focused on its own branch.
-- When the implementation is ready, publish the changes and create/update the pull request targeting the repository default branch (`main`).
-- Do not bypass branch protection. Do not force-push to the default branch.
-- Once all required checks pass, allow the repository's configured automatic merge mechanism to perform the merge.
+### Trunk, commits, and pull requests
+- Default trunk is `main`. Prefer trunk-based work: small verified commits on the active branch, `git pull --rebase origin main`, then push. Never `git push --force` to `main`.
+- When the execution environment requires a task branch, open or update a pull request targeting `main` and do not bypass branch protection.
+- After every verified atomic milestone: validate, stage only clean source files, Conventional Commit, rebase onto `origin/main`, then push.
+- Before every push, the full configured build, static analysis, test, and CI gates must pass. Never suppress errors (`type: ignore`, `noqa`, `eslint-disable`, skipped tests) or weaken quality gates.
+- Resolve conflicts by understanding both intents, preserving architecture and contracts, merging compatible changes or keeping the newer non-regressing side, or rewriting the section. Never blindly accept both, ours, or theirs.
+- Remove merged temporary worktrees and branches immediately after the trunk is green.
 
 ---
 
@@ -133,6 +134,6 @@ No task is complete until verified against the final code state:
 
 <!-- antigravity-worktreeconfig-guard -->
 ## Git & Worktree Constraints (Antigravity IDE Compatibility)
-- NEVER enable xtensions.worktreeConfig or set core.repositoryformatversion to 1.
-- NEVER use git config --worktree or git sparse-checkout inside worktrees (both re-enable xtensions.worktreeConfig, which breaks Antigravity's go-git backend).
+- NEVER enable extensions.worktreeConfig or set core.repositoryformatversion to 1.
+- NEVER use git config --worktree or git sparse-checkout inside worktrees (both re-enable extensions.worktreeConfig, which breaks Antigravity's go-git backend).
 - Always remove temporary worktrees via git worktree remove <path> and run git worktree prune before finishing a task.
