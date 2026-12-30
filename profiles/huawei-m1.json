@@ -1,0 +1,467 @@
+{
+  "version": 1,
+  "manufacturer": "Huawei",
+  "model": "SUN2000-10KTL-M1",
+  "category": "Inverter",
+  "transport": "TCP",
+  "sources": {
+    "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98": {
+      "size_bytes": 1382385,
+      "origin": "SRC-HUA-030",
+      "relative_path": "sources/Huawei/SUN2000MA_V100R001C00_ModbusInterfaceDefinitions_issue08_2024.pdf",
+      "publisher": "Huawei Digital Power Technologies Co., Ltd.",
+      "title": "SUN2000MA Modbus Interface Definitions",
+      "revision": "SUN2000MA Issue 08",
+      "role": "primary_spec",
+      "media_type": "application/pdf",
+      "language": "en",
+      "rights": "Manufacturer copyright. Local reference only.",
+      "published": "2024-07-04",
+      "authority": 1,
+      "applicability": [
+        {
+          "manufacturer": "Huawei",
+          "model": "SUN2000-10KTL-M1",
+          "hardware": "Model ID 429",
+          "firmware": "SUN2000MA V100R001C00",
+          "options": "Inverter identification and PV counts",
+          "transport": "TCP"
+        }
+      ]
+    }
+  },
+  "points": [
+    {
+      "id": "model_id",
+      "name": "Model ID",
+      "fc": 3,
+      "address": "30070",
+      "basis": "pdu",
+      "kind": "U16",
+      "order": "ABCD",
+      "gain": "1",
+      "divisor": "1",
+      "offset": "0",
+      "unit": "",
+      "tag": "",
+      "action": 4,
+      "write_fc": null,
+      "count": 1,
+      "sentinels": [],
+      "provenance": {
+        "evidence": [
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 8,
+            "sheet": null,
+            "table": 1,
+            "row": 5,
+            "locator": "Printed p. 3, supported models, columns 1-3, model ID 429",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 13,
+            "sheet": null,
+            "table": 1,
+            "row": 6,
+            "locator": "Printed p. 8, table 2-1, U16, columns 1-2",
+            "fields": [
+              "kind"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 14,
+            "sheet": null,
+            "table": 1,
+            "row": 6,
+            "locator": "Printed p. 9, table 2-1 continued, RO, columns 1-2",
+            "fields": [
+              "write_fc"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 15,
+            "sheet": null,
+            "table": 1,
+            "row": 5,
+            "locator": "Printed p. 10, table 3-1, signal 4, columns 1-8. Raw identity with no listed sentinel. Untagged instantaneous read.",
+            "fields": [
+              "action",
+              "address",
+              "count",
+              "divisor",
+              "gain",
+              "id",
+              "kind",
+              "name",
+              "offset",
+              "sentinels",
+              "tag",
+              "unit",
+              "write_fc"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 120,
+            "sheet": null,
+            "table": 1,
+            "row": 9,
+            "locator": "Printed p. 115, query request, function code, data column",
+            "fields": [
+              "fc"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 120,
+            "sheet": null,
+            "table": 1,
+            "row": 10,
+            "locator": "Printed p. 115, query request, register address 32306 high byte, data column",
+            "fields": [
+              "basis",
+              "order"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 120,
+            "sheet": null,
+            "table": 1,
+            "row": 11,
+            "locator": "Printed p. 115, query request, register address 32306 low byte, data column",
+            "fields": [
+              "basis",
+              "order"
+            ]
+          }
+        ],
+        "extractor": "pdfplumber",
+        "extractor_version": "0.11.10",
+        "method": "reviewed-transcription",
+        "confidence": {
+          "action": 1.0,
+          "address": 1.0,
+          "basis": 1.0,
+          "count": 1.0,
+          "divisor": 1.0,
+          "fc": 1.0,
+          "gain": 1.0,
+          "id": 1.0,
+          "kind": 1.0,
+          "name": 1.0,
+          "offset": 1.0,
+          "order": 1.0,
+          "sentinels": 1.0,
+          "tag": 1.0,
+          "unit": 1.0,
+          "write_fc": 1.0
+        },
+        "needs_review": false,
+        "raw_quote": null,
+        "review_ref": "docs/analysis/case-studies.md#huawei-inverter-decimal-addresses-that-resemble-plc-numbers"
+      }
+    },
+    {
+      "id": "pv_strings",
+      "name": "Number of PV strings",
+      "fc": 3,
+      "address": "30071",
+      "basis": "pdu",
+      "kind": "U16",
+      "order": "ABCD",
+      "gain": "1",
+      "divisor": "1",
+      "offset": "0",
+      "unit": "",
+      "tag": "",
+      "action": 4,
+      "write_fc": null,
+      "count": 1,
+      "sentinels": [],
+      "provenance": {
+        "evidence": [
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 8,
+            "sheet": null,
+            "table": 1,
+            "row": 5,
+            "locator": "Printed p. 3, supported models, columns 1-3, model ID 429",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 13,
+            "sheet": null,
+            "table": 1,
+            "row": 6,
+            "locator": "Printed p. 8, table 2-1, U16, columns 1-2",
+            "fields": [
+              "kind"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 14,
+            "sheet": null,
+            "table": 1,
+            "row": 6,
+            "locator": "Printed p. 9, table 2-1 continued, RO, columns 1-2",
+            "fields": [
+              "write_fc"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 15,
+            "sheet": null,
+            "table": 1,
+            "row": 6,
+            "locator": "Printed p. 10, table 3-1, signal 5, columns 1-8. Raw identity with no listed sentinel. Untagged instantaneous read.",
+            "fields": [
+              "action",
+              "address",
+              "count",
+              "divisor",
+              "gain",
+              "id",
+              "kind",
+              "name",
+              "offset",
+              "sentinels",
+              "tag",
+              "unit",
+              "write_fc"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 120,
+            "sheet": null,
+            "table": 1,
+            "row": 9,
+            "locator": "Printed p. 115, query request, function code, data column",
+            "fields": [
+              "fc"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 120,
+            "sheet": null,
+            "table": 1,
+            "row": 10,
+            "locator": "Printed p. 115, query request, register address 32306 high byte, data column",
+            "fields": [
+              "basis",
+              "order"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 120,
+            "sheet": null,
+            "table": 1,
+            "row": 11,
+            "locator": "Printed p. 115, query request, register address 32306 low byte, data column",
+            "fields": [
+              "basis",
+              "order"
+            ]
+          }
+        ],
+        "extractor": "pdfplumber",
+        "extractor_version": "0.11.10",
+        "method": "reviewed-transcription",
+        "confidence": {
+          "action": 1.0,
+          "address": 1.0,
+          "basis": 1.0,
+          "count": 1.0,
+          "divisor": 1.0,
+          "fc": 1.0,
+          "gain": 1.0,
+          "id": 1.0,
+          "kind": 1.0,
+          "name": 1.0,
+          "offset": 1.0,
+          "order": 1.0,
+          "sentinels": 1.0,
+          "tag": 1.0,
+          "unit": 1.0,
+          "write_fc": 1.0
+        },
+        "needs_review": false,
+        "raw_quote": null,
+        "review_ref": "docs/analysis/case-studies.md#huawei-inverter-decimal-addresses-that-resemble-plc-numbers"
+      }
+    },
+    {
+      "id": "mpp_trackers",
+      "name": "Number of MPP trackers",
+      "fc": 3,
+      "address": "30072",
+      "basis": "pdu",
+      "kind": "U16",
+      "order": "ABCD",
+      "gain": "1",
+      "divisor": "1",
+      "offset": "0",
+      "unit": "",
+      "tag": "",
+      "action": 4,
+      "write_fc": null,
+      "count": 1,
+      "sentinels": [],
+      "provenance": {
+        "evidence": [
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 8,
+            "sheet": null,
+            "table": 1,
+            "row": 5,
+            "locator": "Printed p. 3, supported models, columns 1-3, model ID 429",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 13,
+            "sheet": null,
+            "table": 1,
+            "row": 6,
+            "locator": "Printed p. 8, table 2-1, U16, columns 1-2",
+            "fields": [
+              "kind"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 14,
+            "sheet": null,
+            "table": 1,
+            "row": 6,
+            "locator": "Printed p. 9, table 2-1 continued, RO, columns 1-2",
+            "fields": [
+              "write_fc"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 15,
+            "sheet": null,
+            "table": 1,
+            "row": 7,
+            "locator": "Printed p. 10, table 3-1, signal 6, columns 1-8. Raw identity with no listed sentinel. Untagged instantaneous read.",
+            "fields": [
+              "action",
+              "address",
+              "count",
+              "divisor",
+              "gain",
+              "id",
+              "kind",
+              "name",
+              "offset",
+              "sentinels",
+              "tag",
+              "unit",
+              "write_fc"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 120,
+            "sheet": null,
+            "table": 1,
+            "row": 9,
+            "locator": "Printed p. 115, query request, function code, data column",
+            "fields": [
+              "fc"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 120,
+            "sheet": null,
+            "table": 1,
+            "row": 10,
+            "locator": "Printed p. 115, query request, register address 32306 high byte, data column",
+            "fields": [
+              "basis",
+              "order"
+            ]
+          },
+          {
+            "sha256": "27493fbbeb0eec03cc195c5ae20df77ad3db907d782e2289c1541e0f48c5da98",
+            "revision": "SUN2000MA Issue 08",
+            "page": 120,
+            "sheet": null,
+            "table": 1,
+            "row": 11,
+            "locator": "Printed p. 115, query request, register address 32306 low byte, data column",
+            "fields": [
+              "basis",
+              "order"
+            ]
+          }
+        ],
+        "extractor": "pdfplumber",
+        "extractor_version": "0.11.10",
+        "method": "reviewed-transcription",
+        "confidence": {
+          "action": 1.0,
+          "address": 1.0,
+          "basis": 1.0,
+          "count": 1.0,
+          "divisor": 1.0,
+          "fc": 1.0,
+          "gain": 1.0,
+          "id": 1.0,
+          "kind": 1.0,
+          "name": 1.0,
+          "offset": 1.0,
+          "order": 1.0,
+          "sentinels": 1.0,
+          "tag": 1.0,
+          "unit": 1.0,
+          "write_fc": 1.0
+        },
+        "needs_review": false,
+        "raw_quote": null,
+        "review_ref": "docs/analysis/case-studies.md#huawei-inverter-decimal-addresses-that-resemble-plc-numbers"
+      }
+    }
+  ]
+}

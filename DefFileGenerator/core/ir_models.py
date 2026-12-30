@@ -293,6 +293,20 @@ class IRModel(BaseModel):
     quality_scorecard: dict[str, Any] | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
 
+    def gateway_blocker(self) -> str | None:
+        """Reject unresolved inputs before either gateway sees a partial register list."""
+        if self.unresolved_rows:
+            return "Resolve all quarantined rows before gateway export."
+        for register in self.registers:
+            source = register.source_fact
+            if register.disposition != "VALIDATED" or (
+                source and (source.needs_review or source.is_ocr)
+            ):
+                return "A source row requires independent review before gateway export."
+            if register.scale_factor_ref:
+                return "Resolve the device scale factor before gateway export."
+        return None
+
     def to_json(self, *, indent: int = 2) -> str:
         """Serialize deterministically to Canonical IR v3 JSON."""
         return json.dumps(

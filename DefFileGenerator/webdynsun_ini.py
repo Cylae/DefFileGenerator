@@ -301,6 +301,7 @@ def render_webdynsun_ini_from_rows(
     rows: list[list[str]],
     *,
     split_64bit: bool = False,
+    compiler_layout: bool = False,
     diagnostics: list[dict[str, Any]] | None = None,
     max_gap: int = 0,
     max_read_regs: int = MAX_WEBDYNSUN_READ_REGS,
@@ -320,6 +321,38 @@ def render_webdynsun_ini_from_rows(
         raise ValueError(
             f"max_read_regs must be in 1..{MAX_WEBDYNSUN_REQUEST_REGS}, got {max_read_regs}"
         )
+
+    expected_splits = sum(
+        1 for row in rows if len(row) == 11 and _TYPE64.fullmatch(row[3].strip().upper())
+    )
+    if compiler_layout:
+        if expected_splits and not split_64bit:
+            raise ValueError("Classic conversion incomplete. Enable 64-bit splitting.")
+        if any(
+            len(row) > 3 and row[3].strip().upper() in UNREPRESENTABLE_CLASSIC_SWAPS for row in rows
+        ):
+            raise ValueError(
+                "Classic INI cannot represent non-native 16/32-bit byte swaps without data corruption"
+            )
+        if (
+            not expected_splits
+            and split_64bit
+            and any(
+                len(row) == 11
+                and (row[3] in ("I8", "U8") or (row[3] == "BITS" and row[1] in ("3", "4")))
+                for row in rows
+            )
+        ):
+            if diagnostics is not None:
+                diagnostics.append(
+                    {
+                        "line": 0,
+                        "code": "INI_FALLBACK_NO_SPLIT64",
+                        "field": "ini",
+                        "message": "Using legacy byte or bit selection on a map without counters.",
+                    }
+                )
+            split_64bit = False
 
     parsed_vars: list[_SunVar] = []
     skipped: list[str] = []
@@ -380,11 +413,21 @@ def render_webdynsun_ini_from_rows(
             continue
         name = sanitize_ini_field(cols[5]) or f"Var_{row_num}"
         split = bool(split_64bit and _TYPE64.fullmatch(dtype_u) and fc in {3, 4})
+        if compiler_layout and info4 and order not in VALID_BYTE_ORDERS:
+            raise ValueError("Classic conversion incomplete. Resolve the scale reference first.")
+        if compiler_layout and dtype_u == "BITS" and fc in {1, 2} and raw_addr.endswith("_0_16"):
+            # IR v3 historically encoded a scalar coil with the default word mask.
+            raw_addr = raw_addr.removesuffix("_0_16") + "_0_1"
         if (
             split_64bit
             and not split
             and (
-                "_" in dtype_u
+                (
+                    "_" in dtype_u
+                    and not (
+                        compiler_layout and dtype_u in {"F32_W", "I32_W", "U32_W", "U16_B", "I16_B"}
+                    )
+                )
                 or dtype_u in {"I8", "U8"}
                 or (dtype_u == "BITS" and (fc not in {1, 2} or not raw_addr.endswith("_0_1")))
             )
@@ -659,7 +702,10 @@ def render_webdynsun_ini_from_rows(
         + ("\n".join(variables_lines) + "\n" if variables_lines else "")
         + "}\n"
     )
-    return content.replace("\r\n", "\n").replace("\n", "\r\n"), skipped
+    content = content.replace("\r\n", "\n").replace("\n", "\r\n")
+    if compiler_layout and (skipped or len(read_split_metadata(content)) != expected_splits):
+        raise ValueError("Classic conversion incomplete. Check skipped layouts and split records.")
+    return content, skipped
 
 
 def analyze_webdynsun_ini(ini_text: str) -> dict[str, Any]:
@@ -746,6 +792,7 @@ def convert_sunpm_csv_to_webdynsun_ini(
     ini_path: Path,
     *,
     split_64bit: bool = False,
+    compiler_layout: bool = False,
     diagnostics: list[dict[str, Any]] | None = None,
     optimize: bool = False,
     max_gap: int | None = None,
@@ -784,6 +831,7 @@ def convert_sunpm_csv_to_webdynsun_ini(
     content, skipped = render_webdynsun_ini_from_rows(
         data_rows,
         split_64bit=split_64bit,
+        compiler_layout=compiler_layout,
         diagnostics=diagnostics,
         max_gap=eff_max_gap,
         max_read_regs=eff_max_read,
