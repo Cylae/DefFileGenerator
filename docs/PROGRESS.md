@@ -21,7 +21,7 @@
 | Mission v9 + write-scope / English rules in AGENTS | DONE |
 | Catalog metadata matches Kehua SPI100 CSV after CRLF/STRING fix | DONE — `CATALOG.json` synced (28618 / 14256); await CI |
 | pip-audit Pillow `CVE-2026-137940` | **EXTERNALLY_BLOCKED** — no fix version; same failure on `main` |
-| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS** (catalog fix pushed; Pillow still red) |
+| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS** — catalog PASS; clean-room digest re-pin pushed; Pillow still red |
 
 ### Stage 1 — Process docs
 
@@ -118,11 +118,11 @@ Share paths requested:
 ### Latest run stamp
 
 ```text
-Date/UTC: 2026-12-30 ~09:35Z
-Milestone done: docs/externally-blocked.md (Pillow); Stage1 dual-path handoff; PROGRESS update
-PRs: #735 #736 #738 (Stage1 already on #736)
-CI: all three re-running after catalog sync; no new fails yet; Pillow will stay red
-Next: Merge stack when non-Pillow checks green (may need owner exception for security job)
-Blockers: Pillow CVE-2026-137940 EXTERNALLY_BLOCKED
+Date/UTC: 2026-12-30 ~09:40Z
+Milestone done: Pillow evidence doc; Stage1 dual-path; Kehua catalog PASS; ledger digest re-pin; restack
+PRs: #735 #736 #738 — not merged yet (CI re-running; Pillow remains red by policy)
+CI: catalog PASS on #735; clean-room was digest-stale → re-pinned; Pillow EXTERNALLY_BLOCKED
+Next: Merge #735→#736→#738 when non-Pillow checks green (security exception may be required)
+Blockers: Pillow CVE-2026-137940 (documented, not suppressed)
 Share paths requested: none
 ```
