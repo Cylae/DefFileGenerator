@@ -1,0 +1,35 @@
+# Externally blocked / supply-chain findings
+
+Honest evidence log. Do **not** suppress audits (`--ignore-vuln`, skipped tests, weakened assertions).
+
+## Pillow `CVE-2026-137940`
+
+| Field | Value |
+|-------|-------|
+| **Prior status** | `EXTERNALLY_BLOCKED` (no fixed PyPI release; latest checked = 13.0.0) |
+| **Current status** | **RESOLVED for core/security install** via dependency isolation (2026-12-30) — verified |
+| **Root-cause route** | Owner: no gate exception. Remove from audited core set. |
+| **Change** | Core deps: `pdfminer.six` + `pypdfium2` (no Pillow). Optional extras: `[pdf]` → `pdfplumber` (pulls Pillow), `[imaging]` → `pillow>=13.0.0`. GUI/OCR extras include Pillow. |
+| **Security job install** | `pip install -e ".[dev,web]"` — must not install Pillow |
+| **Quality/CI install** | `pip install -e ".[dev,web,pdf,imaging]"` — Pillow allowed for PDF/wiring tests |
+| **First-party ImageMath use** | None (wiring uses `Image`/`ImageDraw`/`ImageFont` only, behind `[imaging]`) |
+
+### Verified evidence (EXECUTED_PASS)
+
+```text
+# Isolated env: uv pip install -e ".[dev,web]" then:
+# PIL find_spec → None
+# pip-audit → "No known vulnerabilities found"
+# wiring render without Pillow → RuntimeError asking for [imaging]
+```
+
+### Exit / reopen criteria
+
+- If a future core dependency reintroduces Pillow without a fixed release, reopen as `EXTERNALLY_BLOCKED`.
+- If PyPI ships a fixed Pillow, prefer pinning that version inside `[imaging]`/`[pdf]` consumers.
+
+## Related
+
+- `pyproject.toml` optional-dependencies `[pdf]`, `[imaging]`
+- `DefFileGenerator/wiring_illustrations.py` → `_require_imaging()`
+- Continuity board: `docs/PROGRESS.md` (PR #738 when present)

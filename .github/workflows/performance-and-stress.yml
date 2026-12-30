@@ -38,7 +38,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev,web]"
+          python -m pip install -e ".[dev,web,pdf,imaging]"
 
       - name: Run stress & catalog benchmarks
         run: python scripts/dev_actions.py stress --json-out build/benchmarks/stress_metrics.json

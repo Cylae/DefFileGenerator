@@ -16,17 +16,27 @@ dependencies = [
   "httpx>=0.27",
   "lxml>=4.9",
   "openpyxl>=3.1",
-  "pdfplumber>=0.10",
-  "pillow>=13.0.0",
+  # PDF text/tables: pdfminer + pypdfium2. pdfplumber (and Pillow) are optional — see [pdf]/[imaging].
+  "pdfminer.six>=20231228",
+  "pypdfium2>=5.15.2",
   "pydantic>=2",
   "PyYAML>=6.0",
   "xlrd>=2.0.2",
 ]
 
 [project.optional-dependencies]
+# Full pdfplumber extractor (declares Pillow). Install for PDF definition generation.
+pdf = [
+  "pdfplumber>=0.10",
+]
+# PNG wiring plates + ImageTk previews. Not required for core CSV/INI compile.
+imaging = [
+  "pillow>=13.0.0",
+]
 gui = [
   "customtkinter>=6.0",
   "darkdetect>=0.8",
+  "pillow>=13.0.0",
 ]
 web = [
   "fastapi>=0.110",
@@ -35,6 +45,8 @@ web = [
 ]
 ocr = [
   "pytesseract>=0.3.10",
+  "pdfplumber>=0.10",
+  "pillow>=13.0.0",
 ]
 rtu = [
   "pyserial>=3.5",
@@ -188,6 +200,7 @@ directory = "htmlcov"
 [tool.uv]
 constraint-dependencies = [
   "certifi>=2026.10.18",
-  "pillow>=13.0.0",
   "setuptools>=84.2.1",
 ]
+# When [imaging]/[pdf] extras install Pillow, keep a floor; core install must not pull it.
+# (No patched CVE release on PyPI as of 2026-12-30 — isolation is the root-cause route.)

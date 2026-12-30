@@ -15,8 +15,6 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 from typing import Any
 
-from PIL import Image
-
 from DefFileGenerator.io_utils import staged_bytes_output
 from DefFileGenerator.project_layout import PROJECT_LAYOUT
 from DefFileGenerator.wiring_illustrations import (
@@ -44,11 +42,14 @@ try:
 except ImportError:
     pass
 
+Image: Any = None
 HAS_IMAGETK = False
 ImageTk: Any = None
 try:
+    from PIL import Image as _Image
     from PIL import ImageTk as _ImageTk
 
+    Image = _Image
     ImageTk = _ImageTk
     HAS_IMAGETK = True
 except ImportError:

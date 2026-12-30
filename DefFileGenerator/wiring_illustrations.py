@@ -16,12 +16,36 @@ import textwrap
 from functools import lru_cache
 from itertools import islice
 from pathlib import Path
-
-from PIL import Image, ImageDraw, ImageFont
-from PIL.PngImagePlugin import PngInfo
+from typing import Any
 
 from DefFileGenerator.catalog_service import resolve_companion_ini_path
 from DefFileGenerator.io_utils import staged_bytes_output
+
+Image: Any = None
+ImageDraw: Any = None
+ImageFont: Any = None
+PngInfo: Any = None
+
+
+def _require_imaging() -> None:
+    """Load Pillow on demand. Core installs omit Pillow (CVE isolation)."""
+    global Image, ImageDraw, ImageFont, PngInfo
+    if Image is not None:
+        return
+    try:
+        from PIL import Image as _Image
+        from PIL import ImageDraw as _ImageDraw
+        from PIL import ImageFont as _ImageFont
+        from PIL.PngImagePlugin import PngInfo as _PngInfo
+    except ImportError as exc:  # pragma: no cover - exercised when imaging extra missing
+        raise RuntimeError(
+            "PNG wiring illustrations require Pillow. "
+            "Install the imaging extra: pip install 'def-file-generator[imaging]'"
+        ) from exc
+    Image = _Image
+    ImageDraw = _ImageDraw
+    ImageFont = _ImageFont
+    PngInfo = _PngInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTION = ROOT / "production"
@@ -316,7 +340,8 @@ def _device_display_label(device_type: str, manufacturer: str, model: str, rel_p
 
 
 @lru_cache(maxsize=32)
-def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+def font(size: int, bold: bool = False) -> Any:
+    _require_imaging()
     candidates = (
         (
             r"C:\Windows\Fonts\segoeuib.ttf",
@@ -569,6 +594,7 @@ def _draw_rs485_corridor(
 def _is_current(output: Path, signature: str) -> bool:
     if not output.is_file():
         return False
+    _require_imaging()
     try:
         with output.open("rb") as stream:
             # Pillow's verify() stops at the IEND label, before its final CRC.
@@ -594,6 +620,7 @@ def render(
     reuse_cached: bool = False,
 ) -> None:
     """Render a single CSV and reuse only a PNG for the same data and pairing."""
+    _require_imaging()
     with csv_path.open("rb") as source:
         raw = source.read(_MAX_CSV_BYTES + 1)
     if len(raw) > _MAX_CSV_BYTES:
