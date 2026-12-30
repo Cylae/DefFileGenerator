@@ -1,7 +1,7 @@
 {
   "phase": "IN_PROGRESS",
   "branch": "cursor/trunk-green-ci-248d",
-  "commit": "c69d73ed",
+  "commit": "pending-defs",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",

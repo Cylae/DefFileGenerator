@@ -180,13 +180,13 @@
   "scorecard_summary": {
     "production": {
       "total_files": 969,
-      "average_score": 82.32,
+      "average_score": 82.31,
       "min_score": 70,
       "max_score": 98,
       "grade_distribution": {
-        "A+": 31,
+        "A+": 30,
         "A": 169,
-        "B": 759,
+        "B": 760,
         "C": 10,
         "D": 0,
         "F": 0
@@ -8938,24 +8938,24 @@
       "prefix": "INV",
       "manufacturer": "GoodWe",
       "model": "GT-SERIES",
-      "registers": 91,
-      "size_bytes": 6649,
+      "registers": 176,
+      "size_bytes": 13421,
       "quality_scorecard": {
-        "score": 96,
-        "grade": "A+",
+        "score": 87,
+        "grade": "B",
         "dimensions": {
           "syntax_and_pillars": 40,
           "overlap_hygiene": 15,
-          "semantic_tags": 18,
+          "semantic_tags": 9,
           "units_and_scaling": 15,
           "verification_and_packing": 8
         },
         "metrics": {
-          "register_count": 91,
+          "register_count": 176,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 98.9,
-          "canonical_tag_pct": 79.1,
+          "tag_coverage_pct": 52.8,
+          "canonical_tag_pct": 40.9,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -14060,8 +14060,8 @@
       "prefix": "INV",
       "manufacturer": "Kehua",
       "model": "SPI100-250K-B",
-      "registers": 461,
-      "size_bytes": 28801,
+      "registers": 457,
+      "size_bytes": 28160,
       "quality_scorecard": {
         "score": 83,
         "grade": "B",
@@ -14073,11 +14073,11 @@
           "verification_and_packing": 8
         },
         "metrics": {
-          "register_count": 461,
+          "register_count": 457,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 25.2,
-          "canonical_tag_pct": 25.2,
+          "tag_coverage_pct": 25.4,
+          "canonical_tag_pct": 25.4,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -14092,7 +14092,7 @@
       "manufacturer": "Kehua",
       "model": "SPI_100K-250K-B",
       "registers": 238,
-      "size_bytes": 14193,
+      "size_bytes": 14017,
       "quality_scorecard": {
         "score": 79,
         "grade": "B",
@@ -14107,8 +14107,8 @@
           "register_count": 238,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 2.5,
-          "canonical_tag_pct": 2.5,
+          "tag_coverage_pct": 3.8,
+          "canonical_tag_pct": 3.8,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -24593,7 +24593,8 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "verified_primary",
+      "deployment_warning": "DO NOT DEPLOY - IEC 104 telemetry address 33303 in Modbus map"
     },
     {
       "filename": "INV_Sungrow_Battery_Generic.csv",
@@ -39091,24 +39092,24 @@
       "prefix": "INV",
       "manufacturer": "GoodWe",
       "model": "GT-SERIES",
-      "registers": 91,
-      "size_bytes": 6649,
+      "registers": 176,
+      "size_bytes": 13421,
       "quality_scorecard": {
-        "score": 96,
-        "grade": "A+",
+        "score": 87,
+        "grade": "B",
         "dimensions": {
           "syntax_and_pillars": 40,
           "overlap_hygiene": 15,
-          "semantic_tags": 18,
+          "semantic_tags": 9,
           "units_and_scaling": 15,
           "verification_and_packing": 8
         },
         "metrics": {
-          "register_count": 91,
+          "register_count": 176,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 98.9,
-          "canonical_tag_pct": 79.1,
+          "tag_coverage_pct": 52.8,
+          "canonical_tag_pct": 40.9,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -44213,8 +44214,8 @@
       "prefix": "INV",
       "manufacturer": "Kehua",
       "model": "SPI100-250K-B",
-      "registers": 461,
-      "size_bytes": 28801,
+      "registers": 457,
+      "size_bytes": 28160,
       "quality_scorecard": {
         "score": 83,
         "grade": "B",
@@ -44226,11 +44227,11 @@
           "verification_and_packing": 8
         },
         "metrics": {
-          "register_count": 461,
+          "register_count": 457,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 25.2,
-          "canonical_tag_pct": 25.2,
+          "tag_coverage_pct": 25.4,
+          "canonical_tag_pct": 25.4,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -44245,7 +44246,7 @@
       "manufacturer": "Kehua",
       "model": "SPI_100K-250K-B",
       "registers": 238,
-      "size_bytes": 14193,
+      "size_bytes": 14017,
       "quality_scorecard": {
         "score": 79,
         "grade": "B",
@@ -44260,8 +44261,8 @@
           "register_count": 238,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 2.5,
-          "canonical_tag_pct": 2.5,
+          "tag_coverage_pct": 3.8,
+          "canonical_tag_pct": 3.8,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -54746,7 +54747,8 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "verified_primary"
+      "source_provenance_status": "verified_primary",
+      "deployment_warning": "DO NOT DEPLOY - IEC 104 telemetry address 33303 in Modbus map"
     },
     {
       "filename": "INV_Sungrow_Battery_Generic.csv",

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kehua",
   "range": "SPI100-250K-B",
-  "updated_at": "2026-11-27T12:59:47+00:00",
+  "updated_at": "2026-12-30T09:08:55+00:00",
   "sources": [
     {
       "filename": "SPI100K - SPI250K-B-H series String PV Grid tied Inverter Monitor Protocol V2.0.pdf",
@@ -14,11 +14,11 @@
     "WebdynSunPM/INV_Kehua_SPI100-250K-B_Generic.csv": {
       "file": "WebdynSunPM/INV_Kehua_SPI100-250K-B_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "659e0604928907e9a5642ac1d2943d4c5fa337a60443404e8565eae3b14f47af",
-      "size_bytes": 28801,
-      "register_count": 461,
-      "updated_at": "2026-11-27T12:59:47+00:00",
+      "version": "1.0.4",
+      "sha256": "120e9cae79a8d72fba8321c24c395a6c8fd00dc2626de909e9f976edeb0c3032",
+      "size_bytes": 28618,
+      "register_count": 457,
+      "updated_at": "2026-12-30T09:08:55+00:00",
       "sources": [
         "SPI100K - SPI250K-B-H series String PV Grid tied Inverter Monitor Protocol V2.0.pdf"
       ],
@@ -42,17 +42,47 @@
           "sources": [
             "SPI100K - SPI250K-B-H series String PV Grid tied Inverter Monitor Protocol V2.0.pdf"
           ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "087ccfa9413056a560ad990b47e924fea215c69bceecafa20780815a1c13d070",
+          "size_bytes": 28183,
+          "register_count": 457,
+          "updated_at": "2026-12-30T09:06:47+00:00",
+          "sources": [
+            "SPI100K - SPI250K-B-H series String PV Grid tied Inverter Monitor Protocol V2.0.pdf"
+          ]
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "8e2307ba0478f7023ce0306e47249e203ed1655746843ae53dd0cee913d6a18c",
+          "size_bytes": 28160,
+          "register_count": 457,
+          "updated_at": "2026-12-30T09:07:26+00:00",
+          "sources": [
+            "SPI100K - SPI250K-B-H series String PV Grid tied Inverter Monitor Protocol V2.0.pdf"
+          ]
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "120e9cae79a8d72fba8321c24c395a6c8fd00dc2626de909e9f976edeb0c3032",
+          "size_bytes": 28618,
+          "register_count": 457,
+          "updated_at": "2026-12-30T09:08:55+00:00",
+          "sources": [
+            "SPI100K - SPI250K-B-H series String PV Grid tied Inverter Monitor Protocol V2.0.pdf"
+          ]
         }
       ]
     },
     "WebdynSun/INV_Kehua_SPI100-250K-B_Generic.ini": {
       "file": "WebdynSun/INV_Kehua_SPI100-250K-B_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "e1372e7966ce6f55959d15a1ea0734b9138d0547867fe4524418ed1006e61772",
-      "size_bytes": 21694,
-      "register_count": 461,
-      "updated_at": "2026-11-27T12:59:47+00:00",
+      "version": "1.0.2",
+      "sha256": "c0dfd6a81b198b9c5eb2cc908bbdf1f7517a839e6803d7de370146ee56b3baa8",
+      "size_bytes": 21540,
+      "register_count": 457,
+      "updated_at": "2026-12-30T09:06:47+00:00",
       "sources": [
         "SPI100K - SPI250K-B-H series String PV Grid tied Inverter Monitor Protocol V2.0.pdf"
       ],
@@ -73,6 +103,16 @@
           "size_bytes": 21694,
           "register_count": 461,
           "updated_at": "2026-11-27T12:59:47+00:00",
+          "sources": [
+            "SPI100K - SPI250K-B-H series String PV Grid tied Inverter Monitor Protocol V2.0.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c0dfd6a81b198b9c5eb2cc908bbdf1f7517a839e6803d7de370146ee56b3baa8",
+          "size_bytes": 21540,
+          "register_count": 457,
+          "updated_at": "2026-12-30T09:06:47+00:00",
           "sources": [
             "SPI100K - SPI250K-B-H series String PV Grid tied Inverter Monitor Protocol V2.0.pdf"
           ]
