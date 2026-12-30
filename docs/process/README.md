@@ -38,6 +38,7 @@ Failures at **any** step go to diagnostics. Quarantine never enables partial pub
 | [Research and acquisition](documentation-research-workflow.md) | Exact device scope and applicable authority | Digest-keyed source records and candidates with one-based evidence coordinates |
 | [Generation and verification](definition-generation-workflow.md) | Reviewed evidence and explicit address and representation contracts | Validated parents, paired artifacts, deterministic audit manifest and dispositions |
 | [Debugging and quarantine](debugging-workflow.md) | Stage events and identities from every handoff | Correlated failure report, minimal regression, independently verified repair |
+| [Master regeneration & sourcing plan](catalog-regeneration-and-sourcing-plan.md) | Archived sources + open-web official manufacturer manuals | 100% regenerated CSV/INI/ZIP catalog + Axis A/B equipment expansion |
 
 A **candidate** is a claimed point. A **parent** is its canonical physical interpretation. Every candidate has one terminal disposition, approved, excluded with evidence, or quarantined. Every split child has one parent. Coordinates identify the original source, PDU addresses start at zero, output indices start at one. Acquisition and diagnostic events are separate from reproducible manifests. A **golden** file freezes an observed reference. It cannot resolve disputed vendor semantics.
 

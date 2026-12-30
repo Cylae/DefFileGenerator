@@ -8,7 +8,7 @@ This directory centralizes operational scripts, validation utilities, web launch
 
 ```text
 scripts/
-├── dev_actions.py                  # Unified local & CI developer action runner (quick, full, repo-hygiene, governance-audit, catalog, docs-audit, refresh-catalog, refresh-wiring, security, stress, scaffold-range, bump-version, release-check)
+├── dev_actions.py                  # Unified local & CI developer action runner (quick, full, repo-hygiene, governance-audit, catalog, docs-audit, refresh-catalog, refresh-wiring, regenerate-all, security, stress, scaffold-range, bump-version, release-check)
 ├── validate_production.py          # Strict Apollo 5-Pillar + CRLF + WebdynSun .ini validation on production/
 ├── verify_web_dom.py               # Static parity check: web/static/index.html vs all app.js DOM IDs
 ├── import_and_organize_sources.py  # Deduplicate, index & seal source manuals under sources/<Manufacturer>/ (MANIFEST.json)

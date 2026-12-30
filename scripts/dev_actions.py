@@ -106,6 +106,10 @@ ACTION_DESCRIPTIONS: list[tuple[str, str]] = [
     ("stress", "Run Generator & SemanticValidator throughput benchmarks + 5-Pillar catalog timing"),
     ("refresh-catalog", "Rebuild CATALOG.json, MANIFEST.json, SOURCES.md & verify production"),
     ("refresh-wiring", "Regenerate local per-range topology PNGs (and optional --plates HD atlas)"),
+    (
+        "regenerate-all",
+        "Regenerate and verify 100% of CSV/INI definitions, pack ZIP, audit & 5-Pillar checks",
+    ),
     ("scaffold-range", "Create an Apollo-compliant <Manufacturer>/<Range>/ skeleton"),
     ("bump-version", "Atomically synchronize package version across _version.py & pyproject.toml"),
     ("release-check", "Build wheel+sdist, run isolated clean-venv smoke test & SHA-256 report"),
@@ -1535,6 +1539,52 @@ def cmd_refresh_wiring(args: argparse.Namespace) -> int:
     return _run([sys.executable, "scripts/generate_wiring_illustrations.py"])
 
 
+def cmd_regenerate_all(args: argparse.Namespace) -> int:
+    """Regenerate (or verify with --check) 100% of catalog CSVs, INIs, pack ZIP, and 5-Pillar gates."""
+    steps: list[list[str]] = []
+    if not getattr(args, "check", False):
+        steps.extend(
+            [
+                [sys.executable, "-m", "DefFileGenerator.main", "catalog", "regenerate-ini"],
+                [sys.executable, "scripts/dev_actions.py", "refresh-catalog"],
+                [sys.executable, "scripts/dev_actions.py", "refresh-wiring"],
+            ]
+        )
+    steps.extend(
+        [
+            [sys.executable, "-m", "DefFileGenerator.main", "catalog", "verify", "--json"],
+            [
+                sys.executable,
+                "-m",
+                "DefFileGenerator.main",
+                "catalog",
+                "regenerate-ini",
+                "--check",
+                "--json",
+            ],
+            [
+                sys.executable,
+                "-m",
+                "DefFileGenerator.main",
+                "catalog",
+                "check-sources",
+                "--sources",
+                "sources",
+                "--path",
+                "production",
+            ],
+            [sys.executable, "scripts/rebuild_definitions.py"],
+            [sys.executable, "scripts/audit_rebuild.py"],
+            [sys.executable, "scripts/validate_production.py"],
+        ]
+    )
+    for cmd in steps:
+        rc = _run(cmd)
+        if rc != 0:
+            return rc
+    return 0
+
+
 def scaffold_range(
     manufacturer: str,
     range_name: str,
@@ -1967,6 +2017,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--plates", action="store_true", help="Also render the 6 flagship HD CAD plates via Chrome"
     )
     wiring.set_defaults(func=cmd_refresh_wiring)
+
+    regen = sub.add_parser(
+        "regenerate-all",
+        help="Regenerate and verify 100% of CSV/INI definitions, pack ZIP, audit & 5-Pillar checks",
+    )
+    regen.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify-only mode without mutating companion INIs, catalogs, or wiring files",
+    )
+    regen.set_defaults(func=cmd_regenerate_all)
 
     scaf = sub.add_parser(
         "scaffold-range", help="Scaffold an Apollo-compliant <Manufacturer>/<Range>/ skeleton"
