@@ -1,6 +1,6 @@
 {
-  "phase": "IN_PROGRESS",
-  "branch": "cursor/trunk-green-ci-248d",
+  "phase": "STAGE_1_PROCESS",
+  "branch": "cursor/stage1-process-blueprint-248d",
   "commit": "pending-defs",
   "assignments": {
     "archaeologist": "discovery",
@@ -49,7 +49,7 @@
   "next_micro_task": "Await #735 CI after Kehua catalog sync; restack #736/#738; Pillow CVE remains EXTERNALLY_BLOCKED (also fails on main).",
   "work_log": [
     {
-      "done": "Synced production/CATALOG.json Kehua SPI100 size_bytes (28160\u219228618 and sibling 14017\u219214256).",
+      "done": "Synced production/CATALOG.json Kehua SPI100 size_bytes (28160\to28618 and sibling 14017\to14256).",
       "sources": [
         "production/CATALOG.json",
         "production/Kehua"
@@ -58,7 +58,18 @@
       "date": "2026-12-30"
     },
     {
-      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91\u2192176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
+      "done": "Installed 4-stage MANDATE (English). Wrapped #735 mandate+digests. Started Stage1: docs/process/{README,development,debugging,documentation-research,definition-generation}-workflow.md",
+      "sources": [
+        "MANDATE.md",
+        "docs/architecture.md",
+        "docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md",
+        "AGENTS.md"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91\to176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
       "sources": [
         "MANDATE.md",
         ".autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md",

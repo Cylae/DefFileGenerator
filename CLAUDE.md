@@ -4,6 +4,8 @@ The single source of truth for agent rules is [`AGENTS.md`](AGENTS.md) (see Sect
 
 **Zero approximations:** every claim/count/address/scale/status needs verified evidence (`AGENTS.md` §1); label unverified items explicitly.
 
+**Language:** English-only under [`MANDATE.md`](MANDATE.md) (supersedes prior French handoff preference).
+
 **Write scope:** Writes only in this repository. External shares/repos/datasets are read-only; flag any needed external write in the report instead of doing it. `\\WDN-FILES.WEBDYN.COM\` is strictly read-only without explicit owner approval (`AGENTS.md` §1).
 
 ## Agent skills
