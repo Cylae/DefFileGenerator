@@ -6,9 +6,9 @@
 
 | Field | Value |
 |-------|-------|
-| **Stage** | Stage 1 gate → stack is green and awaits merge |
+| **Stage** | Stage 2 integrated on `integration/cursor-overhaul` → ready for Stage 3 verification & PR consolidation |
 | **This-run milestone preference** | One small PR per run; merge when CI green |
-| **Active work branch tip** | See Open PRs below |
+| **Active work branch tip** | `integration/cursor-overhaul` (`652bfd45c`, local) |
 | **Language** | English only (code, docs, commits, PRs, reports) |
 
 ## Gate checklist
@@ -39,12 +39,15 @@
 
 | Stage | Status |
 |-------|--------|
-| 2 Research / ADR | NOT STARTED |
-| 3 Full build | NOT STARTED |
+| 2 Research / ADR | DONE on `integration/cursor-overhaul` (`652bfd45c`: `docs/analysis/*`, `docs/adr/0001-chosen-architecture.md`, `benchmarks/*`, `profiles/*`, `DefFileGenerator/core/paired_*.py`) |
+| 3 Full build | IN PROGRESS — paired core + strict `IRModel.gateway_blocker()` + `compiler_layout=True` integrated; awaiting full `--full` / `--clean-room` gate run |
 | 4 Final docs | NOT STARTED (strictly last) |
 
 ## Done (recent)
 
+- Integrated `origin/engineering/verified-pairs` Stage 2 & paired-core (`paired_domain`, `paired_source`, `paired_render`, `IRModel.gateway_blocker()`, strict `ir_ingest` checks, `compiler_layout=True`, `benchmarks/*`, `profiles/*`, `docs/analysis/*`, `docs/adr/0001-chosen-architecture.md`) on `integration/cursor-overhaul` (`652bfd45c`).
+- Integrated Cursor sustainability & contributor docs (`CONTRIBUTING*.md`, `SECURITY.md`, `ROADMAP.md`, `docs/{maintainers,releasing}.md`, `CODEOWNERS`) (`d690b45c7`).
+- Resolved `loopback_verify.py` forged skip-note bypass and committed reconciled Cursor module-split integration (`2013df874`).
 - Lean CI for the 2,000 min/month budget; CI-minutes budget rule in `AGENTS.md` §0.
 - Fixed `DefFileGenerator.spec` excluding `unittest` (frozen GUI crash).
 - Pillow root-cause isolation on #735 (no gate exception).
@@ -54,9 +57,8 @@
 
 ## Next milestones (ordered)
 
-1. Merge #735 → #736 → #738 bottom-up (all green).
-2. Merge the lean CI PR when its checks pass.
-3. Open the Stage 2 branch from merged `main`.
+1. Merge #735 → #736 → #738 bottom-up (all green), or consolidate `integration/cursor-overhaul` into PRs.
+2. Run full `--full` / `--clean-room` Stage 3 verification across `integration/cursor-overhaul` and finalize Stage 3/4.
 
 ## Open PRs
 
@@ -98,10 +100,10 @@
 
 ```text
 Date/UTC: 2026-12-30
-Milestone done: lean CI + CI-minutes budget rule in AGENTS.md and docs/PROGRESS.md
-PRs: #735 #736 #738 + cursor/lean-ci-budget-248d
-CI: #735 #736 #738 all checks passed; lean CI NOT_TESTED when written
-Next: Merge #735→#736→#738, then the lean CI PR, then Stage 2
-Blockers: merge needs owner confirmation
+Milestone done: Integrated Cursor module split (2013df874), sustainability docs (d690b45c7), and Stage 2 verified-pairs core/benchmarks/analysis (652bfd45c) on integration/cursor-overhaul
+PRs: #735 #736 #738 + cursor/lean-ci-budget-248d + integration/cursor-overhaul (local)
+CI: local quick/static/docs/governance/production/paired gates PASS; remote PRs unchanged
+Next: Run full clean-room Stage 3 suite and consolidate/push milestone PRs
+Blockers: remote merge/push awaits owner confirmation
 Share paths requested: none
 ```

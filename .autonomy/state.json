@@ -1,7 +1,7 @@
 {
-  "phase": "STAGE_1_PROCESS",
+  "phase": "STAGE_2_INTEGRATED",
   "branch": "integration/cursor-overhaul",
-  "commit": "2fc2815fb",
+  "commit": "652bfd45c",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -23,6 +23,7 @@
     "Permanent Builder<->Challenger protocol enforced via .autonomy/CHALLENGE_PROTOCOL.md and governance-audit"
   ],
   "decisions": [
+    "docs/adr/0001-chosen-architecture.md",
     "docs/adr/0001-verification.md",
     "docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md",
     "docs/adr/0003-stack-and-toolchain-decision.md",
@@ -47,8 +48,24 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Verify the integration candidate and its CI before merging. Compare engineering/verified-pairs against the integrated IR and catalog before importing Stage 2 results.",
+  "next_micro_task": "Run full Stage 3 clean-room verification on integration/cursor-overhaul and prepare PR consolidation.",
   "work_log": [
+    {
+      "done": "Integrated Stage 2 & Verified-Pairs core (paired_domain, paired_source, paired_render, IRModel.gateway_blocker, compiler_layout=True, benchmarks/*, profiles/*, docs/analysis/*, ADR-0001-chosen-architecture) plus Cursor sustainability docs and loopback_verify skip-note fix on integration/cursor-overhaul.",
+      "sources": [
+        "DefFileGenerator/core/paired_domain.py",
+        "DefFileGenerator/core/paired_render.py",
+        "DefFileGenerator/core/paired_source.py",
+        "DefFileGenerator/core/ir_models.py",
+        "DefFileGenerator/core/ir_ingest.py",
+        "DefFileGenerator/core/compiler.py",
+        "DefFileGenerator/virtual_lab/loopback_verify.py",
+        "docs/adr/0001-chosen-architecture.md",
+        "docs/analysis/architecture-comparison.md"
+      ],
+      "commit": "652bfd45c",
+      "date": "2026-12-30"
+    },
     {
       "done": "Reconciled the Cursor stack through 65fa18cc8 with overhaul 2fc2815fb. Preserved catalog repairs, IR quarantine, Classic label matching and optional dependency boundaries.",
       "sources": [
