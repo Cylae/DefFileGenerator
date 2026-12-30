@@ -46,10 +46,19 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Follow-up: triage remaining Equipementiers missing (HYXI/OTMETRIC/POLIER) using in-repo sources first; PDF fetch only for true gaps. Pillow CVE still EXTERNALLY_BLOCKED.",
+  "next_micro_task": "Await #735 CI after Kehua catalog sync; restack #736/#738; Pillow CVE remains EXTERNALLY_BLOCKED (also fails on main).",
   "work_log": [
     {
-      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91→176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
+      "done": "Synced production/CATALOG.json Kehua SPI100 size_bytes (28160\u219228618 and sibling 14017\u219214256).",
+      "sources": [
+        "production/CATALOG.json",
+        "production/Kehua"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
+    },
+    {
+      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91\u2192176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
       "sources": [
         "MANDATE.md",
         ".autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md",
@@ -63,7 +72,7 @@
       "date": "2026-12-30"
     },
     {
-      "done": "Support DEF_PM_R&D audit (134 CSV: 0 exact/72 fuzzy/62 missing; 0 pillars OK; Suivi pending HYXI/OTMETRIC/POLIER/…). CI trunk fixes: ruff format, mypy collision_index, deployment_warning frontend+contracts, Info4/Action docs, AGENTS trunk/zero-hack policy. Pillow CVE EXTERNALLY_BLOCKED (no 13.1.0 on PyPI).",
+      "done": "Support DEF_PM_R&D audit (134 CSV: 0 exact/72 fuzzy/62 missing; 0 pillars OK; Suivi pending HYXI/OTMETRIC/POLIER/\u2026). CI trunk fixes: ruff format, mypy collision_index, deployment_warning frontend+contracts, Info4/Action docs, AGENTS trunk/zero-hack policy. Pillow CVE EXTERNALLY_BLOCKED (no 13.1.0 on PyPI).",
       "sources": [
         "/tmp/support_def/DEF_PM_R&D",
         "Suivi_fichiers_def.xlsx",
@@ -111,7 +120,7 @@
       "date": "2026-12-25"
     },
     {
-      "done": "Phase 4 Stream 4.3A: Source Provenance Closure across 71 missing production/ vendors — archived 38 verified official manuals/SunSpec JSONs across 28 new sources/<Vendor>/ directories (+6 cross-linked vendors = 34 newly closed vendors; 464 total docs / 121 archived vendors / 127 linked vendors), added LEGACY_UNLINKED_VENDOR_CLASSIFICATIONS + unlinked_legacy_vendors (37 explicitly classified vendors = 164/164 production vendors 100% accounted for) in sources/MANIFEST.json & production/SOURCES.md, refreshed CATALOG.json (748 verified_primary, 35 sunspec_pics, 10 datasheet_reference, 71 legacy_unlinked), and verified 864/864 catalog verify + check-sources + docs-audit + governance-audit + verify_all.py --quick.",
+      "done": "Phase 4 Stream 4.3A: Source Provenance Closure across 71 missing production/ vendors \u2014 archived 38 verified official manuals/SunSpec JSONs across 28 new sources/<Vendor>/ directories (+6 cross-linked vendors = 34 newly closed vendors; 464 total docs / 121 archived vendors / 127 linked vendors), added LEGACY_UNLINKED_VENDOR_CLASSIFICATIONS + unlinked_legacy_vendors (37 explicitly classified vendors = 164/164 production vendors 100% accounted for) in sources/MANIFEST.json & production/SOURCES.md, refreshed CATALOG.json (748 verified_primary, 35 sunspec_pics, 10 datasheet_reference, 71 legacy_unlinked), and verified 864/864 catalog verify + check-sources + docs-audit + governance-audit + verify_all.py --quick.",
       "sources": [
         "sources/MANIFEST.json",
         "production/SOURCES.md",
