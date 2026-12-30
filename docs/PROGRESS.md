@@ -77,7 +77,7 @@
 |----|--------|------|---------|-----------------|
 | [#735](https://github.com/Cylae/DefFileGenerator/pull/735) | `cursor/trunk-green-ci-248d` | `main` | Trunk green + map fixes + mission | Catalog FAIL; Security FAIL (Pillow CVE); other jobs mixed/in progress |
 | [#736](https://github.com/Cylae/DefFileGenerator/pull/736) | `cursor/stage1-process-blueprint-248d` | `cursor/trunk-green-ci-248d` | Stage 1 process docs | Stacked; restack after #735 catalog fix |
-| (this) | `cursor/continuity-progress-248d` | `cursor/trunk-green-ci-248d` | Continuity handoff docs | Pending push |
+| [#738](https://github.com/Cylae/DefFileGenerator/pull/738) | `cursor/continuity-progress-248d` | `cursor/trunk-green-ci-248d` (stack tip via #736) | Continuity handoff docs | Pushed; await CI |
 
 ## Blockers
 
