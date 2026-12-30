@@ -19,9 +19,9 @@
 |------|--------|
 | Support DEF / equip map fixes landed on branch | DONE |
 | Mission v9 + write-scope / English rules in AGENTS | DONE |
-| Catalog metadata matches Kehua SPI100 CSV after CRLF/STRING fix | **BLOCKED** — CI: `size_bytes` 28618 vs catalog 28160 |
-| pip-audit Pillow `CVE-2026-137940` | **EXTERNALLY_BLOCKED** — no fix version yet |
-| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS / RED** (catalog + CVE jobs) |
+| Catalog metadata matches Kehua SPI100 CSV after CRLF/STRING fix | DONE — `CATALOG.json` synced (28618 / 14256); await CI |
+| pip-audit Pillow `CVE-2026-137940` | **EXTERNALLY_BLOCKED** — no fix version; same failure on `main` |
+| Required CI green on `cursor/trunk-green-ci-248d` | **IN PROGRESS** (catalog fix pushed; Pillow still red) |
 
 ### Stage 1 — Process docs
 
@@ -33,7 +33,8 @@
 | `docs/process/definition-generation-workflow.md` | DONE (on #736) |
 | `docs/process/README.md` index + diagrams | DONE (on #736) |
 | Internal consistency / OPEN-S2 markers | DONE |
-| Continuity board + mandate copies + AGENTS pointers | **THIS PR** |
+| Baseline survey archived | DONE — `docs/process/baseline-survey.md` |
+| Continuity board + mandate copies + AGENTS pointers | DONE (this PR #738) |
 | Stage 1 PR CI green + merge after #735 | PENDING |
 
 ### Stage 2 — Research / deps / ADR
@@ -44,7 +45,8 @@
 | `docs/analysis/dependencies.md` | NOT STARTED |
 | `docs/analysis/case-studies.md` | NOT STARTED |
 | `docs/analysis/architecture-comparison.md` + benchmarks | NOT STARTED |
-| `docs/adr/0001-chosen-architecture.md` | NOT STARTED |
+| Chosen-architecture ADR (new id; do not overwrite ADR-0001 verification) | NOT STARTED |
+| Carry-forward study gaps from baseline survey §7 | QUEUED (IR dual-path, provenance, glossary, count drift, clean-room baseline) |
 
 ### Stage 3 — Full build / tests / generation
 
@@ -63,6 +65,7 @@
 - PR #735: trunk CI hardening, support/equip discrepancy handling, Kehua/GoodWe production fixes, mandate/mission wiring.
 - PR #736: Stage 1 process blueprints (stacked on #735).
 - Continuity: `docs/PROGRESS.md`, `docs/mandate/*` committed copies, AGENTS relaunch workflow.
+- Stage1 baseline survey archived (`docs/process/baseline-survey.md`); §7 → Stage 2 queue.
 
 ## Next milestones (ordered)
 
@@ -81,9 +84,9 @@
 
 ## Blockers
 
-1. **Kehua catalog `size_bytes` mismatch** — actionable in-repo: run catalog refresh for `production/Kehua/SPI100-250K-B/...Generic.csv` (actual size 28618).
-2. **Pillow CVE-2026-137940** — no upstream fix version; EXTERNALLY_BLOCKED (do not weaken audit gate).
-3. Stage 2+ must not start until Stage 1 gate merges (process docs + continuity).
+1. **Pillow CVE-2026-137940** — no upstream fix; EXTERNALLY_BLOCKED; also fails on `main` (not introduced by #735). Do not weaken audit gate.
+2. Stage 2+ must not start until Stage 1 gate merges (process docs + continuity).
+3. Await re-green of catalog/clean-room jobs after Kehua `CATALOG.json` sync on #735.
 
 ## Share / external files needed (exact paths)
 
@@ -116,11 +119,11 @@ Share paths requested:
 ### Latest run stamp
 
 ```text
-Date/UTC: 2026-12-30 ~09:20Z
-Milestone done: Continuity board + mandate copies + AGENTS relaunch rules
-PRs: #738 (this); #736 Stage1; #735 trunk (still red)
-CI: docs-audit PASS locally; #735 catalog+Pillow FAIL; #738 CI pending
-Next: Refresh Kehua CATALOG/VERSIONS on #735
-Blockers: Kehua size_bytes; Pillow CVE-2026-137940 EXTERNALLY_BLOCKED
-Share paths requested: none new (Polier PDF optional, already listed)
+Date/UTC: 2026-12-30 ~09:30Z
+Milestone done: Kehua CATALOG sync on #735; restack #736+#738
+PRs: #735 #736 #738
+CI: catalog fix pushed; Pillow still EXTERNALLY_BLOCKED (main too)
+Next: Confirm catalog CI green on #735
+Blockers: Pillow CVE only (external)
+Share paths requested: none new
 ```
