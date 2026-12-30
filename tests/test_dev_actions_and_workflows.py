@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import re
 import subprocess
 from pathlib import Path
@@ -439,3 +440,213 @@ def test_ci_and_maintenance_workflows_enforce_catalog_and_oracle_contracts() -> 
     assert "python -m DefFileGenerator.main catalog verify --json" in ci
     assert "tests/test_independent_oracle.py" in ci
     assert "tests/fuzz/test_hostile_manuals_fuzz.py" in ci
+
+
+def _load_workflow(name: str) -> dict:
+    return yaml.safe_load((WORKFLOWS_DIR / name).read_text(encoding="utf-8"))
+
+
+def _triggers(workflow: dict) -> dict:
+    # PyYAML resolves the bare `on` key to boolean True.
+    return workflow.get("on", workflow.get(True))
+
+
+def _job_commands(job: dict) -> str:
+    return "\n".join(str(step.get("run", "")) for step in job.get("steps") or [])
+
+
+def _ci_ignored_files() -> list[str]:
+    ignored = _triggers(_load_workflow("ci.yml"))["pull_request"]["paths-ignore"]
+    listing = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=REPO_ROOT, capture_output=True, check=True, timeout=30
+    ).stdout.decode("utf-8")
+    return [
+        p
+        for p in listing.split("\0")
+        if p in ignored or (p.startswith("docs/") and p.endswith(".md"))
+    ]
+
+
+def test_ci_skipped_paths_keep_their_gates_in_catalog_workflow() -> None:
+    ci = _triggers(_load_workflow("ci.yml"))
+    catalog_wf = _load_workflow("catalog-integrity.yml")
+    catalog = _triggers(catalog_wf)
+    ignored = ci["pull_request"]["paths-ignore"]
+    assert ignored == ci["push"]["paths-ignore"]
+    assert "workflow_dispatch" in ci
+
+    for event in ("push", "pull_request"):
+        covered = set(catalog[event]["paths"])
+        for pattern in ignored:
+            top = pattern.split("/", 1)[0]
+            assert pattern in covered or f"{top}/**" in covered, (
+                f"{pattern} skips ci.yml on {event} but does not trigger catalog-integrity.yml"
+            )
+    # GitHub evaluates path filters on at most 3,000 changed files. With fewer ignorable
+    # files than that, a code change in an oversized diff still starts ci.yml.
+    assert 0 < len(_ci_ignored_files()) < 3000
+    for pattern in ignored:
+        assert pattern.endswith(".md") or pattern in {
+            ".autonomy/challenge_ledger.json",
+            ".autonomy/state.json",
+        }
+        assert pattern != "README.md", "README.md is package metadata and needs full CI"
+
+    (job,) = catalog_wf["jobs"].values()
+    commands = _job_commands(job)
+    for gate in (
+        ".autonomy/gatekeeper --check signoff",
+        "ruff format --check .",
+        "dev_actions.py governance-audit",
+        "dev_actions.py catalog",
+        "dev_actions.py docs-audit",
+        "tests/test_dev_actions_and_workflows.py",
+        "tests/test_gatekeeper.py",
+    ):
+        assert gate in commands
+    (signoff,) = [s for s in job["steps"] if "--check signoff" in str(s.get("run", ""))]
+    assert "'push'" in signoff["if"] and "'pull_request'" in signoff["if"]
+    assert "github.event_name" in catalog_wf["concurrency"]["group"]
+
+
+def _is_windows_safe(path: str) -> bool:
+    reserved = re.compile(r"(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?")
+    return all(
+        part
+        and not reserved.fullmatch(part)
+        and not re.search(r'[<>:"\\|?*\x00-\x1f]', part)
+        and not part.endswith((".", " "))
+        for part in path.split("/")
+    )
+
+
+def test_ci_skipped_paths_can_be_checked_out_on_windows() -> None:
+    """Documentation-only changes skip the Windows job, so check their names here."""
+    assert not _is_windows_safe("docs/aux.md")
+    assert not _is_windows_safe("docs/a:b.md")
+    assert not _is_windows_safe("docs/dir./a.md")
+    assert _is_windows_safe("docs/auxiliary.md")
+    files = _ci_ignored_files()
+    assert [p for p in files if not _is_windows_safe(p)] == []
+    assert len({p.lower() for p in files}) == len(files)
+
+
+def test_tests_reading_ci_skipped_paths_run_in_catalog_workflow() -> None:
+    ignored = _triggers(_load_workflow("ci.yml"))["pull_request"]["paths-ignore"]
+    (job,) = _load_workflow("catalog-integrity.yml")["jobs"].values()
+    covered = _job_commands(job) + inspect.getsource(dev_actions.cmd_catalog)
+    names = [re.escape(Path(p).name) for p in ignored if "*" not in p]
+    prefix = r"""["'](?:\.{1,2}/)*"""
+    reads_skipped = re.compile(
+        prefix + r"""(?:""" + "|".join(names) + r""")["']"""
+        r"""|""" + prefix + r"""docs/(?!images/)[^"'\s]*["']"""
+        r"""|""" + prefix + r"""docs["']\s*\)?\s*(?:/|\.joinpath\()(?!\s*["']images["'])"""
+        r"""|""" + prefix + r"""\.autonomy(?:/|["'])"""
+    )
+    for sample in (
+        'ROOT / "docs" / "index.md"',
+        '(ROOT / "docs").joinpath("index.md")',
+        'ROOT / "docs/process"',
+        'Path("../docs/index.md")',
+        'ROOT / ".autonomy/state.json"',
+        'ROOT / "AGENTS.md"',
+    ):
+        assert reads_skipped.search(sample), sample
+    assert not reads_skipped.search('ROOT / "docs" / "images"')
+    tests_dir = REPO_ROOT / "tests"
+    for test_file in sorted([*tests_dir.rglob("*.py"), *tests_dir.rglob("*.js")]):
+        rel = test_file.relative_to(REPO_ROOT).as_posix()
+        if reads_skipped.search(test_file.read_text(encoding="utf-8")):
+            assert rel in covered, (
+                f"{rel} reads a path skipped by ci.yml; add it to catalog-integrity.yml"
+            )
+
+
+def test_ci_matrix_covers_supported_range_without_redundant_legs() -> None:
+    jobs = _load_workflow("ci.yml")["jobs"]
+    quality = jobs["quality-and-tests"]
+    legs = quality["strategy"]["matrix"]["python-version"]
+    assert legs == ["3.11", "3.14"]
+    assert 'requires-python = ">=3.11"' in (REPO_ROOT / "pyproject.toml").read_text("utf-8")
+
+    clean_room = jobs["clean-room"]
+    assert ".autonomy/gatekeeper --clean-room" in _job_commands(clean_room)
+    cold_versions = [
+        s["with"]["python-version"]
+        for s in clean_room["steps"]
+        if "setup-python" in s.get("uses", "")
+    ]
+    assert cold_versions == ["3.12"]
+
+    def commands_for(leg: str) -> str:
+        active = []
+        for step in quality["steps"]:
+            cond = step.get("if")
+            if (
+                cond is None
+                or cond == f"matrix.python-version == '{leg}'"
+                or (cond == "matrix.python-version != '3.11'" and leg != "3.11")
+            ):
+                active.append(str(step.get("run", "")))
+            else:
+                assert re.fullmatch(r"(always\(\) && )?matrix\.python-version [!=]= '3\.11'", cond)
+        return "\n".join(active)
+
+    primary = commands_for("3.11")
+    for gate in (
+        "ruff check .",
+        "ruff format --check .",
+        "mypy DefFileGenerator web",
+        "bandit -r DefFileGenerator web scripts -ll",
+        "repo-hygiene",
+        "docs-audit",
+        "governance-audit",
+        "build_web_frontend.py --check",
+        "verify_web_dom.py",
+        "interface_frontend_contracts.js",
+        "--cov-fail-under=75",
+        "build_sdist",
+    ):
+        assert gate in primary
+    for leg in legs:
+        commands = commands_for(leg)
+        for gate in (
+            "pip check",
+            "DefFileGenerator.main --version",
+            "validate_production.py",
+            "catalog verify",
+        ):
+            assert gate in commands
+        full_runs = re.findall(r"(?m)^python -m pytest (?!.*tests/).*$", commands)
+        assert len(full_runs) == 1, f"Python {leg} must run the full suite exactly once"
+
+
+def test_read_only_workflows_cancel_superseded_runs_and_cache_pip() -> None:
+    for name in (
+        "ci.yml",
+        "catalog-integrity.yml",
+        "security-and-codeql.yml",
+        "pr-assistant.yml",
+        "zero-defect-hygiene.yml",
+        "performance-and-stress.yml",
+    ):
+        workflow = _load_workflow(name)
+        assert workflow["concurrency"]["cancel-in-progress"] is True, name
+        for job_name, job in workflow["jobs"].items():
+            if "pip install" not in _job_commands(job) or job_name == "clean-room":
+                continue
+            setups = [s["with"] for s in job["steps"] if "setup-python" in s.get("uses", "")]
+            assert setups and all(s.get("cache") == "pip" for s in setups), f"{name}:{job_name}"
+
+
+def test_codeql_is_gated_on_availability_with_explicit_notice() -> None:
+    jobs = _load_workflow("security-and-codeql.yml")["jobs"]
+    cond = jobs["codeql-analysis"]["if"]
+    assert "!github.event.repository.private" in cond and "vars.CODEQL_ENABLED == 'true'" in cond
+    security = jobs["bandit-pip-audit-and-workflow-hygiene"]
+    assert "if" not in security
+    commands = _job_commands(security)
+    assert "dev_actions.py security --pip-audit" in commands
+    assert "EXTERNALLY_BLOCKED" in commands
+    # The notice must precede any step that can fail.
+    assert "EXTERNALLY_BLOCKED" in commands.strip().splitlines()[0]

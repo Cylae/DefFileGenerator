@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "protocol": ".autonomy/CHALLENGE_PROTOCOL.md",
-  "updated": "2026-12-30T09:29:19Z",
+  "updated": "2026-12-30T10:17:36Z",
   "entries": [
     {
       "id": "CHG-2026-12-15-STREAM-A",
@@ -12,8 +12,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -36,8 +37,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -60,8 +62,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -84,8 +87,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -108,8 +112,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -132,8 +137,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -156,8 +162,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -180,8 +187,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -204,8 +212,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -228,8 +237,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -252,8 +262,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -276,8 +287,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -300,8 +312,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -326,8 +339,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "5b172eea80c82cdb562dee074de544efe86817240c36d1b421fefdee5e781290",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30 after independent review CHG-2026-12-30-LEAN-CI-BUDGET; tree digest aedef668a6c8",
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
         "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
@@ -338,6 +352,25 @@
         "DIGEST_REFRESH 2026-12-30T08:55Z post-state pin 1da4d7cd3050",
         "DIGEST_REFRESH 2026-12-30T09:10Z after def fixes 7004b09b",
         "DIGEST_REFRESH 2026-12-30T09:11Z mandate install 8b36cf2b"
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-30-LEAN-CI-BUDGET",
+      "stream": "Lean-CI-Minutes-Budget",
+      "scope": "Lean CI for the 2,000 min/month Actions budget (.github/workflows), unittest exclusion fix in DefFileGenerator.spec, budget rule in AGENTS.md and docs/PROGRESS.md (0aa8e46f)",
+      "builder": "architect",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "aedef668a6c8d9b31c49fa025c9adfae7e67c613d56a448f97f16a3934d4646a",
+      "evidence": [
+        "Round 2 VETO: Markdown Python blocks escaped ruff format --check on docs-only changes; git ls-files decoded with locale encoding in a new test.",
+        "Round 3: pytest -q tests/test_dev_actions_and_workflows.py tests/test_gatekeeper.py tests/test_error_codes.py tests/test_build_exe.py -> 61 passed; docs-audit -> PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0.",
+        "Round 3: ruff format --check . present in catalog-integrity.yml:97; reproducer with x=1 in a Markdown Python block exits 1; repository -> 748 files already formatted.",
+        "Round 3: _ci_ignored_files() under LC_ALL=C PYTHONUTF8=0 decodes docs/Energie with accent where text=True raised UnicodeDecodeError.",
+        "Round 3: guard catches all four reported path forms; per-event concurrency group; docs/images/* build filter; CodeQL notice is the first run step."
       ],
       "findings": []
     }

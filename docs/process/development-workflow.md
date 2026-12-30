@@ -30,7 +30,7 @@ Define how engineers change DefFileGenerator safely: structure, branching, typin
 
 1. **Default branch:** `main` (protected).
 2. **Task branches:** `cursor/<topic>-248d` (cloud) or `wt/<slug>` (local worktrees). One concern per branch.
-3. **Micro-commit cadence:** 1 verified micro-task = 1 commit; push after local gates (`AGENTS.md` §8). Prefer PR to `main` over direct push when protection blocks.
+3. **Micro-commit cadence:** 1 verified micro-task = 1 local commit; push once per milestone after local gates (`AGENTS.md` §0 CI-minutes budget, §8). Prefer PR to `main` over direct push when protection blocks.
 4. **Worktrees:** `git worktree add .worktrees/<slug> -b wt/<slug>`; pin `PYTHONPATH` to worktree; never enable `extensions.worktreeConfig` / sparse-checkout inside worktrees (Antigravity constraint).
 5. **Checkpoints:** before risky catalog regenerations, tag or note SHA in `.autonomy/state.json` `work_log`. Do not `git reset --hard` / `git clean -fd` on user-owned dirty trees.
 6. **WIP park:** unfinished work → clean commit on `wip/<topic>` + `state.json` `next_micro_task`.
@@ -95,13 +95,15 @@ Single runner: `python scripts/dev_actions.py {quick,full,security,catalog,docs-
 
 | Workflow | Role |
 |----------|------|
-| `ci.yml` | Matrix 3.11–3.14 + Windows smoke: ruff/mypy/bandit/hygiene/docs/governance/pillars/frontend/pytest≥75% |
-| `catalog-integrity.yml` | Catalog + sources + wiring + docs |
-| `security-and-codeql.yml` | Bandit, pip-audit, workflow hygiene, CodeQL |
-| `pr-assistant.yml` | Domain impact, version parity, CSV↔INI companions |
+| `ci.yml` | Matrix 3.11 + 3.14, clean-room on 3.12, Windows smoke: ruff/mypy/bandit/hygiene/docs/governance/pillars/frontend/pytest≥75%. Skipped for documentation-only changes |
+| `catalog-integrity.yml` | Catalog + sources + wiring + docs, plus sign-off, Ruff format, governance and docs-contract tests |
+| `security-and-codeql.yml` | Bandit, pip-audit, workflow hygiene, CodeQL (public repo or `CODEQL_ENABLED=true`) |
+| `pr-assistant.yml` | Domain impact, version parity, CSV↔INI companions (version and `production/` changes) |
 | `performance-and-stress.yml` | Stress/fuzz benches |
 | `release-prepare.yml` / `build-exe.yml` | Release artifacts |
 | `zero-defect-hygiene.yml` | Extra hygiene |
+
+**CI-minutes budget:** 2,000 Actions minutes/month. Keep the path filters, cancellation, caching and reduced matrix described in [`docs/ci-workflows.md`](../ci-workflows.md) without weakening gates.
 
 **Pillow CVE isolation:** Core/security install (`.[dev,web]`) must not include Pillow — see [`docs/externally-blocked.md`](../externally-blocked.md) (RESOLVED for audited core via `[pdf]`/`[imaging]` extras). Do not `--ignore-vuln` / suppress pip-audit.
 

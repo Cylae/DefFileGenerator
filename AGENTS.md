@@ -9,6 +9,12 @@
 - **Run shape:** one milestone per run; small focused PRs; merge when required CI is green; update `docs/PROGRESS.md` at end of every run.
 - **Final report per run (≤10 lines):** milestone done · PR links · CI status · next step · blockers (plus share paths only if needed).
 
+### CI-minutes budget (owner hard rule)
+- **Budget:** the owner is moving the repository to private on GitHub Free, which caps GitHub Actions at **2,000 minutes/month**. Keep CI lean **without weakening any gate**.
+- **Workflow design:** keep path filters, `concurrency` with `cancel-in-progress` on read-only workflows, dependency caching, bounded timeouts, and no redundant matrix legs. A path may skip `ci.yml` only when every gate it can affect runs in another workflow triggered by that path. Details: [`docs/ci-workflows.md`](docs/ci-workflows.md).
+- **One push per milestone:** commit locally as often as useful, run the gates locally, then push the whole milestone (including the ledger commit) once. Do not push tiny commits one by one, and do not push only to update `docs/PROGRESS.md`.
+- **Lost access:** if any tool loses access to the repository, report it as a blocker with the tool and the exact error. Never work around it.
+
 ### Stage gates (4-stage mandate)
 | Stage | Gate (do not skip ahead) | Primary paths |
 |-------|--------------------------|---------------|
@@ -94,7 +100,7 @@ The coordinator must spawn the relevant project profiles from [.codex/agents](.c
 ### Trunk, commits, and pull requests
 - Default trunk is `main`. Prefer trunk-based work: small verified commits on the active branch, `git pull --rebase origin main`, then push. Never `git push --force` to `main`.
 - When the execution environment requires a task branch, open or update a pull request targeting `main` and do not bypass branch protection.
-- After every verified atomic milestone: validate, stage only clean source files, Conventional Commit, rebase onto `origin/main`, then push.
+- For every verified atomic change: validate, stage only clean source files, and make a Conventional Commit. At the end of the milestone, rebase onto `origin/main` and push once (§0 CI-minutes budget).
 - Before every push, the full configured build, static analysis, test, and CI gates must pass. Never suppress errors (`type: ignore`, `noqa`, `eslint-disable`, skipped tests) or weaken quality gates.
 - Resolve conflicts by understanding both intents, preserving architecture and contracts, merging compatible changes or keeping the newer non-regressing side, or rewriting the section. Never blindly accept both, ours, or theirs.
 - Remove merged temporary worktrees and branches immediately after the trunk is green.
@@ -144,7 +150,7 @@ No task is complete until verified against the final code state:
 ---
 
 ## 8. MICRO-COMMIT, MODBUS SOURCING & TOKEN DISCIPLINE (PERMANENT)
-- **1 verified micro-task = 1 commit + 1 immediate `git push`** (one bug + its regression test, one feature slice + test, one generated definition pair, or one isolated refactor). Never accumulate several topics or a large uncommitted diff.
+- **1 verified micro-task = 1 local commit; 1 milestone = 1 `git push`** (one bug + its regression test, one feature slice + test, one generated definition pair, or one isolated refactor per commit). Batch the commits of a milestone into a single push (§0 CI-minutes budget). Never accumulate several topics or a large uncommitted diff.
 - **Pre-commit gate**: `.\.venv\Scripts\python.exe -m pytest -q --tb=short -p no:cacheprovider` plus `python .autonomy/gatekeeper --quick`; add `scripts/validate_production.py` whenever `production/` changes. Never push a red tree to `main`; park unfinished work as a clean commit on `wip/<topic>` and record it in `.autonomy/state.json`.
 - **Cold-resume tracking**: before every commit update `.autonomy/state.json` → `work_log` (done item, verified sources, commit) and `next_micro_task` (exact next step). `.autonomy/backlog.json` is a gatekeeper-validated DAG (IDs restricted to suite keys or `repair-<hex12>`); do not add free-form IDs there — vendor/equipment tracking, including `skipped` devices with reasons, lives in `state.json` → `vendor_watch`.
 - **No force-push** to `main`/`master`; resolve conflicts per Section 3 and rerun the full suite.

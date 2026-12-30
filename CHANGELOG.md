@@ -13,6 +13,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- **Lean CI for the 2,000 minutes/month Actions budget**: documentation-only changes skip `ci.yml` and are gated by `catalog-integrity.yml`; the test matrix runs Python 3.11 and 3.14 while clean-room covers 3.12; `pr-assistant.yml` and `build-exe.yml` use path filters; CodeQL runs only where code scanning is available. See [CI workflows](docs/ci-workflows.md).
+- **Fixed frozen executable crash**: `DefFileGenerator.spec` no longer excludes `unittest`, which `gui_parts` and `discovery` import at runtime. The smoke-test step in `build-exe.yml` now times out after 5 minutes.
 - **Phase 3: Web Studio v2 & Desktop GUI Parity (`11abe996`, `feat/v1.0.0`)**:
   - **Web Studio v2 Modular Routers & Interactive Workbenches (`web/routers/{convert,catalog,validation,inspector,lab,system}.py`, `web/services/`, `web/frontend/01..08_*.js`)**: Split FastAPI endpoints into 6 domain routers and added 8 bundled frontend modules (`219,563` bytes, `288` DOM IDs) featuring an inline spreadsheet register editor, Classic INI packing visualizer, Catalog Quality Observatory (LRU cached), Side-by-Side Diff Workbench, Batch & Virtual Modbus Lab tab, EN/FR i18n, WCAG 2.1 AA semantics, and Playwright E2E coverage (`tests/test_web_playwright_e2e.py`).
   - **Desktop GUI `DefinitionCompiler` Parity (`DefFileGenerator/gui_parts/`)**: Decomposed `convert_tab.py` into `convert_ui.py`, `convert_worker.py`, and `convert_preview.py`, and added `scorecard_panel.py` (`QualityScorecard`), `catalog_browser_tab.py` (`Catalog Browser`), and `wiring_preview_dialog.py` (`Wiring Preview`).

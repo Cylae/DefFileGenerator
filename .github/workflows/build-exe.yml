@@ -4,6 +4,19 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    # Inputs that change the executables. Tag pushes ignore path filters and always build.
+    paths:
+      - "DefFileGenerator/**"
+      - "web/**"
+      - "docs/images/*"
+      - "docs/quickstart.md"
+      - "build_exe.py"
+      - "DefFileGenerator.spec"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "README.md"
+      - "LICENSE"
+      - ".github/workflows/build-exe.yml"
   workflow_dispatch:
     inputs:
       target:
@@ -24,52 +37,10 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') }}
 
 jobs:
-  scope-check:
-    name: Determine executable rebuild scope
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      should_build: ${{ steps.scope.outputs.should_build }}
-    steps:
-      - name: Checkout shallow metadata
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 20
-
-      - name: Check if executable build inputs changed
-        id: scope
-        shell: bash
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-          HEAD_SHA: ${{ github.sha }}
-        run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" || "${{ github.ref }}" == refs/tags/v* ]]; then
-            echo "should_build=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          RANGE=""
-          if [[ -n "$BEFORE_SHA" && "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-            RANGE="${BEFORE_SHA}..${HEAD_SHA}"
-          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
-            RANGE="HEAD~1..HEAD"
-          fi
-          if [[ -n "$RANGE" ]]; then
-            CHANGED=$(git diff --name-only "$RANGE")
-            NON_DOC=$(echo "$CHANGED" | grep -vE '^(docs/.*\.md$|README\.md$|README\.fr\.md$|CHANGELOG\.md$|PROGRESS\.md$|AGENTS\.md$|\.agent/|\.autonomy/.*\.md$|sources/README\.md$)' || true)
-            if [[ -z "$NON_DOC" ]]; then
-              echo "Documentation-only push to main; skipping executable build."
-              echo "should_build=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          fi
-          echo "should_build=true" >> "$GITHUB_OUTPUT"
-
   build-windows-exe:
     name: Compile Windows Executables (.exe)
-    needs: scope-check
-    if: needs.scope-check.outputs.should_build == 'true'
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
     env:
       PYTHONIOENCODING: "utf-8"
       PYTHONUTF8: "1"
@@ -82,6 +53,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: pyproject.toml
 
       - name: Upgrade pip and install build dependencies
         shell: bash
@@ -97,6 +69,8 @@ jobs:
           python build_exe.py --target "$BUILD_INPUT_TARGET" --zip
 
       - name: Verify executable checksums and CLI/GUI smoke tests
+        # A windowed PyInstaller error dialog would otherwise block until the job timeout.
+        timeout-minutes: 5
         shell: bash
         run: |
           if [ -f "dist/deffilegen.exe" ]; then
