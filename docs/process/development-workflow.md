@@ -103,7 +103,7 @@ Single runner: `python scripts/dev_actions.py {quick,full,security,catalog,docs-
 | `release-prepare.yml` / `build-exe.yml` | Release artifacts |
 | `zero-defect-hygiene.yml` | Extra hygiene |
 
-**Known EXTERNALLY_BLOCKED:** Pillow `CVE-2026-137940` — options evaluation (remove / optional / replace / wait) in [`docs/externally-blocked.md`](../externally-blocked.md). Do not `--ignore-vuln` / suppress pip-audit. Owner security-exception decision pending before any merge on that red check.
+**Pillow CVE isolation:** Core/security install (`.[dev,web]`) must not include Pillow — see [`docs/externally-blocked.md`](../externally-blocked.md) (RESOLVED for audited core via `[pdf]`/`[imaging]` extras). Do not `--ignore-vuln` / suppress pip-audit.
 
 ## 9. Git hooks
 
