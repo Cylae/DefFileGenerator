@@ -14,6 +14,8 @@ This index unifies the four Stage 1 mechanics. Stage 2 studies open questions ma
 | Diagnostics, triage, fail-closed quarantine | [debugging-workflow.md](debugging-workflow.md) |
 | Vendor doc research, archive, provenance | [documentation-research-workflow.md](documentation-research-workflow.md) |
 | Extraction → IR → validation → serialization | [definition-generation-workflow.md](definition-generation-workflow.md) |
+| Read-only repo baseline survey (Stage 2 input) | [baseline-survey.md](baseline-survey.md) |
+| Supply-chain EXTERNALLY_BLOCKED (Pillow CVE) | [`../externally-blocked.md`](../externally-blocked.md) |
 
 Related baselines (pre-existing, not Stage 1 drafts): [architecture.md](../architecture.md), [development.md](../development.md), [ci-workflows.md](../ci-workflows.md), [verification.md](../verification.md), ADRs [`0001`](../adr/0001-verification.md)–[`0005`](../adr/0005-canonical-modbus-ir-and-multi-target-compiler.md), domain skill [`.agent/skills/deffilegen-domain-standards/SKILL.md`](../../.agent/skills/deffilegen-domain-standards/SKILL.md).
 
@@ -72,6 +74,10 @@ flowchart TB
 
 - [x] Four mechanic documents exist and are cross-linked
 - [x] Index diagrams + handoff table present
+- [x] Dual path handoff: `Generator` vs `DefinitionCompiler` vs discovery/vendors documented
 - [x] Domain contracts cite code/ADR paths (not invented APIs)
+- [x] Baseline survey archived; Stage 2 study gaps listed in survey §7
 - [x] Open questions labelled **OPEN-S2** (not silently resolved)
+- [x] Pillow CVE documented with remove/optional/replace verdict (no audit suppress)
 - [x] English-only; no share writes proposed
+- [ ] PR CI green + merge after trunk (#735) — blocked on owner Pillow exception + remaining non-Pillow CI

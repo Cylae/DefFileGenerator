@@ -103,7 +103,7 @@ Single runner: `python scripts/dev_actions.py {quick,full,security,catalog,docs-
 | `release-prepare.yml` / `build-exe.yml` | Release artifacts |
 | `zero-defect-hygiene.yml` | Extra hygiene |
 
-**Known EXTERNALLY_BLOCKED:** Pillow `CVE-2026-137940` — fix version not on PyPI as of 2026-12-30; ImageMath unused in first-party code. Do not `--ignore-vuln` without owner approval (**OPEN-S2** supply-chain policy).
+**Known EXTERNALLY_BLOCKED:** Pillow `CVE-2026-137940` — options evaluation (remove / optional / replace / wait) in [`docs/externally-blocked.md`](../externally-blocked.md). Do not `--ignore-vuln` / suppress pip-audit. Owner security-exception decision pending before any merge on that red check.
 
 ## 9. Git hooks
 

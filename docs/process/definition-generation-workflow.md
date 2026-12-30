@@ -31,6 +31,17 @@ flowchart TD
 
 Implementation anchors: `extractors/*`, `def_gen.Generator`, `core/ir.py`, `core/compiler.py` (`DefinitionCompiler`), `core/backends/*`, `webdynsun_ini.py`, `production_governor.py`.
 
+### 1.1 Dual implementation paths (handoff contract)
+
+| Path | Entry | When used | IR v3 |
+|------|-------|-----------|-------|
+| **Legacy / curated** | `def_gen.Generator` (+ manual `production/` edits) | Existing catalog pairs; governor pillar checks | Optional — adapters in ADR-0005 when compiling |
+| **Greenfield compile** | `DefinitionCompiler.compile_file()` / `compile_rows()` | New extractions; multi-target export | Required — `SourceFact` → `IRRegister` → backends |
+| **Discovery** | `discovery/orchestrator.py` | Offline discover→validate→export | Via `ir_from_canonical_model()` |
+| **Vendor shortcut** | `vendors/*` | Known families with checked-in maps | May bypass generic extract; still must pass pillars before `production/` |
+
+**Invariant:** both paths must emit WebdynSunPM CSV / Classic INI that pass the same 5 Pillars and `validate_production.py`. Prefer greenfield+IR for new work. Unifying call sites is **OPEN-S2** (see [baseline-survey.md](baseline-survey.md) §7).
+
 ## 2. Extraction stage (untrusted)
 
 - Inputs: PDF, XLSX/CSV, XML/JSON, HTML, DOCX, YAML, SunSpec JSON; optional OCR (`.[ocr]`).
@@ -186,7 +197,9 @@ Exact generator CLIs: `deffilegen` / `DefFileGenerator.main` (see README / `--he
 
 ## 10. OPEN-S2 items
 
+- Unify call sites so IR v3 is mandatory on all greenfield paths (survey §7).
 - Published addressing matrix (0/1/Modicon) per major vendor family.
 - Single product flag for 64-bit omit vs split across SunPM/Classic.
 - Quarantine manifest sidecar schema.
 - Benchmark harness inputs for Stage 2 architecture spikes.
+- Register-level provenance backfill for `legacy_unlinked` production CSVs.
