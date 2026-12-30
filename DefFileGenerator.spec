@@ -245,7 +245,8 @@ datas_dedup = list({(src, dst): (src, dst) for src, dst in collected_datas}.valu
 binaries_dedup = list({(src, dst): (src, dst) for src, dst in collected_binaries}.values())
 hiddenimports_dedup = sorted(set(collected_hiddenimports))
 
-# Common exclusions to keep binary size lean and optimized
+# Common exclusions to keep binary size lean and optimized.
+# unittest stays bundled: gui_parts and discovery import unittest.mock at runtime.
 common_excludes = [
     "matplotlib",
     "scipy",
@@ -253,7 +254,6 @@ common_excludes = [
     "IPython",
     "pandas",
     "pytest",
-    "unittest",
     "sqlite3",
 ]
 

@@ -12,9 +12,12 @@ from __future__ import annotations
 import ast
 import hashlib
 import os
+import re
 import sys
 from pathlib import Path
 from unittest.mock import patch
+
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SPEC_FILE = REPO_ROOT / "DefFileGenerator.spec"
@@ -190,3 +193,46 @@ def test_verify_build_cli_smoke_timeout_and_diagnostics(tmp_path: Path, capsys) 
     captured = capsys.readouterr()
     assert "partial stdout banner" in captured.out
     assert "missing hidden import error" in captured.out
+
+
+def test_spec_does_not_exclude_modules_imported_at_runtime() -> None:
+    """An excluded runtime import crashes the frozen GUI behind a blocking error dialog."""
+    excluded = _extract_spec_list(SPEC_FILE.read_text(encoding="utf-8"), "common_excludes")
+    offenders = []
+    for package in ("DefFileGenerator", "web"):
+        for source in sorted((REPO_ROOT / package).rglob("*.py")):
+            for node in ast.walk(ast.parse(source.read_text(encoding="utf-8"))):
+                if isinstance(node, ast.Import):
+                    imported = [alias.name for alias in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                    imported = [node.module]
+                else:
+                    continue
+                offenders += [
+                    f"{source.relative_to(REPO_ROOT).as_posix()}: {name}"
+                    for name in imported
+                    if name.split(".")[0] in excluded
+                ]
+    assert not offenders, f"DefFileGenerator.spec excludes runtime imports: {offenders}"
+
+
+def test_build_workflow_filters_inputs_and_bounds_smoke_test() -> None:
+    workflow = yaml.safe_load(
+        (REPO_ROOT / ".github" / "workflows" / "build-exe.yml").read_text(encoding="utf-8")
+    )
+    push = workflow.get("on", workflow.get(True))["push"]
+    assert push["tags"] == ["v*"]
+    assert {
+        "DefFileGenerator/**",
+        "web/**",
+        "docs/images/*",
+        "build_exe.py",
+        "DefFileGenerator.spec",
+        "pyproject.toml",
+        "uv.lock",
+    } <= set(push["paths"])
+    (bundled_docs,) = re.findall(r"for doc in (\[.*\]):", BUILD_SCRIPT.read_text(encoding="utf-8"))
+    assert set(ast.literal_eval(bundled_docs)) <= set(push["paths"])
+    steps = workflow["jobs"]["build-windows-exe"]["steps"]
+    (smoke,) = [s for s in steps if "DefFileGenerator-GUI.exe --version" in s.get("run", "")]
+    assert 0 < smoke["timeout-minutes"] <= 10
