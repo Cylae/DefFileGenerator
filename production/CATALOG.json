@@ -14061,7 +14061,7 @@
       "manufacturer": "Kehua",
       "model": "SPI100-250K-B",
       "registers": 457,
-      "size_bytes": 28160,
+      "size_bytes": 28618,
       "quality_scorecard": {
         "score": 83,
         "grade": "B",
@@ -14092,7 +14092,7 @@
       "manufacturer": "Kehua",
       "model": "SPI_100K-250K-B",
       "registers": 238,
-      "size_bytes": 14017,
+      "size_bytes": 14256,
       "quality_scorecard": {
         "score": 79,
         "grade": "B",
@@ -44215,7 +44215,7 @@
       "manufacturer": "Kehua",
       "model": "SPI100-250K-B",
       "registers": 457,
-      "size_bytes": 28160,
+      "size_bytes": 28618,
       "quality_scorecard": {
         "score": 83,
         "grade": "B",
@@ -44246,7 +44246,7 @@
       "manufacturer": "Kehua",
       "model": "SPI_100K-250K-B",
       "registers": 238,
-      "size_bytes": 14017,
+      "size_bytes": 14256,
       "quality_scorecard": {
         "score": 79,
         "grade": "B",
