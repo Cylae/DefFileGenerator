@@ -46,8 +46,22 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "After PR CI: wait Pillow>=13.1.0 for CVE-2026-137940 (EXTERNALLY_BLOCKED); then import prioritized Suivi defs via DefFileGenerator once Protocoles/FileFormat + Equipementiers sources fetched; refresh ledger digests after each content commit.",
+  "next_micro_task": "Follow-up: triage remaining Equipementiers missing (HYXI/OTMETRIC/POLIER) using in-repo sources first; PDF fetch only for true gaps. Pillow CVE still EXTERNALLY_BLOCKED.",
   "work_log": [
+    {
+      "done": "Adopted UNIVERSAL_ENGINEERING_MISSION_v9 (USER_OBJECTIVE=MANDATE.md). Write-scope rules. Fixed Kehua SPI100 STRING+CRLF, GoodWe GT 91→176 PDF-validated, SAJ/DIRIS assertions. Equip audit: 1533 csv / fuzzy226 / missing1307. Stringbox skipped.",
+      "sources": [
+        "MANDATE.md",
+        ".autonomy/UNIVERSAL_ENGINEERING_MISSION_v9.md",
+        "AGENTS.md",
+        "sources/Kehua",
+        "sources/GoodWe",
+        "sources/SAJ",
+        "sources/Socomec"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
+    },
     {
       "done": "Support DEF_PM_R&D audit (134 CSV: 0 exact/72 fuzzy/62 missing; 0 pillars OK; Suivi pending HYXI/OTMETRIC/POLIER/…). CI trunk fixes: ruff format, mypy collision_index, deployment_warning frontend+contracts, Info4/Action docs, AGENTS trunk/zero-hack policy. Pillow CVE EXTERNALLY_BLOCKED (no 13.1.0 on PyPI).",
       "sources": [
