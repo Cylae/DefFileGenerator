@@ -12,6 +12,7 @@ Honest evidence log. Do **not** suppress audits (`--ignore-vuln`, skipped tests,
 | **Change** | Core deps: `pdfminer.six` + `pypdfium2` (no Pillow). Optional extras: `[pdf]` → `pdfplumber` (pulls Pillow), `[imaging]` → `pillow>=13.0.0`. GUI/OCR extras include Pillow. |
 | **Security job install** | `pip install -e ".[dev,web]"` — must not install Pillow |
 | **Quality/CI install** | `pip install -e ".[dev,web,pdf,imaging]"` — Pillow allowed for PDF/wiring tests |
+| **Clean-room install** | `uv sync --locked … --extra web --extra dev --extra build --extra pdf --extra imaging` (gatekeeper `cold()`); security path stays isolated |
 | **First-party ImageMath use** | None (wiring uses `Image`/`ImageDraw`/`ImageFont` only, behind `[imaging]`) |
 
 ### Verified evidence (EXECUTED_PASS)

@@ -179,6 +179,7 @@ module = [
   "defusedxml.*",
   "pdfplumber.*",
   "pdfminer.*",
+  "PIL.*",
   "fastapi.*",
   "starlette.*",
   "uvicorn.*",
