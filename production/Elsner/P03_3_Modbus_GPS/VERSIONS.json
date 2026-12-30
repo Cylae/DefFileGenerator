@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Elsner",
+  "range": "P03_3_Modbus_GPS",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "Elsner_P03_3_Modbus_Manual2_0_EN.pdf",
+      "size_bytes": 120190,
+      "sha256": "9346edd3933f7a2a889475fbeb808fbf45055d0944eb233b5a13069a5391ce8d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Elsner_P03_3_Modbus_GPS_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Elsner_P03_3_Modbus_GPS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "de315819c1625ad08be4c7fef5a52522f801789be9e6d22fa26d868bf307624f",
+      "size_bytes": 681,
+      "register_count": 16,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "de315819c1625ad08be4c7fef5a52522f801789be9e6d22fa26d868bf307624f",
+          "size_bytes": 681,
+          "register_count": 16,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Elsner_P03_3_Modbus_GPS_Generic.ini": {
+      "file": "WebdynSun/SEN_Elsner_P03_3_Modbus_GPS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "cc021cdd93773bb79dacf7c94839b3af576bc5177b6d6f47c258e25d6300d716",
+      "size_bytes": 967,
+      "register_count": 16,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cc021cdd93773bb79dacf7c94839b3af576bc5177b6d6f47c258e25d6300d716",
+          "size_bytes": 967,
+          "register_count": 16,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

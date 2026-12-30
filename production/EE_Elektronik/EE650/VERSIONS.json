@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EE_Elektronik",
+  "range": "EE650",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "EE650.pdf",
+      "size_bytes": 3139758,
+      "sha256": "1f4dae9612c0bc6f365c90bbe327130806b362b95ba16741c6a745c599d82edd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_EE_Elektronik_EE650_Generic.csv": {
+      "file": "WebdynSunPM/SEN_EE_Elektronik_EE650_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7a5d4cb098c90c53640cda6e0bf5a1c47d9c8dd73d9421b084532aeeacc44869",
+      "size_bytes": 142,
+      "register_count": 2,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "EE650.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7a5d4cb098c90c53640cda6e0bf5a1c47d9c8dd73d9421b084532aeeacc44869",
+          "size_bytes": 142,
+          "register_count": 2,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "EE650.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_EE_Elektronik_EE650_Generic.ini": {
+      "file": "WebdynSun/SEN_EE_Elektronik_EE650_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a643f7dd2531693d70ada1bc55a7d376e93afd24a98603b3945f0ce800f4028b",
+      "size_bytes": 433,
+      "register_count": 2,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "EE650.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a643f7dd2531693d70ada1bc55a7d376e93afd24a98603b3945f0ce800f4028b",
+          "size_bytes": 433,
+          "register_count": 2,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "EE650.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

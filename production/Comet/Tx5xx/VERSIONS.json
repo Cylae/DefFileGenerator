@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Comet",
+  "range": "Tx5xx",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "ie-snc-tx5xx.pdf",
+      "size_bytes": 2243891,
+      "sha256": "f4785e10d22af9ed9ad1e8f2cfede4aba125bcc4fde586993e452edc2c42fb14"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Comet_Tx5xx_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Comet_Tx5xx_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7da400b92e65201ab8c22d6c64f267106fcf7474bf00afc3526b3ce10e8a12ca",
+      "size_bytes": 461,
+      "register_count": 9,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "ie-snc-tx5xx.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7da400b92e65201ab8c22d6c64f267106fcf7474bf00afc3526b3ce10e8a12ca",
+          "size_bytes": 461,
+          "register_count": 9,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "ie-snc-tx5xx.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Comet_Tx5xx_Generic.ini": {
+      "file": "WebdynSun/SEN_Comet_Tx5xx_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1f68b0cb40c5ad0e4829d73894f985087d321baa2d108a39dbb7783875322328",
+      "size_bytes": 728,
+      "register_count": 9,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "ie-snc-tx5xx.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1f68b0cb40c5ad0e4829d73894f985087d321baa2d108a39dbb7783875322328",
+          "size_bytes": 728,
+          "register_count": 9,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "ie-snc-tx5xx.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

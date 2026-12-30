@@ -1,0 +1,6 @@
+Modbus;Sensor;CampbellScientific;CS241DM;;;;;;;
+1;4;0;F32;;Serial Number;;1;0;;4
+2;4;2;F32;;Module Temperature;TEMP_MOD;1;0;degC;4
+3;4;4;F32;;Measurement Counter;;1;0;;4
+4;4;6;F32;;Sensor Status;STATUS;1;0;;4
+5;4;8;F32;;Temperature Range Check;;1;0;;4

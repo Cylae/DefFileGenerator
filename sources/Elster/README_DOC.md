@@ -15,7 +15,7 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 | ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
 |---|---|:---:|:---:|---:|:---:|---|
-| `SRC-ELS-001` | [A1800 meter comunication PG42-1012A.pdf](./A1800%20meter%20comunication%20PG42-1012A.pdf) | `primary_spec` | `PDF` | 615.9 KiB | `4fc474c98d35a36e...` | [`MET_Elster_A1800_Generic.csv`](../../production/Elster/A1800/WebdynSunPM/MET_Elster_A1800_Generic.csv) ([`.ini`](../../production/Elster/A1800/WebdynSun/MET_Elster_A1800_Generic.ini)) |
+| `SRC-ELS-002` | [A1800 meter comunication PG42-1012A.pdf](./A1800%20meter%20comunication%20PG42-1012A.pdf) | `primary_spec` | `PDF` | 615.9 KiB | `4fc474c98d35a36e...` | [`MET_Elster_A1800_Generic.csv`](../../production/Elster/A1800/WebdynSunPM/MET_Elster_A1800_Generic.csv) ([`.ini`](../../production/Elster/A1800/WebdynSun/MET_Elster_A1800_Generic.ini)) |
 
 ## 2. Index inverse : Fichier de définition → Source officielle
 

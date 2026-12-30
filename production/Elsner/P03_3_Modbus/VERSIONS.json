@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Elsner",
+  "range": "P03_3_Modbus",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "Elsner_P03_3_Modbus_Manual2_0_EN.pdf",
+      "size_bytes": 120190,
+      "sha256": "9346edd3933f7a2a889475fbeb808fbf45055d0944eb233b5a13069a5391ce8d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Elsner_P03_3_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Elsner_P03_3_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "998372a3065f8286dd7839007ea591cd443a6d8e02211e97c12cbb658b16405d",
+      "size_bytes": 300,
+      "register_count": 6,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "998372a3065f8286dd7839007ea591cd443a6d8e02211e97c12cbb658b16405d",
+          "size_bytes": 300,
+          "register_count": 6,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Elsner_P03_3_Modbus_Generic.ini": {
+      "file": "WebdynSun/SEN_Elsner_P03_3_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "373bcc630fd92cc0bb986dd2979798466bf3d83966a8c4f985042740d0084831",
+      "size_bytes": 573,
+      "register_count": 6,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "373bcc630fd92cc0bb986dd2979798466bf3d83966a8c4f985042740d0084831",
+          "size_bytes": 573,
+          "register_count": 6,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

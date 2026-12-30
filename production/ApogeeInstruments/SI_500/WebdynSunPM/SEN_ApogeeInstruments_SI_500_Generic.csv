@@ -1,0 +1,7 @@
+Modbus;Sensor;ApogeeInstruments;SI_500;;;;;;;
+1;3;0;F32;;Target Temperature;TEMP_MOD;1;0;degC;4
+2;3;2;F32;;Sensor Body Temperature;TEMP_INT;1;0;degC;4
+3;3;4;F32;;Detector Voltage;;1;0;mV;4
+4;3;6;F32;;Thermistor Voltage;;1;0;mV;4
+5;3;10;F32;;Device Status;STATUS;1;0;;4
+6;3;12;F32;;Firmware Version;;1;0;;4

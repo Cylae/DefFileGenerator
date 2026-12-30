@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Measurlogic",
+  "range": "DTS_DC_Series",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "Measurlogic-DTS-Modbus-Map-R23D-1.pdf",
+      "size_bytes": 750077,
+      "sha256": "e6c1b36d09f52ce26f33011ef9a202110a3cdbb5b87d07d284b23715b06248af"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Measurlogic_DTS_DC_Series_Generic.csv": {
+      "file": "WebdynSunPM/MET_Measurlogic_DTS_DC_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2eaf5f97d45c3382098c099e5c355c7dbce4934d40901c796271b71f423ffe0d",
+      "size_bytes": 661,
+      "register_count": 13,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "Measurlogic-DTS-Modbus-Map-R23D-1.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2eaf5f97d45c3382098c099e5c355c7dbce4934d40901c796271b71f423ffe0d",
+          "size_bytes": 661,
+          "register_count": 13,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "Measurlogic-DTS-Modbus-Map-R23D-1.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Measurlogic_DTS_DC_Series_Generic.ini": {
+      "file": "WebdynSun/MET_Measurlogic_DTS_DC_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "374aa9e8d3aadb70ebaf7c4e5f2249fbb207bbed366ea203dfba9ec347b341b4",
+      "size_bytes": 976,
+      "register_count": 13,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "Measurlogic-DTS-Modbus-Map-R23D-1.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "374aa9e8d3aadb70ebaf7c4e5f2249fbb207bbed366ea203dfba9ec347b341b4",
+          "size_bytes": 976,
+          "register_count": 13,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "Measurlogic-DTS-Modbus-Map-R23D-1.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

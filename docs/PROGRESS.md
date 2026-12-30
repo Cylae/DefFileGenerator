@@ -45,6 +45,11 @@
 
 ## Done (recent)
 
+- **2026-12-30 Full Catalog Regeneration & Waves 1–3 Global Expansion (`969 -> 996`)**:
+  - Added permanent 5-stage regeneration plan (`docs/process/catalog-regeneration-and-sourcing-plan.md`) and `python scripts/dev_actions.py regenerate-all` (`d70082bff`).
+  - Live-sourced & archived official manuals under `sources/` (`Elsner_P03_3_Modbus_Manual2_0_EN.pdf`, `Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf`, `RI-F400-C-COMM-V01.pdf`, `WND-Modbus-Register-List-FW33.xls`, `Victron_dbus_modbustcp_attributes_latest.csv` -> **629** SHA-256 archived docs across **133** vendors).
+  - Implemented `DefFileGenerator/vendors/global_expansion_maps.py` (`GlobalExpansionEngine`, **27** profiles across **10** vendors), packaged in `DefFileGenerator.spec`, verified via `tests/test_global_expansion_maps.py` & `tests/test_massive_regeneration_matrix.py`.
+  - Regenerated 100% of `production/` (**996** CSV/INI pairs, **1,992** files, **223,190** CSV rows, **175** manufacturers), `generated_definitions/webdyn-definitions.zip` (**1,020 CSV | 1,143 INI | 130 split64**), and **1,020** wiring PNGs (`996` production + `24` catalog) + **21** HD CAD plates.
 - Integrated `origin/engineering/verified-pairs` Stage 2 & paired-core (`paired_domain`, `paired_source`, `paired_render`, `IRModel.gateway_blocker()`, strict `ir_ingest` checks, `compiler_layout=True`, `benchmarks/*`, `profiles/*`, `docs/analysis/*`, `docs/adr/0001-chosen-architecture.md`) on `integration/cursor-overhaul` (`652bfd45c`).
 - Integrated Cursor sustainability & contributor docs (`CONTRIBUTING*.md`, `SECURITY.md`, `ROADMAP.md`, `docs/{maintainers,releasing}.md`, `CODEOWNERS`) (`d690b45c7`).
 - Resolved `loopback_verify.py` forged skip-note bypass and committed reconciled Cursor module-split integration (`2013df874`).

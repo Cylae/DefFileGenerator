@@ -1,0 +1,6 @@
+Modbus;Sensor;EE_Elektronik;EE872;;;;;;;
+1;3;1002;F32_W;;Temperature;TEMP_AMB;1;0;degC;4
+2;3;1020;F32_W;;Relative Humidity;HUMIDITY;1;0;%;4
+3;3;1060;F32_W;;CO2 Average;;1;0;ppm;4
+4;3;1104;F32_W;;Dew Point Temperature;;1;0;degC;4
+5;3;1200;F32_W;;Atmospheric Pressure;PRESSURE;1;0;mbar;4

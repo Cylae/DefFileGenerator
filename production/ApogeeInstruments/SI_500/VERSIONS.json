@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ApogeeInstruments",
+  "range": "SI_500",
+  "updated_at": "2026-12-30T17:29:52+00:00",
+  "sources": [
+    {
+      "filename": "SI-500-manual.pdf",
+      "size_bytes": 1020849,
+      "sha256": "a60009ef5c9c40588e3a4adab00452bd56a2fd20800cebbab773acba0903bb35"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_ApogeeInstruments_SI_500_Generic.csv": {
+      "file": "WebdynSunPM/SEN_ApogeeInstruments_SI_500_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e73d7a1465d170457dba3de8f27d0b13af2a5435bcf7f439624ad26407c51620",
+      "size_bytes": 313,
+      "register_count": 6,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "SI-500-manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e73d7a1465d170457dba3de8f27d0b13af2a5435bcf7f439624ad26407c51620",
+          "size_bytes": 313,
+          "register_count": 6,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "SI-500-manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_ApogeeInstruments_SI_500_Generic.ini": {
+      "file": "WebdynSun/SEN_ApogeeInstruments_SI_500_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7b7a476cbfb213c46c0770050f250656f552997cc22e1234bd6a07c179dadd3b",
+      "size_bytes": 598,
+      "register_count": 6,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "SI-500-manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7b7a476cbfb213c46c0770050f250656f552997cc22e1234bd6a07c179dadd3b",
+          "size_bytes": 598,
+          "register_count": 6,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "SI-500-manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

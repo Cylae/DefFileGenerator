@@ -1,0 +1,7 @@
+Modbus;Sensor;ApogeeInstruments;SQ_522;;;;;;;
+1;3;0;F32;;Calibrated PPFD;;1;0;umol/m2/s;4
+2;3;2;F32;;Detector Millivolts;;1;0;mV;4
+3;3;4;F32;;Immersed PPFD;;1;0;umol/m2/s;4
+4;3;6;F32;;Solar Calibrated PPFD;;1;0;umol/m2/s;4
+5;3;10;F32;;Device Status;STATUS;1;0;;4
+6;3;12;F32;;Firmware Version;;1;0;;4

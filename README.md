@@ -1,10 +1,10 @@
 # DefFileGenerator — WebdynSunPM & WebdynSun Classic
 
-[Français](README.fr.md) · [Bilingual Docs Hub](docs/index.md) · [Production Catalog (969 / 166)](production/README.md) · [Catalog Audit](docs/catalog-audit.md)
+[Français](README.fr.md) · [Bilingual Docs Hub](docs/index.md) · [Production Catalog (996 / 175)](production/README.md) · [Catalog Audit](docs/catalog-audit.md)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Catalog-969%20Pairs%20%7C%20166%20Vendors-0F766E?style=for-the-badge" alt="969 Pairs / 166 Vendors" />
-  <img src="https://img.shields.io/badge/Sources-624%20Verified%20Docs%20(129%20Vendors)-1D4ED8?style=for-the-badge" alt="624 Verified Sources" />
+  <img src="https://img.shields.io/badge/Catalog-996%20Pairs%20%7C%20175%20Vendors-0F766E?style=for-the-badge" alt="996 Pairs / 175 Vendors" />
+  <img src="https://img.shields.io/badge/Sources-629%20Verified%20Docs%20(133%20Vendors)-1D4ED8?style=for-the-badge" alt="629 Verified Sources" />
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=for-the-badge" alt="Version 0.5.0" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
@@ -19,12 +19,12 @@
 
 | Metric | Verified Value | Where to Inspect |
 |---|---|---|
-| **Certified Production Definitions** | **969** CSV/INI pairs (**1,938** files · **222,933** CSV data rows) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
-| **Covered Manufacturers** | **166** equipment manufacturers | [`production/`](production/) |
-| **Archived Primary Sources** | **624** SHA-256 verified documents across **129** vendors | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
-| **Per-Vendor Provenance Guides** | **295** `README_DOC.md` files (`129` in `sources/` + `166` in `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
-| **Supplementary Catalog (`catalog/`)** | **24** verified pairs (`Gill` + `IMT`) → **993** CSV / **986** INI / **131** split-64 variants | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
-| **Hardware Wiring Illustrations** | **21** HD CAD plates (`docs/images/`) + **993** unique per-reference PNGs (`969` `production/` + `24` `catalog/`) | [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) · [`docs/wiring-guide.md`](docs/wiring-guide.md) |
+| **Certified Production Definitions** | **996** CSV/INI pairs (**1,992** files · **223,190** CSV data rows) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
+| **Covered Manufacturers** | **175** equipment manufacturers | [`production/`](production/) |
+| **Archived Primary Sources** | **629** SHA-256 verified documents across **133** vendors | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
+| **Per-Vendor Provenance Guides** | **308** `README_DOC.md` files (`133` in `sources/` + `175` in `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
+| **Supplementary Catalog (`catalog/`)** | **24** verified pairs (`Gill` + `IMT`) → **1,020** CSV / **1,143** INI / **130** split-64 variants | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
+| **Hardware Wiring Illustrations** | **21** HD CAD plates (`docs/images/`) + **1,020** unique per-reference PNGs (`996` `production/` + `24` `catalog/`) | [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) · [`docs/wiring-guide.md`](docs/wiring-guide.md) |
 
 ---
 
@@ -41,14 +41,14 @@
 
 ---
 
-## 🏭 Supported Equipment Families (`969` Production Definitions)
+## 🏭 Supported Equipment Families (`996` Production Definitions)
 
 | Category Prefix | Count | Covered Equipment Families & Flagship Vendors |
 |---|:---:|---|
 | **`INV`** (Inverters & Hybrid) | **437** | PV string/central/hybrid inverters: **SMA**, **Fronius**, **Huawei**, **Sungrow**, **ABB**, **Delta**, **SolarEdge**, **GoodWe**, **Solis**, **Growatt**, **Kaco**, **FoxESS**, **SolaX**, **Chint CPS**, **Ingeteam**, **Deye**, **Victron**, **SAJ**, **Kostal**, **SunSpec** |
-| **`MET`** (Energy, Thermal & PQ Meters) | **199** | Smart meters, PQ analyzers & thermal/ultrasonic meters: **Socomec** (`DIRIS A20/A30/A40`, `Digiware`), **Schneider**, **Carlo Gavazzi**, **Janitza**, **ABB**, **Legrand**, **Eastron** (`SDM630MCT`), **Bender** (`iso685`), **IME** (`Nemo 96HD`), **Hager**, **Kamstrup** (`MULTICAL 403/603/803`), **DENT**, **ORNO**, **Phoenix Contact**, **Shelly**, **Circutor**, **Siemens**, **Finder**, **go-e** |
-| **`OTH`** (EVSE, HVAC, Drives & I/O) | **161** | EVSE chargers (**KEBA P30**, **go-eCharger**, **Ingeteam Rapid Fusion**, **ABB Terra AC**), Heat pumps & ventilation (**Stiebel Eltron**, **NIBE**, **Systemair**), VFDs (**ABB ACS580**, **Danfoss VLT**, **Mitsubishi FR-E800**), Relays & I/O (**Advantech ADAM**, **Moxa ioLogik**, **Wago 750-362**, **Waveshare**) |
-| **`SEN`** (Weather & Sensors) | **82** | Pyranometers, weather stations, humidity/CO₂ & reference cells: **Kipp & Zonen** (`SMP10`, `RT1`, `DustIQ`), **Lufft** (`WS501_UMB`), **Vaisala** (`WXT530`), **Lambrecht** (`uSonic`), **E+E Elektronik** (`EE210`), **Advantech** (`ADAM-6217`), **Hukseflux**, **DeltaOHM**, **Webdyn** |
+| **`MET`** (Energy, Thermal & PQ Meters) | **205** | Smart meters, PQ analyzers & thermal/ultrasonic meters: **Socomec** (`DIRIS A20/A30/A40`, `Digiware`), **Schneider**, **Carlo Gavazzi**, **Janitza**, **ABB**, **Legrand**, **Eastron** (`SDM630MCT`), **Bender** (`iso685`), **IME** (`Nemo 96HD`), **Hager**, **Kamstrup** (`MULTICAL 403/603/803`), **DENT**, **ORNO**, **Phoenix Contact**, **Shelly**, **Circutor**, **Siemens**, **Finder**, **go-e**, **Measurlogic**, **Rayleigh Instruments**, **Veris**, **WattNode** |
+| **`OTH`** (EVSE, HVAC, Drives & I/O) | **162** | EVSE chargers (**KEBA P30**, **go-eCharger**, **Ingeteam Rapid Fusion**, **ABB Terra AC**), Heat pumps & ventilation (**Stiebel Eltron**, **NIBE**, **Systemair**), VFDs (**ABB ACS580**, **Danfoss VLT**, **Mitsubishi FR-E800**), Charge controllers (**Morningstar**), Relays & I/O (**Advantech ADAM**, **Moxa ioLogik**, **Wago 750-362**, **Waveshare**) |
+| **`SEN`** (Weather & Sensors) | **102** | Pyranometers, weather stations, humidity/CO₂ & reference cells: **Kipp & Zonen** (`SMP10`, `RT1`, `DustIQ`), **Lufft** (`WS501_UMB`), **Vaisala** (`WXT530`), **Lambrecht** (`uSonic`), **E+E Elektronik** (`EE071`–`EE872`), **Apogee Instruments**, **Campbell Scientific**, **Comet**, **Elsner**, **Advantech** (`ADAM-6217`), **Hukseflux**, **DeltaOHM**, **Webdyn** |
 | **`COM`** (Gateways & Plant Controllers) | **51** | Data loggers, Modbus gateways & cellular routers: **Teltonika** (`RUT200`–`RUTX50`, `TRB140`–`TRB245`), **Victron GX**, **Sinapsi**, **Tbox**, **Siel** |
 | **`BAT`** (BESS & Battery Systems) | **39** | Commercial & utility BESS: **AlphaESS** (`SMILE T30`), **Dyness** (`DH100F`/`DH200F`/`DH200Y`), **Sigenergy** (`SigenStor`), **Mars Renewable**, **X7**, **Pixii** (`PowerShaper`), **Huawei LUNA**, **SunSpec Storage** |
 
@@ -84,7 +84,7 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
    pip install -e ".[web,dev]"
    deffilegen --version
    ```
-4. **Full Reproducible Catalog & ZIP Bundle Rebuild** (`993 CSV | 986 INI | 131 split64`):
+4. **Full Reproducible Catalog & ZIP Bundle Rebuild** (`1,020 CSV | 1,143 INI | 130 split64`):
    ```sh
    python scripts/rebuild_definitions.py
    ```
@@ -145,7 +145,7 @@ Every manufacturer folder contains its own **`README_DOC.md`**:
 <summary><b>🧪 Verification & Quality Gate Commands</b></summary>
 
 ```powershell
-# Complete 12-gate verification runner (CLI, hygiene, DOM parity, JS contracts, Ruff, Mypy, Bandit, UV lock, 5-Pillar 969/969, wheel, full pytest >=75% branch cov)
+# Complete 12-gate verification runner (CLI, hygiene, DOM parity, JS contracts, Ruff, Mypy, Bandit, UV lock, 5-Pillar 996/996, wheel, full pytest >=75% branch cov)
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --full
 
 # Catalog, docs, governance & virtual lab checks
@@ -177,8 +177,8 @@ Every manufacturer folder contains its own **`README_DOC.md`**:
 DefFileGenerator/
 ├── DefFileGenerator/   # Modular V2 packages: core/, semantics/, extractors/, cli/, gui_parts/, sunspec/ (+ data/), vendors/ (+ data/), discovery/ & virtual_lab/
 ├── web/                # FastAPI Web Studio backend (app.py, services/) & modular frontend (frontend/ -> static/app.js)
-├── production/         # 969 certified CSV/INI pairs across 166 manufacturers (`<Mfg>/<Range>/`) + README_DOC.md
-├── sources/            # 624 SHA-256 archived primary manuals across 129 vendors (`MANIFEST.json`) + README_DOC.md
+├── production/         # 996 certified CSV/INI pairs across 175 manufacturers (`<Mfg>/<Range>/`) + README_DOC.md
+├── sources/            # 629 SHA-256 archived primary manuals across 133 vendors (`MANIFEST.json`) + README_DOC.md
 ├── catalog/            # 24 supplementary Gill & IMT pairs
 ├── scripts/            # Unified dev_actions.py, rebuild_definitions.py, build_web_frontend.py, wiring & validation scripts
 ├── tests/              # 5,330+ unit, oracle, fuzz, matrix & E2E tests

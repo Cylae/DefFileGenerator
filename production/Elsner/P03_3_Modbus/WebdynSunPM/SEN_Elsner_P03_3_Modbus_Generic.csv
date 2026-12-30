@@ -1,0 +1,7 @@
+Modbus;Sensor;Elsner;P03_3_Modbus;;;;;;;
+1;4;0;I16;;Outdoor Temperature;TEMP_AMB;0.1;0;degC;4
+2;4;1;U16;;Sun Sensor South;;1;0;klx;4
+3;4;2;U16;;Sun Sensor West;;1;0;klx;4
+4;4;3;U16;;Sun Sensor East;;1;0;klx;4
+5;4;4;U16;;Light Illuminance;;1;0;lx;4
+6;4;5;U16;;Wind Speed;WIND_SPEED;0.1;0;m/s;4

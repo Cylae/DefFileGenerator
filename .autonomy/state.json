@@ -20,7 +20,8 @@
     "624 SHA-256 archived source documents across 129 manufacturers in sources/MANIFEST.json (plus 37 explicitly classified unlinked legacy vendors = 166/166 vendors accounted for)",
     "295 per-manufacturer README_DOC.md provenance guides (129 in sources/ + 166 in production/)",
     "Classic request and variable tables are distinct from the 11-field SunPM format",
-    "Permanent Builder<->Challenger protocol enforced via .autonomy/CHALLENGE_PROTOCOL.md and governance-audit"
+    "Permanent Builder<->Challenger protocol enforced via .autonomy/CHALLENGE_PROTOCOL.md and governance-audit",
+    "2026-12-30 post-regeneration metrics: 996 production CSV/INI pairs (1,992 files, 223,190 CSV rows, 175 manufacturers), 629 SHA-256 archived sources across 133 vendors, 308 README_DOC.md guides, 24 catalog pairs, 1,020 CSV / 1,143 INI / 130 split64 in webdyn-definitions.zip, 1,020 range PNGs + 21 HD CAD plates."
   ],
   "decisions": [
     "docs/adr/0001-chosen-architecture.md",
@@ -353,6 +354,19 @@
       ],
       "commit": "pending",
       "date": "2026-12-30"
+    },
+    {
+      "done": "Completed full catalog regeneration (regenerate-all + refresh-wiring --plates) and Waves 1-3 Global Expansion (+27 profiles across 10 manufacturers via DefFileGenerator/vendors/global_expansion_maps.py; 969->996 pairs, 166->175 manufacturers, 624->629 sources).",
+      "sources": [
+        "DefFileGenerator/vendors/global_expansion_maps.py",
+        "sources/Elsner/Elsner_P03_3_Modbus_Manual2_0_EN.pdf",
+        "sources/Morningstar/Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf",
+        "sources/RayleighInstruments/RI-F400-C-COMM-V01.pdf",
+        "sources/WattNode/WND-Modbus-Register-List-FW33.xls",
+        "sources/Victron/Victron_dbus_modbustcp_attributes_latest.csv"
+      ],
+      "commit": "pending",
+      "date": "2026-12-30"
     }
   ],
   "vendor_watch": {
@@ -389,7 +403,8 @@
       "Huawei/7 SUN2000 & LUNA2000C profiles + Advantech/6 ADAM-62xx modules",
       "Deye/3 V1.18 profiles + SolaX/X1_X3_Hybrid_G4 + Kstar/KSG_1_60K + Solis/RHI_S6_Hybrid + Sungrow/SH_Hybrid_V1.1.9 + SAJ/H2_3_6K_S2",
       "IME/Nemo_96HD + Nemo_96HDLe + Schneider/PM5110 + PM53xx + Socomec/DIRIS_Digiware_I35DC",
-      "Bender/iso685 + Eastron/SDM630MCT + Wago/750_362 + FoxESS/Commercial_V1_05 + GoodWe/MT_SMT_SDT_G2_V1_1 + SMA/STP_125_70 + SMA/STP_50_41"
+      "Bender/iso685 + Eastron/SDM630MCT + Wago/750_362 + FoxESS/Commercial_V1_05 + GoodWe/MT_SMT_SDT_G2_V1_1 + SMA/STP_125_70 + SMA/STP_50_41",
+      "Waves 1-3 Global Expansion (+27 pairs via GlobalExpansionEngine): ApogeeInstruments (4) + CampbellScientific (5) + Comet (4) + EE_Elektronik (5) + Elsner (2) + Measurlogic (2) + Morningstar (1) + RayleighInstruments (1) + Veris (2) + WattNode (1), plus Victron dbus_modbustcp_attributes_latest.csv archive"
     ],
     "skipped": [
       {
@@ -415,6 +430,26 @@
       {
         "target": "37 unlinked_legacy_vendors (Alan, AlroSolar, Anexo, AnswerDrives, Atersa, BlueSun, Bonfiglioli, ChauvinArnoux, EcoAdapt, EDMI, Gamesa, Generic, Hitachi, Hopewind, Inaccess, Intelec, INVT, Monichek, Nidec, OG, PowerElectronics, Riello, Robestec, Salgueirinha, Satcon, Secure, SESAutomation, Siebert, Sineng, SLEnergy, SNEF, Socorel, Tata, TMEIC, Trackso, Waaree, ZeverSolar)",
         "reason": "Explicitly classified in sources/MANIFEST.json (unlinked_legacy_vendors) & production/SOURCES.md: portal/NDA/support-restricted, proprietary OEM/customer tables, site-specific legacy profiles, generic baselines, or defunct/unreachable URLs; 0 unclassified vendors across all 164 production manufacturers."
+      },
+      {
+        "target": "Belimo/Energy_Valve_V4_V3",
+        "reason": "HTTP 403 Forbidden on belimo.com PDFs"
+      },
+      {
+        "target": "MidNiteSolar/Classic, Accuenergy/Acuvim_II, RayleighInstruments/RI_D35, Papouch/TQS4, Brainboxes/ED_549, Morningstar/TriStar_ProStar",
+        "reason": "HTTP 404 on probed official URLs"
+      },
+      {
+        "target": "CampbellScientific/TempVue20",
+        "reason": "tempvue20-sdi12.pdf is SDI-12 only (no Modbus map)"
+      },
+      {
+        "target": "AEberle/IL_PQI_DA_Smart & IL_PQI_DE",
+        "reason": "333p/337p full manuals without machine-readable register table (already covered by 14178-PM_MODBUS & PQPlus)"
+      },
+      {
+        "target": "Shelly/Plus_Temperature_Humidity_Input",
+        "reason": "RPC-only HTML docs without 3xxxx Modbus table"
       }
     ],
     "support_def_pm_rd_2026_12_30": {

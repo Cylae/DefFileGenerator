@@ -1,0 +1,24 @@
+Modbus;Meter;Measurlogic;DTS_AC_Series;;;;;;;
+1;3;11000;I32_W;;Voltage LN Phase 1;U_AC_1;0.1;0;V;4
+2;3;11002;I32_W;;Voltage LN Phase 2;U_AC_2;0.1;0;V;4
+3;3;11004;I32_W;;Voltage LN Phase 3;U_AC_3;0.1;0;V;4
+4;3;11006;I32_W;;Voltage LN Average;U_AC;0.1;0;V;4
+5;3;11008;I32_W;;Voltage LL Phase 1-2;U_AC_L1L2;0.1;0;V;4
+6;3;11010;I32_W;;Voltage LL Phase 2-3;U_AC_L2L3;0.1;0;V;4
+7;3;11012;I32_W;;Voltage LL Phase 3-1;U_AC_L3L1;0.1;0;V;4
+8;3;11024;I32_W;;Current Phase 1;I_AC_1;0.001;0;A;4
+9;3;11026;I32_W;;Current Phase 2;I_AC_2;0.001;0;A;4
+10;3;11028;I32_W;;Current Phase 3;I_AC_3;0.001;0;A;4
+11;3;11030;I32_W;;Current Average;I_AC;0.001;0;A;4
+12;3;11048;I32_W;;Active Power Phase 1;P_AC_1;1;0;W;4
+13;3;11050;I32_W;;Active Power Phase 2;P_AC_2;1;0;W;4
+14;3;11052;I32_W;;Active Power Phase 3;P_AC_3;1;0;W;4
+15;3;11054;I32_W;;Active Power Total;P_AC;1;0;W;4
+16;3;11062;I32_W;;Reactive Power Total;Q_AC;1;0;var;4
+17;3;11070;I32_W;;Apparent Power Total;S_AC;1;0;VA;4
+18;3;11112;I32_W;;Line Frequency;FREQ;0.01;0;Hz;4
+19;3;14006;I32_W;;Active Energy Total;E_TOT;1;0;Wh;4
+20;3;14014;I32_W;;Apparent Energy Total;;1;0;VAh;4
+21;3;14022;I32_W;;Reactive Energy Total;;1;0;varh;4
+22;3;14024;I32_W;;Active Energy Total Imported;E_IMP;1;0;Wh;4
+23;3;14026;I32_W;;Active Energy Total Exported;E_EXP;1;0;Wh;4

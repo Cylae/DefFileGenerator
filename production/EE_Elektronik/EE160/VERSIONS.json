@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EE_Elektronik",
+  "range": "EE160",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "EE160.pdf",
+      "size_bytes": 5992853,
+      "sha256": "236f2b624b3801f0275f81cbfe3e9b6d067c784f6db80c4f8dd1e66cc2d32adb"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_EE_Elektronik_EE160_Generic.csv": {
+      "file": "WebdynSunPM/SEN_EE_Elektronik_EE160_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3679986fa5b1e10a186662096d79102990e6ef2850a77392988f175586e64087",
+      "size_bytes": 139,
+      "register_count": 2,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "EE160.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3679986fa5b1e10a186662096d79102990e6ef2850a77392988f175586e64087",
+          "size_bytes": 139,
+          "register_count": 2,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "EE160.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_EE_Elektronik_EE160_Generic.ini": {
+      "file": "WebdynSun/SEN_EE_Elektronik_EE160_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6374087868c62587693b18a58be09e1a27dec959ef23b878265207227f10bf52",
+      "size_bytes": 409,
+      "register_count": 2,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "EE160.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6374087868c62587693b18a58be09e1a27dec959ef23b878265207227f10bf52",
+          "size_bytes": 409,
+          "register_count": 2,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "EE160.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

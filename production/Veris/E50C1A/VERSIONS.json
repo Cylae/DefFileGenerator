@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Veris",
+  "range": "E50C1A",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "e50c1a_full_i0e2.pdf",
+      "size_bytes": 1552103,
+      "sha256": "be779dc86b5d94ad98ba63fffa302e1cf932b1a68e41d2865bc25239439f86fd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Veris_E50C1A_Generic.csv": {
+      "file": "WebdynSunPM/MET_Veris_E50C1A_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "40bd85e8ad2ab678c69a9885503ac43ac6af6457b406913764267569c2b779f4",
+      "size_bytes": 147,
+      "register_count": 2,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "e50c1a_full_i0e2.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "40bd85e8ad2ab678c69a9885503ac43ac6af6457b406913764267569c2b779f4",
+          "size_bytes": 147,
+          "register_count": 2,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "e50c1a_full_i0e2.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Veris_E50C1A_Generic.ini": {
+      "file": "WebdynSun/MET_Veris_E50C1A_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "fd0e9b3af0d63921822c86d8edc7929f25019b72ef0ca09ba414e3c674885674",
+      "size_bytes": 459,
+      "register_count": 2,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "e50c1a_full_i0e2.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fd0e9b3af0d63921822c86d8edc7929f25019b72ef0ca09ba414e3c674885674",
+          "size_bytes": 459,
+          "register_count": 2,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "e50c1a_full_i0e2.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

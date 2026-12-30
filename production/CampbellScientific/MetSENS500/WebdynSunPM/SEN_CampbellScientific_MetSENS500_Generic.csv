@@ -1,0 +1,14 @@
+Modbus;Sensor;CampbellScientific;MetSENS500;;;;;;;
+1;3;0;F32;;Wind Direction;WIND_DIR;1;0;deg;4
+2;3;2;F32;;Wind Speed;WIND_SPEED;1;0;m/s;4
+3;3;4;F32;;Compass Heading;;1;0;deg;4
+4;3;6;F32;;Barometric Pressure;PRESSURE;1;0;hPa;4
+5;3;8;F32;;Relative Humidity;HUMIDITY;1;0;%;4
+6;3;10;F32;;Air Temperature;TEMP_AMB;1;0;degC;4
+7;3;12;F32;;Dew Point Temperature;;1;0;degC;4
+8;3;14;F32;;Supply Voltage;;1;0;V;4
+9;3;16;F32;;5min Avg Wind Direction;;1;0;deg;4
+10;3;18;F32;;5min Avg Wind Speed;;1;0;m/s;4
+11;3;20;F32;;Wind Gust Direction;;1;0;deg;4
+12;3;22;F32;;Wind Gust Speed;;1;0;m/s;4
+13;3;24;U32;;Sensor Status;STATUS;1;0;;4

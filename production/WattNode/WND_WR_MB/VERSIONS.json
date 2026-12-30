@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "WattNode",
+  "range": "WND_WR_MB",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "WND-Modbus-Register-List-FW33.xls",
+      "size_bytes": 87040,
+      "sha256": "9b335b60fa02b346890c04428c79726a7076c7fb769633f4b82b0264fae45b0b"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_WattNode_WND_WR_MB_Generic.csv": {
+      "file": "WebdynSunPM/MET_WattNode_WND_WR_MB_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8e141af6b961f0a205277aafd30abde38299ac30663cf038210d8db83e05592f",
+      "size_bytes": 1076,
+      "register_count": 21,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "WND-Modbus-Register-List-FW33.xls"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8e141af6b961f0a205277aafd30abde38299ac30663cf038210d8db83e05592f",
+          "size_bytes": 1076,
+          "register_count": 21,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "WND-Modbus-Register-List-FW33.xls"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_WattNode_WND_WR_MB_Generic.ini": {
+      "file": "WebdynSun/MET_WattNode_WND_WR_MB_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c1b08aca9f30f58621fdd7a901081f3da0f9841c1af215fe8a3ddcdfbd90431d",
+      "size_bytes": 1370,
+      "register_count": 21,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "WND-Modbus-Register-List-FW33.xls"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c1b08aca9f30f58621fdd7a901081f3da0f9841c1af215fe8a3ddcdfbd90431d",
+          "size_bytes": 1370,
+          "register_count": 21,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "WND-Modbus-Register-List-FW33.xls"
+          ]
+        }
+      ]
+    }
+  }
+}

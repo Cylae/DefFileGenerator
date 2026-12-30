@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CampbellScientific",
+  "range": "MetSENS550_600",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "metsens-series_interface-guide.pdf",
+      "size_bytes": 2322310,
+      "sha256": "4caebe8419f65041ff6440af3a38f2a3c1119a636618af07eebd54277bf80fcf"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_CampbellScientific_MetSENS550_600_Generic.csv": {
+      "file": "WebdynSunPM/SEN_CampbellScientific_MetSENS550_600_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "46e14333b0936e4ca87fb5c9def694448d70581ec76110c819419566969f62ea",
+      "size_bytes": 685,
+      "register_count": 14,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "metsens-series_interface-guide.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "46e14333b0936e4ca87fb5c9def694448d70581ec76110c819419566969f62ea",
+          "size_bytes": 685,
+          "register_count": 14,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "metsens-series_interface-guide.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_CampbellScientific_MetSENS550_600_Generic.ini": {
+      "file": "WebdynSun/SEN_CampbellScientific_MetSENS550_600_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1fae3e717018b3f9dd48ceff0939adb3f086e773d4d4eb582e66ed8da042e1ff",
+      "size_bytes": 911,
+      "register_count": 14,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "metsens-series_interface-guide.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1fae3e717018b3f9dd48ceff0939adb3f086e773d4d4eb582e66ed8da042e1ff",
+          "size_bytes": 911,
+          "register_count": 14,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "metsens-series_interface-guide.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

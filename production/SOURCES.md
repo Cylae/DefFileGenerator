@@ -140,10 +140,10 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-APO-001` | Protocol | **SI-500-manual** | [SI-500-manual.pdf](../sources/ApogeeInstruments/SI-500-manual.pdf) | `PDF` | *Manufacturer reference* | `a60009ef5c9c4058...` |
-| `SRC-APO-002` | Protocol | **SI-5HR-manual** | [SI-5HR-manual.pdf](../sources/ApogeeInstruments/SI-5HR-manual.pdf) | `PDF` | *Manufacturer reference* | `0426ca094f07ced9...` |
-| `SRC-APO-003` | Protocol | **SP-522-manual** | [SP-522-manual.pdf](../sources/ApogeeInstruments/SP-522-manual.pdf) | `PDF` | *Manufacturer reference* | `57d9f3ceffc41358...` |
-| `SRC-APO-004` | Protocol | **SQ-522-manual** | [SQ-522-manual.pdf](../sources/ApogeeInstruments/SQ-522-manual.pdf) | `PDF` | *Manufacturer reference* | `19f785b34df07a27...` |
+| `SRC-APO-001` | Protocol | **SI-500-manual** | [SI-500-manual.pdf](../sources/ApogeeInstruments/SI-500-manual.pdf) | `PDF` | [`SEN_ApogeeInstruments_SI_500_Generic.csv`](./ApogeeInstruments/SI_500/WebdynSunPM/SEN_ApogeeInstruments_SI_500_Generic.csv) | `a60009ef5c9c4058...` |
+| `SRC-APO-002` | Protocol | **SI-5HR-manual** | [SI-5HR-manual.pdf](../sources/ApogeeInstruments/SI-5HR-manual.pdf) | `PDF` | [`SEN_ApogeeInstruments_SI_5HR_Generic.csv`](./ApogeeInstruments/SI_5HR/WebdynSunPM/SEN_ApogeeInstruments_SI_5HR_Generic.csv) | `0426ca094f07ced9...` |
+| `SRC-APO-003` | Protocol | **SP-522-manual** | [SP-522-manual.pdf](../sources/ApogeeInstruments/SP-522-manual.pdf) | `PDF` | [`SEN_ApogeeInstruments_SP_522_Generic.csv`](./ApogeeInstruments/SP_522/WebdynSunPM/SEN_ApogeeInstruments_SP_522_Generic.csv) | `57d9f3ceffc41358...` |
+| `SRC-APO-004` | Protocol | **SQ-522-manual** | [SQ-522-manual.pdf](../sources/ApogeeInstruments/SQ-522-manual.pdf) | `PDF` | [`SEN_ApogeeInstruments_SQ_522_Generic.csv`](./ApogeeInstruments/SQ_522/WebdynSunPM/SEN_ApogeeInstruments_SQ_522_Generic.csv) | `19f785b34df07a27...` |
 
 ---
 
@@ -230,8 +230,8 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-CAM-001` | Protocol | **cs241dm** | [cs241dm.pdf](../sources/CampbellScientific/cs241dm.pdf) | `PDF` | *Manufacturer reference* | `ae038a1aa81a391a...` |
-| `SRC-CAM-002` | Protocol | **metsens-series_interface-guide** | [metsens-series_interface-guide.pdf](../sources/CampbellScientific/metsens-series_interface-guide.pdf) | `PDF` | *Manufacturer reference* | `4caebe8419f65041...` |
+| `SRC-CAM-001` | Protocol | **cs241dm** | [cs241dm.pdf](../sources/CampbellScientific/cs241dm.pdf) | `PDF` | [`SEN_CampbellScientific_CS241DM_Generic.csv`](./CampbellScientific/CS241DM/WebdynSunPM/SEN_CampbellScientific_CS241DM_Generic.csv) | `ae038a1aa81a391a...` |
+| `SRC-CAM-002` | Protocol | **metsens-series_interface-guide** | [metsens-series_interface-guide.pdf](../sources/CampbellScientific/metsens-series_interface-guide.pdf) | `PDF` | [`SEN_CampbellScientific_MetSENS200_Generic.csv`](./CampbellScientific/MetSENS200/WebdynSunPM/SEN_CampbellScientific_MetSENS200_Generic.csv)<br>[`SEN_CampbellScientific_MetSENS300_Generic.csv`](./CampbellScientific/MetSENS300/WebdynSunPM/SEN_CampbellScientific_MetSENS300_Generic.csv)<br>[`SEN_CampbellScientific_MetSENS500_Generic.csv`](./CampbellScientific/MetSENS500/WebdynSunPM/SEN_CampbellScientific_MetSENS500_Generic.csv)<br>[`SEN_CampbellScientific_MetSENS550_600_Generic.csv`](./CampbellScientific/MetSENS550_600/WebdynSunPM/SEN_CampbellScientific_MetSENS550_600_Generic.csv) | `4caebe8419f65041...` |
 | `SRC-CAM-003` | Protocol | **tempvue20-sdi12** | [tempvue20-sdi12.pdf](../sources/CampbellScientific/tempvue20-sdi12.pdf) | `PDF` | *Manufacturer reference* | `31d4c9ee7e9aec4d...` |
 
 ---
@@ -313,10 +313,10 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-COM-001` | Protocol | **ie-snc-t03_4_10-t5410-07** | [ie-snc-t03_4_10-t5410-07.pdf](../sources/Comet/ie-snc-t03_4_10-t5410-07.pdf) | `PDF` | *Manufacturer reference* | `567e49f27ff86fac...` |
-| `SRC-COM-002` | Protocol | **ie-snc-t33_4_11-t73_4_10-09** | [ie-snc-t33_4_11-t73_4_10-09.pdf](../sources/Comet/ie-snc-t33_4_11-t73_4_10-09.pdf) | `PDF` | *Manufacturer reference* | `5924f9c23bc0e1c2...` |
-| `SRC-COM-003` | Protocol | **ie-snc-t3419-t73_4_11-11** | [ie-snc-t3419-t73_4_11-11.pdf](../sources/Comet/ie-snc-t3419-t73_4_11-11.pdf) | `PDF` | *Manufacturer reference* | `910271795a87996b...` |
-| `SRC-COM-004` | Protocol | **ie-snc-tx5xx** | [ie-snc-tx5xx.pdf](../sources/Comet/ie-snc-tx5xx.pdf) | `PDF` | *Manufacturer reference* | `f4785e10d22af9ed...` |
+| `SRC-COM-001` | Protocol | **ie-snc-t03_4_10-t5410-07** | [ie-snc-t03_4_10-t5410-07.pdf](../sources/Comet/ie-snc-t03_4_10-t5410-07.pdf) | `PDF` | [`SEN_Comet_T0310_T0410_Generic.csv`](./Comet/T0310_T0410/WebdynSunPM/SEN_Comet_T0310_T0410_Generic.csv) | `567e49f27ff86fac...` |
+| `SRC-COM-002` | Protocol | **ie-snc-t33_4_11-t73_4_10-09** | [ie-snc-t33_4_11-t73_4_10-09.pdf](../sources/Comet/ie-snc-t33_4_11-t73_4_10-09.pdf) | `PDF` | [`SEN_Comet_T3311_T3411_T7310_T7410_Generic.csv`](./Comet/T3311_T3411_T7310_T7410/WebdynSunPM/SEN_Comet_T3311_T3411_T7310_T7410_Generic.csv) | `5924f9c23bc0e1c2...` |
+| `SRC-COM-003` | Protocol | **ie-snc-t3419-t73_4_11-11** | [ie-snc-t3419-t73_4_11-11.pdf](../sources/Comet/ie-snc-t3419-t73_4_11-11.pdf) | `PDF` | [`SEN_Comet_T3419_T7311_T7411_Generic.csv`](./Comet/T3419_T7311_T7411/WebdynSunPM/SEN_Comet_T3419_T7311_T7411_Generic.csv) | `910271795a87996b...` |
+| `SRC-COM-004` | Protocol | **ie-snc-tx5xx** | [ie-snc-tx5xx.pdf](../sources/Comet/ie-snc-tx5xx.pdf) | `PDF` | [`SEN_Comet_Tx5xx_Generic.csv`](./Comet/Tx5xx/WebdynSunPM/SEN_Comet_Tx5xx_Generic.csv) | `f4785e10d22af9ed...` |
 
 ---
 
@@ -425,13 +425,13 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-EE_-001` | Protocol | **EE071** | [EE071.pdf](../sources/EE_Elektronik/EE071.pdf) | `PDF` | *Manufacturer reference* | `5c17a0210784f1f8...` |
-| `SRC-EE_-002` | Protocol | **EE160** | [EE160.pdf](../sources/EE_Elektronik/EE160.pdf) | `PDF` | *Manufacturer reference* | `236f2b624b3801f0...` |
+| `SRC-EE_-001` | Protocol | **EE071** | [EE071.pdf](../sources/EE_Elektronik/EE071.pdf) | `PDF` | [`SEN_EE_Elektronik_EE071_Generic.csv`](./EE_Elektronik/EE071/WebdynSunPM/SEN_EE_Elektronik_EE071_Generic.csv) | `5c17a0210784f1f8...` |
+| `SRC-EE_-002` | Protocol | **EE160** | [EE160.pdf](../sources/EE_Elektronik/EE160.pdf) | `PDF` | [`SEN_EE_Elektronik_EE160_Generic.csv`](./EE_Elektronik/EE160/WebdynSunPM/SEN_EE_Elektronik_EE160_Generic.csv) | `236f2b624b3801f0...` |
 | `SRC-EE_-003` | Protocol | **EE210_User_Manual** | [EE210_User_Manual.pdf](../sources/EE_Elektronik/EE210_User_Manual.pdf) | `PDF` | [`SEN_EE_Elektronik_EE210_Float32_Generic.csv`](./EE_Elektronik/EE210_Float32/WebdynSunPM/SEN_EE_Elektronik_EE210_Float32_Generic.csv)<br>[`SEN_EE_Elektronik_EE210_Int16_Generic.csv`](./EE_Elektronik/EE210_Int16/WebdynSunPM/SEN_EE_Elektronik_EE210_Int16_Generic.csv) | `8a8a48229ebf53ba...` |
 | `SRC-EE_-004` | Protocol | **EE310** | [EE310.pdf](../sources/EE_Elektronik/EE310.pdf) | `PDF` | *Manufacturer reference* | `b8257afd6c256aa0...` |
-| `SRC-EE_-005` | Protocol | **EE650** | [EE650.pdf](../sources/EE_Elektronik/EE650.pdf) | `PDF` | *Manufacturer reference* | `1f4dae9612c0bc6f...` |
-| `SRC-EE_-006` | Protocol | **EE800** | [EE800.pdf](../sources/EE_Elektronik/EE800.pdf) | `PDF` | *Manufacturer reference* | `1ffe80dbe58328a9...` |
-| `SRC-EE_-007` | Protocol | **EE872** | [EE872.pdf](../sources/EE_Elektronik/EE872.pdf) | `PDF` | *Manufacturer reference* | `f1215f57a1985e6a...` |
+| `SRC-EE_-005` | Protocol | **EE650** | [EE650.pdf](../sources/EE_Elektronik/EE650.pdf) | `PDF` | [`SEN_EE_Elektronik_EE650_Generic.csv`](./EE_Elektronik/EE650/WebdynSunPM/SEN_EE_Elektronik_EE650_Generic.csv) | `1f4dae9612c0bc6f...` |
+| `SRC-EE_-006` | Protocol | **EE800** | [EE800.pdf](../sources/EE_Elektronik/EE800.pdf) | `PDF` | [`SEN_EE_Elektronik_EE800_Generic.csv`](./EE_Elektronik/EE800/WebdynSunPM/SEN_EE_Elektronik_EE800_Generic.csv) | `1ffe80dbe58328a9...` |
+| `SRC-EE_-007` | Protocol | **EE872** | [EE872.pdf](../sources/EE_Elektronik/EE872.pdf) | `PDF` | [`SEN_EE_Elektronik_EE872_Generic.csv`](./EE_Elektronik/EE872/WebdynSunPM/SEN_EE_Elektronik_EE872_Generic.csv) | `f1215f57a1985e6a...` |
 
 ---
 
@@ -502,6 +502,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Elsner
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-ELS-001` | Protocol | **Elsner_P03_3_Modbus_Manual2_0_EN** | [Elsner_P03_3_Modbus_Manual2_0_EN.pdf](../sources/Elsner/Elsner_P03_3_Modbus_Manual2_0_EN.pdf) | `PDF` | [`SEN_Elsner_P03_3_Modbus_GPS_Generic.csv`](./Elsner/P03_3_Modbus_GPS/WebdynSunPM/SEN_Elsner_P03_3_Modbus_GPS_Generic.csv)<br>[`SEN_Elsner_P03_3_Modbus_Generic.csv`](./Elsner/P03_3_Modbus/WebdynSunPM/SEN_Elsner_P03_3_Modbus_Generic.csv) | `9346edd3933f7a2a...` |
+
+---
+
 ## Elster
 - **Standard Protocol**: See model manual
 - **Baudrate & Framing**: Check device configuration | See model manual
@@ -510,7 +522,7 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-ELS-001` | Protocol | **A1800 meter comunication PG42-1012A** | [A1800 meter comunication PG42-1012A.pdf](../sources/Elster/A1800%20meter%20comunication%20PG42-1012A.pdf) | `PDF` | [`MET_Elster_A1800_Generic.csv`](./Elster/A1800/WebdynSunPM/MET_Elster_A1800_Generic.csv) | `4fc474c98d35a36e...` |
+| `SRC-ELS-002` | Protocol | **A1800 meter comunication PG42-1012A** | [A1800 meter comunication PG42-1012A.pdf](../sources/Elster/A1800%20meter%20comunication%20PG42-1012A.pdf) | `PDF` | [`MET_Elster_A1800_Generic.csv`](./Elster/A1800/WebdynSunPM/MET_Elster_A1800_Generic.csv) | `4fc474c98d35a36e...` |
 
 ---
 
@@ -1143,8 +1155,8 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-MEA-001` | Protocol | **Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A** | [Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A.pdf](../sources/Measurlogic/Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A.pdf) | `PDF` | *Manufacturer reference* | `e2473393515369c5...` |
-| `SRC-MEA-002` | Protocol | **Measurlogic-DTS-Modbus-Map-R23D-1** | [Measurlogic-DTS-Modbus-Map-R23D-1.pdf](../sources/Measurlogic/Measurlogic-DTS-Modbus-Map-R23D-1.pdf) | `PDF` | *Manufacturer reference* | `e6c1b36d09f52ce2...` |
+| `SRC-MEA-001` | Protocol | **Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A** | [Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A.pdf](../sources/Measurlogic/Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A.pdf) | `PDF` | [`MET_Measurlogic_DTS_AC_Series_Generic.csv`](./Measurlogic/DTS_AC_Series/WebdynSunPM/MET_Measurlogic_DTS_AC_Series_Generic.csv)<br>[`MET_Measurlogic_DTS_DC_Series_Generic.csv`](./Measurlogic/DTS_DC_Series/WebdynSunPM/MET_Measurlogic_DTS_DC_Series_Generic.csv) | `e2473393515369c5...` |
+| `SRC-MEA-002` | Protocol | **Measurlogic-DTS-Modbus-Map-R23D-1** | [Measurlogic-DTS-Modbus-Map-R23D-1.pdf](../sources/Measurlogic/Measurlogic-DTS-Modbus-Map-R23D-1.pdf) | `PDF` | [`MET_Measurlogic_DTS_AC_Series_Generic.csv`](./Measurlogic/DTS_AC_Series/WebdynSunPM/MET_Measurlogic_DTS_AC_Series_Generic.csv)<br>[`MET_Measurlogic_DTS_DC_Series_Generic.csv`](./Measurlogic/DTS_DC_Series/WebdynSunPM/MET_Measurlogic_DTS_DC_Series_Generic.csv) | `e6c1b36d09f52ce2...` |
 
 ---
 
@@ -1169,6 +1181,18 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-MIT-001` | Protocol | **Mitsubishi_FR_E800_Communication_Manual** | [Mitsubishi_FR_E800_Communication_Manual.pdf](../sources/MitsubishiElectric/Mitsubishi_FR_E800_Communication_Manual.pdf) | `PDF` | [`OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv`](./MitsubishiElectric/FR_E800_VFD/WebdynSunPM/OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv) | `b36cc84b3913680f...` |
+
+---
+
+## Morningstar
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-MOR-001` | Protocol | **Morningstar_SunSaver_MPPT_Modbus_v11_EN** | [Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf](../sources/Morningstar/Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf) | `PDF` | [`OTH_Morningstar_SunSaver_MPPT_Generic.csv`](./Morningstar/SunSaver_MPPT/WebdynSunPM/OTH_Morningstar_SunSaver_MPPT_Generic.csv) | `5fa76468db542653...` |
 
 ---
 
@@ -1279,6 +1303,18 @@ Every production definition follows the five Apollo quality standards:
 |---|---|---|---|:---:|---|:---:|
 | `SRC-POL-001` | Protocol | **mtr5lmod-compteur-electrique-polier** | [mtr5lmod-compteur-electrique-polier.pdf](../sources/Polier/mtr5lmod-compteur-electrique-polier.pdf) | `PDF` | [`MET_Polier_MTR5LMOD_Generic.csv`](./Polier/MTR5LMOD/WebdynSunPM/MET_Polier_MTR5LMOD_Generic.csv) | `aa546ee4cafbf230...` |
 | `SRC-POL-002` | Protocol | **mtr5lmod-table-modbus-1** | [mtr5lmod-table-modbus-1.xlsx](../sources/Polier/mtr5lmod-table-modbus-1.xlsx) | `XLSX` | [`MET_Polier_MTR5LMOD_Generic.csv`](./Polier/MTR5LMOD/WebdynSunPM/MET_Polier_MTR5LMOD_Generic.csv) | `6f914d15652b9314...` |
+
+---
+
+## RayleighInstruments
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-RAY-001` | Protocol | **RI-F400-C-COMM-V01** | [RI-F400-C-COMM-V01.pdf](../sources/RayleighInstruments/RI-F400-C-COMM-V01.pdf) | `PDF` | [`MET_RayleighInstruments_RI_F400_C_Generic.csv`](./RayleighInstruments/RI_F400_C/WebdynSunPM/MET_RayleighInstruments_RI_F400_C_Generic.csv) | `c009dc6c1988e521...` |
 
 ---
 
@@ -1915,9 +1951,9 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-VER-001` | Protocol | **e50b1_cx_full_i0d2** | [e50b1_cx_full_i0d2.pdf](../sources/Veris/e50b1_cx_full_i0d2.pdf) | `PDF` | *Manufacturer reference* | `ea22c9f5af9d29c2...` |
+| `SRC-VER-001` | Protocol | **e50b1_cx_full_i0d2** | [e50b1_cx_full_i0d2.pdf](../sources/Veris/e50b1_cx_full_i0d2.pdf) | `PDF` | [`MET_Veris_E50B1_C2_C3_Generic.csv`](./Veris/E50B1_C2_C3/WebdynSunPM/MET_Veris_E50B1_C2_C3_Generic.csv) | `ea22c9f5af9d29c2...` |
 | `SRC-VER-002` | Protocol | **e50b1a_cxa_full_i0g2** | [e50b1a_cxa_full_i0g2.pdf](../sources/Veris/e50b1a_cxa_full_i0g2.pdf) | `PDF` | *Manufacturer reference* | `91e8ab981cdbdfba...` |
-| `SRC-VER-003` | Protocol | **e50c1a_full_i0e2** | [e50c1a_full_i0e2.pdf](../sources/Veris/e50c1a_full_i0e2.pdf) | `PDF` | *Manufacturer reference* | `be779dc86b5d94ad...` |
+| `SRC-VER-003` | Protocol | **e50c1a_full_i0e2** | [e50c1a_full_i0e2.pdf](../sources/Veris/e50c1a_full_i0e2.pdf) | `PDF` | [`MET_Veris_E50C1A_Generic.csv`](./Veris/E50C1A/WebdynSunPM/MET_Veris_E50C1A_Generic.csv) | `be779dc86b5d94ad...` |
 
 ---
 
@@ -1925,7 +1961,7 @@ Every production definition follows the five Apollo quality standards:
 - **Standard Protocol**: See model manual
 - **Baudrate & Framing**: Check device configuration | See model manual
 - **Addressing & Endianness**: Check register table | Word Order: Check model manual
-- **Indexed Documents**: `5` source(s)
+- **Indexed Documents**: `6` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
@@ -1934,6 +1970,7 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-VIC-003` | Protocol | **CCGX-Modbus-TCP-register-list-2.80** | [CCGX-Modbus-TCP-register-list-2.80.xlsx](../sources/Victron/CCGX-Modbus-TCP-register-list-2.80.xlsx) | `XLSX` | [`BAT_Victron_GX_battery_2.23_2.80.csv`](./Victron/GX_battery_2.23_2.80/WebdynSunPM/BAT_Victron_GX_battery_2.23_2.80.csv)<br>[`COM_Victron_GX_hub4_2.80.csv`](./Victron/GX_hub4_2.80/WebdynSunPM/COM_Victron_GX_hub4_2.80.csv)<br>[`COM_Victron_GX_settings_2.80.csv`](./Victron/GX_settings_2.80/WebdynSunPM/COM_Victron_GX_settings_2.80.csv)<br>[`COM_Victron_GX_system_2.23_2.80.csv`](./Victron/GX_system_2.23_2.80/WebdynSunPM/COM_Victron_GX_system_2.23_2.80.csv)<br>[`INV_Victron_GX_inverter_2.80.csv`](./Victron/GX_inverter_2.80/WebdynSunPM/INV_Victron_GX_inverter_2.80.csv)<br>*(+23 more files)* | `3ab649efbe1866de...` |
 | `SRC-VIC-004` | Protocol | **CCGX-Modbus-TCP-register-list-3.81** | [CCGX-Modbus-TCP-register-list-3.81.xlsx](../sources/Victron/CCGX-Modbus-TCP-register-list-3.81.xlsx) | `XLSX` | [`BAT_Victron_GX_battery_3.81.csv`](./Victron/GX_battery_3.81/WebdynSunPM/BAT_Victron_GX_battery_3.81.csv)<br>[`COM_Victron_GX_hub4_3.81.csv`](./Victron/GX_hub4_3.81/WebdynSunPM/COM_Victron_GX_hub4_3.81.csv)<br>[`COM_Victron_GX_platform_3.81.csv`](./Victron/GX_platform_3.81/WebdynSunPM/COM_Victron_GX_platform_3.81.csv)<br>[`COM_Victron_GX_settings_3.81.csv`](./Victron/GX_settings_3.81/WebdynSunPM/COM_Victron_GX_settings_3.81.csv)<br>[`COM_Victron_GX_system_3.81.csv`](./Victron/GX_system_3.81/WebdynSunPM/COM_Victron_GX_system_3.81.csv)<br>*(+28 more files)* | `5a81fbf8226bd1f3...` |
 | `SRC-VIC-005` | Protocol | **EVCS-Modbus-TCP-register-list-v3.9** | [EVCS-Modbus-TCP-register-list-v3.9.xlsx](../sources/Victron/EVCS-Modbus-TCP-register-list-v3.9.xlsx) | `XLSX` | [`OTH_Victron_EVCS_V1_3.9.csv`](./Victron/EVCS_V1_3.9/WebdynSunPM/OTH_Victron_EVCS_V1_3.9.csv)<br>[`OTH_Victron_EVCS_V2_3.9.csv`](./Victron/EVCS_V2_3.9/WebdynSunPM/OTH_Victron_EVCS_V2_3.9.csv) | `7ec6fd16d65438d6...` |
+| `SRC-VIC-006` | Protocol | **Victron_dbus_modbustcp_attributes_latest** | [Victron_dbus_modbustcp_attributes_latest.csv](../sources/Victron/Victron_dbus_modbustcp_attributes_latest.csv) | `CSV` | [`INV_Victron_Modbus_Vectron_Generic.csv`](./Victron/Modbus_Vectron/WebdynSunPM/INV_Victron_Modbus_Vectron_Generic.csv)<br>[`OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv`](./Victron/CCGX-Modbus-TCP-register-list-2.07/WebdynSunPM/OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv)<br>[`OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv`](./Victron/CCGX-Modbus-TCP-register-list-2.23/WebdynSunPM/OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv)<br>[`OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv`](./Victron/CCGX-Modbus-TCP-register-list-2.80/WebdynSunPM/OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv) | `1bd3dfd3115e0edc...` |
 
 ---
 
@@ -1946,6 +1983,18 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-WAG-001` | Protocol | **WAGO_750-362_Modbus_TCP_G4_Manual** | [WAGO_750-362_Modbus_TCP_G4_Manual.pdf](../sources/Wago/WAGO_750-362_Modbus_TCP_G4_Manual.pdf) | `PDF` | [`OTH_Wago_750_362_Generic.csv`](./Wago/750_362/WebdynSunPM/OTH_Wago_750_362_Generic.csv) | `680a1f688cbe21e6...` |
+
+---
+
+## WattNode
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-WAT-001` | Protocol | **WND-Modbus-Register-List-FW33** | [WND-Modbus-Register-List-FW33.xls](../sources/WattNode/WND-Modbus-Register-List-FW33.xls) | `XLS` | [`MET_WattNode_WND_WR_MB_Generic.csv`](./WattNode/WND_WR_MB/WebdynSunPM/MET_WattNode_WND_WR_MB_Generic.csv) | `9b335b60fa02b346...` |
 
 ---
 

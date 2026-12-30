@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T09:09:16.883702+00:00",
-  "total_documents": 624,
-  "total_manufacturers": 129,
+  "last_updated": "2026-12-30T17:30:56.561387+00:00",
+  "total_documents": 629,
+  "total_manufacturers": 133,
   "total_unlinked_legacy_vendors": 37,
   "documents": [
     {
@@ -832,8 +832,10 @@
       "models_covered": [
         "SI-500-manual"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_ApogeeInstruments_SI_500_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-APO-002",
@@ -857,8 +859,10 @@
       "models_covered": [
         "SI-5HR-manual"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_ApogeeInstruments_SI_5HR_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-APO-003",
@@ -882,8 +886,10 @@
       "models_covered": [
         "SP-522-manual"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_ApogeeInstruments_SP_522_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-APO-004",
@@ -907,8 +913,10 @@
       "models_covered": [
         "SQ-522-manual"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_ApogeeInstruments_SQ_522_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-ATE-001",
@@ -1239,8 +1247,10 @@
       "models_covered": [
         "cs241dm"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_CampbellScientific_CS241DM_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-CAM-002",
@@ -1264,8 +1274,13 @@
       "models_covered": [
         "metsens-series interface-guide"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_CampbellScientific_MetSENS200_Generic.csv",
+        "SEN_CampbellScientific_MetSENS300_Generic.csv",
+        "SEN_CampbellScientific_MetSENS500_Generic.csv",
+        "SEN_CampbellScientific_MetSENS550_600_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-CAM-003",
@@ -1996,8 +2011,10 @@
       "models_covered": [
         "ie-snc-t03 4 10-t5410-07"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_Comet_T0310_T0410_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-COM-002",
@@ -2021,8 +2038,10 @@
       "models_covered": [
         "ie-snc-t33 4 11-t73 4 10-09"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_Comet_T3311_T3411_T7310_T7410_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-COM-003",
@@ -2046,8 +2065,10 @@
       "models_covered": [
         "ie-snc-t3419-t73 4 11-11"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_Comet_T3419_T7311_T7411_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-COM-004",
@@ -2071,8 +2092,10 @@
       "models_covered": [
         "ie-snc-tx5xx"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_Comet_Tx5xx_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-CYB-001",
@@ -2683,8 +2706,10 @@
       "models_covered": [
         "EE071"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_EE_Elektronik_EE071_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-EE_-002",
@@ -2708,8 +2733,10 @@
       "models_covered": [
         "EE160"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_EE_Elektronik_EE160_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-EE_-003",
@@ -2786,8 +2813,10 @@
       "models_covered": [
         "EE650"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_EE_Elektronik_EE650_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-EE_-006",
@@ -2811,8 +2840,10 @@
       "models_covered": [
         "EE800"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_EE_Elektronik_EE800_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-EE_-007",
@@ -2836,8 +2867,10 @@
       "models_covered": [
         "EE872"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "SEN_EE_Elektronik_EE872_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-EKO-001",
@@ -3167,6 +3200,34 @@
     },
     {
       "document_id": "SRC-ELS-001",
+      "manufacturer": "Elsner",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Elsner_P03_3_Modbus_Manual2_0_EN",
+      "title": "Elsner P03 3 Modbus Manual2 0 EN",
+      "filename": "Elsner_P03_3_Modbus_Manual2_0_EN.pdf",
+      "relative_path": "sources/Elsner/Elsner_P03_3_Modbus_Manual2_0_EN.pdf",
+      "file_format": "PDF",
+      "size_bytes": 120190,
+      "sha256": "9346edd3933f7a2a889475fbeb808fbf45055d0944eb233b5a13069a5391ce8d",
+      "protocol_details": {
+        "baud_rate": "Check device configuration",
+        "data_format": "See model manual",
+        "protocol": "See model manual",
+        "address_base": "Check register table",
+        "word_order": "Check model manual"
+      },
+      "models_covered": [
+        "Elsner P03 3 Modbus Manual2 0 EN"
+      ],
+      "definitions_generated": [
+        "SEN_Elsner_P03_3_Modbus_GPS_Generic.csv",
+        "SEN_Elsner_P03_3_Modbus_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
+    },
+    {
+      "document_id": "SRC-ELS-002",
       "manufacturer": "Elster",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -3190,7 +3251,7 @@
       "definitions_generated": [
         "MET_Elster_A1800_Generic.csv"
       ],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-EMU-001",
@@ -8679,8 +8740,11 @@
       "models_covered": [
         "Measurlogic-DTS-Modbus-Addendum-SunSpec-R22A"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "MET_Measurlogic_DTS_AC_Series_Generic.csv",
+        "MET_Measurlogic_DTS_DC_Series_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-MEA-002",
@@ -8704,8 +8768,11 @@
       "models_covered": [
         "Measurlogic-DTS-Modbus-Map-R23D-1"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "MET_Measurlogic_DTS_AC_Series_Generic.csv",
+        "MET_Measurlogic_DTS_DC_Series_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-MEI-001",
@@ -8761,6 +8828,33 @@
         "OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv"
       ],
       "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+    },
+    {
+      "document_id": "SRC-MOR-001",
+      "manufacturer": "Morningstar",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Morningstar_SunSaver_MPPT_Modbus_v11_EN",
+      "title": "Morningstar SunSaver MPPT Modbus v11 EN",
+      "filename": "Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf",
+      "relative_path": "sources/Morningstar/Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf",
+      "file_format": "PDF",
+      "size_bytes": 281868,
+      "sha256": "5fa76468db54265325cd046fadd31f6c54a5adf60dffb165f2bb4bba67f22064",
+      "protocol_details": {
+        "baud_rate": "Check device configuration",
+        "data_format": "See model manual",
+        "protocol": "See model manual",
+        "address_base": "Check register table",
+        "word_order": "Check model manual"
+      },
+      "models_covered": [
+        "Morningstar SunSaver MPPT Modbus v11 EN"
+      ],
+      "definitions_generated": [
+        "OTH_Morningstar_SunSaver_MPPT_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-MOX-001",
@@ -9069,6 +9163,33 @@
         "MET_Polier_MTR5LMOD_Generic.csv"
       ],
       "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+    },
+    {
+      "document_id": "SRC-RAY-001",
+      "manufacturer": "RayleighInstruments",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "RI-F400-C-COMM-V01",
+      "title": "RI F400 C COMM V01",
+      "filename": "RI-F400-C-COMM-V01.pdf",
+      "relative_path": "sources/RayleighInstruments/RI-F400-C-COMM-V01.pdf",
+      "file_format": "PDF",
+      "size_bytes": 550208,
+      "sha256": "c009dc6c1988e52190460bbf3207c95481e9f0cffc8c0b428d6c5f01640e3da9",
+      "protocol_details": {
+        "baud_rate": "Check device configuration",
+        "data_format": "See model manual",
+        "protocol": "See model manual",
+        "address_base": "Check register table",
+        "word_order": "Check model manual"
+      },
+      "models_covered": [
+        "RI-F400-C-COMM-V01"
+      ],
+      "definitions_generated": [
+        "MET_RayleighInstruments_RI_F400_C_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-REF-001",
@@ -16518,8 +16639,10 @@
       "models_covered": [
         "e50b1 cx full i0d2"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "MET_Veris_E50B1_C2_C3_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-VER-002",
@@ -16568,8 +16691,10 @@
       "models_covered": [
         "e50c1a full i0e2"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+      "definitions_generated": [
+        "MET_Veris_E50C1A_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-VIC-001",
@@ -16798,6 +16923,36 @@
       "indexed_at": "2026-12-28T08:55:32.497547+00:00"
     },
     {
+      "document_id": "SRC-VIC-006",
+      "manufacturer": "Victron",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Victron_dbus_modbustcp_attributes_latest",
+      "title": "Victron dbus modbustcp attributes latest",
+      "filename": "Victron_dbus_modbustcp_attributes_latest.csv",
+      "relative_path": "sources/Victron/Victron_dbus_modbustcp_attributes_latest.csv",
+      "file_format": "CSV",
+      "size_bytes": 90715,
+      "sha256": "1bd3dfd3115e0edcd971cfe524b9ad7a6f65f13360ce2e3d498f4af38d9c786c",
+      "protocol_details": {
+        "baud_rate": "Check device configuration",
+        "data_format": "See model manual",
+        "protocol": "See model manual",
+        "address_base": "Check register table",
+        "word_order": "Check model manual"
+      },
+      "models_covered": [
+        "Victron dbus modbustcp attributes latest"
+      ],
+      "definitions_generated": [
+        "INV_Victron_Modbus_Vectron_Generic.csv",
+        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv",
+        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv",
+        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
+    },
+    {
       "document_id": "SRC-WAG-001",
       "manufacturer": "Wago",
       "category": "Protocol",
@@ -16823,6 +16978,33 @@
         "OTH_Wago_750_362_Generic.csv"
       ],
       "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+    },
+    {
+      "document_id": "SRC-WAT-001",
+      "manufacturer": "WattNode",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "WND-Modbus-Register-List-FW33",
+      "title": "WND Modbus Register List FW33",
+      "filename": "WND-Modbus-Register-List-FW33.xls",
+      "relative_path": "sources/WattNode/WND-Modbus-Register-List-FW33.xls",
+      "file_format": "XLS",
+      "size_bytes": 87040,
+      "sha256": "9b335b60fa02b346890c04428c79726a7076c7fb769633f4b82b0264fae45b0b",
+      "protocol_details": {
+        "baud_rate": "Check device configuration",
+        "data_format": "See model manual",
+        "protocol": "See model manual",
+        "address_base": "Check register table",
+        "word_order": "Check model manual"
+      },
+      "models_covered": [
+        "WND-Modbus-Register-List-FW33"
+      ],
+      "definitions_generated": [
+        "MET_WattNode_WND_WR_MB_Generic.csv"
+      ],
+      "indexed_at": "2026-12-30T17:30:56.561387+00:00"
     },
     {
       "document_id": "SRC-WAV-001",

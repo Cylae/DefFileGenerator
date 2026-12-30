@@ -1,0 +1,2 @@
+Modbus;Sensor;Comet;T0310_T0410;;;;;;;
+1;3;48;I16;;Measured Temperature;TEMP_AMB;0.1;0;degC;4

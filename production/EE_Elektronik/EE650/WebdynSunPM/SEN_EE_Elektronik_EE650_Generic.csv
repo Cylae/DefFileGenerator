@@ -1,0 +1,3 @@
+Modbus;Sensor;EE_Elektronik;EE650;;;;;;;
+1;3;1002;F32_W;;Temperature;TEMP_AMB;1;0;degC;4
+2;3;1040;F32_W;;Air Velocity;WIND_SPEED;1;0;m/s;4

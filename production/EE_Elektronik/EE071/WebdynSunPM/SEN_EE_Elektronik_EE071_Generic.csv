@@ -1,0 +1,6 @@
+Modbus;Sensor;EE_Elektronik;EE071;;;;;;;
+1;4;25;F32_W;;Temperature;TEMP_AMB;1;0;degC;4
+2;4;29;F32_W;;Relative Humidity;HUMIDITY;1;0;%;4
+3;4;31;F32_W;;Absolute Humidity;;1;0;g/m3;4
+4;4;33;F32_W;;Dew Point;;1;0;degC;4
+5;4;37;F32_W;;Mixing Ratio;;1;0;g/kg;4

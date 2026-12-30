@@ -1,0 +1,30 @@
+Modbus;Meter;RayleighInstruments;RI_F400_C;;;;;;;
+1;3;0;F32_W;;Voltage V1-N;U_AC_1;1;0;V;4
+2;3;2;F32_W;;Voltage V2-N;U_AC_2;1;0;V;4
+3;3;4;F32_W;;Voltage V3-N;U_AC_3;1;0;V;4
+4;3;6;F32_W;;Average Voltage L-N;U_AC;1;0;V;4
+5;3;8;F32_W;;Voltage V1-2;U_AC_L1L2;1;0;V;4
+6;3;10;F32_W;;Voltage V2-3;U_AC_L2L3;1;0;V;4
+7;3;12;F32_W;;Voltage V3-1;U_AC_L3L1;1;0;V;4
+8;3;16;F32_W;;Current I1;I_AC_1;1;0;A;4
+9;3;18;F32_W;;Current I2;I_AC_2;1;0;A;4
+10;3;20;F32_W;;Current I3;I_AC_3;1;0;A;4
+11;3;22;F32_W;;Average Current;I_AC;1;0;A;4
+12;3;24;F32_W;;Active Power Phase 1;P_AC_1;1;0;kW;4
+13;3;26;F32_W;;Active Power Phase 2;P_AC_2;1;0;kW;4
+14;3;28;F32_W;;Active Power Phase 3;P_AC_3;1;0;kW;4
+15;3;30;F32_W;;Apparent Power Phase 1;S_AC_1;1;0;kVA;4
+16;3;32;F32_W;;Apparent Power Phase 2;S_AC_2;1;0;kVA;4
+17;3;34;F32_W;;Apparent Power Phase 3;S_AC_3;1;0;kVA;4
+18;3;36;F32_W;;Reactive Power Phase 1;Q_AC_1;1;0;kvar;4
+19;3;38;F32_W;;Reactive Power Phase 2;Q_AC_2;1;0;kvar;4
+20;3;40;F32_W;;Reactive Power Phase 3;Q_AC_3;1;0;kvar;4
+21;3;42;F32_W;;Total Active Power;P_AC;1;0;kW;4
+22;3;44;F32_W;;Total Apparent Power;S_AC;1;0;kVA;4
+23;3;46;F32_W;;Total Reactive Power;Q_AC;1;0;kvar;4
+24;3;54;F32_W;;Average Power Factor;PF;1;0;;4
+25;3;56;F32_W;;Frequency;FREQ;1;0;Hz;4
+26;3;58;F32_W;;Total Net Energy;E_TOT;1;0;kWh;4
+27;3;96;F32_W;;Total Active Energy Imported;E_IMP;1;0;kWh;4
+28;3;98;F32_W;;Total Active Energy Exported;E_EXP;1;0;kWh;4
+29;3;122;F32_W;;Neutral Current;;1;0;A;4

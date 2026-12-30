@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CampbellScientific",
+  "range": "CS241DM",
+  "updated_at": "2026-12-30T17:29:52+00:00",
+  "sources": [
+    {
+      "filename": "cs241dm.pdf",
+      "size_bytes": 2624618,
+      "sha256": "ae038a1aa81a391aa526bf1d059ea5234290abda34c1a3e933b7c2f1e32de3a7"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_CampbellScientific_CS241DM_Generic.csv": {
+      "file": "WebdynSunPM/SEN_CampbellScientific_CS241DM_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d961d091ae96212fdf4e7543fcd81b5ecb58a4c1e30b513edbbe2abad89b3312",
+      "size_bytes": 258,
+      "register_count": 5,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "cs241dm.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d961d091ae96212fdf4e7543fcd81b5ecb58a4c1e30b513edbbe2abad89b3312",
+          "size_bytes": 258,
+          "register_count": 5,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "cs241dm.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_CampbellScientific_CS241DM_Generic.ini": {
+      "file": "WebdynSun/SEN_CampbellScientific_CS241DM_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3dac631db0d61b7565a667d9b3b3d2f30bce52be71b371bc50e2eae9a6930df3",
+      "size_bytes": 529,
+      "register_count": 5,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "cs241dm.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3dac631db0d61b7565a667d9b3b3d2f30bce52be71b371bc50e2eae9a6930df3",
+          "size_bytes": 529,
+          "register_count": 5,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "cs241dm.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

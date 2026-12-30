@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ApogeeInstruments",
+  "range": "SQ_522",
+  "updated_at": "2026-12-30T17:29:52+00:00",
+  "sources": [
+    {
+      "filename": "SQ-522-manual.pdf",
+      "size_bytes": 1010768,
+      "sha256": "19f785b34df07a279ee40055348bd558869b7ca2201fc5c57016e9d9fade7d50"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_ApogeeInstruments_SQ_522_Generic.csv": {
+      "file": "WebdynSunPM/SEN_ApogeeInstruments_SQ_522_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cd6bae938adf531cb775943ff4ecafc9a6bb3221fc72d6cb9bd8802768c355d9",
+      "size_bytes": 307,
+      "register_count": 6,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "SQ-522-manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cd6bae938adf531cb775943ff4ecafc9a6bb3221fc72d6cb9bd8802768c355d9",
+          "size_bytes": 307,
+          "register_count": 6,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "SQ-522-manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_ApogeeInstruments_SQ_522_Generic.ini": {
+      "file": "WebdynSun/SEN_ApogeeInstruments_SQ_522_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5f899bc599ef4e74a2deb934653ef6d7cc5304feb70b14cb10f319bd52f6096d",
+      "size_bytes": 608,
+      "register_count": 6,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "SQ-522-manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5f899bc599ef4e74a2deb934653ef6d7cc5304feb70b14cb10f319bd52f6096d",
+          "size_bytes": 608,
+          "register_count": 6,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "SQ-522-manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

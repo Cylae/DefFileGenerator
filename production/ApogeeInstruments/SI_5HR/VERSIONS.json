@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ApogeeInstruments",
+  "range": "SI_5HR",
+  "updated_at": "2026-12-30T17:29:52+00:00",
+  "sources": [
+    {
+      "filename": "SI-5HR-manual.pdf",
+      "size_bytes": 894643,
+      "sha256": "0426ca094f07ced9d69bbbc410501eaacff8b1e7dc9be4ec2e73ea47efca7a9c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_ApogeeInstruments_SI_5HR_Generic.csv": {
+      "file": "WebdynSunPM/SEN_ApogeeInstruments_SI_5HR_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5ee080c735ef9cdabf95d3283dbf86201b12e35f0cd8a020533d0d9bac94bfa8",
+      "size_bytes": 313,
+      "register_count": 6,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "SI-5HR-manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5ee080c735ef9cdabf95d3283dbf86201b12e35f0cd8a020533d0d9bac94bfa8",
+          "size_bytes": 313,
+          "register_count": 6,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "SI-5HR-manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_ApogeeInstruments_SI_5HR_Generic.ini": {
+      "file": "WebdynSun/SEN_ApogeeInstruments_SI_5HR_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7b7a476cbfb213c46c0770050f250656f552997cc22e1234bd6a07c179dadd3b",
+      "size_bytes": 598,
+      "register_count": 6,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "SI-5HR-manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7b7a476cbfb213c46c0770050f250656f552997cc22e1234bd6a07c179dadd3b",
+          "size_bytes": 598,
+          "register_count": 6,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "SI-5HR-manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

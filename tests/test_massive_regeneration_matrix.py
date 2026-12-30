@@ -146,6 +146,33 @@ def test_io_evse_models_double_pass_determinism_and_production_parity():
         assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
 
 
+def test_global_expansion_models_double_pass_determinism_and_production_parity(
+    tmp_path: Path,
+) -> None:
+    from DefFileGenerator.vendors.global_expansion_maps import (
+        GLOBAL_EXPANSION_SPECS,
+        GlobalExpansionEngine,
+    )
+
+    assert len(GLOBAL_EXPANSION_SPECS) == 27
+    res1 = GlobalExpansionEngine(REPO_ROOT).generate_all(output_root=tmp_path / "p1")
+    res2 = GlobalExpansionEngine(REPO_ROOT).generate_all(output_root=tmp_path / "p2")
+    assert set(res1) == set(res2)
+
+    for spec in GLOBAL_EXPANSION_SPECS:
+        csv_name = f"{spec.eq_type}_{spec.vendor}_{spec.range_name}_Generic.csv"
+        path = PRODUCTION_DIR / spec.vendor / spec.range_name / "WebdynSunPM" / csv_name
+        assert path.is_file(), f"Missing materialized Global Expansion profile: {path}"
+        assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
+        key = f"{spec.vendor}/{spec.range_name}"
+        _assert_csv_and_ini_compliant(
+            res1[key],
+            res2[key],
+            tmp_path / "ini" / f"{spec.vendor}_{spec.range_name}.ini",
+            f"global_expansion:{key}",
+        )
+
+
 def _to_csv_map(res: Any) -> dict[str, Path]:
     if isinstance(res, dict):
         return {str(k): Path(v) for k, v in res.items() if Path(v).suffix == ".csv"}

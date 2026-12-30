@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CampbellScientific",
+  "range": "MetSENS500",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "metsens-series_interface-guide.pdf",
+      "size_bytes": 2322310,
+      "sha256": "4caebe8419f65041ff6440af3a38f2a3c1119a636618af07eebd54277bf80fcf"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_CampbellScientific_MetSENS500_Generic.csv": {
+      "file": "WebdynSunPM/SEN_CampbellScientific_MetSENS500_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7cf9e3c324958e121b96b58f40437084e238624ced8549d94fc44e621b2480d1",
+      "size_bytes": 633,
+      "register_count": 13,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "metsens-series_interface-guide.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7cf9e3c324958e121b96b58f40437084e238624ced8549d94fc44e621b2480d1",
+          "size_bytes": 633,
+          "register_count": 13,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "metsens-series_interface-guide.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_CampbellScientific_MetSENS500_Generic.ini": {
+      "file": "WebdynSun/SEN_CampbellScientific_MetSENS500_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "faec0445e4da3c6e73952c803e8c6930713922a2f1e7831e110205f3196330bb",
+      "size_bytes": 867,
+      "register_count": 13,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "metsens-series_interface-guide.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "faec0445e4da3c6e73952c803e8c6930713922a2f1e7831e110205f3196330bb",
+          "size_bytes": 867,
+          "register_count": 13,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "metsens-series_interface-guide.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

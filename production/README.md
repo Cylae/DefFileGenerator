@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions** (`WebdynSun/*.ini`), across **166 manufacturers**.
+Contains **996 definition files** (`WebdynSunPM/*.csv`), **996 `.ini` companions** (`WebdynSun/*.ini`), across **175 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -19,10 +19,10 @@ Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 39 | 14,855 | 3,160 |
 | `COM_` | Logger / Gateway | 51 | 11,553 | 3,059 |
-| `INV_` | Inverter | 437 | 116,235 | 22,257 |
-| `MET_` | Meter | 199 | 38,670 | 8,715 |
-| `OTH_` | Other / IO | 161 | 39,439 | 3,117 |
-| `SEN_` | Sensor | 82 | 2,100 | 431 |
+| `INV_` | Inverter | 437 | 116,316 | 22,263 |
+| `MET_` | Meter | 205 | 38,771 | 8,804 |
+| `OTH_` | Other / IO | 162 | 39,453 | 3,124 |
+| `SEN_` | Sensor | 102 | 2,242 | 487 |
 
 ## Manufacturers Inventory
 
@@ -40,6 +40,7 @@ Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions
 | [`AlroSolar`](./AlroSolar/) | 5 | 5 | 5 | 1,888 | 175 |
 | [`Anexo`](./Anexo/) | 1 | 1 | 1 | 14 | 3 |
 | [`AnswerDrives`](./AnswerDrives/) | 3 | 3 | 3 | 654 | 306 |
+| [`ApogeeInstruments`](./ApogeeInstruments/) | 4 | 4 | 4 | 22 | 9 |
 | [`Atersa`](./Atersa/) | 1 | 1 | 1 | 5 | 0 |
 | [`Atess`](./Atess/) | 1 | 1 | 1 | 242 | 28 |
 | [`Atmoce`](./Atmoce/) | 3 | 3 | 3 | 141 | 40 |
@@ -50,11 +51,13 @@ Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions
 | [`Blet`](./Blet/) | 1 | 1 | 1 | 29 | 6 |
 | [`BlueSun`](./BlueSun/) | 1 | 1 | 1 | 6 | 0 |
 | [`Bonfiglioli`](./Bonfiglioli/) | 3 | 3 | 3 | 175 | 29 |
+| [`CampbellScientific`](./CampbellScientific/) | 5 | 5 | 5 | 47 | 22 |
 | [`CarloGavazzi`](./CarloGavazzi/) | 11 | 11 | 11 | 1,148 | 217 |
 | [`Cefem`](./Cefem/) | 5 | 5 | 5 | 216 | 56 |
 | [`ChauvinArnoux`](./ChauvinArnoux/) | 3 | 3 | 3 | 168 | 37 |
 | [`Chint`](./Chint/) | 7 | 7 | 7 | 985 | 82 |
 | [`Circutor`](./Circutor/) | 4 | 4 | 4 | 144 | 42 |
+| [`Comet`](./Comet/) | 4 | 4 | 4 | 28 | 10 |
 | [`CyberPower`](./CyberPower/) | 7 | 7 | 7 | 907 | 448 |
 | [`DENT`](./DENT/) | 1 | 1 | 1 | 151 | 0 |
 | [`Danfoss`](./Danfoss/) | 1 | 1 | 1 | 17 | 0 |
@@ -63,13 +66,14 @@ Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions
 | [`Deye`](./Deye/) | 10 | 10 | 10 | 1,561 | 486 |
 | [`Dyness`](./Dyness/) | 1 | 1 | 1 | 1,019 | 53 |
 | [`EDMI`](./EDMI/) | 1 | 1 | 1 | 118 | 6 |
-| [`EE_Elektronik`](./EE_Elektronik/) | 2 | 2 | 2 | 18 | 4 |
+| [`EE_Elektronik`](./EE_Elektronik/) | 7 | 7 | 7 | 41 | 15 |
 | [`EKO`](./EKO/) | 2 | 2 | 2 | 96 | 8 |
 | [`Eastron`](./Eastron/) | 6 | 6 | 6 | 389 | 246 |
 | [`EcoAdapt`](./EcoAdapt/) | 2 | 2 | 2 | 663 | 7 |
 | [`EcsOptec`](./EcsOptec/) | 1 | 1 | 1 | 44 | 8 |
 | [`Efacec`](./Efacec/) | 5 | 5 | 5 | 721 | 78 |
 | [`Eflex4u`](./Eflex4u/) | 1 | 1 | 1 | 405 | 9 |
+| [`Elsner`](./Elsner/) | 2 | 2 | 2 | 22 | 4 |
 | [`Elster`](./Elster/) | 1 | 1 | 1 | 98 | 10 |
 | [`Emu`](./Emu/) | 2 | 2 | 2 | 545 | 38 |
 | [`Enerfox`](./Enerfox/) | 1 | 1 | 1 | 64 | 24 |
@@ -78,7 +82,7 @@ Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions
 | [`Fronius`](./Fronius/) | 39 | 39 | 39 | 6,396 | 852 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
 | [`Generic`](./Generic/) | 4 | 4 | 4 | 189 | 51 |
-| [`GoodWe`](./GoodWe/) | 25 | 25 | 25 | 3,125 | 1,149 |
+| [`GoodWe`](./GoodWe/) | 25 | 25 | 25 | 3,210 | 1,152 |
 | [`Greenheiss`](./Greenheiss/) | 2 | 2 | 2 | 820 | 18 |
 | [`Growatt`](./Growatt/) | 12 | 12 | 12 | 3,972 | 1,574 |
 | [`Hager`](./Hager/) | 4 | 4 | 4 | 481 | 4 |
@@ -103,7 +107,7 @@ Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions
 | [`KEBA`](./KEBA/) | 1 | 1 | 1 | 27 | 15 |
 | [`Kaco`](./Kaco/) | 22 | 22 | 22 | 9,398 | 643 |
 | [`Kamstrup`](./Kamstrup/) | 2 | 2 | 2 | 379 | 0 |
-| [`Kehua`](./Kehua/) | 9 | 9 | 9 | 1,685 | 345 |
+| [`Kehua`](./Kehua/) | 9 | 9 | 9 | 1,681 | 348 |
 | [`Kerneli`](./Kerneli/) | 2 | 2 | 2 | 441 | 30 |
 | [`KippZonen`](./KippZonen/) | 7 | 7 | 7 | 219 | 13 |
 | [`Kostal`](./Kostal/) | 6 | 6 | 6 | 707 | 123 |
@@ -118,9 +122,11 @@ Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions
 | [`MCI`](./MCI/) | 3 | 3 | 3 | 155 | 46 |
 | [`MarsRenewable`](./MarsRenewable/) | 8 | 8 | 8 | 395 | 147 |
 | [`Maximet`](./Maximet/) | 1 | 1 | 1 | 22 | 11 |
+| [`Measurlogic`](./Measurlogic/) | 2 | 2 | 2 | 36 | 27 |
 | [`MeierNT`](./MeierNT/) | 2 | 2 | 2 | 47 | 5 |
 | [`MitsubishiElectric`](./MitsubishiElectric/) | 1 | 1 | 1 | 17 | 0 |
 | [`Monichek`](./Monichek/) | 1 | 1 | 1 | 524 | 56 |
+| [`Morningstar`](./Morningstar/) | 1 | 1 | 1 | 14 | 7 |
 | [`Moxa`](./Moxa/) | 9 | 9 | 9 | 156 | 29 |
 | [`NIBE`](./NIBE/) | 3 | 3 | 3 | 155 | 3 |
 | [`Nidec`](./Nidec/) | 1 | 1 | 1 | 73 | 12 |
@@ -133,6 +139,7 @@ Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions
 | [`Pixii`](./Pixii/) | 1 | 1 | 1 | 376 | 376 |
 | [`Polier`](./Polier/) | 3 | 3 | 3 | 462 | 76 |
 | [`PowerElectronics`](./PowerElectronics/) | 3 | 3 | 3 | 522 | 28 |
+| [`RayleighInstruments`](./RayleighInstruments/) | 1 | 1 | 1 | 29 | 28 |
 | [`Refusol`](./Refusol/) | 2 | 2 | 2 | 679 | 53 |
 | [`Riello`](./Riello/) | 1 | 1 | 1 | 48 | 17 |
 | [`Robestec`](./Robestec/) | 2 | 2 | 2 | 3,180 | 34 |
@@ -181,9 +188,11 @@ Contains **969 definition files** (`WebdynSunPM/*.csv`), **969 `.ini` companions
 | [`Universal`](./Universal/) | 1 | 1 | 1 | 196 | 28 |
 | [`Vaisala`](./Vaisala/) | 1 | 1 | 1 | 15 | 6 |
 | [`Vectron`](./Vectron/) | 1 | 1 | 1 | 83 | 30 |
+| [`Veris`](./Veris/) | 2 | 2 | 2 | 15 | 13 |
 | [`Victron`](./Victron/) | 79 | 79 | 79 | 3,168 | 109 |
 | [`Waaree`](./Waaree/) | 1 | 1 | 1 | 92 | 5 |
 | [`Wago`](./Wago/) | 1 | 1 | 1 | 68 | 68 |
+| [`WattNode`](./WattNode/) | 1 | 1 | 1 | 21 | 21 |
 | [`Waveshare`](./Waveshare/) | 5 | 5 | 5 | 111 | 0 |
 | [`Webdyn`](./Webdyn/) | 6 | 6 | 6 | 198 | 18 |
 | [`Weidmuller`](./Weidmuller/) | 2 | 2 | 2 | 277 | 58 |

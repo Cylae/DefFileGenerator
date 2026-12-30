@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Comet",
+  "range": "T0310_T0410",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "ie-snc-t03_4_10-t5410-07.pdf",
+      "size_bytes": 700287,
+      "sha256": "567e49f27ff86faccaeacd206f8abe3be26d90f3137984002c6340b1ce6ab9af"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Comet_T0310_T0410_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Comet_T0310_T0410_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "aa06740f12817272aa95cbfadf170678aec8b6130920e2aaf90ff8d51937cbae",
+      "size_bytes": 96,
+      "register_count": 1,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "ie-snc-t03_4_10-t5410-07.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "aa06740f12817272aa95cbfadf170678aec8b6130920e2aaf90ff8d51937cbae",
+          "size_bytes": 96,
+          "register_count": 1,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "ie-snc-t03_4_10-t5410-07.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Comet_T0310_T0410_Generic.ini": {
+      "file": "WebdynSun/SEN_Comet_T0310_T0410_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "191de866b78e05ded6fa1659128d646b499a465f636bd86b38886c7386a2d788",
+      "size_bytes": 381,
+      "register_count": 1,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "ie-snc-t03_4_10-t5410-07.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "191de866b78e05ded6fa1659128d646b499a465f636bd86b38886c7386a2d788",
+          "size_bytes": 381,
+          "register_count": 1,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "ie-snc-t03_4_10-t5410-07.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

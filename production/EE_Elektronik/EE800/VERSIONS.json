@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EE_Elektronik",
+  "range": "EE800",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "EE800.pdf",
+      "size_bytes": 2140794,
+      "sha256": "1ffe80dbe58328a96bd5aa38be66a6eecbc874418fae06719f675a25668835f9"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_EE_Elektronik_EE800_Generic.csv": {
+      "file": "WebdynSunPM/SEN_EE_Elektronik_EE800_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "59d507c72a776626f218b7f8b773ab19561c96d7466ada7a4442fe49e585b0ae",
+      "size_bytes": 471,
+      "register_count": 9,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "EE800.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "59d507c72a776626f218b7f8b773ab19561c96d7466ada7a4442fe49e585b0ae",
+          "size_bytes": 471,
+          "register_count": 9,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "EE800.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_EE_Elektronik_EE800_Generic.ini": {
+      "file": "WebdynSun/SEN_EE_Elektronik_EE800_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "83416eaecaae189e9b83cae276491124f59b9a80ca5ae7f218253249bb91e74c",
+      "size_bytes": 766,
+      "register_count": 9,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "EE800.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "83416eaecaae189e9b83cae276491124f59b9a80ca5ae7f218253249bb91e74c",
+          "size_bytes": 766,
+          "register_count": 9,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "EE800.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

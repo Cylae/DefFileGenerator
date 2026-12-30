@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EE_Elektronik",
+  "range": "EE071",
+  "updated_at": "2026-12-30T17:29:53+00:00",
+  "sources": [
+    {
+      "filename": "EE071.pdf",
+      "size_bytes": 603371,
+      "sha256": "5c17a0210784f1f8eada1f0c81b181b5f0deaf4122c5b0224bcafb9a993c02de"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_EE_Elektronik_EE071_Generic.csv": {
+      "file": "WebdynSunPM/SEN_EE_Elektronik_EE071_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e6b2aa4f5a8126e850ae66f4dfff0e4513043b9bf7cf1875417980c4c08141f6",
+      "size_bytes": 261,
+      "register_count": 5,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "EE071.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e6b2aa4f5a8126e850ae66f4dfff0e4513043b9bf7cf1875417980c4c08141f6",
+          "size_bytes": 261,
+          "register_count": 5,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "EE071.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_EE_Elektronik_EE071_Generic.ini": {
+      "file": "WebdynSun/SEN_EE_Elektronik_EE071_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0a5e183d19b35eca08312fdcd17744512b6c7cb19bccde2d70f6d593167854e6",
+      "size_bytes": 568,
+      "register_count": 5,
+      "updated_at": "2026-12-30T17:29:53+00:00",
+      "sources": [
+        "EE071.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0a5e183d19b35eca08312fdcd17744512b6c7cb19bccde2d70f6d593167854e6",
+          "size_bytes": 568,
+          "register_count": 5,
+          "updated_at": "2026-12-30T17:29:53+00:00",
+          "sources": [
+            "EE071.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

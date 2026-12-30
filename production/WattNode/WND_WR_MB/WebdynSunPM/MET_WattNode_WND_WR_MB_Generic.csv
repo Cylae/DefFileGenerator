@@ -1,0 +1,22 @@
+Modbus;Meter;WattNode;WND_WR_MB;;;;;;;
+1;3;1000;F32;;Total Net Energy;E_TOT;1;0;kWh;4
+2;3;1002;F32;;Total Positive Energy;E_IMP;1;0;kWh;4
+3;3;1008;F32;;Active Power Total;P_AC;1;0;W;4
+4;3;1010;F32;;Active Power Phase 1;P_AC_1;1;0;W;4
+5;3;1012;F32;;Active Power Phase 2;P_AC_2;1;0;W;4
+6;3;1014;F32;;Active Power Phase 3;P_AC_3;1;0;W;4
+7;3;1016;F32;;Voltage Avg L-N;U_AC;1;0;V;4
+8;3;1018;F32;;Voltage Phase A-N;U_AC_1;1;0;V;4
+9;3;1020;F32;;Voltage Phase B-N;U_AC_2;1;0;V;4
+10;3;1022;F32;;Voltage Phase C-N;U_AC_3;1;0;V;4
+11;3;1026;F32;;Voltage Phase A-B;U_AC_L1L2;1;0;V;4
+12;3;1028;F32;;Voltage Phase B-C;U_AC_L2L3;1;0;V;4
+13;3;1030;F32;;Voltage Phase C-A;U_AC_L3L1;1;0;V;4
+14;3;1032;F32;;Line Frequency;FREQ;1;0;Hz;4
+15;3;1112;F32;;Total Negative Energy;E_EXP;1;0;kWh;4
+16;3;1138;F32;;Power Factor Average;PF;1;0;;4
+17;3;1146;F32;;Reactive Power Total;Q_AC;1;0;var;4
+18;3;1154;F32;;Apparent Power Total;S_AC;1;0;VA;4
+19;3;1162;F32;;Current Phase 1;I_AC_1;1;0;A;4
+20;3;1164;F32;;Current Phase 2;I_AC_2;1;0;A;4
+21;3;1166;F32;;Current Phase 3;I_AC_3;1;0;A;4

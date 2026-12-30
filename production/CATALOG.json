@@ -1,14 +1,14 @@
 {
-  "total_files": 969,
+  "total_files": 996,
   "prefixes": {
     "BAT": 39,
     "COM": 51,
     "INV": 437,
-    "MET": 199,
-    "OTH": 161,
-    "SEN": 82
+    "MET": 205,
+    "OTH": 162,
+    "SEN": 102
   },
-  "manufacturers_count": 166,
+  "manufacturers_count": 175,
   "manufacturers": {
     "Victron": 79,
     "SunSpec": 54,
@@ -46,6 +46,7 @@
     "Advantech": 7,
     "Chint": 7,
     "CyberPower": 7,
+    "EE_Elektronik": 7,
     "IngenieurBuro": 7,
     "KippZonen": 7,
     "Kstar": 7,
@@ -54,12 +55,15 @@
     "Kostal": 6,
     "Webdyn": 6,
     "AlroSolar": 5,
+    "CampbellScientific": 5,
     "Cefem": 5,
     "Efacec": 5,
     "Hyxi": 5,
     "Ticmaster": 5,
     "Waveshare": 5,
+    "ApogeeInstruments": 4,
     "Circutor": 4,
+    "Comet": 4,
     "Generic": 4,
     "Hager": 4,
     "Hoymiles": 4,
@@ -85,8 +89,8 @@
     "Bender": 2,
     "DeltaOhm": 2,
     "EcoAdapt": 2,
-    "EE_Elektronik": 2,
     "EKO": 2,
+    "Elsner": 2,
     "Emu": 2,
     "Finder": 2,
     "go-e": 2,
@@ -98,6 +102,7 @@
     "Kamstrup": 2,
     "Kerneli": 2,
     "LSI": 2,
+    "Measurlogic": 2,
     "MeierNT": 2,
     "PhoenixContact": 2,
     "Refusol": 2,
@@ -108,6 +113,7 @@
     "Socorel": 2,
     "Systemair": 2,
     "Thies": 2,
+    "Veris": 2,
     "Weidmuller": 2,
     "Zelec": 2,
     "Zigor": 2,
@@ -145,6 +151,7 @@
     "Maximet": 1,
     "MitsubishiElectric": 1,
     "Monichek": 1,
+    "Morningstar": 1,
     "Nidec": 1,
     "OG": 1,
     "ORNO": 1,
@@ -152,6 +159,7 @@
     "PDL": 1,
     "Pixii": 1,
     "PQPlus": 1,
+    "RayleighInstruments": 1,
     "Riello": 1,
     "Saci": 1,
     "Salgueirinha": 1,
@@ -174,19 +182,20 @@
     "Vectron": 1,
     "Waaree": 1,
     "Wago": 1,
+    "WattNode": 1,
     "X7": 1,
     "YaskawaSolectria": 1
   },
   "scorecard_summary": {
     "production": {
-      "total_files": 969,
-      "average_score": 82.31,
+      "total_files": 996,
+      "average_score": 82.44,
       "min_score": 70,
       "max_score": 98,
       "grade_distribution": {
-        "A+": 30,
-        "A": 169,
-        "B": 760,
+        "A+": 37,
+        "A": 172,
+        "B": 777,
         "C": 10,
         "D": 0,
         "F": 0
@@ -195,7 +204,7 @@
         "verified_primary": 550,
         "sunspec_pics": 89,
         "datasheet_reference": 9,
-        "legacy_unlinked": 321
+        "legacy_unlinked": 348
       },
       "genuine_overlaps_total": 0,
       "valid_bitfield_views_total": 782
@@ -2889,6 +2898,130 @@
       "source_provenance_status": "legacy_unlinked"
     },
     {
+      "filename": "SEN_ApogeeInstruments_SI_500_Generic.csv",
+      "path": "ApogeeInstruments/SI_500/WebdynSunPM/SEN_ApogeeInstruments_SI_500_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "ApogeeInstruments",
+      "model": "SI_500",
+      "registers": 6,
+      "size_bytes": 313,
+      "quality_scorecard": {
+        "score": 82,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 16.7,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_ApogeeInstruments_SI_5HR_Generic.csv",
+      "path": "ApogeeInstruments/SI_5HR/WebdynSunPM/SEN_ApogeeInstruments_SI_5HR_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "ApogeeInstruments",
+      "model": "SI_5HR",
+      "registers": 6,
+      "size_bytes": 313,
+      "quality_scorecard": {
+        "score": 82,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 16.7,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_ApogeeInstruments_SP_522_Generic.csv",
+      "path": "ApogeeInstruments/SP_522/WebdynSunPM/SEN_ApogeeInstruments_SP_522_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "ApogeeInstruments",
+      "model": "SP_522",
+      "registers": 4,
+      "size_bytes": 220,
+      "quality_scorecard": {
+        "score": 80,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 5,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 4,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 0.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_ApogeeInstruments_SQ_522_Generic.csv",
+      "path": "ApogeeInstruments/SQ_522/WebdynSunPM/SEN_ApogeeInstruments_SQ_522_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "ApogeeInstruments",
+      "model": "SQ_522",
+      "registers": 6,
+      "size_bytes": 307,
+      "quality_scorecard": {
+        "score": 80,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 2,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 16.7,
+          "canonical_tag_pct": 0.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
       "filename": "INV_APsystems_Altenergy_Power_Generic.csv",
       "path": "APsystems/Altenergy_Power/WebdynSunPM/INV_APsystems_Altenergy_Power_Generic.csv",
       "prefix": "INV",
@@ -3412,6 +3545,161 @@
           "overlap_count": 0,
           "tag_coverage_pct": 0.0,
           "canonical_tag_pct": 0.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_CS241DM_Generic.csv",
+      "path": "CampbellScientific/CS241DM/WebdynSunPM/SEN_CampbellScientific_CS241DM_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "CS241DM",
+      "registers": 5,
+      "size_bytes": 258,
+      "quality_scorecard": {
+        "score": 77,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 4,
+          "units_and_scaling": 10,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 5,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 40.0,
+          "canonical_tag_pct": 0.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_MetSENS200_Generic.csv",
+      "path": "CampbellScientific/MetSENS200/WebdynSunPM/SEN_CampbellScientific_MetSENS200_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "MetSENS200",
+      "registers": 9,
+      "size_bytes": 433,
+      "quality_scorecard": {
+        "score": 82,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 4,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 11.1,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_MetSENS300_Generic.csv",
+      "path": "CampbellScientific/MetSENS300/WebdynSunPM/SEN_CampbellScientific_MetSENS300_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "MetSENS300",
+      "registers": 6,
+      "size_bytes": 321,
+      "quality_scorecard": {
+        "score": 88,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 12,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 66.7,
+          "canonical_tag_pct": 50.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_MetSENS500_Generic.csv",
+      "path": "CampbellScientific/MetSENS500/WebdynSunPM/SEN_CampbellScientific_MetSENS500_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "MetSENS500",
+      "registers": 13,
+      "size_bytes": 633,
+      "quality_scorecard": {
+        "score": 85,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 8,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 13,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 46.2,
+          "canonical_tag_pct": 30.8,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_MetSENS550_600_Generic.csv",
+      "path": "CampbellScientific/MetSENS550_600/WebdynSunPM/SEN_CampbellScientific_MetSENS550_600_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "MetSENS550_600",
+      "registers": 14,
+      "size_bytes": 685,
+      "quality_scorecard": {
+        "score": 86,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 9,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 14,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 35.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -4342,6 +4630,130 @@
           "overlap_count": 0,
           "tag_coverage_pct": 11.8,
           "canonical_tag_pct": 8.8,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Comet_T0310_T0410_Generic.csv",
+      "path": "Comet/T0310_T0410/WebdynSunPM/SEN_Comet_T0310_T0410_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Comet",
+      "model": "T0310_T0410",
+      "registers": 1,
+      "size_bytes": 96,
+      "quality_scorecard": {
+        "score": 93,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 10,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 1,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Comet_T3311_T3411_T7310_T7410_Generic.csv",
+      "path": "Comet/T3311_T3411_T7310_T7410/WebdynSunPM/SEN_Comet_T3311_T3411_T7310_T7410_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Comet",
+      "model": "T3311_T3411_T7310_T7410",
+      "registers": 9,
+      "size_bytes": 479,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 33.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Comet_T3419_T7311_T7411_Generic.csv",
+      "path": "Comet/T3419_T7311_T7411/WebdynSunPM/SEN_Comet_T3419_T7311_T7411_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Comet",
+      "model": "T3419_T7311_T7411",
+      "registers": 9,
+      "size_bytes": 473,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 33.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Comet_Tx5xx_Generic.csv",
+      "path": "Comet/Tx5xx/WebdynSunPM/SEN_Comet_Tx5xx_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Comet",
+      "model": "Tx5xx",
+      "registers": 9,
+      "size_bytes": 461,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 33.3,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -6445,6 +6857,68 @@
       "source_provenance_status": "legacy_unlinked"
     },
     {
+      "filename": "SEN_EE_Elektronik_EE071_Generic.csv",
+      "path": "EE_Elektronik/EE071/WebdynSunPM/SEN_EE_Elektronik_EE071_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE071",
+      "registers": 5,
+      "size_bytes": 261,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 8,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 5,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 40.0,
+          "canonical_tag_pct": 40.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE160_Generic.csv",
+      "path": "EE_Elektronik/EE160/WebdynSunPM/SEN_EE_Elektronik_EE160_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE160",
+      "registers": 2,
+      "size_bytes": 139,
+      "quality_scorecard": {
+        "score": 95,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 2,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
       "filename": "SEN_EE_Elektronik_EE210_Float32_Generic.csv",
       "path": "EE_Elektronik/EE210_Float32/WebdynSunPM/SEN_EE_Elektronik_EE210_Float32_Generic.csv",
       "prefix": "SEN",
@@ -6505,6 +6979,99 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE650_Generic.csv",
+      "path": "EE_Elektronik/EE650/WebdynSunPM/SEN_EE_Elektronik_EE650_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE650",
+      "registers": 2,
+      "size_bytes": 142,
+      "quality_scorecard": {
+        "score": 95,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 2,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE800_Generic.csv",
+      "path": "EE_Elektronik/EE800/WebdynSunPM/SEN_EE_Elektronik_EE800_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE800",
+      "registers": 9,
+      "size_bytes": 471,
+      "quality_scorecard": {
+        "score": 80,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 4,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 22.2,
+          "canonical_tag_pct": 22.2,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE872_Generic.csv",
+      "path": "EE_Elektronik/EE872/WebdynSunPM/SEN_EE_Elektronik_EE872_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE872",
+      "registers": 5,
+      "size_bytes": 292,
+      "quality_scorecard": {
+        "score": 88,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 12,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 5,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 60.0,
+          "canonical_tag_pct": 60.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Efacec_Efasolar_Generic.csv",
@@ -6753,6 +7320,68 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "SEN_Elsner_P03_3_Modbus_Generic.csv",
+      "path": "Elsner/P03_3_Modbus/WebdynSunPM/SEN_Elsner_P03_3_Modbus_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Elsner",
+      "model": "P03_3_Modbus",
+      "registers": 6,
+      "size_bytes": 300,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 33.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Elsner_P03_3_Modbus_GPS_Generic.csv",
+      "path": "Elsner/P03_3_Modbus_GPS/WebdynSunPM/SEN_Elsner_P03_3_Modbus_GPS_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Elsner",
+      "model": "P03_3_Modbus_GPS",
+      "registers": 16,
+      "size_bytes": 681,
+      "quality_scorecard": {
+        "score": 79,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 2,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 16,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 12.5,
+          "canonical_tag_pct": 12.5,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Elster_A1800_Generic.csv",
@@ -16508,6 +17137,68 @@
       "source_provenance_status": "verified_primary"
     },
     {
+      "filename": "MET_Measurlogic_DTS_AC_Series_Generic.csv",
+      "path": "Measurlogic/DTS_AC_Series/WebdynSunPM/MET_Measurlogic_DTS_AC_Series_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Measurlogic",
+      "model": "DTS_AC_Series",
+      "registers": 23,
+      "size_bytes": 1311,
+      "quality_scorecard": {
+        "score": 96,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 18,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 23,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 91.3,
+          "canonical_tag_pct": 91.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "MET_Measurlogic_DTS_DC_Series_Generic.csv",
+      "path": "Measurlogic/DTS_DC_Series/WebdynSunPM/MET_Measurlogic_DTS_DC_Series_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Measurlogic",
+      "model": "DTS_DC_Series",
+      "registers": 13,
+      "size_bytes": 661,
+      "quality_scorecard": {
+        "score": 87,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 9,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 13,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 46.2,
+          "canonical_tag_pct": 46.2,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
       "filename": "SEN_MeierNT_ADL-SR_Generic.csv",
       "path": "MeierNT/ADL-SR/WebdynSunPM/SEN_MeierNT_ADL-SR_Generic.csv",
       "prefix": "SEN",
@@ -16627,6 +17318,37 @@
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 4
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "OTH_Morningstar_SunSaver_MPPT_Generic.csv",
+      "path": "Morningstar/SunSaver_MPPT/WebdynSunPM/OTH_Morningstar_SunSaver_MPPT_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Morningstar",
+      "model": "SunSaver_MPPT",
+      "registers": 14,
+      "size_bytes": 677,
+      "quality_scorecard": {
+        "score": 87,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 10,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 14,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 50.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
         }
       },
       "source_provenance_status": "legacy_unlinked"
@@ -17467,6 +18189,37 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "MET_RayleighInstruments_RI_F400_C_Generic.csv",
+      "path": "RayleighInstruments/RI_F400_C/WebdynSunPM/MET_RayleighInstruments_RI_F400_C_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "RayleighInstruments",
+      "model": "RI_F400_C",
+      "registers": 29,
+      "size_bytes": 1482,
+      "quality_scorecard": {
+        "score": 97,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 19,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 29,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 96.6,
+          "canonical_tag_pct": 96.6,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Refusol_GENERIC_Generic.csv",
@@ -27825,6 +28578,68 @@
       "source_provenance_status": "verified_primary"
     },
     {
+      "filename": "MET_Veris_E50B1_C2_C3_Generic.csv",
+      "path": "Veris/E50B1_C2_C3/WebdynSunPM/MET_Veris_E50B1_C2_C3_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Veris",
+      "model": "E50B1_C2_C3",
+      "registers": 13,
+      "size_bytes": 721,
+      "quality_scorecard": {
+        "score": 95,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 17,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 13,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 84.6,
+          "canonical_tag_pct": 84.6,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "MET_Veris_E50C1A_Generic.csv",
+      "path": "Veris/E50C1A/WebdynSunPM/MET_Veris_E50C1A_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Veris",
+      "model": "E50C1A",
+      "registers": 2,
+      "size_bytes": 147,
+      "quality_scorecard": {
+        "score": 98,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 2,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
       "filename": "BAT_Victron_GX_battery_2.07.csv",
       "path": "Victron/GX_battery_2.07/WebdynSunPM/BAT_Victron_GX_battery_2.07.csv",
       "prefix": "BAT",
@@ -30338,6 +31153,37 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "MET_WattNode_WND_WR_MB_Generic.csv",
+      "path": "WattNode/WND_WR_MB/WebdynSunPM/MET_WattNode_WND_WR_MB_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "WattNode",
+      "model": "WND_WR_MB",
+      "registers": 21,
+      "size_bytes": 1076,
+      "quality_scorecard": {
+        "score": 98,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 21,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv",
@@ -33043,6 +33889,130 @@
       "source_provenance_status": "legacy_unlinked"
     },
     {
+      "filename": "SEN_ApogeeInstruments_SI_500_Generic.csv",
+      "path": "ApogeeInstruments/SI_500/WebdynSunPM/SEN_ApogeeInstruments_SI_500_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "ApogeeInstruments",
+      "model": "SI_500",
+      "registers": 6,
+      "size_bytes": 313,
+      "quality_scorecard": {
+        "score": 82,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 16.7,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_ApogeeInstruments_SI_5HR_Generic.csv",
+      "path": "ApogeeInstruments/SI_5HR/WebdynSunPM/SEN_ApogeeInstruments_SI_5HR_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "ApogeeInstruments",
+      "model": "SI_5HR",
+      "registers": 6,
+      "size_bytes": 313,
+      "quality_scorecard": {
+        "score": 82,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 16.7,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_ApogeeInstruments_SP_522_Generic.csv",
+      "path": "ApogeeInstruments/SP_522/WebdynSunPM/SEN_ApogeeInstruments_SP_522_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "ApogeeInstruments",
+      "model": "SP_522",
+      "registers": 4,
+      "size_bytes": 220,
+      "quality_scorecard": {
+        "score": 80,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 5,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 4,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 0.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_ApogeeInstruments_SQ_522_Generic.csv",
+      "path": "ApogeeInstruments/SQ_522/WebdynSunPM/SEN_ApogeeInstruments_SQ_522_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "ApogeeInstruments",
+      "model": "SQ_522",
+      "registers": 6,
+      "size_bytes": 307,
+      "quality_scorecard": {
+        "score": 80,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 2,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 16.7,
+          "canonical_tag_pct": 0.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
       "filename": "INV_APsystems_Altenergy_Power_Generic.csv",
       "path": "APsystems/Altenergy_Power/WebdynSunPM/INV_APsystems_Altenergy_Power_Generic.csv",
       "prefix": "INV",
@@ -33566,6 +34536,161 @@
           "overlap_count": 0,
           "tag_coverage_pct": 0.0,
           "canonical_tag_pct": 0.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_CS241DM_Generic.csv",
+      "path": "CampbellScientific/CS241DM/WebdynSunPM/SEN_CampbellScientific_CS241DM_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "CS241DM",
+      "registers": 5,
+      "size_bytes": 258,
+      "quality_scorecard": {
+        "score": 77,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 4,
+          "units_and_scaling": 10,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 5,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 40.0,
+          "canonical_tag_pct": 0.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_MetSENS200_Generic.csv",
+      "path": "CampbellScientific/MetSENS200/WebdynSunPM/SEN_CampbellScientific_MetSENS200_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "MetSENS200",
+      "registers": 9,
+      "size_bytes": 433,
+      "quality_scorecard": {
+        "score": 82,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 4,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 11.1,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_MetSENS300_Generic.csv",
+      "path": "CampbellScientific/MetSENS300/WebdynSunPM/SEN_CampbellScientific_MetSENS300_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "MetSENS300",
+      "registers": 6,
+      "size_bytes": 321,
+      "quality_scorecard": {
+        "score": 88,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 12,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 66.7,
+          "canonical_tag_pct": 50.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_MetSENS500_Generic.csv",
+      "path": "CampbellScientific/MetSENS500/WebdynSunPM/SEN_CampbellScientific_MetSENS500_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "MetSENS500",
+      "registers": 13,
+      "size_bytes": 633,
+      "quality_scorecard": {
+        "score": 85,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 8,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 13,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 46.2,
+          "canonical_tag_pct": 30.8,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_CampbellScientific_MetSENS550_600_Generic.csv",
+      "path": "CampbellScientific/MetSENS550_600/WebdynSunPM/SEN_CampbellScientific_MetSENS550_600_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "CampbellScientific",
+      "model": "MetSENS550_600",
+      "registers": 14,
+      "size_bytes": 685,
+      "quality_scorecard": {
+        "score": 86,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 9,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 14,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 35.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -34496,6 +35621,130 @@
           "overlap_count": 0,
           "tag_coverage_pct": 11.8,
           "canonical_tag_pct": 8.8,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Comet_T0310_T0410_Generic.csv",
+      "path": "Comet/T0310_T0410/WebdynSunPM/SEN_Comet_T0310_T0410_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Comet",
+      "model": "T0310_T0410",
+      "registers": 1,
+      "size_bytes": 96,
+      "quality_scorecard": {
+        "score": 93,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 10,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 1,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Comet_T3311_T3411_T7310_T7410_Generic.csv",
+      "path": "Comet/T3311_T3411_T7310_T7410/WebdynSunPM/SEN_Comet_T3311_T3411_T7310_T7410_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Comet",
+      "model": "T3311_T3411_T7310_T7410",
+      "registers": 9,
+      "size_bytes": 479,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 33.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Comet_T3419_T7311_T7411_Generic.csv",
+      "path": "Comet/T3419_T7311_T7411/WebdynSunPM/SEN_Comet_T3419_T7311_T7411_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Comet",
+      "model": "T3419_T7311_T7411",
+      "registers": 9,
+      "size_bytes": 473,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 33.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Comet_Tx5xx_Generic.csv",
+      "path": "Comet/Tx5xx/WebdynSunPM/SEN_Comet_Tx5xx_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Comet",
+      "model": "Tx5xx",
+      "registers": 9,
+      "size_bytes": 461,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 33.3,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -36599,6 +37848,68 @@
       "source_provenance_status": "legacy_unlinked"
     },
     {
+      "filename": "SEN_EE_Elektronik_EE071_Generic.csv",
+      "path": "EE_Elektronik/EE071/WebdynSunPM/SEN_EE_Elektronik_EE071_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE071",
+      "registers": 5,
+      "size_bytes": 261,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 8,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 5,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 40.0,
+          "canonical_tag_pct": 40.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE160_Generic.csv",
+      "path": "EE_Elektronik/EE160/WebdynSunPM/SEN_EE_Elektronik_EE160_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE160",
+      "registers": 2,
+      "size_bytes": 139,
+      "quality_scorecard": {
+        "score": 95,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 2,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
       "filename": "SEN_EE_Elektronik_EE210_Float32_Generic.csv",
       "path": "EE_Elektronik/EE210_Float32/WebdynSunPM/SEN_EE_Elektronik_EE210_Float32_Generic.csv",
       "prefix": "SEN",
@@ -36659,6 +37970,99 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE650_Generic.csv",
+      "path": "EE_Elektronik/EE650/WebdynSunPM/SEN_EE_Elektronik_EE650_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE650",
+      "registers": 2,
+      "size_bytes": 142,
+      "quality_scorecard": {
+        "score": 95,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 12,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 2,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE800_Generic.csv",
+      "path": "EE_Elektronik/EE800/WebdynSunPM/SEN_EE_Elektronik_EE800_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE800",
+      "registers": 9,
+      "size_bytes": 471,
+      "quality_scorecard": {
+        "score": 80,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 4,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 9,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 22.2,
+          "canonical_tag_pct": 22.2,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE872_Generic.csv",
+      "path": "EE_Elektronik/EE872/WebdynSunPM/SEN_EE_Elektronik_EE872_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE872",
+      "registers": 5,
+      "size_bytes": 292,
+      "quality_scorecard": {
+        "score": 88,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 12,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 5,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 60.0,
+          "canonical_tag_pct": 60.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Efacec_Efasolar_Generic.csv",
@@ -36907,6 +38311,68 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "SEN_Elsner_P03_3_Modbus_Generic.csv",
+      "path": "Elsner/P03_3_Modbus/WebdynSunPM/SEN_Elsner_P03_3_Modbus_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Elsner",
+      "model": "P03_3_Modbus",
+      "registers": 6,
+      "size_bytes": 300,
+      "quality_scorecard": {
+        "score": 84,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 7,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 6,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 33.3,
+          "canonical_tag_pct": 33.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "SEN_Elsner_P03_3_Modbus_GPS_Generic.csv",
+      "path": "Elsner/P03_3_Modbus_GPS/WebdynSunPM/SEN_Elsner_P03_3_Modbus_GPS_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Elsner",
+      "model": "P03_3_Modbus_GPS",
+      "registers": 16,
+      "size_bytes": 681,
+      "quality_scorecard": {
+        "score": 79,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 2,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 16,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 12.5,
+          "canonical_tag_pct": 12.5,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Elster_A1800_Generic.csv",
@@ -46662,6 +48128,68 @@
       "source_provenance_status": "verified_primary"
     },
     {
+      "filename": "MET_Measurlogic_DTS_AC_Series_Generic.csv",
+      "path": "Measurlogic/DTS_AC_Series/WebdynSunPM/MET_Measurlogic_DTS_AC_Series_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Measurlogic",
+      "model": "DTS_AC_Series",
+      "registers": 23,
+      "size_bytes": 1311,
+      "quality_scorecard": {
+        "score": 96,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 18,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 23,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 91.3,
+          "canonical_tag_pct": 91.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "MET_Measurlogic_DTS_DC_Series_Generic.csv",
+      "path": "Measurlogic/DTS_DC_Series/WebdynSunPM/MET_Measurlogic_DTS_DC_Series_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Measurlogic",
+      "model": "DTS_DC_Series",
+      "registers": 13,
+      "size_bytes": 661,
+      "quality_scorecard": {
+        "score": 87,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 9,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 13,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 46.2,
+          "canonical_tag_pct": 46.2,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
       "filename": "SEN_MeierNT_ADL-SR_Generic.csv",
       "path": "MeierNT/ADL-SR/WebdynSunPM/SEN_MeierNT_ADL-SR_Generic.csv",
       "prefix": "SEN",
@@ -46781,6 +48309,37 @@
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 4
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "OTH_Morningstar_SunSaver_MPPT_Generic.csv",
+      "path": "Morningstar/SunSaver_MPPT/WebdynSunPM/OTH_Morningstar_SunSaver_MPPT_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Morningstar",
+      "model": "SunSaver_MPPT",
+      "registers": 14,
+      "size_bytes": 677,
+      "quality_scorecard": {
+        "score": 87,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 10,
+          "units_and_scaling": 14,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 14,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 50.0,
+          "canonical_tag_pct": 50.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
         }
       },
       "source_provenance_status": "legacy_unlinked"
@@ -47621,6 +49180,37 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "MET_RayleighInstruments_RI_F400_C_Generic.csv",
+      "path": "RayleighInstruments/RI_F400_C/WebdynSunPM/MET_RayleighInstruments_RI_F400_C_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "RayleighInstruments",
+      "model": "RI_F400_C",
+      "registers": 29,
+      "size_bytes": 1482,
+      "quality_scorecard": {
+        "score": 97,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 19,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 29,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 96.6,
+          "canonical_tag_pct": 96.6,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "INV_Refusol_GENERIC_Generic.csv",
@@ -57979,6 +59569,68 @@
       "source_provenance_status": "verified_primary"
     },
     {
+      "filename": "MET_Veris_E50B1_C2_C3_Generic.csv",
+      "path": "Veris/E50B1_C2_C3/WebdynSunPM/MET_Veris_E50B1_C2_C3_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Veris",
+      "model": "E50B1_C2_C3",
+      "registers": 13,
+      "size_bytes": 721,
+      "quality_scorecard": {
+        "score": 95,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 17,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 13,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 84.6,
+          "canonical_tag_pct": 84.6,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "MET_Veris_E50C1A_Generic.csv",
+      "path": "Veris/E50C1A/WebdynSunPM/MET_Veris_E50C1A_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Veris",
+      "model": "E50C1A",
+      "registers": 2,
+      "size_bytes": 147,
+      "quality_scorecard": {
+        "score": 98,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 2,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
       "filename": "BAT_Victron_GX_battery_2.07.csv",
       "path": "Victron/GX_battery_2.07/WebdynSunPM/BAT_Victron_GX_battery_2.07.csv",
       "prefix": "BAT",
@@ -60492,6 +62144,37 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "MET_WattNode_WND_WR_MB_Generic.csv",
+      "path": "WattNode/WND_WR_MB/WebdynSunPM/MET_WattNode_WND_WR_MB_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "WattNode",
+      "model": "WND_WR_MB",
+      "registers": 21,
+      "size_bytes": 1076,
+      "quality_scorecard": {
+        "score": 98,
+        "grade": "A+",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 20,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 21,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 100.0,
+          "canonical_tag_pct": 100.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv",

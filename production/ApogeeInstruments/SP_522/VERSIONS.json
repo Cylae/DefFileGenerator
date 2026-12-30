@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ApogeeInstruments",
+  "range": "SP_522",
+  "updated_at": "2026-12-30T17:29:52+00:00",
+  "sources": [
+    {
+      "filename": "SP-522-manual.pdf",
+      "size_bytes": 861702,
+      "sha256": "57d9f3ceffc41358f8e5bcc44112db4be97554aa565146d5fc4a7979290dd786"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_ApogeeInstruments_SP_522_Generic.csv": {
+      "file": "WebdynSunPM/SEN_ApogeeInstruments_SP_522_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c9c218d3a59a3ba384695909dd6e65c61e0747140504fa0fa1f6e58ab49e3d08",
+      "size_bytes": 220,
+      "register_count": 4,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "SP-522-manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c9c218d3a59a3ba384695909dd6e65c61e0747140504fa0fa1f6e58ab49e3d08",
+          "size_bytes": 220,
+          "register_count": 4,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "SP-522-manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_ApogeeInstruments_SP_522_Generic.ini": {
+      "file": "WebdynSun/SEN_ApogeeInstruments_SP_522_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8428c45ac6e86953b0fb802b520d96b3f53457767d532ad5da11820df1d47dde",
+      "size_bytes": 512,
+      "register_count": 4,
+      "updated_at": "2026-12-30T17:29:52+00:00",
+      "sources": [
+        "SP-522-manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8428c45ac6e86953b0fb802b520d96b3f53457767d532ad5da11820df1d47dde",
+          "size_bytes": 512,
+          "register_count": 4,
+          "updated_at": "2026-12-30T17:29:52+00:00",
+          "sources": [
+            "SP-522-manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

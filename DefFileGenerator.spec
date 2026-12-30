@@ -188,6 +188,7 @@ collected_hiddenimports = [
     "DefFileGenerator.vendors.foxess",
     "DefFileGenerator.vendors.fronius",
     "DefFileGenerator.vendors.fronius_maps",
+    "DefFileGenerator.vendors.global_expansion_maps",
     "DefFileGenerator.vendors.goodwe",
     "DefFileGenerator.vendors.growatt",
     "DefFileGenerator.vendors.huawei",

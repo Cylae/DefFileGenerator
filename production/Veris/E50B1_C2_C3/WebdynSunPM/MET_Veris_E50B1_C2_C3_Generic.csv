@@ -1,0 +1,14 @@
+Modbus;Meter;Veris;E50B1_C2_C3;;;;;;;
+1;3;257;F32;;Real Energy Consumption;E_TOT;1;0;kWh;4
+2;3;261;F32;;Total Real Power;P_AC;1;0;kW;4
+3;3;263;F32;;Total Reactive Power;Q_AC;1;0;kvar;4
+4;3;265;F32;;Total Apparent Power;S_AC;1;0;kVA;4
+5;3;267;F32;;Total Power Factor;PF;1;0;;4
+6;3;313;F32;;Apparent Power Phase A;S_AC_1;1;0;kVA;4
+7;3;315;F32;;Apparent Power Phase B;S_AC_2;1;0;kVA;4
+8;3;317;F32;;Apparent Power Phase C;S_AC_3;1;0;kVA;4
+9;3;319;F32;;Reactive Power Phase A;Q_AC_1;1;0;kvar;4
+10;3;321;F32;;Reactive Power Phase B;Q_AC_2;1;0;kvar;4
+11;3;323;F32;;Reactive Power Phase C;Q_AC_3;1;0;kvar;4
+12;3;325;F32;;Total Real Power Present Demand;;1;0;kW;4
+13;3;331;F32;;Total Real Power Max Demand;;1;0;kW;4
