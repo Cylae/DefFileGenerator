@@ -12,7 +12,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -36,7 +36,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -60,7 +60,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -84,7 +84,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -108,7 +108,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -132,7 +132,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -156,7 +156,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -180,7 +180,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -204,7 +204,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -228,7 +228,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -252,7 +252,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -276,7 +276,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -300,7 +300,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
@@ -326,7 +326,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "86306085b5041cc3b0251d841e047d0882bd566c38910feccbf7fb6c22cae62d",
+      "candidate": "cf0ba091cf87d5f8074897e6e44da75f8a2f5aa78b5d4a64ebb001fea3ec93f0",
       "evidence": [
         "DIGEST_REFRESH 2026-12-30T09:29Z after ruff format; tree digest f1e4cc526dd6",
         "DIGEST_REFRESH 2026-12-30T09:27Z coordinator after Pillow isolation; tree digest 8f3c2acd4531",
