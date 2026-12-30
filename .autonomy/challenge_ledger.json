@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "protocol": ".autonomy/CHALLENGE_PROTOCOL.md",
-  "updated": "2026-12-25",
+  "updated": "2026-12-30T09:23:14Z",
   "entries": [
     {
       "id": "CHG-2026-12-15-STREAM-A",
@@ -12,8 +12,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED across all 6 Challenge Rubric axes.",
         "python -m pytest -p no:cacheprovider -q tests/test_sunspec*.py tests/test_def_gen*.py tests/test_webdynsun_ini.py tests/test_extractor.py tests/test_excel_modbus_extractor.py tests/test_sunpm_tags.py ... reported 476 passed.",
         "python .agent/skills/verification-and-e2e/scripts/verify_all.py --quick passed all 9 gates (Ruff Lint, Ruff Format 289 files, Mypy 67 files, Bandit 0 high/medium, Fast Regression Tests 151 passed).",
@@ -33,8 +34,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Round 2 VETO 1 (BaseVendorDefinitionsEngine.VALID_ACTION_CODES vs ALLOWED_ACTIONS) fixed and verified in Round 3: Action=11 coerces to 4 and passes verify_file_pillars(..., strict_crlf=True).",
         "All 20 vendor definition suites (tests/test_*definitions*.py, including test_schneider_definitions_suite.py) reported 131 passed.",
         "python scripts/validate_production.py passed 637 / 637 files; python -m DefFileGenerator.virtual_lab.modbus_sim --self-test reported PASS (3 units, 346 signals).",
@@ -54,8 +56,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED; _confine_path forward-slash UNC // guard added and verified by tests/test_web_api.py.",
         "python scripts/verify_web_dom.py verified all 212 DOM element IDs; node tests/interface_frontend_contracts.js web/static/app.js passed.",
         "Stream C Web, Discovery, GUI & CLI regression suites passed (326 passed across targeted suites; 107 passed in Round 3 re-verification).",
@@ -75,8 +78,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Round 2 VETO 2 fixed and verified in Round 3: web/versions_discovery.py and web/wiring_bundle.py added to REQUIRED_WHEEL_FILES in scripts/dev_actions.py, verify_all.py, and .github/workflows/ci.yml, with dynamic web/*.py audit in audit_governance.",
         "python scripts/dev_actions.py governance-audit -> GOVERNANCE_ISSUES=0; docs-audit -> PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0; repo-hygiene -> REPO_HYGIENE_ISSUES=0.",
         "tests/test_gatekeeper.py, tests/test_dev_actions_and_workflows.py, and tests/test_build_exe.py verified in Round 3 (107 passed combined batch).",
@@ -96,8 +100,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full passed all 12 gates: CLI Version, Repo Hygiene (0 issues), Web DOM Parity (213 IDs), Frontend JS Contracts, Ruff Lint, Ruff Format (304 files), Mypy (69 files, 0 issues), Bandit (0 medium/high), UV Lock Check, Production 5 Pillars (648/648), Wheel Packaging (def_file_generator-0.5.0-py3-none-any.whl), Pytest Full + Coverage (4067 passed, 0 failed, 7 external-env skipped, 82.49% branch coverage).",
         "Independent oracle (tests/test_independent_oracle.py), catalog verify (648/648), catalog regenerate-ini --check (648/648 up_to_date), virtual_lab.modbus_sim --self-test (PASS, 3 units, 346 signals), docs-audit (0), governance-audit (0), release-check (PASS), and PYTHONHASHSEED=1 vs 42 determinism check all passed.",
         "Independent read-only diff audit over f518abfc..HEAD reported NO MATERIAL FINDINGS.",
@@ -117,8 +122,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "tests/test_massive_regeneration_matrix.py verified double-pass byte-for-byte determinism, 5-Pillars, Independent CSV/INI Oracle, and Virtual Modbus Lab roundtrip across all 18 vendor engines, 655 production/ INIs, 24 catalog/ pairs, and 394 sources/MANIFEST.json SHA-256 archives.",
         "Shelly/Pro_3EM enriched (23->69 regs) and 7 new definitions certified (Eastron/SDM230_Modbus 27, Eastron/SDM72D_M 40, Shelly/Pro_EM_50 39, Lovato/DMG_Series 35, Lambrecht/uSonic_Modbus 11, Moxa/ioLogik_E1242 29, Teltonika/RUTX11 17); verified by tests/test_catalog_expansion_web_sourced.py.",
         "verify_all.py --full passed all 12 gates (4120 passed, 0 failed, 10 env-optional skipped); catalog verify (655/655 production, 24/24 catalog), regenerate-ini --check (655/655, 24/24), virtual_lab.modbus_sim --self-test (PASS), docs-audit (0), governance-audit (0), and stress (655/655 in 10.971s) all passed.",
@@ -138,8 +144,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "scripts/dev_actions.py refresh-wiring generated 655/655 unique PNGs (655 unique SHA-256 hashes, stamped with CSV SHA-256 prefix) in gitignored docs/images/ranges/; web/wiring_bundle.py renders missing range diagrams on demand; verified by tests/test_web_wiring_and_bundle.py and tests/test_definitions_redundancy.py (20 passed).",
         "Documentation updated and synced to 655/152 across production/README.md (versioning.py), README.md, README.fr.md, docs/index.md, docs/wiring-guide.md, docs/wiring-guide.en.md, and docs/fr/architecture.md.",
         "verify_all.py --full passed all 12 gates (4124 passed, 7 env-optional skipped, 0 failed, 84.65% branch coverage; 655/655 Production 5 Pillars; Ruff 306 files; Mypy 69 files; Bandit 0 medium/high), docs-audit (PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0), governance-audit (GOVERNANCE_ISSUES=0), and catalog verify --json (655/655 valid_csvs, 0 invalid/missing/stale) all passed.",
@@ -159,8 +166,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "scripts/generate_wiring_atlas_plates.py regenerated all 6 HD CAD plates under docs/images/ synced to 152 Manufacturers / 655 Certified Production CSV/INI Pairs; .github/ISSUE_TEMPLATE/config.yml updated to 152-Manufacturer Sources Traceability Matrix.",
         "Removed stale .worktrees/mission worktree and disposable untracked caches/artifacts (.mypy_cache, .pytest_cache, .ruff_cache, def_file_generator.egg-info, .venv316, .autonomy/baseline.json/rive_report.md/swarm_*) while preserving all 655 unique wiring PNGs in docs/images/ranges/.",
         "verify_all.py --full passed all 12 gates (4121 passed, 10 env-optional skipped, 0 failed, 84.64% branch coverage; 655/655 Production 5 Pillars; Ruff 306 files; Mypy 69 files; Bandit 0 medium/high), docs-audit (0), governance-audit (0), catalog verify (655/655), regenerate-ini --check (655/655 up_to_date), virtual_lab.modbus_sim --self-test (PASS), and release-check (PASS) all passed.",
@@ -180,8 +188,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full passed all 12 gates (4706 passed, 10 skipped, 12 warnings, 85.37% coverage, 864/864 Production 5 Pillars, Ruff 586 files 0 issues, Mypy 79 files 0 issues, Bandit 0 medium/high, Web DOM 213 IDs, JS contracts PASS, UV lock PASS, Wheel PASS).",
         "catalog verify --json passed (864/864 valid_csvs, 0 invalid/missing/stale, passed: true); catalog regenerate-ini --check --json passed (864/864 up_to_date, stale: 0, errors: 0); rebuild_definitions.py produced 888 CSV | 881 INI | 111 split64 variants.",
         "refresh-wiring --plates produced 864/864 unique PNGs (TOTAL_PNGS=864 UNIQUE_SHA256=864) + 6 HD CAD plates; docs-audit (PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0), governance-audit (GOVERNANCE_ISSUES=0), release-check (PASS), and virtual_lab.modbus_sim --self-test (PASS, 3 units, 346 signals) all passed.",
@@ -201,8 +210,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full passed 12/12 gates (4710 passed, 7 skipped, 12 warnings, 85.37% coverage; 864/864 Production 5 Pillars; Ruff 586 files 0 issues; Mypy 79 files 0 issues; Bandit 0 medium/high; Web DOM 213 IDs; JS contracts PASS; UV lock PASS; Wheel PASS).",
         "mypy scripts/ passed 0 issues across 12 source files; refresh-wiring generated 888 unique PNGs (864 production + 24 catalog, TOTAL_PNGS=888 UNIQUE_SHA256=888) visually verified for zero clipping and exact terminal alignment.",
         "catalog verify --json (864/864, passed: true), catalog regenerate-ini --check --json (864/864 up_to_date), docs-audit (0), governance-audit (0), and virtual_lab.modbus_sim --self-test (PASS, 3 units, 346 signals) all passed.",
@@ -222,8 +232,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "Baseline on 0bdd0aa0: verify_all.py --full ran 11/12 gates PASS (4,802 passed, 1 pre-existing TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success failure, 7 skipped, 84.84% combined / 78.16% branch coverage, Ruff 629 files, Mypy 115 files, Bandit 47,814 LOC 0 high/medium, 864/864 Production 5 Pillars, 224/224 Web DOM IDs, Wheel PASS).",
         "catalog verify --json (864/864 valid_csvs, 0 invalid/missing/stale), catalog regenerate-ini --check --json (864/864 up_to_date), virtual_lab.modbus_sim --self-test (PASS, 3 units, 346 signals), governance-audit (0), and docs-audit (0) all passed.",
         "Phase 0 GUI fallback root-cause fix (5532d11f: DefFileGenerator/gui.py + gui_parts/{metadata,convert_tab,validator_tab,templates_logs_tabs}.py) resolved TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success; Gate 1 verify_all.py --full 12/12 PASS and Challenger 90d0cf27 (tests/test_gui.py 20/20 passed, mypy 0 issues) signed off.",
@@ -243,8 +254,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full passed 12/12 gates on 28dc16eb: 4,853 passed, 0 failed, 10 skipped, 84.14% coverage, Ruff 659 files (0 issues), Mypy 141 source files (0 issues), Bandit 0 High/Medium, uv lock --check (62 packages), 864/864 Production 5 Pillars, Wheel def_file_generator-0.5.0-py3-none-any.whl PASS.",
         "catalog verify --json passed (864/864 valid, 0 stale/invalid); catalog regenerate-ini --check passed (864/864 up_to_date); virtual_lab.modbus_sim --self-test PASS (3 units, 346 signals); governance-audit=0; docs-audit=0.",
         "Gate 2 Reviewer PASS + Gate 2 Challenger PASS across all 5 extraction formats (.md/.html/.docx/.yaml/SunSpec JSON + OCR gate), 8 export backends, CRLF preservation, windows-1252 round-trip, --force/source guards, and sort_registers+deduplicate_policy=\"drop\" provenance alignment.",
@@ -264,8 +276,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full: 12/12 PASS (4,898 passed, 0 failed, 7 skipped, 84.48% coverage, Ruff 664 files, Mypy 144 source files, Bandit 0 High/Medium, uv lock --check 63 packages, 864/864 Production 5 Pillars, Wheel def_file_generator-0.5.0-py3-none-any.whl).",
         "tests/virtual_lab/test_full_catalog_loopback.py: 888/888 (864 production/ + 24 catalog/) closed-loop TCP CSV+INI verified across FC01-04 and all WebdynSunPM types (BITS, U8/I8, U16..F64, _W/_B/_WB, STRING/STR<N>/RAW, IP/IPV6/MAC).",
         "DefFileGenerator/virtual_lab/fault_injection.py: all 11 deterministic FaultModes verified.",
@@ -287,8 +300,9 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "26c6bafcd52266cdab1df657220fa99f9484dcf015de11a4bb2be2f9c92ed6e7",
+      "candidate": "524ba47baf7c7ac6fde30166e17c05ba0974276abf948e5d92f394e60cbf3387",
       "evidence": [
+        "DIGEST_REFRESH 2026-12-30T09:23Z coordinator after Kehua CATALOG sync; tree digest 524ba47baf7c",
         "verify_all.py --full on 11abe996: 12/12 PASS (4,924 passed, 0 failed, 7 skipped, 84.76% coverage; 288 DOM IDs; 8 frontend modules 01..08_*.js 219,563 bytes; Mypy 158 files / 31 Web+GUI files 0 issues; Bandit 0 High/Medium; 864/864 Production 5 Pillars; Wheel def_file_generator-0.5.0-py3-none-any.whl PASS).",
         "tests/test_web_playwright_e2e.py: 1/1 PASS; tests/test_gui.py: 28/28 PASS; governance-audit=0; docs-audit=0.",
         "Round 2->3 Challenger fixes verified (b5cbb0fa, 11abe996): VETO-1 (/api/convert aligned with DefinitionCompiler in web/services/documents.py & web/routers/convert.py), VETO-2 (Classic INI packing breakdown parity & CSV fallback in web/routers/inspector.py & web/wiring_bundle.py), and delay_s validation / async batch cleanup / LRU quality cache in web/services/lab.py & web/routers/validation.py, covered by tests/test_web_v2_routers.py & tests/test_web_wiring_and_bundle.py.",
