@@ -1542,9 +1542,12 @@ def cmd_refresh_wiring(args: argparse.Namespace) -> int:
 def cmd_regenerate_all(args: argparse.Namespace) -> int:
     """Regenerate (or verify with --check) 100% of catalog CSVs, INIs, pack ZIP, and 5-Pillar gates."""
     steps: list[list[str]] = []
-    if not getattr(args, "check", False):
+    if getattr(args, "check", False):
+        steps.append([sys.executable, "scripts/regenerate_all_definitions.py", "--check"])
+    else:
         steps.extend(
             [
+                [sys.executable, "scripts/regenerate_all_definitions.py"],
                 [sys.executable, "-m", "DefFileGenerator.main", "catalog", "regenerate-ini"],
                 [sys.executable, "scripts/dev_actions.py", "refresh-catalog"],
                 [sys.executable, "scripts/dev_actions.py", "refresh-wiring"],
@@ -1558,7 +1561,28 @@ def cmd_regenerate_all(args: argparse.Namespace) -> int:
                 "-m",
                 "DefFileGenerator.main",
                 "catalog",
+                "verify",
+                "--path",
+                "catalog",
+                "--json",
+            ],
+            [
+                sys.executable,
+                "-m",
+                "DefFileGenerator.main",
+                "catalog",
                 "regenerate-ini",
+                "--check",
+                "--json",
+            ],
+            [
+                sys.executable,
+                "-m",
+                "DefFileGenerator.main",
+                "catalog",
+                "regenerate-ini",
+                "--path",
+                "catalog",
                 "--check",
                 "--json",
             ],

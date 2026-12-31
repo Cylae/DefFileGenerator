@@ -424,6 +424,8 @@ def _pdf_rows_to_webdyn_rows(
             action = "4"
 
         tag = infer_sunpm_tag(name, equipment_type=equipment_type)
+        if tag == "TEMP" and any(k in name.lower() for k in ("range", "status", "byte")):
+            tag = ""
         if tag:
             if tag in seen_tags:
                 tag = ""

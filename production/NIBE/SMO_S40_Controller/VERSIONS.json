@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "NIBE",
   "range": "SMO_S40_Controller",
-  "updated_at": "2026-12-23T06:19:47+00:00",
+  "updated_at": "2026-12-31T10:54:59+00:00",
   "sources": [
     {
       "filename": "NIBE_Modbus_S_Series_M12676EN.pdf",
@@ -18,7 +18,7 @@
       "sha256": "4a573790185f5d6070bdca169f36ef9801c507ce4573a99b5e26f7983a36b531",
       "size_bytes": 2060,
       "register_count": 42,
-      "updated_at": "2026-12-23T06:19:47+00:00",
+      "updated_at": "2026-12-31T10:54:59+00:00",
       "sources": [
         "NIBE_Modbus_S_Series_M12676EN.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "4a573790185f5d6070bdca169f36ef9801c507ce4573a99b5e26f7983a36b531",
           "size_bytes": 2060,
           "register_count": 42,
-          "updated_at": "2026-12-23T06:19:47+00:00",
+          "updated_at": "2026-12-31T10:54:59+00:00",
           "sources": [
             "NIBE_Modbus_S_Series_M12676EN.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "65cb13b50f08365da197c8771dcd66a4d37d937c0d5af68849fa3991e3ce5551",
       "size_bytes": 3056,
       "register_count": 42,
-      "updated_at": "2026-12-23T06:19:47+00:00",
+      "updated_at": "2026-12-31T10:54:59+00:00",
       "sources": [
         "NIBE_Modbus_S_Series_M12676EN.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "65cb13b50f08365da197c8771dcd66a4d37d937c0d5af68849fa3991e3ce5551",
           "size_bytes": 3056,
           "register_count": 42,
-          "updated_at": "2026-12-23T06:19:47+00:00",
+          "updated_at": "2026-12-31T10:54:59+00:00",
           "sources": [
             "NIBE_Modbus_S_Series_M12676EN.pdf"
           ]

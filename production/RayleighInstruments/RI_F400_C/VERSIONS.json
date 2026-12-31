@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "RayleighInstruments",
   "range": "RI_F400_C",
-  "updated_at": "2026-12-30T17:29:53+00:00",
+  "updated_at": "2026-12-31T10:55:48+00:00",
   "sources": [
     {
       "filename": "RI-F400-C-COMM-V01.pdf",
@@ -18,7 +18,7 @@
       "sha256": "4334789ebf131db7e8b06ae76ef88be187f55805164ac4c2692076ebb98a40a4",
       "size_bytes": 1482,
       "register_count": 29,
-      "updated_at": "2026-12-30T17:29:53+00:00",
+      "updated_at": "2026-12-31T10:55:48+00:00",
       "sources": [
         "RI-F400-C-COMM-V01.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "4334789ebf131db7e8b06ae76ef88be187f55805164ac4c2692076ebb98a40a4",
           "size_bytes": 1482,
           "register_count": 29,
-          "updated_at": "2026-12-30T17:29:53+00:00",
+          "updated_at": "2026-12-31T10:55:48+00:00",
           "sources": [
             "RI-F400-C-COMM-V01.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "de70b7034938fd0eb4798b7f3ff3d84bdd300b81252ef2d07fdc74560597c58f",
       "size_bytes": 1631,
       "register_count": 29,
-      "updated_at": "2026-12-30T17:29:53+00:00",
+      "updated_at": "2026-12-31T10:55:48+00:00",
       "sources": [
         "RI-F400-C-COMM-V01.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "de70b7034938fd0eb4798b7f3ff3d84bdd300b81252ef2d07fdc74560597c58f",
           "size_bytes": 1631,
           "register_count": 29,
-          "updated_at": "2026-12-30T17:29:53+00:00",
+          "updated_at": "2026-12-31T10:55:48+00:00",
           "sources": [
             "RI-F400-C-COMM-V01.pdf"
           ]

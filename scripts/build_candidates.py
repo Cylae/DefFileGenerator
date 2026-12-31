@@ -260,7 +260,7 @@ def check(p: Path) -> None:
         not ok
         or omissions
         or not verify_webdynsun_ini(ini)[0]
-        or not Generator().validate_csv(p, strict=True)
+        or not Generator().validate_csv(str(p), strict=True)
     ):
         raise ValueError((p, omissions))
     # Independently reconstruct each physical reading, including word order and signedness.

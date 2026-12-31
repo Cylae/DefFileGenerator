@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "EE_Elektronik",
   "range": "EE650",
-  "updated_at": "2026-12-30T17:29:53+00:00",
+  "updated_at": "2026-12-31T10:55:48+00:00",
   "sources": [
     {
       "filename": "EE650.pdf",
@@ -18,7 +18,7 @@
       "sha256": "7a5d4cb098c90c53640cda6e0bf5a1c47d9c8dd73d9421b084532aeeacc44869",
       "size_bytes": 142,
       "register_count": 2,
-      "updated_at": "2026-12-30T17:29:53+00:00",
+      "updated_at": "2026-12-31T10:55:48+00:00",
       "sources": [
         "EE650.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "7a5d4cb098c90c53640cda6e0bf5a1c47d9c8dd73d9421b084532aeeacc44869",
           "size_bytes": 142,
           "register_count": 2,
-          "updated_at": "2026-12-30T17:29:53+00:00",
+          "updated_at": "2026-12-31T10:55:48+00:00",
           "sources": [
             "EE650.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "a643f7dd2531693d70ada1bc55a7d376e93afd24a98603b3945f0ce800f4028b",
       "size_bytes": 433,
       "register_count": 2,
-      "updated_at": "2026-12-30T17:29:53+00:00",
+      "updated_at": "2026-12-31T10:55:48+00:00",
       "sources": [
         "EE650.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "a643f7dd2531693d70ada1bc55a7d376e93afd24a98603b3945f0ce800f4028b",
           "size_bytes": 433,
           "register_count": 2,
-          "updated_at": "2026-12-30T17:29:53+00:00",
+          "updated_at": "2026-12-31T10:55:48+00:00",
           "sources": [
             "EE650.pdf"
           ]

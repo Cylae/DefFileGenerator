@@ -23,7 +23,7 @@
 | **Équipementiers couverts** | **175** fabricants | [`production/`](production/) |
 | **Sources constructeurs archivées** | **629** documents vérifiés SHA-256 sur **133** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
 | **Guides de traçabilité par fabricant** | **308** fichiers `README_DOC.md` (`133` dans `sources/` + `175` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
-| **Catalogue complémentaire (`catalog/`)** | **24** couples vérifiés (`Gill` + `IMT`) → **1 020** CSV / **1 143** INI / **130** variantes split-64 | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
+| **Catalogue complémentaire (`catalog/`)** | **24** couples vérifiés (`Gill` + `IMT`) → **1 020** CSV / **1 013** INI / **130** variantes split-64 | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
 | **Illustrations de câblage terrain** | **21** planches CAD HD (`docs/images/`) + **1 020** PNG uniques par référence (`996` `production/` + `24` `catalog/`) | [`docs/wiring-guide.md`](docs/wiring-guide.md) · [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) |
 
 ---
@@ -74,7 +74,7 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
 
 - **Exécutable Windows autonome** : Télécharger `DefFileGenerator-vX.X.X-windows-x64.zip` depuis [GitHub Releases](https://github.com/Cylae/DefFileGenerator/releases), extraire l'archive et lancer `DefFileGenerator-GUI.exe` (ou `deffilegen.exe` en ligne de commande).
 - **Lanceur Windows rapide** : `scripts/launch_gui.bat` ou `python scripts/run_web.py --open`.
-- **Reconstruction déterministe du pack complet** (`1 020 CSV | 1 143 INI | 130 split64` dans `generated_definitions/webdyn-definitions.zip`) :
+- **Reconstruction déterministe du pack complet** (`1 020 CSV | 1 013 INI | 130 split64` dans `generated_definitions/webdyn-definitions.zip`) :
   ```sh
   python scripts/rebuild_definitions.py
   ```

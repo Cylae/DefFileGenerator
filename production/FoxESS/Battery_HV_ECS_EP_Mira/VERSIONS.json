@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "Battery_HV_ECS_EP_Mira",
-  "updated_at": "2026-12-08T11:30:55+00:00",
+  "updated_at": "2026-12-31T10:53:38+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv": {
       "file": "WebdynSunPM/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.2",
-      "sha256": "ddc84e4703ba5f3676e85790718a06d8a974c895b2de130fc13e6ca9e73924df",
-      "size_bytes": 3649,
+      "version": "1.0.3",
+      "sha256": "45529cc35121170771fb44e41a31ff7485eae13b0233a1f58da81e6cc973511c",
+      "size_bytes": 3645,
       "register_count": 60,
-      "updated_at": "2026-12-08T11:30:55+00:00",
+      "updated_at": "2026-12-31T10:53:38+00:00",
       "sources": [],
       "history": [
         {
@@ -47,6 +47,14 @@
           "size_bytes": 3649,
           "register_count": 60,
           "updated_at": "2026-12-08T11:30:55+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "45529cc35121170771fb44e41a31ff7485eae13b0233a1f58da81e6cc973511c",
+          "size_bytes": 3645,
+          "register_count": 60,
+          "updated_at": "2026-12-31T10:53:38+00:00",
           "sources": []
         }
       ]

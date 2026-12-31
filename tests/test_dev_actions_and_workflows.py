@@ -673,3 +673,18 @@ def test_codeql_is_gated_on_availability_with_explicit_notice() -> None:
     assert "EXTERNALLY_BLOCKED" in commands
     # The notice must precede any step that can fail.
     assert "EXTERNALLY_BLOCKED" in commands.strip().splitlines()[0]
+
+
+def test_regenerate_all_4tier_script_and_paired_profiles_contract() -> None:
+    from scripts.regenerate_all_definitions import run_tier4_paired_profiles
+
+    regen_script = REPO_ROOT / "scripts" / "regenerate_all_definitions.py"
+    assert regen_script.is_file()
+    src = inspect.getsource(dev_actions.cmd_regenerate_all)
+    assert "scripts/regenerate_all_definitions.py" in src
+    assert "--path" in src and '"catalog"' in src
+
+    tier4 = run_tier4_paired_profiles(REPO_ROOT)
+    assert tier4["profiles_verified"] >= 2
+    assert "abb-b23.json" in tier4["profiles"]
+    assert "huawei-m1.json" in tier4["profiles"]

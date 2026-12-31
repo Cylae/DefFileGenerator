@@ -23,7 +23,7 @@
 | **Covered Manufacturers** | **175** equipment manufacturers | [`production/`](production/) |
 | **Archived Primary Sources** | **629** SHA-256 verified documents across **133** vendors | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
 | **Per-Vendor Provenance Guides** | **308** `README_DOC.md` files (`133` in `sources/` + `175` in `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
-| **Supplementary Catalog (`catalog/`)** | **24** verified pairs (`Gill` + `IMT`) → **1,020** CSV / **1,143** INI / **130** split-64 variants | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
+| **Supplementary Catalog (`catalog/`)** | **24** verified pairs (`Gill` + `IMT`) → **1,020** CSV / **1,013** INI / **130** split-64 variants | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
 | **Hardware Wiring Illustrations** | **21** HD CAD plates (`docs/images/`) + **1,020** unique per-reference PNGs (`996` `production/` + `24` `catalog/`) | [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) · [`docs/wiring-guide.md`](docs/wiring-guide.md) |
 
 ---
@@ -84,7 +84,7 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
    pip install -e ".[web,dev]"
    deffilegen --version
    ```
-4. **Full Reproducible Catalog & ZIP Bundle Rebuild** (`1,020 CSV | 1,143 INI | 130 split64`):
+4. **Full Reproducible Catalog & ZIP Bundle Rebuild** (`1,020 CSV | 1,013 INI | 130 split64`):
    ```sh
    python scripts/rebuild_definitions.py
    ```

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Elsner",
   "range": "P03_3_Modbus",
-  "updated_at": "2026-12-30T17:29:53+00:00",
+  "updated_at": "2026-12-31T10:55:48+00:00",
   "sources": [
     {
       "filename": "Elsner_P03_3_Modbus_Manual2_0_EN.pdf",
@@ -18,7 +18,7 @@
       "sha256": "998372a3065f8286dd7839007ea591cd443a6d8e02211e97c12cbb658b16405d",
       "size_bytes": 300,
       "register_count": 6,
-      "updated_at": "2026-12-30T17:29:53+00:00",
+      "updated_at": "2026-12-31T10:55:48+00:00",
       "sources": [
         "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "998372a3065f8286dd7839007ea591cd443a6d8e02211e97c12cbb658b16405d",
           "size_bytes": 300,
           "register_count": 6,
-          "updated_at": "2026-12-30T17:29:53+00:00",
+          "updated_at": "2026-12-31T10:55:48+00:00",
           "sources": [
             "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "373bcc630fd92cc0bb986dd2979798466bf3d83966a8c4f985042740d0084831",
       "size_bytes": 573,
       "register_count": 6,
-      "updated_at": "2026-12-30T17:29:53+00:00",
+      "updated_at": "2026-12-31T10:55:48+00:00",
       "sources": [
         "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "373bcc630fd92cc0bb986dd2979798466bf3d83966a8c4f985042740d0084831",
           "size_bytes": 573,
           "register_count": 6,
-          "updated_at": "2026-12-30T17:29:53+00:00",
+          "updated_at": "2026-12-31T10:55:48+00:00",
           "sources": [
             "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
           ]

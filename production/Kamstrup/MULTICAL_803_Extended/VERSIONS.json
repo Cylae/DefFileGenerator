@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kamstrup",
   "range": "MULTICAL_803_Extended",
-  "updated_at": "2026-12-23T05:38:43+00:00",
+  "updated_at": "2026-12-31T10:55:18+00:00",
   "sources": [
     {
       "filename": "Kamstrup_MULTICAL_Modbus_Datagrams.pdf",
@@ -18,7 +18,7 @@
       "sha256": "7886670455e79c3997c6484a5cc9acb2f73abd2d7d6a8ff54387b3918fd541c4",
       "size_bytes": 9281,
       "register_count": 224,
-      "updated_at": "2026-12-23T05:38:43+00:00",
+      "updated_at": "2026-12-31T10:55:18+00:00",
       "sources": [
         "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "7886670455e79c3997c6484a5cc9acb2f73abd2d7d6a8ff54387b3918fd541c4",
           "size_bytes": 9281,
           "register_count": 224,
-          "updated_at": "2026-12-23T05:38:43+00:00",
+          "updated_at": "2026-12-31T10:55:18+00:00",
           "sources": [
             "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "f1563b83a35984a4b155ec85387e76f6478f90b7492eb7b1da39749920398ac9",
       "size_bytes": 9634,
       "register_count": 224,
-      "updated_at": "2026-12-23T05:38:43+00:00",
+      "updated_at": "2026-12-31T10:55:18+00:00",
       "sources": [
         "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "f1563b83a35984a4b155ec85387e76f6478f90b7492eb7b1da39749920398ac9",
           "size_bytes": 9634,
           "register_count": 224,
-          "updated_at": "2026-12-23T05:38:43+00:00",
+          "updated_at": "2026-12-31T10:55:18+00:00",
           "sources": [
             "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
           ]

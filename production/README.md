@@ -17,9 +17,9 @@ Contains **996 definition files** (`WebdynSunPM/*.csv`), **996 `.ini` companions
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 39 | 14,855 | 3,160 |
+| `BAT_` | Battery | 39 | 14,855 | 3,159 |
 | `COM_` | Logger / Gateway | 51 | 11,553 | 3,059 |
-| `INV_` | Inverter | 437 | 116,316 | 22,263 |
+| `INV_` | Inverter | 437 | 116,316 | 22,267 |
 | `MET_` | Meter | 205 | 38,771 | 8,804 |
 | `OTH_` | Other / IO | 162 | 39,453 | 3,124 |
 | `SEN_` | Sensor | 102 | 2,242 | 487 |
@@ -78,7 +78,7 @@ Contains **996 definition files** (`WebdynSunPM/*.csv`), **996 `.ini` companions
 | [`Emu`](./Emu/) | 2 | 2 | 2 | 545 | 38 |
 | [`Enerfox`](./Enerfox/) | 1 | 1 | 1 | 64 | 24 |
 | [`Finder`](./Finder/) | 2 | 2 | 2 | 42 | 30 |
-| [`FoxESS`](./FoxESS/) | 10 | 10 | 10 | 4,657 | 1,846 |
+| [`FoxESS`](./FoxESS/) | 10 | 10 | 10 | 4,657 | 1,849 |
 | [`Fronius`](./Fronius/) | 39 | 39 | 39 | 6,396 | 852 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
 | [`Generic`](./Generic/) | 4 | 4 | 4 | 189 | 51 |
@@ -222,19 +222,19 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Advantech** | Protocol | `1` | `7` |
 | **Algodue** | Protocol | `2` | `4` |
 | **AlphaESS** | Protocol | `1` | `1` |
-| **ApogeeInstruments** | Protocol | `4` | `0` |
+| **ApogeeInstruments** | Protocol | `4` | `4` |
 | **Atess** | Protocol | `1` | `1` |
 | **Atmoce** | Protocol | `1` | `1` |
 | **Axun** | Protocol | `3` | `67` |
 | **BD** | Protocol | `1` | `1` |
 | **Bender** | Protocol | `2` | `2` |
 | **Blet** | Protocol | `1` | `1` |
-| **CampbellScientific** | Protocol | `3` | `0` |
+| **CampbellScientific** | Protocol | `3` | `5` |
 | **CarloGavazzi** | Protocol | `11` | `11` |
 | **Cefem** | Protocol | `4` | `6` |
 | **Chint** | Protocol | `7` | `11` |
 | **Circutor** | Protocol | `3` | `4` |
-| **Comet** | Protocol | `4` | `0` |
+| **Comet** | Protocol | `4` | `4` |
 | **CyberPower** | Protocol | `1` | `2` |
 | **DENT** | Protocol | `1` | `1` |
 | **Danfoss** | Protocol | `1` | `1` |
@@ -242,12 +242,13 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **DeltaOhm** | Protocol | `1` | `1` |
 | **Deye** | Protocol | `3` | `7` |
 | **Dyness** | Battery, Protocol | `2` | `2` |
-| **EE_Elektronik** | Protocol | `7` | `2` |
+| **EE_Elektronik** | Protocol | `7` | `7` |
 | **EKO** | Protocol | `1` | `2` |
 | **Eastron** | Protocol | `5` | `5` |
 | **EcsOptec** | Protocol | `1` | `1` |
 | **Efacec** | Protocol | `4` | `5` |
 | **Eflex4u** | Protocol | `1` | `1` |
+| **Elsner** | Protocol | `1` | `2` |
 | **Elster** | Protocol | `1` | `1` |
 | **Emu** | Protocol | `2` | `2` |
 | **Enerfox** | Protocol | `1` | `1` |
@@ -288,9 +289,10 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **MCI** | Protocol | `2` | `2` |
 | **MarsRenewable** | Protocol | `1` | `1` |
 | **Maximet** | Protocol | `1` | `1` |
-| **Measurlogic** | Protocol | `2` | `0` |
+| **Measurlogic** | Protocol | `2` | `4` |
 | **MeierNT** | Protocol | `1` | `2` |
 | **MitsubishiElectric** | Protocol | `1` | `1` |
+| **Morningstar** | Protocol | `1` | `1` |
 | **Moxa** | Protocol | `1` | `8` |
 | **NIBE** | Protocol | `1` | `3` |
 | **ORNO** | Protocol | `1` | `1` |
@@ -300,6 +302,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **PhoenixContact** | Protocol | `1` | `1` |
 | **Pixii** | Protocol | `1` | `1` |
 | **Polier** | Protocol | `2` | `2` |
+| **RayleighInstruments** | Protocol | `1` | `1` |
 | **Refusol** | Protocol | `1` | `2` |
 | **SAJ** | Protocol | `6` | `9` |
 | **SMA** | Protocol | `20` | `46` |
@@ -332,9 +335,10 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Ticmaster** | Protocol | `4` | `4` |
 | **Vaisala** | Protocol | `1` | `1` |
 | **Vectron** | Protocol | `1` | `1` |
-| **Veris** | Protocol | `3` | `0` |
-| **Victron** | Protocol | `5` | `96` |
+| **Veris** | Protocol | `3` | `2` |
+| **Victron** | Protocol | `6` | `100` |
 | **Wago** | Protocol | `1` | `1` |
+| **WattNode** | Protocol | `1` | `1` |
 | **Waveshare** | Protocol | `9` | `11` |
 | **Webdyn** | Protocol | `1` | `1` |
 | **Weidmuller** | Protocol | `2` | `2` |

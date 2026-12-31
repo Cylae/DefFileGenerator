@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "H1_G1_AC1",
-  "updated_at": "2026-12-08T11:30:54+00:00",
+  "updated_at": "2026-12-31T10:53:38+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv": {
       "file": "WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.4",
-      "sha256": "ecbe207a254efc2df1ce3acc2f1ecad2ca14bf39984da03e3f365c06da1a13b1",
-      "size_bytes": 9569,
+      "version": "1.0.5",
+      "sha256": "04a9ce0f3c276e8779916f8ea1bf847caebfa470573737bdb40e92c265ec804e",
+      "size_bytes": 9579,
       "register_count": 163,
-      "updated_at": "2026-12-08T11:30:54+00:00",
+      "updated_at": "2026-12-31T10:53:38+00:00",
       "sources": [],
       "history": [
         {
@@ -65,6 +65,14 @@
           "size_bytes": 9569,
           "register_count": 163,
           "updated_at": "2026-12-08T11:30:54+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "04a9ce0f3c276e8779916f8ea1bf847caebfa470573737bdb40e92c265ec804e",
+          "size_bytes": 9579,
+          "register_count": 163,
+          "updated_at": "2026-12-31T10:53:38+00:00",
           "sources": []
         }
       ]

@@ -201,10 +201,10 @@
         "F": 0
       },
       "provenance_distribution": {
-        "verified_primary": 550,
+        "verified_primary": 578,
         "sunspec_pics": 89,
         "datasheet_reference": 9,
-        "legacy_unlinked": 348
+        "legacy_unlinked": 320
       },
       "genuine_overlaps_total": 0,
       "valid_bitfield_views_total": 782
@@ -2926,7 +2926,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_ApogeeInstruments_SI_5HR_Generic.csv",
@@ -2957,7 +2957,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_ApogeeInstruments_SP_522_Generic.csv",
@@ -2988,7 +2988,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_ApogeeInstruments_SQ_522_Generic.csv",
@@ -3019,7 +3019,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "INV_APsystems_Altenergy_Power_Generic.csv",
@@ -3581,7 +3581,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_CampbellScientific_MetSENS200_Generic.csv",
@@ -3612,7 +3612,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_CampbellScientific_MetSENS300_Generic.csv",
@@ -3643,7 +3643,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_CampbellScientific_MetSENS500_Generic.csv",
@@ -3674,7 +3674,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_CampbellScientific_MetSENS550_600_Generic.csv",
@@ -3705,7 +3705,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
@@ -4666,7 +4666,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_Comet_T3311_T3411_T7310_T7410_Generic.csv",
@@ -4697,7 +4697,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_Comet_T3419_T7311_T7411_Generic.csv",
@@ -4728,7 +4728,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_Comet_Tx5xx_Generic.csv",
@@ -4759,7 +4759,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "INV_CyberPower_1-Phase_Generic.csv",
@@ -6885,7 +6885,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_EE_Elektronik_EE160_Generic.csv",
@@ -6916,7 +6916,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_EE_Elektronik_EE210_Float32_Generic.csv",
@@ -7009,7 +7009,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_EE_Elektronik_EE800_Generic.csv",
@@ -7040,7 +7040,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_EE_Elektronik_EE872_Generic.csv",
@@ -7071,7 +7071,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "INV_Efacec_Efasolar_Generic.csv",
@@ -7350,7 +7350,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_Elsner_P03_3_Modbus_GPS_Generic.csv",
@@ -7381,7 +7381,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_Elster_A1800_Generic.csv",
@@ -7576,14 +7576,14 @@
       "manufacturer": "FoxESS",
       "model": "Battery_HV_ECS_EP_Mira",
       "registers": 60,
-      "size_bytes": 3649,
+      "size_bytes": 3645,
       "quality_scorecard": {
-        "score": 84,
+        "score": 83,
         "grade": "B",
         "dimensions": {
           "syntax_and_pillars": 40,
           "overlap_hygiene": 15,
-          "semantic_tags": 6,
+          "semantic_tags": 5,
           "units_and_scaling": 15,
           "verification_and_packing": 8
         },
@@ -7591,8 +7591,8 @@
           "register_count": 60,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 28.3,
-          "canonical_tag_pct": 28.3,
+          "tag_coverage_pct": 26.7,
+          "canonical_tag_pct": 26.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -7669,7 +7669,7 @@
       "manufacturer": "FoxESS",
       "model": "H1_G1_AC1",
       "registers": 163,
-      "size_bytes": 9569,
+      "size_bytes": 9579,
       "quality_scorecard": {
         "score": 81,
         "grade": "B",
@@ -7684,8 +7684,8 @@
           "register_count": 163,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 14.1,
-          "canonical_tag_pct": 14.1,
+          "tag_coverage_pct": 14.7,
+          "canonical_tag_pct": 14.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -7700,7 +7700,7 @@
       "manufacturer": "FoxESS",
       "model": "H1_G2_P1",
       "registers": 67,
-      "size_bytes": 3998,
+      "size_bytes": 4008,
       "quality_scorecard": {
         "score": 84,
         "grade": "B",
@@ -7715,8 +7715,8 @@
           "register_count": 67,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 28.4,
-          "canonical_tag_pct": 28.4,
+          "tag_coverage_pct": 29.9,
+          "canonical_tag_pct": 29.9,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -7731,7 +7731,7 @@
       "manufacturer": "FoxESS",
       "model": "H3",
       "registers": 66,
-      "size_bytes": 3892,
+      "size_bytes": 3902,
       "quality_scorecard": {
         "score": 83,
         "grade": "B",
@@ -7746,8 +7746,8 @@
           "register_count": 66,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 25.8,
-          "canonical_tag_pct": 25.8,
+          "tag_coverage_pct": 27.3,
+          "canonical_tag_pct": 27.3,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -7793,7 +7793,7 @@
       "manufacturer": "FoxESS",
       "model": "P3_H3_Smart_Common",
       "registers": 165,
-      "size_bytes": 9883,
+      "size_bytes": 9893,
       "quality_scorecard": {
         "score": 81,
         "grade": "B",
@@ -7808,8 +7808,8 @@
           "register_count": 165,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 15.2,
-          "canonical_tag_pct": 15.2,
+          "tag_coverage_pct": 15.8,
+          "canonical_tag_pct": 15.8,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -17165,7 +17165,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_Measurlogic_DTS_DC_Series_Generic.csv",
@@ -17196,7 +17196,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_MeierNT_ADL-SR_Generic.csv",
@@ -17351,7 +17351,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "OTH_Moxa_ioLogik_E1210_Generic.csv",
@@ -18219,7 +18219,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "INV_Refusol_GENERIC_Generic.csv",
@@ -28606,7 +28606,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_Veris_E50C1A_Generic.csv",
@@ -28637,7 +28637,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "BAT_Victron_GX_battery_2.07.csv",
@@ -29507,7 +29507,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_Victron_GX_acload_2.80.csv",
@@ -31183,7 +31183,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv",
@@ -33917,7 +33917,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_ApogeeInstruments_SI_5HR_Generic.csv",
@@ -33948,7 +33948,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_ApogeeInstruments_SP_522_Generic.csv",
@@ -33979,7 +33979,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_ApogeeInstruments_SQ_522_Generic.csv",
@@ -34010,7 +34010,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "INV_APsystems_Altenergy_Power_Generic.csv",
@@ -34572,7 +34572,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_CampbellScientific_MetSENS200_Generic.csv",
@@ -34603,7 +34603,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_CampbellScientific_MetSENS300_Generic.csv",
@@ -34634,7 +34634,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_CampbellScientific_MetSENS500_Generic.csv",
@@ -34665,7 +34665,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_CampbellScientific_MetSENS550_600_Generic.csv",
@@ -34696,7 +34696,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
@@ -35657,7 +35657,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_Comet_T3311_T3411_T7310_T7410_Generic.csv",
@@ -35688,7 +35688,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_Comet_T3419_T7311_T7411_Generic.csv",
@@ -35719,7 +35719,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_Comet_Tx5xx_Generic.csv",
@@ -35750,7 +35750,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "INV_CyberPower_1-Phase_Generic.csv",
@@ -37876,7 +37876,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_EE_Elektronik_EE160_Generic.csv",
@@ -37907,7 +37907,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_EE_Elektronik_EE210_Float32_Generic.csv",
@@ -38000,7 +38000,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_EE_Elektronik_EE800_Generic.csv",
@@ -38031,7 +38031,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_EE_Elektronik_EE872_Generic.csv",
@@ -38062,7 +38062,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "INV_Efacec_Efasolar_Generic.csv",
@@ -38341,7 +38341,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_Elsner_P03_3_Modbus_GPS_Generic.csv",
@@ -38372,7 +38372,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_Elster_A1800_Generic.csv",
@@ -38567,14 +38567,14 @@
       "manufacturer": "FoxESS",
       "model": "Battery_HV_ECS_EP_Mira",
       "registers": 60,
-      "size_bytes": 3649,
+      "size_bytes": 3645,
       "quality_scorecard": {
-        "score": 84,
+        "score": 83,
         "grade": "B",
         "dimensions": {
           "syntax_and_pillars": 40,
           "overlap_hygiene": 15,
-          "semantic_tags": 6,
+          "semantic_tags": 5,
           "units_and_scaling": 15,
           "verification_and_packing": 8
         },
@@ -38582,8 +38582,8 @@
           "register_count": 60,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 28.3,
-          "canonical_tag_pct": 28.3,
+          "tag_coverage_pct": 26.7,
+          "canonical_tag_pct": 26.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -38660,7 +38660,7 @@
       "manufacturer": "FoxESS",
       "model": "H1_G1_AC1",
       "registers": 163,
-      "size_bytes": 9569,
+      "size_bytes": 9579,
       "quality_scorecard": {
         "score": 81,
         "grade": "B",
@@ -38675,8 +38675,8 @@
           "register_count": 163,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 14.1,
-          "canonical_tag_pct": 14.1,
+          "tag_coverage_pct": 14.7,
+          "canonical_tag_pct": 14.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -38691,7 +38691,7 @@
       "manufacturer": "FoxESS",
       "model": "H1_G2_P1",
       "registers": 67,
-      "size_bytes": 3998,
+      "size_bytes": 4008,
       "quality_scorecard": {
         "score": 84,
         "grade": "B",
@@ -38706,8 +38706,8 @@
           "register_count": 67,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 28.4,
-          "canonical_tag_pct": 28.4,
+          "tag_coverage_pct": 29.9,
+          "canonical_tag_pct": 29.9,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -38722,7 +38722,7 @@
       "manufacturer": "FoxESS",
       "model": "H3",
       "registers": 66,
-      "size_bytes": 3892,
+      "size_bytes": 3902,
       "quality_scorecard": {
         "score": 83,
         "grade": "B",
@@ -38737,8 +38737,8 @@
           "register_count": 66,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 25.8,
-          "canonical_tag_pct": 25.8,
+          "tag_coverage_pct": 27.3,
+          "canonical_tag_pct": 27.3,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -38784,7 +38784,7 @@
       "manufacturer": "FoxESS",
       "model": "P3_H3_Smart_Common",
       "registers": 165,
-      "size_bytes": 9883,
+      "size_bytes": 9893,
       "quality_scorecard": {
         "score": 81,
         "grade": "B",
@@ -38799,8 +38799,8 @@
           "register_count": 165,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 15.2,
-          "canonical_tag_pct": 15.2,
+          "tag_coverage_pct": 15.8,
+          "canonical_tag_pct": 15.8,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -48156,7 +48156,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_Measurlogic_DTS_DC_Series_Generic.csv",
@@ -48187,7 +48187,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "SEN_MeierNT_ADL-SR_Generic.csv",
@@ -48342,7 +48342,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "OTH_Moxa_ioLogik_E1210_Generic.csv",
@@ -49210,7 +49210,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "INV_Refusol_GENERIC_Generic.csv",
@@ -59597,7 +59597,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_Veris_E50C1A_Generic.csv",
@@ -59628,7 +59628,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "BAT_Victron_GX_battery_2.07.csv",
@@ -60498,7 +60498,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "MET_Victron_GX_acload_2.80.csv",
@@ -62174,7 +62174,7 @@
           "valid_bitfield_views": 0
         }
       },
-      "source_provenance_status": "legacy_unlinked"
+      "source_provenance_status": "verified_primary"
     },
     {
       "filename": "OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv",

@@ -29,7 +29,7 @@ Modbus;Inverter;FoxESS;H1_G1 / AC1 / AIO-H1 / H1_US Generic;;;;;;;
 28;3;31025;U16;;BMS Charge Rate;;0.100000;0.000000;A;4
 29;3;31026;U16;;BMS Discharge Rate;;0.100000;0.000000;A;4
 30;3;31027;U16;;Inverter State;STATE;1.000000;0.000000;;2
-31;3;31031;U16;;Inverter Fault Code;;1.000000;0.000000;;9
+31;3;31031;U16;;Inverter Fault Code;FAULT_CODE;1.000000;0.000000;;9
 32;3;32000;U32;;Solar Generation Total;E_TOT;0.100000;0.000000;kWh;4
 33;3;32002;U16;;Solar Generation Today;E_DAY;0.100000;0.000000;kWh;4
 34;3;32003;U32;;Battery Charge Total;;0.100000;0.000000;kWh;4

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "CampbellScientific",
   "range": "MetSENS300",
-  "updated_at": "2026-12-30T17:29:52+00:00",
+  "updated_at": "2026-12-31T10:55:48+00:00",
   "sources": [
     {
       "filename": "metsens-series_interface-guide.pdf",
@@ -18,7 +18,7 @@
       "sha256": "483c71fdb26fc58b9d772c167fb7b54c433b23441de6e3b5451e972fb817bed7",
       "size_bytes": 321,
       "register_count": 6,
-      "updated_at": "2026-12-30T17:29:52+00:00",
+      "updated_at": "2026-12-31T10:55:48+00:00",
       "sources": [
         "metsens-series_interface-guide.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "483c71fdb26fc58b9d772c167fb7b54c433b23441de6e3b5451e972fb817bed7",
           "size_bytes": 321,
           "register_count": 6,
-          "updated_at": "2026-12-30T17:29:52+00:00",
+          "updated_at": "2026-12-31T10:55:48+00:00",
           "sources": [
             "metsens-series_interface-guide.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "9f3e14248929159c7c4b22265ea5402a647a3d6cc324bf685bdd10e75e6a303f",
       "size_bytes": 573,
       "register_count": 6,
-      "updated_at": "2026-12-30T17:29:52+00:00",
+      "updated_at": "2026-12-31T10:55:48+00:00",
       "sources": [
         "metsens-series_interface-guide.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "9f3e14248929159c7c4b22265ea5402a647a3d6cc324bf685bdd10e75e6a303f",
           "size_bytes": 573,
           "register_count": 6,
-          "updated_at": "2026-12-30T17:29:52+00:00",
+          "updated_at": "2026-12-31T10:55:48+00:00",
           "sources": [
             "metsens-series_interface-guide.pdf"
           ]

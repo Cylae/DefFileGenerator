@@ -8,15 +8,16 @@ This operational runbook defines the end-to-end plan for:
 
 ## 1. Full-Catalog Deterministic Regeneration Pipeline (`regenerate-all`)
 
-The unified developer command `python scripts/dev_actions.py regenerate-all` (and `--check` for non-mutating CI verification) executes five sequential stages:
+The unified developer command `python scripts/dev_actions.py regenerate-all` (and `--check` for non-mutating CI verification) executes six sequential stages across all 4 definition tiers (`scripts/regenerate_all_definitions.py`):
 
 | Stage | Command | Scope & Guarantees |
 |---|---|---|
+| **0. 4-Tier Engine & Profile Regeneration** | `python scripts/regenerate_all_definitions.py` (`--check` in verify mode) | Runs all direct-to-production source-driven vendor engines (`drives_pumps_maps`, `hvac_sensors_maps`, `io_evse_ups_maps`, `meters_pq_maps`, `solar_bess_maps`, `global_expansion_maps`, `foxess`, `lufft`, `delta_maps`, `fronius_maps`, `victron`, `mars`), re-serializes all `996` `production/` + `24` `catalog/` CSV/INI pairs, rebuilds all `14` trial `candidates/` pairs (`build_candidates.py`), and double-pass verifies Stage-2 reviewed paired profiles (`profiles/*.json`). |
 | **1. Companion INI & Ledger Sync** | `python -m DefFileGenerator.main catalog regenerate-ini` | Regenerates all companion WebdynSun Classic `.ini` files from authoritative SunPM `.csv` files and updates `VERSIONS.json` / `definitions.index.json` ledgers atomically. |
 | **2. Catalog & Source Manifest Sync** | `python scripts/dev_actions.py refresh-catalog` | Rebuilds `production/CATALOG.json`, `sources/MANIFEST.json`, `sources/README.md`, `production/SOURCES.md`, `production/README.md`, and all per-vendor `README_DOC.md` guides. |
 | **3. Per-Range Wiring Sync** | `python scripts/dev_actions.py refresh-wiring` | Regenerates per-range topology wiring PNGs (add `--plates` to render HD CAD atlas plates under `docs/images/`). |
-| **4. Double-Pass Pack Rebuild & Reconciliation** | `python scripts/rebuild_definitions.py` + `python scripts/audit_rebuild.py` | Rebuilds `generated_definitions/webdyn-definitions.zip` (including `classic-split64/` 64-bit split variants) from scratch and reconciles every SunPM CSV against its Classic INI with zero mathematical drift. |
-| **5. 5-Pillar & Source Integrity Gate** | `python -m DefFileGenerator.main catalog verify --json` + `check-sources` + `scripts/validate_production.py` | Verifies 100% Apollo 5-Pillar compliance (UTF-8 no BOM, CRLF, 11 columns, sequential indices, valid FCs/types/actions/tags), 100% source SHA-256 integrity, and Virtual Modbus Lab closed-loop round-trips. |
+| **4. Double-Pass Pack Rebuild & Reconciliation** | `python scripts/rebuild_definitions.py` + `python scripts/audit_rebuild.py` | Rebuilds `generated_definitions/webdyn-definitions.zip` (`1,020 CSV | 1,013 INI | 130 split64`) from scratch and reconciles every SunPM CSV against its Classic INI with zero mathematical drift. |
+| **5. 5-Pillar & Source Integrity Gate** | `catalog verify --json` (`production/` + `--path catalog`) + `regenerate-ini --check` (`production/` + `--path catalog`) + `check-sources` + `scripts/validate_production.py` | Verifies 100% Apollo 5-Pillar compliance, 100% source SHA-256 integrity, and Virtual Modbus Lab closed-loop round-trips across both `production/` and `catalog/`. |
 
 ---
 

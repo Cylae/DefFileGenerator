@@ -21,7 +21,7 @@
     "295 per-manufacturer README_DOC.md provenance guides (129 in sources/ + 166 in production/)",
     "Classic request and variable tables are distinct from the 11-field SunPM format",
     "Permanent Builder<->Challenger protocol enforced via .autonomy/CHALLENGE_PROTOCOL.md and governance-audit",
-    "2026-12-30 post-regeneration metrics: 996 production CSV/INI pairs (1,992 files, 223,190 CSV rows, 175 manufacturers), 629 SHA-256 archived sources across 133 vendors, 308 README_DOC.md guides, 24 catalog pairs, 1,020 CSV / 1,143 INI / 130 split64 in webdyn-definitions.zip, 1,020 range PNGs + 21 HD CAD plates."
+    "2026-12-30 post-regeneration metrics: 996 production CSV/INI pairs (1,992 files, 223,190 CSV rows, 175 manufacturers), 629 SHA-256 archived sources across 133 vendors, 308 README_DOC.md guides, 24 catalog pairs, 1,020 CSV / 1,013 INI / 130 split64 in webdyn-definitions.zip, 1,020 range PNGs + 21 HD CAD plates."
   ],
   "decisions": [
     "docs/adr/0001-chosen-architecture.md",
@@ -367,6 +367,16 @@
       ],
       "commit": "pending",
       "date": "2026-12-30"
+    },
+    {
+      "done": "Added 4-tier scripts/regenerate_all_definitions.py covering direct vendor engines (709 prod checks), production/ (996) + catalog/ (24), build_candidates.py (14 pairs), and paired profiles/*.json (2); fixed FoxESS TEMP tag guard and synced production/FoxESS/; corrected INI pack count (1,013 standard INI + 130 split64).",
+      "sources": [
+        "scripts/regenerate_all_definitions.py",
+        "scripts/dev_actions.py",
+        "DefFileGenerator/vendors/foxess.py"
+      ],
+      "commit": "pending",
+      "date": "2026-12-31"
     }
   ],
   "vendor_watch": {
