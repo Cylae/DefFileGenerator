@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Hager",
   "range": "ECR380D_3P",
-  "updated_at": "2026-12-31T10:55:22+00:00",
+  "updated_at": "2026-12-31T11:28:50+00:00",
   "sources": [
     {
       "filename": "Hager_Modbus_Table_Summary.pdf",
@@ -18,7 +18,7 @@
       "sha256": "a0e57aacad7c47434b13ccdbae7809a5c09534793dd9e2d075105dd1d8698f5d",
       "size_bytes": 4072,
       "register_count": 103,
-      "updated_at": "2026-12-31T10:55:22+00:00",
+      "updated_at": "2026-12-31T11:28:50+00:00",
       "sources": [
         "Hager_Modbus_Table_Summary.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "a0e57aacad7c47434b13ccdbae7809a5c09534793dd9e2d075105dd1d8698f5d",
           "size_bytes": 4072,
           "register_count": 103,
-          "updated_at": "2026-12-31T10:55:22+00:00",
+          "updated_at": "2026-12-31T11:28:50+00:00",
           "sources": [
             "Hager_Modbus_Table_Summary.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "858a27f7a41ea4951160cd237816a79c3dd6da0bad7e10ee7d2194b33c4bd84b",
       "size_bytes": 4206,
       "register_count": 103,
-      "updated_at": "2026-12-31T10:55:22+00:00",
+      "updated_at": "2026-12-31T11:28:50+00:00",
       "sources": [
         "Hager_Modbus_Table_Summary.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "858a27f7a41ea4951160cd237816a79c3dd6da0bad7e10ee7d2194b33c4bd84b",
           "size_bytes": 4206,
           "register_count": 103,
-          "updated_at": "2026-12-31T10:55:22+00:00",
+          "updated_at": "2026-12-31T11:28:50+00:00",
           "sources": [
             "Hager_Modbus_Table_Summary.pdf"
           ]

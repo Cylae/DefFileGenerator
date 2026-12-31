@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Veris",
   "range": "E50C1A",
-  "updated_at": "2026-12-31T10:55:48+00:00",
+  "updated_at": "2026-12-31T11:29:20+00:00",
   "sources": [
     {
       "filename": "e50c1a_full_i0e2.pdf",
@@ -18,7 +18,7 @@
       "sha256": "40bd85e8ad2ab678c69a9885503ac43ac6af6457b406913764267569c2b779f4",
       "size_bytes": 147,
       "register_count": 2,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "e50c1a_full_i0e2.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "40bd85e8ad2ab678c69a9885503ac43ac6af6457b406913764267569c2b779f4",
           "size_bytes": 147,
           "register_count": 2,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "e50c1a_full_i0e2.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "fd0e9b3af0d63921822c86d8edc7929f25019b72ef0ca09ba414e3c674885674",
       "size_bytes": 459,
       "register_count": 2,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "e50c1a_full_i0e2.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "fd0e9b3af0d63921822c86d8edc7929f25019b72ef0ca09ba414e3c674885674",
           "size_bytes": 459,
           "register_count": 2,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "e50c1a_full_i0e2.pdf"
           ]

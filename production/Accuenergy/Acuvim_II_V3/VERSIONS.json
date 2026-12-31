@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Accuenergy",
+  "range": "Acuvim_II_V3",
+  "updated_at": "2026-12-31T11:29:20+00:00",
+  "sources": [
+    {
+      "filename": "Acuvim-II-V3-Modbus-Map.xlsx",
+      "size_bytes": 477996,
+      "sha256": "165e0979dc26323bde4ceef824fb034677e5b806bef089d01add1e4a02524f02"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Accuenergy_Acuvim_II_V3_Generic.csv": {
+      "file": "WebdynSunPM/MET_Accuenergy_Acuvim_II_V3_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bcf20be03fb0c6a7dd7c2548de810ff2763ec96d160364066bb00eb8a192854a",
+      "size_bytes": 2260,
+      "register_count": 41,
+      "updated_at": "2026-12-31T11:29:20+00:00",
+      "sources": [
+        "Acuvim-II-V3-Modbus-Map.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bcf20be03fb0c6a7dd7c2548de810ff2763ec96d160364066bb00eb8a192854a",
+          "size_bytes": 2260,
+          "register_count": 41,
+          "updated_at": "2026-12-31T11:29:20+00:00",
+          "sources": [
+            "Acuvim-II-V3-Modbus-Map.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Accuenergy_Acuvim_II_V3_Generic.ini": {
+      "file": "WebdynSun/MET_Accuenergy_Acuvim_II_V3_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9594a33fe090fa22121e94228b8ea022e6f5bf31c44d67989272f76424be8d39",
+      "size_bytes": 2321,
+      "register_count": 41,
+      "updated_at": "2026-12-31T11:29:20+00:00",
+      "sources": [
+        "Acuvim-II-V3-Modbus-Map.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9594a33fe090fa22121e94228b8ea022e6f5bf31c44d67989272f76424be8d39",
+          "size_bytes": 2321,
+          "register_count": 41,
+          "updated_at": "2026-12-31T11:29:20+00:00",
+          "sources": [
+            "Acuvim-II-V3-Modbus-Map.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

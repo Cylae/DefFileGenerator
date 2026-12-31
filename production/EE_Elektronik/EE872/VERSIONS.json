@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "EE_Elektronik",
   "range": "EE872",
-  "updated_at": "2026-12-31T10:55:49+00:00",
+  "updated_at": "2026-12-31T11:29:20+00:00",
   "sources": [
     {
       "filename": "EE872.pdf",
@@ -18,7 +18,7 @@
       "sha256": "626277f6a20f7a27ed56762323834d394bc68bd714307d78a89bcb0f1eb3b2e6",
       "size_bytes": 292,
       "register_count": 5,
-      "updated_at": "2026-12-31T10:55:49+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "EE872.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "626277f6a20f7a27ed56762323834d394bc68bd714307d78a89bcb0f1eb3b2e6",
           "size_bytes": 292,
           "register_count": 5,
-          "updated_at": "2026-12-31T10:55:49+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "EE872.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "73f9b2d9f605b3698478d7dc72e6d4d314c995c690691382df6d77af002a3e87",
       "size_bytes": 637,
       "register_count": 5,
-      "updated_at": "2026-12-31T10:55:49+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "EE872.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "73f9b2d9f605b3698478d7dc72e6d4d314c995c690691382df6d77af002a3e87",
           "size_bytes": 637,
           "register_count": 5,
-          "updated_at": "2026-12-31T10:55:49+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "EE872.pdf"
           ]

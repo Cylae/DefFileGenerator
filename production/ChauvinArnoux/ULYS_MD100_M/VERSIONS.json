@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ChauvinArnoux",
+  "range": "ULYS_MD100_M",
+  "updated_at": "2026-12-31T11:29:20+00:00",
+  "sources": [
+    {
+      "filename": "ULYS_MD100-M_Manual.pdf",
+      "size_bytes": 2291554,
+      "sha256": "d3499505f7726a851f777a86897c30c2ee2e9424513adc1269dede0231af7977"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv": {
+      "file": "WebdynSunPM/MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5e011af7ad2947bddb6382922c67219de0ef6490e201489a37c2067438f87d7e",
+      "size_bytes": 867,
+      "register_count": 17,
+      "updated_at": "2026-12-31T11:29:20+00:00",
+      "sources": [
+        "ULYS_MD100-M_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5e011af7ad2947bddb6382922c67219de0ef6490e201489a37c2067438f87d7e",
+          "size_bytes": 867,
+          "register_count": 17,
+          "updated_at": "2026-12-31T11:29:20+00:00",
+          "sources": [
+            "ULYS_MD100-M_Manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_ChauvinArnoux_ULYS_MD100_M_Generic.ini": {
+      "file": "WebdynSun/MET_ChauvinArnoux_ULYS_MD100_M_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "47ba24a36373df142cb266c8df00f0619e4fa419bdea56d78bd92af43ad1f1e7",
+      "size_bytes": 1452,
+      "register_count": 17,
+      "updated_at": "2026-12-31T11:29:20+00:00",
+      "sources": [
+        "ULYS_MD100-M_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "47ba24a36373df142cb266c8df00f0619e4fa419bdea56d78bd92af43ad1f1e7",
+          "size_bytes": 1452,
+          "register_count": 17,
+          "updated_at": "2026-12-31T11:29:20+00:00",
+          "sources": [
+            "ULYS_MD100-M_Manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -93,9 +93,9 @@ class CompileOptions:
                 self.byte_order = None
         if self.deduplicate_policy not in VALID_DEDUPLICATE_POLICIES:
             raise ValueError(f"Unknown deduplicate policy: {self.deduplicate_policy!r}")
-        if not (0 <= self.ini_max_gap <= 32):
+        if isinstance(self.ini_max_gap, bool) or not (0 <= self.ini_max_gap <= 32):
             raise ValueError(f"ini_max_gap must be in 0..32, got {self.ini_max_gap}")
-        if not (1 <= self.ini_max_read_regs <= 125):
+        if isinstance(self.ini_max_read_regs, bool) or not (1 <= self.ini_max_read_regs <= 125):
             raise ValueError(f"ini_max_read_regs must be in 1..125, got {self.ini_max_read_regs}")
         if self.export_targets:
             registry = BackendRegistry.default()
@@ -364,6 +364,12 @@ class DefinitionCompiler:
         target_csv = Path(output_csv) if output_csv is not None else None
         target_ini = Path(output_ini) if output_ini is not None else None
         target_export_dir = Path(export_dir) if export_dir is not None else None
+        if (
+            target_csv is not None
+            and target_ini is not None
+            and paths_refer_to_same_file(str(target_csv), str(target_ini))
+        ):
+            raise ValueError("Output CSV and INI paths must differ.")
         protected_list = [Path(p) for p in _protected_paths if p is not None]
         for dest in (target_csv, target_ini):
             if dest is None:

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "ApogeeInstruments",
   "range": "SI_500",
-  "updated_at": "2026-12-31T10:55:48+00:00",
+  "updated_at": "2026-12-31T11:29:19+00:00",
   "sources": [
     {
       "filename": "SI-500-manual.pdf",
@@ -18,7 +18,7 @@
       "sha256": "e73d7a1465d170457dba3de8f27d0b13af2a5435bcf7f439624ad26407c51620",
       "size_bytes": 313,
       "register_count": 6,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:19+00:00",
       "sources": [
         "SI-500-manual.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "e73d7a1465d170457dba3de8f27d0b13af2a5435bcf7f439624ad26407c51620",
           "size_bytes": 313,
           "register_count": 6,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:19+00:00",
           "sources": [
             "SI-500-manual.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "7b7a476cbfb213c46c0770050f250656f552997cc22e1234bd6a07c179dadd3b",
       "size_bytes": 598,
       "register_count": 6,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:19+00:00",
       "sources": [
         "SI-500-manual.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "7b7a476cbfb213c46c0770050f250656f552997cc22e1234bd6a07c179dadd3b",
           "size_bytes": 598,
           "register_count": 6,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:19+00:00",
           "sources": [
             "SI-500-manual.pdf"
           ]

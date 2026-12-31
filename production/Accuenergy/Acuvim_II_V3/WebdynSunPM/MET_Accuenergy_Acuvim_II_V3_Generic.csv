@@ -1,0 +1,42 @@
+Modbus;Meter;Accuenergy;Acuvim_II_V3;;;;;;;
+1;3;16384;F32;;Frequency;FREQ;1;0;Hz;4
+2;3;16386;F32;;Phase A Line-Neutral Voltage;U_AC_1;1;0;V;4
+3;3;16388;F32;;Phase B Line-Neutral Voltage;U_AC_2;1;0;V;4
+4;3;16390;F32;;Phase C Line-Neutral Voltage;U_AC_3;1;0;V;4
+5;3;16392;F32;;Average Line-Neutral Voltage;U_AC;1;0;V;4
+6;3;16394;F32;;Line Voltage AB;U_AC_L1L2;1;0;V;4
+7;3;16396;F32;;Line Voltage BC;U_AC_L2L3;1;0;V;4
+8;3;16398;F32;;Line Voltage CA;U_AC_L3L1;1;0;V;4
+9;3;16400;F32;;Average Line Voltage;;1;0;V;4
+10;3;16402;F32;;Phase A Current;I_AC_1;1;0;A;4
+11;3;16404;F32;;Phase B Current;I_AC_2;1;0;A;4
+12;3;16406;F32;;Phase C Current;I_AC_3;1;0;A;4
+13;3;16408;F32;;Average Phase Current;I_AC;1;0;A;4
+14;3;16410;F32;;Neutral Current;I_N;1;0;A;4
+15;3;16412;F32;;Phase A Active Power;P_AC_1;0.001;0;kW;4
+16;3;16414;F32;;Phase B Active Power;P_AC_2;0.001;0;kW;4
+17;3;16416;F32;;Phase C Active Power;P_AC_3;0.001;0;kW;4
+18;3;16418;F32;;Total Active Power;P_AC;0.001;0;kW;4
+19;3;16420;F32;;Phase A Reactive Power;Q_AC_1;0.001;0;kvar;4
+20;3;16422;F32;;Phase B Reactive Power;Q_AC_2;0.001;0;kvar;4
+21;3;16424;F32;;Phase C Reactive Power;Q_AC_3;0.001;0;kvar;4
+22;3;16426;F32;;Total Reactive Power;Q_AC;0.001;0;kvar;4
+23;3;16428;F32;;Phase A Apparent Power;S_AC_1;0.001;0;kVA;4
+24;3;16430;F32;;Phase B Apparent Power;S_AC_2;0.001;0;kVA;4
+25;3;16432;F32;;Phase C Apparent Power;S_AC_3;0.001;0;kVA;4
+26;3;16434;F32;;Total Apparent Power;S_AC;0.001;0;kVA;4
+27;3;16436;F32;;Phase A Power Factor;PF_1;1;0;;4
+28;3;16438;F32;;Phase B Power Factor;PF_2;1;0;;4
+29;3;16440;F32;;Phase C Power Factor;PF_3;1;0;;4
+30;3;16442;F32;;Total Power Factor;PF;1;0;;4
+31;3;16450;F32;;Active Power Demand;;0.001;0;kW;4
+32;3;16452;F32;;Reactive Power Demand;;0.001;0;kvar;4
+33;3;16454;F32;;Apparent Power Demand;;0.001;0;kVA;4
+34;3;16456;U32;;Import Active Energy;E_IMP;0.1;0;kWh;4
+35;3;16458;U32;;Export Active Energy;E_EXP;0.1;0;kWh;4
+36;3;16460;U32;;Import Reactive Energy;;0.1;0;kvarh;4
+37;3;16462;U32;;Export Reactive Energy;;0.1;0;kvarh;4
+38;3;16464;U32;;Total Active Energy;E_TOT;0.1;0;kWh;4
+39;3;16466;I32;;Net Active Energy;;0.1;0;kWh;4
+40;3;16468;U32;;Total Reactive Energy;;0.1;0;kvarh;4
+41;3;16472;U32;;Total Apparent Energy;;0.1;0;kVAh;4

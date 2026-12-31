@@ -623,6 +623,201 @@ GLOBAL_EXPANSION_SPECS: tuple[ExpansionProfileSpec, ...] = (
             ExpansionPoint(1200, 3, "Atmospheric Pressure", "F32_W", unit="mbar", tag="PRESSURE"),
         ),
     ),
+    # --- Accuenergy (1 model from live-sourced Acuvim II V3 Modbus Map XLSX) ---
+    ExpansionProfileSpec(
+        "Accuenergy",
+        "Acuvim_II_V3",
+        "MET",
+        "sources/Accuenergy/Acuvim-II-V3-Modbus-Map.xlsx",
+        "165e0979dc26323bde4ceef824fb034677e5b806bef089d01add1e4a02524f02",
+        477_996,
+        "Accuenergy Acuvim II V3 Power & Energy Meter (0-based FC03 F32/U32)",
+        (
+            ExpansionPoint(16384, 3, "Frequency", "F32", unit="Hz", tag="FREQ"),
+            ExpansionPoint(16386, 3, "Phase A Line-Neutral Voltage", "F32", unit="V", tag="U_AC_1"),
+            ExpansionPoint(16388, 3, "Phase B Line-Neutral Voltage", "F32", unit="V", tag="U_AC_2"),
+            ExpansionPoint(16390, 3, "Phase C Line-Neutral Voltage", "F32", unit="V", tag="U_AC_3"),
+            ExpansionPoint(16392, 3, "Average Line-Neutral Voltage", "F32", unit="V", tag="U_AC"),
+            ExpansionPoint(16394, 3, "Line Voltage AB", "F32", unit="V", tag="U_AC_L1L2"),
+            ExpansionPoint(16396, 3, "Line Voltage BC", "F32", unit="V", tag="U_AC_L2L3"),
+            ExpansionPoint(16398, 3, "Line Voltage CA", "F32", unit="V", tag="U_AC_L3L1"),
+            ExpansionPoint(16400, 3, "Average Line Voltage", "F32", unit="V"),
+            ExpansionPoint(16402, 3, "Phase A Current", "F32", unit="A", tag="I_AC_1"),
+            ExpansionPoint(16404, 3, "Phase B Current", "F32", unit="A", tag="I_AC_2"),
+            ExpansionPoint(16406, 3, "Phase C Current", "F32", unit="A", tag="I_AC_3"),
+            ExpansionPoint(16408, 3, "Average Phase Current", "F32", unit="A", tag="I_AC"),
+            ExpansionPoint(16410, 3, "Neutral Current", "F32", unit="A", tag="I_N"),
+            ExpansionPoint(
+                16412, 3, "Phase A Active Power", "F32", coef_a="0.001", unit="kW", tag="P_AC_1"
+            ),
+            ExpansionPoint(
+                16414, 3, "Phase B Active Power", "F32", coef_a="0.001", unit="kW", tag="P_AC_2"
+            ),
+            ExpansionPoint(
+                16416, 3, "Phase C Active Power", "F32", coef_a="0.001", unit="kW", tag="P_AC_3"
+            ),
+            ExpansionPoint(
+                16418, 3, "Total Active Power", "F32", coef_a="0.001", unit="kW", tag="P_AC"
+            ),
+            ExpansionPoint(
+                16420, 3, "Phase A Reactive Power", "F32", coef_a="0.001", unit="kvar", tag="Q_AC_1"
+            ),
+            ExpansionPoint(
+                16422, 3, "Phase B Reactive Power", "F32", coef_a="0.001", unit="kvar", tag="Q_AC_2"
+            ),
+            ExpansionPoint(
+                16424, 3, "Phase C Reactive Power", "F32", coef_a="0.001", unit="kvar", tag="Q_AC_3"
+            ),
+            ExpansionPoint(
+                16426, 3, "Total Reactive Power", "F32", coef_a="0.001", unit="kvar", tag="Q_AC"
+            ),
+            ExpansionPoint(
+                16428, 3, "Phase A Apparent Power", "F32", coef_a="0.001", unit="kVA", tag="S_AC_1"
+            ),
+            ExpansionPoint(
+                16430, 3, "Phase B Apparent Power", "F32", coef_a="0.001", unit="kVA", tag="S_AC_2"
+            ),
+            ExpansionPoint(
+                16432, 3, "Phase C Apparent Power", "F32", coef_a="0.001", unit="kVA", tag="S_AC_3"
+            ),
+            ExpansionPoint(
+                16434, 3, "Total Apparent Power", "F32", coef_a="0.001", unit="kVA", tag="S_AC"
+            ),
+            ExpansionPoint(16436, 3, "Phase A Power Factor", "F32", tag="PF_1"),
+            ExpansionPoint(16438, 3, "Phase B Power Factor", "F32", tag="PF_2"),
+            ExpansionPoint(16440, 3, "Phase C Power Factor", "F32", tag="PF_3"),
+            ExpansionPoint(16442, 3, "Total Power Factor", "F32", tag="PF"),
+            ExpansionPoint(16450, 3, "Active Power Demand", "F32", coef_a="0.001", unit="kW"),
+            ExpansionPoint(16452, 3, "Reactive Power Demand", "F32", coef_a="0.001", unit="kvar"),
+            ExpansionPoint(16454, 3, "Apparent Power Demand", "F32", coef_a="0.001", unit="kVA"),
+            ExpansionPoint(
+                16456, 3, "Import Active Energy", "U32", coef_a="0.1", unit="kWh", tag="E_IMP"
+            ),
+            ExpansionPoint(
+                16458, 3, "Export Active Energy", "U32", coef_a="0.1", unit="kWh", tag="E_EXP"
+            ),
+            ExpansionPoint(16460, 3, "Import Reactive Energy", "U32", coef_a="0.1", unit="kvarh"),
+            ExpansionPoint(16462, 3, "Export Reactive Energy", "U32", coef_a="0.1", unit="kvarh"),
+            ExpansionPoint(
+                16464, 3, "Total Active Energy", "U32", coef_a="0.1", unit="kWh", tag="E_TOT"
+            ),
+            ExpansionPoint(16466, 3, "Net Active Energy", "I32", coef_a="0.1", unit="kWh"),
+            ExpansionPoint(16468, 3, "Total Reactive Energy", "U32", coef_a="0.1", unit="kvarh"),
+            ExpansionPoint(16472, 3, "Total Apparent Energy", "U32", coef_a="0.1", unit="kVAh"),
+        ),
+    ),
+    # --- ChauvinArnoux (1 model from live-sourced ULYS MD100-M Ed02 manual) ---
+    ExpansionProfileSpec(
+        "ChauvinArnoux",
+        "ULYS_MD100_M",
+        "MET",
+        "sources/ChauvinArnoux/ULYS_MD100-M_Manual.pdf",
+        "d3499505f7726a851f777a86897c30c2ee2e9424513adc1269dede0231af7977",
+        2_291_554,
+        "Chauvin Arnoux ULYS MD100-M Energy Meter (0-based hex PDU FC03 Float ABCD)",
+        (
+            ExpansionPoint(0x4015, 3, "Error Code", "I16"),
+            ExpansionPoint(0x4017, 3, "Present Quadrant", "I16"),
+            ExpansionPoint(0x401D, 3, "Active Status Word", "U32", tag="STATUS"),
+            ExpansionPoint(0x5000, 3, "Voltage", "F32", unit="V", tag="U_AC"),
+            ExpansionPoint(0x5008, 3, "Grid Frequency", "F32", unit="Hz", tag="FREQ"),
+            ExpansionPoint(0x500A, 3, "Current", "F32", unit="A", tag="I_AC"),
+            ExpansionPoint(0x5012, 3, "Total Active Power", "F32", unit="kW", tag="P_AC"),
+            ExpansionPoint(0x501A, 3, "Total Reactive Power", "F32", unit="kvar", tag="Q_AC"),
+            ExpansionPoint(0x5022, 3, "Total Apparent Power", "F32", unit="kVA", tag="S_AC"),
+            ExpansionPoint(0x502A, 3, "Power Factor", "F32", tag="PF"),
+            ExpansionPoint(0x6000, 3, "Total Active Energy", "F32", unit="kWh", tag="E_TOT"),
+            ExpansionPoint(0x600C, 3, "Forward Active Energy", "F32", unit="kWh", tag="E_IMP"),
+            ExpansionPoint(0x6018, 3, "Reverse Active Energy", "F32", unit="kWh", tag="E_EXP"),
+            ExpansionPoint(0x6024, 3, "Total Reactive Energy", "F32", unit="kvarh"),
+            ExpansionPoint(0x6030, 3, "Forward Reactive Energy", "F32", unit="kvarh"),
+            ExpansionPoint(0x603C, 3, "Reverse Reactive Energy", "F32", unit="kvarh"),
+            ExpansionPoint(0x6049, 3, "Resettable Day Energy Counter", "F32", unit="kWh"),
+        ),
+    ),
+    # --- Finder (1 3-phase model family from live-sourced 7E Modbus protocol manual) ---
+    ExpansionProfileSpec(
+        "Finder",
+        "7E_78_86",
+        "MET",
+        "sources/Finder/PRT_Modbus_7E_64_68_78_86EN.pdf",
+        "2080406a36145d4e01d5f917367215add03ab5d89e25e83b8e4e3c9b358b47b7",
+        1_113_799,
+        "Finder 7E.78 / 7E.86 3-Phase Energy Counter (0-based IEEE F32 FC03/FC04)",
+        (
+            ExpansionPoint(0x1000, 3, "Phase 1-N Voltage", "F32", unit="V", tag="U_AC_1"),
+            ExpansionPoint(0x1002, 3, "Phase 2-N Voltage", "F32", unit="V", tag="U_AC_2"),
+            ExpansionPoint(0x1004, 3, "Phase 3-N Voltage", "F32", unit="V", tag="U_AC_3"),
+            ExpansionPoint(0x1006, 3, "Line 1-2 Voltage", "F32", unit="V", tag="U_AC_L1L2"),
+            ExpansionPoint(0x1008, 3, "Line 2-3 Voltage", "F32", unit="V", tag="U_AC_L2L3"),
+            ExpansionPoint(0x100A, 3, "Line 3-1 Voltage", "F32", unit="V", tag="U_AC_L3L1"),
+            ExpansionPoint(0x100C, 3, "System Voltage", "F32", unit="V", tag="U_AC"),
+            ExpansionPoint(0x100E, 3, "Phase 1 Current", "F32", unit="A", tag="I_AC_1"),
+            ExpansionPoint(0x1010, 3, "Phase 2 Current", "F32", unit="A", tag="I_AC_2"),
+            ExpansionPoint(0x1012, 3, "Phase 3 Current", "F32", unit="A", tag="I_AC_3"),
+            ExpansionPoint(0x1014, 3, "Neutral Current", "F32", unit="A", tag="I_N"),
+            ExpansionPoint(0x1016, 3, "System Current", "F32", unit="A", tag="I_AC"),
+            ExpansionPoint(0x1018, 3, "Phase 1 Power Factor", "F32", tag="PF_1"),
+            ExpansionPoint(0x101A, 3, "Phase 2 Power Factor", "F32", tag="PF_2"),
+            ExpansionPoint(0x101C, 3, "Phase 3 Power Factor", "F32", tag="PF_3"),
+            ExpansionPoint(0x101E, 3, "System Power Factor", "F32", tag="PF"),
+            ExpansionPoint(0x1020, 3, "Phase 1 Active Power", "F32", unit="W", tag="P_AC_1"),
+            ExpansionPoint(0x1022, 3, "Phase 2 Active Power", "F32", unit="W", tag="P_AC_2"),
+            ExpansionPoint(0x1024, 3, "Phase 3 Active Power", "F32", unit="W", tag="P_AC_3"),
+            ExpansionPoint(0x1026, 3, "System Active Power", "F32", unit="W", tag="P_AC"),
+            ExpansionPoint(0x1028, 3, "Phase 1 Apparent Power", "F32", unit="VA", tag="S_AC_1"),
+            ExpansionPoint(0x102A, 3, "Phase 2 Apparent Power", "F32", unit="VA", tag="S_AC_2"),
+            ExpansionPoint(0x102C, 3, "Phase 3 Apparent Power", "F32", unit="VA", tag="S_AC_3"),
+            ExpansionPoint(0x102E, 3, "System Apparent Power", "F32", unit="VA", tag="S_AC"),
+            ExpansionPoint(0x1030, 3, "Phase 1 Reactive Power", "F32", unit="var", tag="Q_AC_1"),
+            ExpansionPoint(0x1032, 3, "Phase 2 Reactive Power", "F32", unit="var", tag="Q_AC_2"),
+            ExpansionPoint(0x1034, 3, "Phase 3 Reactive Power", "F32", unit="var", tag="Q_AC_3"),
+            ExpansionPoint(0x1036, 3, "System Reactive Power", "F32", unit="var", tag="Q_AC"),
+            ExpansionPoint(0x1038, 3, "Frequency", "F32", unit="Hz", tag="FREQ"),
+            ExpansionPoint(0x1100, 3, "Phase 1 Import Active Energy", "F32", unit="Wh"),
+            ExpansionPoint(0x1102, 3, "Phase 2 Import Active Energy", "F32", unit="Wh"),
+            ExpansionPoint(0x1104, 3, "Phase 3 Import Active Energy", "F32", unit="Wh"),
+            ExpansionPoint(0x1106, 3, "System Import Active Energy", "F32", unit="Wh", tag="E_IMP"),
+            ExpansionPoint(0x1108, 3, "Phase 1 Export Active Energy", "F32", unit="Wh"),
+            ExpansionPoint(0x110A, 3, "Phase 2 Export Active Energy", "F32", unit="Wh"),
+            ExpansionPoint(0x110C, 3, "Phase 3 Export Active Energy", "F32", unit="Wh"),
+            ExpansionPoint(0x110E, 3, "System Export Active Energy", "F32", unit="Wh", tag="E_EXP"),
+            ExpansionPoint(0x1136, 3, "System Import Lagging Reactive Energy", "F32", unit="varh"),
+            ExpansionPoint(0x113E, 3, "System Export Lagging Reactive Energy", "F32", unit="varh"),
+        ),
+    ),
+    # --- Morningstar (1 additional model from live-sourced TriStar MPPT v11 spec) ---
+    ExpansionProfileSpec(
+        "Morningstar",
+        "TriStar_MPPT",
+        "OTH",
+        "sources/Morningstar/TriStar_MPPT_Modbus_Specification.pdf",
+        "175cffda01cb215999fec2bdd6a7d96350246071033f57f0424795c86614efe4",
+        259_038,
+        "Morningstar TriStar MPPT Solar Charge Controller (0-based FC03/FC04 fixed-scale)",
+        (
+            ExpansionPoint(4, 3, "Software Version", "U16"),
+            ExpansionPoint(30, 3, "12V Supply Voltage", "I16", coef_a="0.000568", unit="V"),
+            ExpansionPoint(35, 3, "Heatsink Temperature", "I16", unit="degC", tag="TEMP_INT"),
+            ExpansionPoint(36, 3, "RTS Battery Temperature", "I16", unit="degC", tag="TEMP_AMB"),
+            ExpansionPoint(37, 3, "Battery Regulation Temperature", "I16", unit="degC"),
+            ExpansionPoint(44, 3, "Controller Faults Bitfield", "U16"),
+            ExpansionPoint(46, 3, "Alarm Bitfield", "U32"),
+            ExpansionPoint(50, 3, "Charge State", "U16", tag="STATE"),
+            ExpansionPoint(52, 3, "Ah Charge Resettable", "U32", coef_a="0.1", unit="Ah"),
+            ExpansionPoint(54, 3, "Ah Charge Total", "U32", coef_a="0.1", unit="Ah"),
+            ExpansionPoint(56, 3, "kWh Charge Resettable", "U16", unit="kWh"),
+            ExpansionPoint(57, 3, "kWh Charge Total", "U16", unit="kWh", tag="E_TOT"),
+            ExpansionPoint(67, 3, "Ah Charge Daily", "U16", coef_a="0.1", unit="Ah"),
+            ExpansionPoint(68, 3, "Wh Charge Daily", "U16", unit="Wh"),
+            ExpansionPoint(71, 3, "Min Daily Battery Temperature", "I16", unit="degC"),
+            ExpansionPoint(72, 3, "Max Daily Battery Temperature", "I16", unit="degC"),
+            ExpansionPoint(73, 3, "Daily Faults Bitfield", "U16"),
+            ExpansionPoint(77, 3, "Daily Absorption Time", "U16", unit="s"),
+            ExpansionPoint(78, 3, "Daily Equalize Time", "U16", unit="s"),
+            ExpansionPoint(79, 3, "Daily Float Time", "U16", unit="s"),
+        ),
+    ),
 )
 
 

@@ -688,3 +688,49 @@ def test_regenerate_all_4tier_script_and_paired_profiles_contract() -> None:
     assert tier4["profiles_verified"] >= 2
     assert "abb-b23.json" in tier4["profiles"]
     assert "huawei-m1.json" in tier4["profiles"]
+
+
+def test_sync_or_check_staged_csvs_handles_missing_companion_ini(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from DefFileGenerator.catalog_service import resolve_companion_ini_path
+    from scripts import regenerate_all_definitions as regen_mod
+
+    monkeypatch.setattr(regen_mod, "ROOT", tmp_path)
+
+    csv_payload = (
+        b"Modbus;Inverter;TestVendor;TestModel;;;;;;;\nHolding;40001;U16;Device Status;1;;;4;;\n"
+    )
+
+    target_csv = tmp_path / "production" / "TestVendor" / "TestRange" / "WebdynSunPM" / "Test.csv"
+    target_csv.parent.mkdir(parents=True, exist_ok=True)
+    target_csv.write_bytes(csv_payload)
+
+    target_ini = resolve_companion_ini_path(target_csv)
+    assert not target_ini.exists()
+
+    staged_root = tmp_path / "staged"
+    staged_root.mkdir(parents=True, exist_ok=True)
+    staged_csv = staged_root / "Test.csv"
+    staged_csv.write_bytes(csv_payload)
+
+    prod_by_name = {"Test.csv": target_csv}
+
+    with pytest.raises(ValueError, match="Tier 1 drift detected"):
+        regen_mod._sync_or_check_staged_csvs(
+            staged_root, prod_by_name, check_only=True, label="unit-test"
+        )
+
+    checked, updated = regen_mod._sync_or_check_staged_csvs(
+        staged_root, prod_by_name, check_only=False, label="unit-test"
+    )
+    assert checked == 1
+    assert updated == 1
+    assert target_ini.is_file()
+    assert target_ini.read_bytes() != b""
+
+    checked_after, updated_after = regen_mod._sync_or_check_staged_csvs(
+        staged_root, prod_by_name, check_only=True, label="unit-test"
+    )
+    assert checked_after == 1
+    assert updated_after == 0

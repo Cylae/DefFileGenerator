@@ -154,7 +154,7 @@ def test_global_expansion_models_double_pass_determinism_and_production_parity(
         GlobalExpansionEngine,
     )
 
-    assert len(GLOBAL_EXPANSION_SPECS) == 27
+    assert len(GLOBAL_EXPANSION_SPECS) == 31
     res1 = GlobalExpansionEngine(REPO_ROOT).generate_all(output_root=tmp_path / "p1")
     res2 = GlobalExpansionEngine(REPO_ROOT).generate_all(output_root=tmp_path / "p2")
     assert set(res1) == set(res2)

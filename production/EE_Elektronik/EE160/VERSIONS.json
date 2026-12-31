@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "EE_Elektronik",
   "range": "EE160",
-  "updated_at": "2026-12-31T10:55:48+00:00",
+  "updated_at": "2026-12-31T11:29:20+00:00",
   "sources": [
     {
       "filename": "EE160.pdf",
@@ -18,7 +18,7 @@
       "sha256": "3679986fa5b1e10a186662096d79102990e6ef2850a77392988f175586e64087",
       "size_bytes": 139,
       "register_count": 2,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "EE160.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "3679986fa5b1e10a186662096d79102990e6ef2850a77392988f175586e64087",
           "size_bytes": 139,
           "register_count": 2,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "EE160.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "6374087868c62587693b18a58be09e1a27dec959ef23b878265207227f10bf52",
       "size_bytes": 409,
       "register_count": 2,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "EE160.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "6374087868c62587693b18a58be09e1a27dec959ef23b878265207227f10bf52",
           "size_bytes": 409,
           "register_count": 2,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "EE160.pdf"
           ]

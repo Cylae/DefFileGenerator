@@ -80,9 +80,10 @@ def _sync_or_check_staged_csvs(
                 _, *rows = csv.reader(fh, delimiter=";", strict=True)
             classic_txt, _ = render_webdynsun_ini_from_rows(rows)
             new_ini = classic_txt.encode("utf-8")
-        old_ini = target_ini.read_bytes()
+        ini_missing = not target_ini.is_file()
+        old_ini = b"" if ini_missing else target_ini.read_bytes()
 
-        if new_csv != old_csv or new_ini != old_ini:
+        if new_csv != old_csv or ini_missing or new_ini != old_ini:
             if check_only:
                 raise ValueError(
                     f"Tier 1 drift detected [{label}]: {target_csv.relative_to(ROOT).as_posix()}"
@@ -90,7 +91,7 @@ def _sync_or_check_staged_csvs(
             if new_csv != old_csv:
                 with staged_bytes_output(target_csv) as fp:
                     fp.write(new_csv)
-            if new_ini != old_ini:
+            if ini_missing or new_ini != old_ini:
                 with staged_bytes_output(target_ini) as fp:
                     fp.write(new_ini)
             update_range_versions(target_csv.parents[1])

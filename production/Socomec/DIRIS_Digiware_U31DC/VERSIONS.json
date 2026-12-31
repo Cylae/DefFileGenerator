@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Socomec",
   "range": "DIRIS_Digiware_U31DC",
-  "updated_at": "2026-12-31T10:55:34+00:00",
+  "updated_at": "2026-12-31T11:29:05+00:00",
   "sources": [
     {
       "filename": "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html",
@@ -18,7 +18,7 @@
       "sha256": "cc68cc563c863f5accd170c47586e3aabaffa03d676edaf24c03c3547f0c8c44",
       "size_bytes": 3454,
       "register_count": 65,
-      "updated_at": "2026-12-31T10:55:34+00:00",
+      "updated_at": "2026-12-31T11:29:05+00:00",
       "sources": [
         "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html"
       ],
@@ -28,7 +28,7 @@
           "sha256": "cc68cc563c863f5accd170c47586e3aabaffa03d676edaf24c03c3547f0c8c44",
           "size_bytes": 3454,
           "register_count": 65,
-          "updated_at": "2026-12-31T10:55:34+00:00",
+          "updated_at": "2026-12-31T11:29:05+00:00",
           "sources": [
             "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html"
           ]
@@ -42,7 +42,7 @@
       "sha256": "1f499390f46417e93d48a18c12fe695ac9c5213371d87029159606064d96e655",
       "size_bytes": 4345,
       "register_count": 64,
-      "updated_at": "2026-12-31T10:55:34+00:00",
+      "updated_at": "2026-12-31T11:29:05+00:00",
       "sources": [
         "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html"
       ],
@@ -52,7 +52,7 @@
           "sha256": "1f499390f46417e93d48a18c12fe695ac9c5213371d87029159606064d96e655",
           "size_bytes": 4345,
           "register_count": 64,
-          "updated_at": "2026-12-31T10:55:34+00:00",
+          "updated_at": "2026-12-31T11:29:05+00:00",
           "sources": [
             "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html"
           ]

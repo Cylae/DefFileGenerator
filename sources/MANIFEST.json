@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-30T17:30:56.561387+00:00",
-  "total_documents": 629,
-  "total_manufacturers": 133,
-  "total_unlinked_legacy_vendors": 37,
+  "last_updated": "2026-12-31T11:30:14.067117+00:00",
+  "total_documents": 633,
+  "total_manufacturers": 135,
+  "total_unlinked_legacy_vendors": 36,
   "documents": [
     {
       "document_id": "SRC-ABB-001",
@@ -612,6 +612,33 @@
         "INV_APsystems_Altenergy_Power_Generic.csv"
       ],
       "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+    },
+    {
+      "document_id": "SRC-ACC-001",
+      "manufacturer": "Accuenergy",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Acuvim-II-V3-Modbus-Map",
+      "title": "Acuvim II V3 Modbus Map",
+      "filename": "Acuvim-II-V3-Modbus-Map.xlsx",
+      "relative_path": "sources/Accuenergy/Acuvim-II-V3-Modbus-Map.xlsx",
+      "file_format": "XLSX",
+      "size_bytes": 477996,
+      "sha256": "165e0979dc26323bde4ceef824fb034677e5b806bef089d01add1e4a02524f02",
+      "protocol_details": {
+        "baud_rate": "Check device configuration",
+        "data_format": "See model manual",
+        "protocol": "See model manual",
+        "address_base": "Check register table",
+        "word_order": "Check model manual"
+      },
+      "models_covered": [
+        "Acuvim-II-V3-Modbus-Map"
+      ],
+      "definitions_generated": [
+        "MET_Accuenergy_Acuvim_II_V3_Generic.csv"
+      ],
+      "indexed_at": "2026-12-31T11:30:14.067117+00:00"
     },
     {
       "document_id": "SRC-ACR-001",
@@ -1713,6 +1740,33 @@
         "INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv"
       ],
       "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+    },
+    {
+      "document_id": "SRC-CHA-001",
+      "manufacturer": "ChauvinArnoux",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "ULYS_MD100-M_Manual",
+      "title": "ULYS MD100 M Manual",
+      "filename": "ULYS_MD100-M_Manual.pdf",
+      "relative_path": "sources/ChauvinArnoux/ULYS_MD100-M_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 2291554,
+      "sha256": "d3499505f7726a851f777a86897c30c2ee2e9424513adc1269dede0231af7977",
+      "protocol_details": {
+        "baud_rate": "Check device configuration",
+        "data_format": "See model manual",
+        "protocol": "See model manual",
+        "address_base": "Check register table",
+        "word_order": "Check model manual"
+      },
+      "models_covered": [
+        "ULYS MD100-M Manual"
+      ],
+      "definitions_generated": [
+        "MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv"
+      ],
+      "indexed_at": "2026-12-31T11:30:14.067117+00:00"
     },
     {
       "document_id": "SRC-CHI-001",
@@ -3361,6 +3415,33 @@
         "MET_Finder_7M38_Generic.csv"
       ],
       "indexed_at": "2026-12-28T08:55:32.497547+00:00"
+    },
+    {
+      "document_id": "SRC-FIN-002",
+      "manufacturer": "Finder",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "PRT_Modbus_7E_64_68_78_86EN",
+      "title": "PRT Modbus 7E 64 68 78 86EN",
+      "filename": "PRT_Modbus_7E_64_68_78_86EN.pdf",
+      "relative_path": "sources/Finder/PRT_Modbus_7E_64_68_78_86EN.pdf",
+      "file_format": "PDF",
+      "size_bytes": 1113799,
+      "sha256": "2080406a36145d4e01d5f917367215add03ab5d89e25e83b8e4e3c9b358b47b7",
+      "protocol_details": {
+        "baud_rate": "Check device configuration",
+        "data_format": "See model manual",
+        "protocol": "See model manual",
+        "address_base": "Check register table",
+        "word_order": "Check model manual"
+      },
+      "models_covered": [
+        "PRT Modbus 7E 64 68 78 86EN"
+      ],
+      "definitions_generated": [
+        "MET_Finder_7E_78_86_Generic.csv"
+      ],
+      "indexed_at": "2026-12-31T11:30:14.067117+00:00"
     },
     {
       "document_id": "SRC-FOX-001",
@@ -8855,6 +8936,33 @@
         "OTH_Morningstar_SunSaver_MPPT_Generic.csv"
       ],
       "indexed_at": "2026-12-30T17:30:56.561387+00:00"
+    },
+    {
+      "document_id": "SRC-MOR-002",
+      "manufacturer": "Morningstar",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "TriStar_MPPT_Modbus_Specification",
+      "title": "TriStar MPPT Modbus Specification",
+      "filename": "TriStar_MPPT_Modbus_Specification.pdf",
+      "relative_path": "sources/Morningstar/TriStar_MPPT_Modbus_Specification.pdf",
+      "file_format": "PDF",
+      "size_bytes": 259038,
+      "sha256": "175cffda01cb215999fec2bdd6a7d96350246071033f57f0424795c86614efe4",
+      "protocol_details": {
+        "baud_rate": "Check device configuration",
+        "data_format": "See model manual",
+        "protocol": "See model manual",
+        "address_base": "Check register table",
+        "word_order": "Check model manual"
+      },
+      "models_covered": [
+        "TriStar MPPT Modbus Specification"
+      ],
+      "definitions_generated": [
+        "OTH_Morningstar_TriStar_MPPT_Generic.csv"
+      ],
+      "indexed_at": "2026-12-31T11:30:14.067117+00:00"
     },
     {
       "document_id": "SRC-MOX-001",
@@ -17638,16 +17746,6 @@
         "Generic",
         "Scada_Parameters",
         "inverter"
-      ]
-    },
-    {
-      "manufacturer": "ChauvinArnoux",
-      "classification": "portal_or_support_restricted",
-      "reason": "ULYS FLEX / TT-M Modbus register map (MPIC001950) restricted to Chauvin Arnoux Energy support.",
-      "production_ranges": [
-        "ULYS-TT_M",
-        "ULYS_FLEX",
-        "Ulys_TT-M"
       ]
     },
     {

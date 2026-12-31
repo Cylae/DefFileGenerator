@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "ORNO",
   "range": "OR_WE_514_515",
-  "updated_at": "2026-12-31T10:55:17+00:00",
+  "updated_at": "2026-12-31T11:28:44+00:00",
   "sources": [
     {
       "filename": "ORNO_OR-WE-514_515_Modbus.pdf",
@@ -18,7 +18,7 @@
       "sha256": "7b11387f9c879fcb218755ab5530a081fbb201c8e490e0fff9bbdbb73c7731ce",
       "size_bytes": 2649,
       "register_count": 46,
-      "updated_at": "2026-12-31T10:55:17+00:00",
+      "updated_at": "2026-12-31T11:28:44+00:00",
       "sources": [
         "ORNO_OR-WE-514_515_Modbus.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "7b11387f9c879fcb218755ab5530a081fbb201c8e490e0fff9bbdbb73c7731ce",
           "size_bytes": 2649,
           "register_count": 46,
-          "updated_at": "2026-12-31T10:55:17+00:00",
+          "updated_at": "2026-12-31T11:28:44+00:00",
           "sources": [
             "ORNO_OR-WE-514_515_Modbus.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "4d42b8acdba9512c25390e286987b035bff125149342fa8fd5d2fd026ba2be3b",
       "size_bytes": 3180,
       "register_count": 46,
-      "updated_at": "2026-12-31T10:55:17+00:00",
+      "updated_at": "2026-12-31T11:28:44+00:00",
       "sources": [
         "ORNO_OR-WE-514_515_Modbus.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "4d42b8acdba9512c25390e286987b035bff125149342fa8fd5d2fd026ba2be3b",
           "size_bytes": 3180,
           "register_count": 46,
-          "updated_at": "2026-12-31T10:55:17+00:00",
+          "updated_at": "2026-12-31T11:28:44+00:00",
           "sources": [
             "ORNO_OR-WE-514_515_Modbus.pdf"
           ]

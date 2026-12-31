@@ -70,6 +70,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Accuenergy
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-ACC-001` | Protocol | **Acuvim-II-V3-Modbus-Map** | [Acuvim-II-V3-Modbus-Map.xlsx](../sources/Accuenergy/Acuvim-II-V3-Modbus-Map.xlsx) | `XLSX` | [`MET_Accuenergy_Acuvim_II_V3_Generic.csv`](./Accuenergy/Acuvim_II_V3/WebdynSunPM/MET_Accuenergy_Acuvim_II_V3_Generic.csv) | `165e0979dc26323b...` |
+
+---
+
 ## Acrel
 - **Standard Protocol**: Modbus RTU (FC 03)
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None/Even parity, 1 stop bit
@@ -270,6 +282,18 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-CEF-002` | Protocol | **Table Modbus Trio-Sun Trio-Top 2020_07_01** | [Table Modbus Trio-Sun Trio-Top 2020_07_01.pdf](../sources/Cefem/Table%20Modbus%20Trio-Sun%20Trio-Top%202020_07_01.pdf) | `PDF` | [`INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv`](./Cefem/Modbus_TrioSunTrioTop/WebdynSunPM/INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv) | `42129d3f6901acc9...` |
 | `SRC-CEF-003` | Protocol | **Table Modbus Trio-Sun Trio-Top 2020_07_01** | [Table Modbus Trio-Sun Trio-Top 2020_07_01.xlsx](../sources/Cefem/Table%20Modbus%20Trio-Sun%20Trio-Top%202020_07_01.xlsx) | `XLSX` | [`INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv`](./Cefem/Modbus_TrioSunTrioTop/WebdynSunPM/INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv) | `92449487fd155a37...` |
 | `SRC-CEF-004` | Protocol | **Table Modbus Trio-Sun Trio-Top 2022_05_03** | [Table Modbus Trio-Sun Trio-Top 2022_05_03.pdf](../sources/Cefem/Table%20Modbus%20Trio-Sun%20Trio-Top%202022_05_03.pdf) | `PDF` | [`INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv`](./Cefem/Modbus_TrioSunTrioTop/WebdynSunPM/INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv) | `6b49e3db2d8a4a67...` |
+
+---
+
+## ChauvinArnoux
+- **Standard Protocol**: See model manual
+- **Baudrate & Framing**: Check device configuration | See model manual
+- **Addressing & Endianness**: Check register table | Word Order: Check model manual
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-CHA-001` | Protocol | **ULYS_MD100-M_Manual** | [ULYS_MD100-M_Manual.pdf](../sources/ChauvinArnoux/ULYS_MD100-M_Manual.pdf) | `PDF` | [`MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv`](./ChauvinArnoux/ULYS_MD100_M/WebdynSunPM/MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv) | `d3499505f7726a85...` |
 
 ---
 
@@ -555,11 +579,12 @@ Every production definition follows the five Apollo quality standards:
 - **Standard Protocol**: See model manual
 - **Baudrate & Framing**: Check device configuration | See model manual
 - **Addressing & Endianness**: Check register table | Word Order: Check model manual
-- **Indexed Documents**: `1` source(s)
+- **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-FIN-001` | Protocol | **Finder_7M24_7M38_Modbus** | [Finder_7M24_7M38_Modbus.pdf](../sources/Finder/Finder_7M24_7M38_Modbus.pdf) | `PDF` | [`MET_Finder_7M24_Generic.csv`](./Finder/7M24/WebdynSunPM/MET_Finder_7M24_Generic.csv)<br>[`MET_Finder_7M38_Generic.csv`](./Finder/7M38/WebdynSunPM/MET_Finder_7M38_Generic.csv) | `7c7c1fb3c8e2f709...` |
+| `SRC-FIN-002` | Protocol | **PRT_Modbus_7E_64_68_78_86EN** | [PRT_Modbus_7E_64_68_78_86EN.pdf](../sources/Finder/PRT_Modbus_7E_64_68_78_86EN.pdf) | `PDF` | [`MET_Finder_7E_78_86_Generic.csv`](./Finder/7E_78_86/WebdynSunPM/MET_Finder_7E_78_86_Generic.csv) | `2080406a36145d4e...` |
 
 ---
 
@@ -1188,11 +1213,12 @@ Every production definition follows the five Apollo quality standards:
 - **Standard Protocol**: See model manual
 - **Baudrate & Framing**: Check device configuration | See model manual
 - **Addressing & Endianness**: Check register table | Word Order: Check model manual
-- **Indexed Documents**: `1` source(s)
+- **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-MOR-001` | Protocol | **Morningstar_SunSaver_MPPT_Modbus_v11_EN** | [Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf](../sources/Morningstar/Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf) | `PDF` | [`OTH_Morningstar_SunSaver_MPPT_Generic.csv`](./Morningstar/SunSaver_MPPT/WebdynSunPM/OTH_Morningstar_SunSaver_MPPT_Generic.csv) | `5fa76468db542653...` |
+| `SRC-MOR-002` | Protocol | **TriStar_MPPT_Modbus_Specification** | [TriStar_MPPT_Modbus_Specification.pdf](../sources/Morningstar/TriStar_MPPT_Modbus_Specification.pdf) | `PDF` | [`OTH_Morningstar_TriStar_MPPT_Generic.csv`](./Morningstar/TriStar_MPPT/WebdynSunPM/OTH_Morningstar_TriStar_MPPT_Generic.csv) | `175cffda01cb2159...` |
 
 ---
 
@@ -2111,7 +2137,7 @@ Every production definition follows the five Apollo quality standards:
 
 The following production manufacturers represent legacy site-specific profiles, customer-proprietary OEM tables, or vendor-portal/NDA-restricted protocols where no freely redistributable official Modbus manual is publicly available for local archival.
 
-- **Total unlinked legacy/restricted vendors**: `37`
+- **Total unlinked legacy/restricted vendors**: `36`
 
 | Manufacturer | Classification | Production Ranges | Reason / Provenance Status |
 |---|---|---|---|
@@ -2122,7 +2148,6 @@ The following production manufacturers represent legacy site-specific profiles, 
 | **Atersa** | `defunct_or_unreachable_source` | `DATASOLMET` | Official Datasol MET manual server (atersa.shop) resets connections; no clean public PDF mirror. |
 | **BlueSun** | `proprietary_oem_protocol` | `Hybrid_Inverter` | OEM hybrid inverter protocol (0x3100); no open public register specification on bluesunpv.com. |
 | **Bonfiglioli** | `portal_or_support_restricted` | `Generic`, `Scada_Parameters`, `inverter` | RPS/Active indirect index-parameter Modbus guide (0xF01) distributed via Bonfiglioli support only. |
-| **ChauvinArnoux** | `portal_or_support_restricted` | `ULYS-TT_M`, `ULYS_FLEX`, `Ulys_TT-M` | ULYS FLEX / TT-M Modbus register map (MPIC001950) restricted to Chauvin Arnoux Energy support. |
 | **EcoAdapt** | `portal_or_support_restricted` | `MODBUS_PowerElec6`, `POWERELEC_6` | Power-Elec 6 Modbus TCP register list supplied only on integrator request via Eco-Adapt. |
 | **EDMI** | `portal_or_support_restricted` | `Mk6` | EDMI Mk6/Mk6E Modbus address map (Base 9000) gated behind EDMI partner/support channels. |
 | **Gamesa** | `proprietary_oem_protocol` | `Inverter100KW` | Legacy Gamesa E-100 utility central inverter; proprietary SCADA register table. |

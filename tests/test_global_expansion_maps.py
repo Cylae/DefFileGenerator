@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_global_expansion_anchor_registers_and_source_hashes() -> None:
-    assert len(GLOBAL_EXPANSION_SPECS) == 27
+    assert len(GLOBAL_EXPANSION_SPECS) == 31
     by_key = {f"{s.vendor}/{s.range_name}": s for s in GLOBAL_EXPANSION_SPECS}
 
     for spec in GLOBAL_EXPANSION_SPECS:
@@ -91,13 +91,34 @@ def test_global_expansion_anchor_registers_and_source_hashes() -> None:
     ee872 = {(p.fc, p.address): p for p in by_key["EE_Elektronik/EE872"].points}
     assert ee872[(3, 1200)].dtype == "F32_W"
 
+    # Accuenergy Acuvim II V3: 0-based FC03 F32/U32
+    acuvim = {(p.fc, p.address): p for p in by_key["Accuenergy/Acuvim_II_V3"].points}
+    assert acuvim[(3, 16384)].tag == "FREQ"
+    assert acuvim[(3, 16418)].coef_a == "0.001"
+    assert acuvim[(3, 16456)].dtype == "U32"
+
+    # Chauvin Arnoux ULYS MD100-M: 0-based hex PDU FC03 F32
+    ulys = {(p.fc, p.address): p for p in by_key["ChauvinArnoux/ULYS_MD100_M"].points}
+    assert ulys[(3, 0x5000)].tag == "U_AC"
+    assert ulys[(3, 0x6000)].tag == "E_TOT"
+
+    # Finder 7E.78 / 7E.86: 0-based IEEE F32
+    finder = {(p.fc, p.address): p for p in by_key["Finder/7E_78_86"].points}
+    assert finder[(3, 0x1000)].tag == "U_AC_1"
+    assert finder[(3, 0x1106)].tag == "E_IMP"
+
+    # Morningstar TriStar MPPT: 0-based PDU FC03 fixed-scale
+    tristar = {(p.fc, p.address): p for p in by_key["Morningstar/TriStar_MPPT"].points}
+    assert tristar[(3, 35)].tag == "TEMP_INT"
+    assert tristar[(3, 57)].tag == "E_TOT"
+
 
 def test_global_expansion_double_pass_determinism_and_oracles(tmp_path: Path) -> None:
     d1 = tmp_path / "pass1"
     d2 = tmp_path / "pass2"
     res1 = GlobalExpansionEngine(REPO_ROOT).generate_all(output_root=d1)
     res2 = GlobalExpansionEngine(REPO_ROOT).generate_all(output_root=d2)
-    assert len(res1) == 27
+    assert len(res1) == 31
     assert set(res1) == set(res2)
 
     gen = Generator()

@@ -758,3 +758,44 @@ def test_pyproject_declares_ocr_optional_dependency() -> None:
     opt = data["project"]["optional-dependencies"]
     assert "ocr" in opt
     assert any(dep.startswith("pytesseract") for dep in opt["ocr"])
+
+
+def test_compile_rows_rejects_identical_csv_and_ini_paths(tmp_path: Path) -> None:
+    same_path = tmp_path / "same_output.csv"
+    rows = [
+        {
+            "RegisterType": "Holding",
+            "Address": "40001",
+            "Type": "U16",
+            "Name": "Device Status",
+            "Factor": "1",
+            "Unit": "",
+            "Action": "4",
+        }
+    ]
+    opts = CompileOptions(
+        manufacturer="SolarLab",
+        model="Pro100",
+        category="Inverter",
+        emit_classic_ini=True,
+    )
+    with pytest.raises(ValueError, match="Output CSV and INI paths must differ"):
+        DefinitionCompiler().compile_rows(rows, opts, output_csv=same_path, output_ini=same_path)
+    assert not same_path.exists()
+
+
+@pytest.mark.parametrize(
+    ("field", "bad_value"),
+    [
+        ("ini_max_gap", True),
+        ("ini_max_gap", False),
+        ("ini_max_read_regs", True),
+        ("ini_max_read_regs", False),
+    ],
+)
+def test_compile_options_rejects_boolean_ini_bounds(field: str, bad_value: bool) -> None:
+    with pytest.raises(ValueError):
+        if field == "ini_max_gap":
+            CompileOptions(ini_max_gap=bad_value)
+        else:
+            CompileOptions(ini_max_read_regs=bad_value)

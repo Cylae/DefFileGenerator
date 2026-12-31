@@ -1,14 +1,14 @@
 {
-  "total_files": 996,
+  "total_files": 1000,
   "prefixes": {
     "BAT": 39,
     "COM": 51,
     "INV": 437,
-    "MET": 205,
-    "OTH": 162,
+    "MET": 208,
+    "OTH": 163,
     "SEN": 102
   },
-  "manufacturers_count": 175,
+  "manufacturers_count": 176,
   "manufacturers": {
     "Victron": 79,
     "SunSpec": 54,
@@ -62,6 +62,7 @@
     "Ticmaster": 5,
     "Waveshare": 5,
     "ApogeeInstruments": 4,
+    "ChauvinArnoux": 4,
     "Circutor": 4,
     "Comet": 4,
     "Generic": 4,
@@ -74,7 +75,7 @@
     "AnswerDrives": 3,
     "Atmoce": 3,
     "Bonfiglioli": 3,
-    "ChauvinArnoux": 3,
+    "Finder": 3,
     "MCI": 3,
     "NIBE": 3,
     "Polier": 3,
@@ -92,7 +93,6 @@
     "EKO": 2,
     "Elsner": 2,
     "Emu": 2,
-    "Finder": 2,
     "go-e": 2,
     "Greenheiss": 2,
     "ICPDAS": 2,
@@ -104,6 +104,7 @@
     "LSI": 2,
     "Measurlogic": 2,
     "MeierNT": 2,
+    "Morningstar": 2,
     "PhoenixContact": 2,
     "Refusol": 2,
     "Robestec": 2,
@@ -118,6 +119,7 @@
     "Zelec": 2,
     "Zigor": 2,
     "Zucchetti": 2,
+    "Accuenergy": 1,
     "Acrel": 1,
     "AdvancedEnergy": 1,
     "Alan": 1,
@@ -151,7 +153,6 @@
     "Maximet": 1,
     "MitsubishiElectric": 1,
     "Monichek": 1,
-    "Morningstar": 1,
     "Nidec": 1,
     "OG": 1,
     "ORNO": 1,
@@ -188,14 +189,14 @@
   },
   "scorecard_summary": {
     "production": {
-      "total_files": 996,
-      "average_score": 82.44,
+      "total_files": 1000,
+      "average_score": 82.47,
       "min_score": 70,
       "max_score": 98,
       "grade_distribution": {
         "A+": 37,
-        "A": 172,
-        "B": 777,
+        "A": 175,
+        "B": 778,
         "C": 10,
         "D": 0,
         "F": 0
@@ -204,7 +205,7 @@
         "verified_primary": 578,
         "sunspec_pics": 89,
         "datasheet_reference": 9,
-        "legacy_unlinked": 320
+        "legacy_unlinked": 324
       },
       "genuine_overlaps_total": 0,
       "valid_bitfield_views_total": 782
@@ -2148,6 +2149,37 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "MET_Accuenergy_Acuvim_II_V3_Generic.csv",
+      "path": "Accuenergy/Acuvim_II_V3/WebdynSunPM/MET_Accuenergy_Acuvim_II_V3_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Accuenergy",
+      "model": "Acuvim_II_V3",
+      "registers": 41,
+      "size_bytes": 2260,
+      "quality_scorecard": {
+        "score": 93,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 15,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 41,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 78.0,
+          "canonical_tag_pct": 75.6,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Acrel_DTSD1352_Generic.csv",
@@ -4258,6 +4290,37 @@
           "overlap_count": 0,
           "tag_coverage_pct": 22.3,
           "canonical_tag_pct": 22.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv",
+      "path": "ChauvinArnoux/ULYS_MD100_M/WebdynSunPM/MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "ChauvinArnoux",
+      "model": "ULYS_MD100_M",
+      "registers": 17,
+      "size_bytes": 867,
+      "quality_scorecard": {
+        "score": 90,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 12,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 17,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 64.7,
+          "canonical_tag_pct": 58.8,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -7506,6 +7569,37 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "MET_Finder_7E_78_86_Generic.csv",
+      "path": "Finder/7E_78_86/WebdynSunPM/MET_Finder_7E_78_86_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Finder",
+      "model": "7E_78_86",
+      "registers": 39,
+      "size_bytes": 2057,
+      "quality_scorecard": {
+        "score": 94,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 16,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 39,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 79.5,
+          "canonical_tag_pct": 76.9,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Finder_7M24_Generic.csv",
@@ -17352,6 +17446,37 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "OTH_Morningstar_TriStar_MPPT_Generic.csv",
+      "path": "Morningstar/TriStar_MPPT/WebdynSunPM/OTH_Morningstar_TriStar_MPPT_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Morningstar",
+      "model": "TriStar_MPPT",
+      "registers": 20,
+      "size_bytes": 969,
+      "quality_scorecard": {
+        "score": 80,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 4,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 20,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 20.0,
+          "canonical_tag_pct": 20.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Moxa_ioLogik_E1210_Generic.csv",
@@ -33141,6 +33266,37 @@
       "source_provenance_status": "verified_primary"
     },
     {
+      "filename": "MET_Accuenergy_Acuvim_II_V3_Generic.csv",
+      "path": "Accuenergy/Acuvim_II_V3/WebdynSunPM/MET_Accuenergy_Acuvim_II_V3_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Accuenergy",
+      "model": "Acuvim_II_V3",
+      "registers": 41,
+      "size_bytes": 2260,
+      "quality_scorecard": {
+        "score": 93,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 15,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 41,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 78.0,
+          "canonical_tag_pct": 75.6,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
       "filename": "MET_Acrel_DTSD1352_Generic.csv",
       "path": "Acrel/DTSD1352/WebdynSunPM/MET_Acrel_DTSD1352_Generic.csv",
       "prefix": "MET",
@@ -35249,6 +35405,37 @@
           "overlap_count": 0,
           "tag_coverage_pct": 22.3,
           "canonical_tag_pct": 22.3,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
+    },
+    {
+      "filename": "MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv",
+      "path": "ChauvinArnoux/ULYS_MD100_M/WebdynSunPM/MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "ChauvinArnoux",
+      "model": "ULYS_MD100_M",
+      "registers": 17,
+      "size_bytes": 867,
+      "quality_scorecard": {
+        "score": 90,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 12,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 17,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 64.7,
+          "canonical_tag_pct": 58.8,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -38497,6 +38684,37 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "MET_Finder_7E_78_86_Generic.csv",
+      "path": "Finder/7E_78_86/WebdynSunPM/MET_Finder_7E_78_86_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Finder",
+      "model": "7E_78_86",
+      "registers": 39,
+      "size_bytes": 2057,
+      "quality_scorecard": {
+        "score": 94,
+        "grade": "A",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 16,
+          "units_and_scaling": 15,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 39,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 79.5,
+          "canonical_tag_pct": 76.9,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "MET_Finder_7M24_Generic.csv",
@@ -48343,6 +48561,37 @@
         }
       },
       "source_provenance_status": "verified_primary"
+    },
+    {
+      "filename": "OTH_Morningstar_TriStar_MPPT_Generic.csv",
+      "path": "Morningstar/TriStar_MPPT/WebdynSunPM/OTH_Morningstar_TriStar_MPPT_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Morningstar",
+      "model": "TriStar_MPPT",
+      "registers": 20,
+      "size_bytes": 969,
+      "quality_scorecard": {
+        "score": 80,
+        "grade": "B",
+        "dimensions": {
+          "syntax_and_pillars": 40,
+          "overlap_hygiene": 15,
+          "semantic_tags": 4,
+          "units_and_scaling": 13,
+          "verification_and_packing": 8
+        },
+        "metrics": {
+          "register_count": 20,
+          "error_count": 0,
+          "overlap_count": 0,
+          "tag_coverage_pct": 20.0,
+          "canonical_tag_pct": 20.0,
+          "ini_packing_efficiency_pct": 100.0,
+          "loopback_passed": null,
+          "valid_bitfield_views": 0
+        }
+      },
+      "source_provenance_status": "legacy_unlinked"
     },
     {
       "filename": "OTH_Moxa_ioLogik_E1210_Generic.csv",

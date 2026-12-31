@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **996 definition files** (`WebdynSunPM/*.csv`), **996 `.ini` companions** (`WebdynSun/*.ini`), across **175 manufacturers**.
+Contains **1000 definition files** (`WebdynSunPM/*.csv`), **1000 `.ini` companions** (`WebdynSun/*.ini`), across **176 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -20,8 +20,8 @@ Contains **996 definition files** (`WebdynSunPM/*.csv`), **996 `.ini` companions
 | `BAT_` | Battery | 39 | 14,855 | 3,159 |
 | `COM_` | Logger / Gateway | 51 | 11,553 | 3,059 |
 | `INV_` | Inverter | 437 | 116,316 | 22,267 |
-| `MET_` | Meter | 205 | 38,771 | 8,804 |
-| `OTH_` | Other / IO | 162 | 39,453 | 3,124 |
+| `MET_` | Meter | 208 | 38,868 | 8,878 |
+| `OTH_` | Other / IO | 163 | 39,473 | 3,128 |
 | `SEN_` | Sensor | 102 | 2,242 | 487 |
 
 ## Manufacturers Inventory
@@ -31,6 +31,7 @@ Contains **996 definition files** (`WebdynSunPM/*.csv`), **996 `.ini` companions
 | [`ABB`](./ABB/) | 39 | 39 | 39 | 20,775 | 878 |
 | [`AEberle`](./AEberle/) | 2 | 2 | 2 | 216 | 30 |
 | [`APsystems`](./APsystems/) | 1 | 1 | 1 | 112 | 33 |
+| [`Accuenergy`](./Accuenergy/) | 1 | 1 | 1 | 41 | 32 |
 | [`Acrel`](./Acrel/) | 1 | 1 | 1 | 257 | 16 |
 | [`AdvancedEnergy`](./AdvancedEnergy/) | 1 | 1 | 1 | 173 | 173 |
 | [`Advantech`](./Advantech/) | 7 | 7 | 7 | 546 | 511 |
@@ -54,7 +55,7 @@ Contains **996 definition files** (`WebdynSunPM/*.csv`), **996 `.ini` companions
 | [`CampbellScientific`](./CampbellScientific/) | 5 | 5 | 5 | 47 | 22 |
 | [`CarloGavazzi`](./CarloGavazzi/) | 11 | 11 | 11 | 1,148 | 217 |
 | [`Cefem`](./Cefem/) | 5 | 5 | 5 | 216 | 56 |
-| [`ChauvinArnoux`](./ChauvinArnoux/) | 3 | 3 | 3 | 168 | 37 |
+| [`ChauvinArnoux`](./ChauvinArnoux/) | 4 | 4 | 4 | 185 | 48 |
 | [`Chint`](./Chint/) | 7 | 7 | 7 | 985 | 82 |
 | [`Circutor`](./Circutor/) | 4 | 4 | 4 | 144 | 42 |
 | [`Comet`](./Comet/) | 4 | 4 | 4 | 28 | 10 |
@@ -77,7 +78,7 @@ Contains **996 definition files** (`WebdynSunPM/*.csv`), **996 `.ini` companions
 | [`Elster`](./Elster/) | 1 | 1 | 1 | 98 | 10 |
 | [`Emu`](./Emu/) | 2 | 2 | 2 | 545 | 38 |
 | [`Enerfox`](./Enerfox/) | 1 | 1 | 1 | 64 | 24 |
-| [`Finder`](./Finder/) | 2 | 2 | 2 | 42 | 30 |
+| [`Finder`](./Finder/) | 3 | 3 | 3 | 81 | 61 |
 | [`FoxESS`](./FoxESS/) | 10 | 10 | 10 | 4,657 | 1,849 |
 | [`Fronius`](./Fronius/) | 39 | 39 | 39 | 6,396 | 852 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
@@ -126,7 +127,7 @@ Contains **996 definition files** (`WebdynSunPM/*.csv`), **996 `.ini` companions
 | [`MeierNT`](./MeierNT/) | 2 | 2 | 2 | 47 | 5 |
 | [`MitsubishiElectric`](./MitsubishiElectric/) | 1 | 1 | 1 | 17 | 0 |
 | [`Monichek`](./Monichek/) | 1 | 1 | 1 | 524 | 56 |
-| [`Morningstar`](./Morningstar/) | 1 | 1 | 1 | 14 | 7 |
+| [`Morningstar`](./Morningstar/) | 2 | 2 | 2 | 34 | 11 |
 | [`Moxa`](./Moxa/) | 9 | 9 | 9 | 156 | 29 |
 | [`NIBE`](./NIBE/) | 3 | 3 | 3 | 155 | 3 |
 | [`Nidec`](./Nidec/) | 1 | 1 | 1 | 73 | 12 |

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Finder",
+  "range": "7E_78_86",
+  "updated_at": "2026-12-31T11:29:20+00:00",
+  "sources": [
+    {
+      "filename": "PRT_Modbus_7E_64_68_78_86EN.pdf",
+      "size_bytes": 1113799,
+      "sha256": "2080406a36145d4e01d5f917367215add03ab5d89e25e83b8e4e3c9b358b47b7"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Finder_7E_78_86_Generic.csv": {
+      "file": "WebdynSunPM/MET_Finder_7E_78_86_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7038588da734415a57b947598409b97f85a021e3e17d8fc788d8a7d6492f2acd",
+      "size_bytes": 2057,
+      "register_count": 39,
+      "updated_at": "2026-12-31T11:29:20+00:00",
+      "sources": [
+        "PRT_Modbus_7E_64_68_78_86EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7038588da734415a57b947598409b97f85a021e3e17d8fc788d8a7d6492f2acd",
+          "size_bytes": 2057,
+          "register_count": 39,
+          "updated_at": "2026-12-31T11:29:20+00:00",
+          "sources": [
+            "PRT_Modbus_7E_64_68_78_86EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Finder_7E_78_86_Generic.ini": {
+      "file": "WebdynSun/MET_Finder_7E_78_86_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f27ce7787250b4cd690666ab96f089105c441a7dd11dc5d2b4827e724e8cd2d8",
+      "size_bytes": 2196,
+      "register_count": 39,
+      "updated_at": "2026-12-31T11:29:20+00:00",
+      "sources": [
+        "PRT_Modbus_7E_64_68_78_86EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f27ce7787250b4cd690666ab96f089105c441a7dd11dc5d2b4827e724e8cd2d8",
+          "size_bytes": 2196,
+          "register_count": 39,
+          "updated_at": "2026-12-31T11:29:20+00:00",
+          "sources": [
+            "PRT_Modbus_7E_64_68_78_86EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

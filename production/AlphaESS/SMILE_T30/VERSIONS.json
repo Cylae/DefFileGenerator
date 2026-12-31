@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "AlphaESS",
   "range": "SMILE_T30",
-  "updated_at": "2026-12-31T10:55:44+00:00",
+  "updated_at": "2026-12-31T11:29:14+00:00",
   "sources": [
     {
       "filename": "AlphaESS_SMILET30_Modbus_RTU_V123.pdf",
@@ -18,7 +18,7 @@
       "sha256": "db4548768bd8434c12fcaf3c84c29e760ba5486ddd4449a7a656ebe30b73c06d",
       "size_bytes": 37631,
       "register_count": 727,
-      "updated_at": "2026-12-31T10:55:44+00:00",
+      "updated_at": "2026-12-31T11:29:14+00:00",
       "sources": [
         "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "db4548768bd8434c12fcaf3c84c29e760ba5486ddd4449a7a656ebe30b73c06d",
           "size_bytes": 37631,
           "register_count": 727,
-          "updated_at": "2026-12-31T10:55:44+00:00",
+          "updated_at": "2026-12-31T11:29:14+00:00",
           "sources": [
             "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "c8550a5de1a9410186ae8c3a3b1f1fd57ff66c98cc8ac852cd8c9da4733f353b",
       "size_bytes": 38764,
       "register_count": 727,
-      "updated_at": "2026-12-31T10:55:44+00:00",
+      "updated_at": "2026-12-31T11:29:14+00:00",
       "sources": [
         "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "c8550a5de1a9410186ae8c3a3b1f1fd57ff66c98cc8ac852cd8c9da4733f353b",
           "size_bytes": 38764,
           "register_count": 727,
-          "updated_at": "2026-12-31T10:55:44+00:00",
+          "updated_at": "2026-12-31T11:29:14+00:00",
           "sources": [
             "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
           ]

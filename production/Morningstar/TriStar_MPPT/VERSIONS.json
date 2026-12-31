@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Morningstar",
+  "range": "TriStar_MPPT",
+  "updated_at": "2026-12-31T11:29:20+00:00",
+  "sources": [
+    {
+      "filename": "TriStar_MPPT_Modbus_Specification.pdf",
+      "size_bytes": 259038,
+      "sha256": "175cffda01cb215999fec2bdd6a7d96350246071033f57f0424795c86614efe4"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Morningstar_TriStar_MPPT_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Morningstar_TriStar_MPPT_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6303d2be6fe30aaa4568e39cd92f6ae3a4e59d0d1eae470dd549f60e90972e35",
+      "size_bytes": 969,
+      "register_count": 20,
+      "updated_at": "2026-12-31T11:29:20+00:00",
+      "sources": [
+        "TriStar_MPPT_Modbus_Specification.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6303d2be6fe30aaa4568e39cd92f6ae3a4e59d0d1eae470dd549f60e90972e35",
+          "size_bytes": 969,
+          "register_count": 20,
+          "updated_at": "2026-12-31T11:29:20+00:00",
+          "sources": [
+            "TriStar_MPPT_Modbus_Specification.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Morningstar_TriStar_MPPT_Generic.ini": {
+      "file": "WebdynSun/OTH_Morningstar_TriStar_MPPT_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ac88a502bed5ba1d9cbbace520258fe91ee728d83cbd0ab46b743fb64b5734b9",
+      "size_bytes": 1423,
+      "register_count": 20,
+      "updated_at": "2026-12-31T11:29:20+00:00",
+      "sources": [
+        "TriStar_MPPT_Modbus_Specification.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ac88a502bed5ba1d9cbbace520258fe91ee728d83cbd0ab46b743fb64b5734b9",
+          "size_bytes": 1423,
+          "register_count": 20,
+          "updated_at": "2026-12-31T11:29:20+00:00",
+          "sources": [
+            "TriStar_MPPT_Modbus_Specification.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "EE_Elektronik",
   "range": "EE800",
-  "updated_at": "2026-12-31T10:55:49+00:00",
+  "updated_at": "2026-12-31T11:29:20+00:00",
   "sources": [
     {
       "filename": "EE800.pdf",
@@ -18,7 +18,7 @@
       "sha256": "59d507c72a776626f218b7f8b773ab19561c96d7466ada7a4442fe49e585b0ae",
       "size_bytes": 471,
       "register_count": 9,
-      "updated_at": "2026-12-31T10:55:49+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "EE800.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "59d507c72a776626f218b7f8b773ab19561c96d7466ada7a4442fe49e585b0ae",
           "size_bytes": 471,
           "register_count": 9,
-          "updated_at": "2026-12-31T10:55:49+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "EE800.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "83416eaecaae189e9b83cae276491124f59b9a80ca5ae7f218253249bb91e74c",
       "size_bytes": 766,
       "register_count": 9,
-      "updated_at": "2026-12-31T10:55:49+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "EE800.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "83416eaecaae189e9b83cae276491124f59b9a80ca5ae7f218253249bb91e74c",
           "size_bytes": 766,
           "register_count": 9,
-          "updated_at": "2026-12-31T10:55:49+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "EE800.pdf"
           ]

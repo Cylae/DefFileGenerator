@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Comet",
   "range": "T3311_T3411_T7310_T7410",
-  "updated_at": "2026-12-31T10:55:48+00:00",
+  "updated_at": "2026-12-31T11:29:19+00:00",
   "sources": [
     {
       "filename": "ie-snc-t33_4_11-t73_4_10-09.pdf",
@@ -18,7 +18,7 @@
       "sha256": "bfb18b3e09206e59e808da248cd8d6318f62b9413a9cef43f5cc278cb836cfa6",
       "size_bytes": 479,
       "register_count": 9,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:19+00:00",
       "sources": [
         "ie-snc-t33_4_11-t73_4_10-09.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "bfb18b3e09206e59e808da248cd8d6318f62b9413a9cef43f5cc278cb836cfa6",
           "size_bytes": 479,
           "register_count": 9,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:19+00:00",
           "sources": [
             "ie-snc-t33_4_11-t73_4_10-09.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "1f68b0cb40c5ad0e4829d73894f985087d321baa2d108a39dbb7783875322328",
       "size_bytes": 728,
       "register_count": 9,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:19+00:00",
       "sources": [
         "ie-snc-t33_4_11-t73_4_10-09.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "1f68b0cb40c5ad0e4829d73894f985087d321baa2d108a39dbb7783875322328",
           "size_bytes": 728,
           "register_count": 9,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:19+00:00",
           "sources": [
             "ie-snc-t33_4_11-t73_4_10-09.pdf"
           ]

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Measurlogic",
   "range": "DTS_DC_Series",
-  "updated_at": "2026-12-31T10:55:48+00:00",
+  "updated_at": "2026-12-31T11:29:20+00:00",
   "sources": [
     {
       "filename": "Measurlogic-DTS-Modbus-Map-R23D-1.pdf",
@@ -18,7 +18,7 @@
       "sha256": "2eaf5f97d45c3382098c099e5c355c7dbce4934d40901c796271b71f423ffe0d",
       "size_bytes": 661,
       "register_count": 13,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "Measurlogic-DTS-Modbus-Map-R23D-1.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "2eaf5f97d45c3382098c099e5c355c7dbce4934d40901c796271b71f423ffe0d",
           "size_bytes": 661,
           "register_count": 13,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "Measurlogic-DTS-Modbus-Map-R23D-1.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "374aa9e8d3aadb70ebaf7c4e5f2249fbb207bbed366ea203dfba9ec347b341b4",
       "size_bytes": 976,
       "register_count": 13,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "Measurlogic-DTS-Modbus-Map-R23D-1.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "374aa9e8d3aadb70ebaf7c4e5f2249fbb207bbed366ea203dfba9ec347b341b4",
           "size_bytes": 976,
           "register_count": 13,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "Measurlogic-DTS-Modbus-Map-R23D-1.pdf"
           ]

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "WattNode",
   "range": "WND_WR_MB",
-  "updated_at": "2026-12-31T10:55:48+00:00",
+  "updated_at": "2026-12-31T11:29:20+00:00",
   "sources": [
     {
       "filename": "WND-Modbus-Register-List-FW33.xls",
@@ -18,7 +18,7 @@
       "sha256": "8e141af6b961f0a205277aafd30abde38299ac30663cf038210d8db83e05592f",
       "size_bytes": 1076,
       "register_count": 21,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "WND-Modbus-Register-List-FW33.xls"
       ],
@@ -28,7 +28,7 @@
           "sha256": "8e141af6b961f0a205277aafd30abde38299ac30663cf038210d8db83e05592f",
           "size_bytes": 1076,
           "register_count": 21,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "WND-Modbus-Register-List-FW33.xls"
           ]
@@ -42,7 +42,7 @@
       "sha256": "c1b08aca9f30f58621fdd7a901081f3da0f9841c1af215fe8a3ddcdfbd90431d",
       "size_bytes": 1370,
       "register_count": 21,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "WND-Modbus-Register-List-FW33.xls"
       ],
@@ -52,7 +52,7 @@
           "sha256": "c1b08aca9f30f58621fdd7a901081f3da0f9841c1af215fe8a3ddcdfbd90431d",
           "size_bytes": 1370,
           "register_count": 21,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "WND-Modbus-Register-List-FW33.xls"
           ]

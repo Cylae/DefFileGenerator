@@ -26,10 +26,10 @@ sources/
 
 ---
 
-## Archive Summary (629 Indexed Documents)
+## Archive Summary (633 Indexed Documents)
 
-- **Indexed source documents**: `629`
-- **Manufacturers covered**: `133`
+- **Indexed source documents**: `633`
+- **Manufacturers covered**: `135`
 - **Formats**: PDF, XLSX, XLS, CSV, HTML, MD
 - **Integrity**: 100% SHA-256 verified against `MANIFEST.json`
 
@@ -61,6 +61,7 @@ sources/
 | **AEberle** | [`README_DOC.md`](./AEberle/README_DOC.md) | Protocol | IL_PQI-DA-smart_Modbus_EN | [IL_PQI-DA-smart_Modbus_EN.pdf](./AEberle/IL_PQI-DA-smart_Modbus_EN.pdf) | See model manual | *Manufacturer reference* | `17e7fa1f1b9b...` |
 | **AEberle** | [`README_DOC.md`](./AEberle/README_DOC.md) | Protocol | IL_PQI-DE_Modbus_DE | [IL_PQI-DE_Modbus_DE.pdf](./AEberle/IL_PQI-DE_Modbus_DE.pdf) | See model manual | *Manufacturer reference* | `0f67ad5417c5...` |
 | **APsystems** | [`README_DOC.md`](./APsystems/README_DOC.md) | Protocol | SunSpec-Modbus_Rev3.0_2023-03-03 | [SunSpec-Modbus_Rev3.0_2023-03-03.pdf](./APsystems/SunSpec-Modbus_Rev3.0_2023-03-03.pdf) | See model manual | `INV_APsystems_Altenergy_Power_Generic.csv` | `99bc6714b81f...` |
+| **Accuenergy** | [`README_DOC.md`](./Accuenergy/README_DOC.md) | Protocol | Acuvim-II-V3-Modbus-Map | [Acuvim-II-V3-Modbus-Map.xlsx](./Accuenergy/Acuvim-II-V3-Modbus-Map.xlsx) | See model manual | `MET_Accuenergy_Acuvim_II_V3_Generic.csv` | `165e0979dc26...` |
 | **Acrel** | [`README_DOC.md`](./Acrel/README_DOC.md) | Protocol | DTSD1352-Manual | [DTSD1352-Manual.pdf](./Acrel/DTSD1352-Manual.pdf) | Modbus RTU (FC 03) | `MET_Acrel_DTSD1352_Generic.csv` | `c625318b4b99...` |
 | **AdvancedEnergy** | [`README_DOC.md`](./AdvancedEnergy/README_DOC.md) | Protocol | AE_Unified_SunSpec_Map_v1.1 | [AE_Unified_SunSpec_Map_v1.1.pdf](./AdvancedEnergy/AE_Unified_SunSpec_Map_v1.1.pdf) | See model manual | `INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv` | `f4a7f5f65e06...` |
 | **AdvancedEnergy** | [`README_DOC.md`](./AdvancedEnergy/README_DOC.md) | Protocol | sunspec_map | [sunspec_map.xml](./AdvancedEnergy/sunspec_map.xml) | See model manual | `INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv` | `97fd75b4ec3a...` |
@@ -99,6 +100,7 @@ sources/
 | **Cefem** | [`README_DOC.md`](./Cefem/README_DOC.md) | Protocol | Table Modbus Trio-Sun Trio-Top 2020_07_01 | [Table Modbus Trio-Sun Trio-Top 2020_07_01.pdf](./Cefem/Table%20Modbus%20Trio-Sun%20Trio-Top%202020_07_01.pdf) | See model manual | `INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv` | `42129d3f6901...` |
 | **Cefem** | [`README_DOC.md`](./Cefem/README_DOC.md) | Protocol | Table Modbus Trio-Sun Trio-Top 2020_07_01 | [Table Modbus Trio-Sun Trio-Top 2020_07_01.xlsx](./Cefem/Table%20Modbus%20Trio-Sun%20Trio-Top%202020_07_01.xlsx) | See model manual | `INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv` | `92449487fd15...` |
 | **Cefem** | [`README_DOC.md`](./Cefem/README_DOC.md) | Protocol | Table Modbus Trio-Sun Trio-Top 2022_05_03 | [Table Modbus Trio-Sun Trio-Top 2022_05_03.pdf](./Cefem/Table%20Modbus%20Trio-Sun%20Trio-Top%202022_05_03.pdf) | See model manual | `INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv` | `6b49e3db2d8a...` |
+| **ChauvinArnoux** | [`README_DOC.md`](./ChauvinArnoux/README_DOC.md) | Protocol | ULYS_MD100-M_Manual | [ULYS_MD100-M_Manual.pdf](./ChauvinArnoux/ULYS_MD100-M_Manual.pdf) | See model manual | `MET_ChauvinArnoux_ULYS_MD100_M_Generic.csv` | `d3499505f772...` |
 | **Chint** | [`README_DOC.md`](./Chint/README_DOC.md) | Protocol | Chint-100kW125kW_1500V-CPS | [Chint-100kW125kW_1500V-CPS.pdf](./Chint/Chint-100kW125kW_1500V-CPS.pdf) | Modbus RTU (FC 03, 04, 06, 16) | `INV_Chint_CPS_100_125K_Generic.csv` | `c4c34cea7404...` |
 | **Chint** | [`README_DOC.md`](./Chint/README_DOC.md) | Protocol | Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X | [Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf](./Chint/Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf) | Modbus RTU (FC 03, 04, 06, 16) | `INV_Chint_CPS_275K_12Boost_Generic.csv` | `65a73b624850...` |
 | **Chint** | [`README_DOC.md`](./Chint/README_DOC.md) | Protocol | Chint-50-60kW-Modbus-Map-Spec | [Chint-50-60kW-Modbus-Map-Spec.pdf](./Chint/Chint-50-60kW-Modbus-Map-Spec.pdf) | Modbus RTU (FC 03, 04, 06, 16) | `INV_Chint_CPS_50_60K_Generic.csv` | `82330bea650e...` |
@@ -158,6 +160,7 @@ sources/
 | **Emu** | [`README_DOC.md`](./Emu/README_DOC.md) | Protocol | Manual_Modbus-TCP-Interface_Professional_EN | [Manual_Modbus-TCP-Interface_Professional_EN.pdf](./Emu/Manual_Modbus-TCP-Interface_Professional_EN.pdf) | See model manual | `MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL_Generic.csv` | `508b53dc3c6e...` |
 | **Enerfox** | [`README_DOC.md`](./Enerfox/README_DOC.md) | Protocol | table-modbus-fxm-210-xxx | [table-modbus-fxm-210-xxx.pdf](./Enerfox/table-modbus-fxm-210-xxx.pdf) | See model manual | `MET_Enerfox_FXM-210-XXX_Generic.csv` | `b86faef26607...` |
 | **Finder** | [`README_DOC.md`](./Finder/README_DOC.md) | Protocol | Finder_7M24_7M38_Modbus | [Finder_7M24_7M38_Modbus.pdf](./Finder/Finder_7M24_7M38_Modbus.pdf) | See model manual | `MET_Finder_7M24_Generic.csv`<br>`MET_Finder_7M38_Generic.csv` | `7c7c1fb3c8e2...` |
+| **Finder** | [`README_DOC.md`](./Finder/README_DOC.md) | Protocol | PRT_Modbus_7E_64_68_78_86EN | [PRT_Modbus_7E_64_68_78_86EN.pdf](./Finder/PRT_Modbus_7E_64_68_78_86EN.pdf) | See model manual | `MET_Finder_7E_78_86_Generic.csv` | `2080406a3614...` |
 | **FoxESS** | [`README_DOC.md`](./FoxESS/README_DOC.md) | Protocol | EN-Mini-Qube-datasheet-V1.1-20250523-2 | [EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf](./FoxESS/EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf) | Modbus RTU (FC 03, 04, 06, 16) | *Manufacturer reference* | `82313f3005e1...` |
 | **FoxESS** | [`README_DOC.md`](./FoxESS/README_DOC.md) | Protocol | EN-V-VL-Series-User-Manual-V1.3 | [EN-V-VL-Series-User-Manual-V1.3.pdf](./FoxESS/EN-V-VL-Series-User-Manual-V1.3.pdf) | Modbus RTU (FC 03, 04, 06, 16) | *Manufacturer reference* | `f095aa9552d3...` |
 | **FoxESS** | [`README_DOC.md`](./FoxESS/README_DOC.md) | Protocol | FR-R-Series-Datasheet-4.20 | [FR-R-Series-Datasheet-4.20.pdf](./FoxESS/FR-R-Series-Datasheet-4.20.pdf) | Modbus RTU (FC 03, 04, 06, 16) | *Manufacturer reference* | `7386c63d3c15...` |
@@ -351,6 +354,7 @@ sources/
 | **MeierNT** | [`README_DOC.md`](./MeierNT/README_DOC.md) | Protocol | ADL-SR_ModBus-Registers_Customer_EN | [ADL-SR_ModBus-Registers_Customer_EN.pdf](./MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | See model manual | `SEN_MeierNT_ADL-SR_Generic.csv`<br>`SEN_MeierNT_MEIER_ADL-SR_Generic.csv` | `ac5d5e2661e7...` |
 | **MitsubishiElectric** | [`README_DOC.md`](./MitsubishiElectric/README_DOC.md) | Protocol | Mitsubishi_FR_E800_Communication_Manual | [Mitsubishi_FR_E800_Communication_Manual.pdf](./MitsubishiElectric/Mitsubishi_FR_E800_Communication_Manual.pdf) | See model manual | `OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv` | `b36cc84b3913...` |
 | **Morningstar** | [`README_DOC.md`](./Morningstar/README_DOC.md) | Protocol | Morningstar_SunSaver_MPPT_Modbus_v11_EN | [Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf](./Morningstar/Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf) | See model manual | `OTH_Morningstar_SunSaver_MPPT_Generic.csv` | `5fa76468db54...` |
+| **Morningstar** | [`README_DOC.md`](./Morningstar/README_DOC.md) | Protocol | TriStar_MPPT_Modbus_Specification | [TriStar_MPPT_Modbus_Specification.pdf](./Morningstar/TriStar_MPPT_Modbus_Specification.pdf) | See model manual | `OTH_Morningstar_TriStar_MPPT_Generic.csv` | `175cffda01cb...` |
 | **Moxa** | [`README_DOC.md`](./Moxa/README_DOC.md) | Protocol | Moxa_ioLogik_E1200_User_Manual | [Moxa_ioLogik_E1200_User_Manual.pdf](./Moxa/Moxa_ioLogik_E1200_User_Manual.pdf) | See model manual | `OTH_Moxa_ioLogik_E1210_Generic.csv`<br>`OTH_Moxa_ioLogik_E1212_Generic.csv`<br>`OTH_Moxa_ioLogik_E1213_Generic.csv`<br>*(+5 more)* | `eb88ec09f6ed...` |
 | **NIBE** | [`README_DOC.md`](./NIBE/README_DOC.md) | Protocol | NIBE_Modbus_S_Series_M12676EN | [NIBE_Modbus_S_Series_M12676EN.pdf](./NIBE/NIBE_Modbus_S_Series_M12676EN.pdf) | See model manual | `COM_NIBE_SMO_S40_Controller_Generic.csv`<br>`OTH_NIBE_F2040_HeatPump_Generic.csv`<br>`OTH_NIBE_S1155_S1255_HeatPump_Generic.csv` | `132820fb8384...` |
 | **ORNO** | [`README_DOC.md`](./ORNO/README_DOC.md) | Protocol | ORNO_OR-WE-514_515_Modbus | [ORNO_OR-WE-514_515_Modbus.pdf](./ORNO/ORNO_OR-WE-514_515_Modbus.pdf) | See model manual | `MET_ORNO_OR_WE_514_515_Generic.csv` | `6a9d42d0ea28...` |

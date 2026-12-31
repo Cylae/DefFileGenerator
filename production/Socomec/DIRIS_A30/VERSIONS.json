@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Socomec",
   "range": "DIRIS_A30",
-  "updated_at": "2026-12-31T10:55:34+00:00",
+  "updated_at": "2026-12-31T11:29:04+00:00",
   "sources": [
     {
       "filename": "DIRIS-A30_COMMUNICATION-TABLE_2018-01_CMT_EN.html",
@@ -18,7 +18,7 @@
       "sha256": "8937da74a0d919c87ccd6f3a2aa3fc383055b53d73c47bda280164cf29acc9f4",
       "size_bytes": 68845,
       "register_count": 1284,
-      "updated_at": "2026-12-31T10:55:34+00:00",
+      "updated_at": "2026-12-31T11:29:04+00:00",
       "sources": [
         "DIRIS-A30_COMMUNICATION-TABLE_2018-01_CMT_EN.html"
       ],
@@ -28,7 +28,7 @@
           "sha256": "8937da74a0d919c87ccd6f3a2aa3fc383055b53d73c47bda280164cf29acc9f4",
           "size_bytes": 68845,
           "register_count": 1284,
-          "updated_at": "2026-12-31T10:55:34+00:00",
+          "updated_at": "2026-12-31T11:29:04+00:00",
           "sources": [
             "DIRIS-A30_COMMUNICATION-TABLE_2018-01_CMT_EN.html"
           ]
@@ -42,7 +42,7 @@
       "sha256": "6766e5951df184f6b42a819841e7dcc45b1aa6b853bbb2876e73b5bf4f0de428",
       "size_bytes": 69240,
       "register_count": 1283,
-      "updated_at": "2026-12-31T10:55:34+00:00",
+      "updated_at": "2026-12-31T11:29:04+00:00",
       "sources": [
         "DIRIS-A30_COMMUNICATION-TABLE_2018-01_CMT_EN.html"
       ],
@@ -52,7 +52,7 @@
           "sha256": "6766e5951df184f6b42a819841e7dcc45b1aa6b853bbb2876e73b5bf4f0de428",
           "size_bytes": 69240,
           "register_count": 1283,
-          "updated_at": "2026-12-31T10:55:34+00:00",
+          "updated_at": "2026-12-31T11:29:04+00:00",
           "sources": [
             "DIRIS-A30_COMMUNICATION-TABLE_2018-01_CMT_EN.html"
           ]

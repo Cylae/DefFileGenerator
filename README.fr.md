@@ -1,10 +1,10 @@
 # DefFileGenerator — WebdynSunPM & WebdynSun Classic
 
-[English](README.md) · [Documentation bilingue](docs/index.md) · [Catalogue production (996 / 175)](production/README.md) · [Audit du catalogue](docs/catalog-audit.md)
+[English](README.md) · [Documentation bilingue](docs/index.md) · [Catalogue production (1 000 / 176)](production/README.md) · [Audit du catalogue](docs/catalog-audit.md)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Catalogue-996%20Couples%20%7C%20175%20Fabricants-0F766E?style=for-the-badge" alt="996 Couples / 175 Fabricants" />
-  <img src="https://img.shields.io/badge/Sources-629%20Docs%20Vérifiés%20(133%20Fabricants)-1D4ED8?style=for-the-badge" alt="629 Sources Vérifiées" />
+  <img src="https://img.shields.io/badge/Catalogue-1%20000%20Couples%20%7C%20176%20Fabricants-0F766E?style=for-the-badge" alt="1 000 Couples / 176 Fabricants" />
+  <img src="https://img.shields.io/badge/Sources-633%20Docs%20Vérifiés%20(135%20Fabricants)-1D4ED8?style=for-the-badge" alt="633 Sources Vérifiées" />
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=for-the-badge" alt="Version 0.5.0" />
   <img src="https://img.shields.io/badge/Licence-MIT-green?style=for-the-badge" alt="Licence MIT" />
@@ -19,12 +19,12 @@
 
 | Indicateur | Valeur vérifiée | Où consulter |
 |---|---|---|
-| **Définitions de production certifiées** | **996** couples CSV/INI (**1 992** fichiers · **223 190** lignes de données CSV) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
-| **Équipementiers couverts** | **175** fabricants | [`production/`](production/) |
-| **Sources constructeurs archivées** | **629** documents vérifiés SHA-256 sur **133** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
-| **Guides de traçabilité par fabricant** | **308** fichiers `README_DOC.md` (`133` dans `sources/` + `175` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
-| **Catalogue complémentaire (`catalog/`)** | **24** couples vérifiés (`Gill` + `IMT`) → **1 020** CSV / **1 013** INI / **130** variantes split-64 | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
-| **Illustrations de câblage terrain** | **21** planches CAD HD (`docs/images/`) + **1 020** PNG uniques par référence (`996` `production/` + `24` `catalog/`) | [`docs/wiring-guide.md`](docs/wiring-guide.md) · [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) |
+| **Définitions de production certifiées** | **1 000** couples CSV/INI (**2 000** fichiers · **223 307** lignes de données CSV) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
+| **Équipementiers couverts** | **176** fabricants | [`production/`](production/) |
+| **Sources constructeurs archivées** | **633** documents vérifiés SHA-256 sur **135** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
+| **Guides de traçabilité par fabricant** | **311** fichiers `README_DOC.md` (`135` dans `sources/` + `176` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
+| **Catalogue complémentaire (`catalog/`)** | **24** couples vérifiés (`Gill` + `IMT`) → **1 024** CSV / **1 017** INI / **130** variantes split-64 | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
+| **Illustrations de câblage terrain** | **21** planches CAD HD (`docs/images/`) + **1 024** PNG uniques par référence (`1 000` `production/` + `24` `catalog/`) | [`docs/wiring-guide.md`](docs/wiring-guide.md) · [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) |
 
 ---
 
@@ -41,13 +41,13 @@
 
 ---
 
-## 🏭 Familles d'équipements couvertes (`996` définitions)
+## 🏭 Familles d'équipements couvertes (`1 000` définitions)
 
 | Préfixe | Nombre | Familles & fabricants phares |
 |---|:---:|---|
 | **`INV`** (Onduleurs & Hybrides) | **437** | **SMA**, **Fronius**, **Huawei**, **Sungrow**, **ABB**, **Delta**, **SolarEdge**, **GoodWe**, **Solis**, **Growatt**, **Kaco**, **FoxESS**, **SolaX**, **Chint CPS**, **Ingeteam**, **Deye**, **Victron**, **SAJ**, **Kostal**, **SunSpec** |
-| **`MET`** (Compteurs & Analyseurs) | **205** | **Socomec** (`DIRIS A20/A30/A40`, `Digiware`), **Schneider**, **Carlo Gavazzi**, **Janitza**, **ABB**, **Legrand**, **Eastron** (`SDM630MCT`), **Bender** (`iso685`), **IME** (`Nemo 96HD`), **Hager**, **Kamstrup** (`MULTICAL 403/603/803`), **DENT**, **ORNO**, **Phoenix Contact**, **Shelly**, **Circutor**, **Siemens**, **Finder**, **go-e**, **Measurlogic**, **Rayleigh Instruments**, **Veris**, **WattNode** |
-| **`OTH`** (Bornes IRVE, PAC, Variateurs & E/S) | **162** | Bornes de recharge (**KEBA P30**, **go-eCharger**, **Ingeteam Rapid Fusion**, **ABB Terra AC**), Pompes à chaleur & ventilation (**Stiebel Eltron**, **NIBE**, **Systemair**), Variateurs (**ABB ACS580**, **Danfoss VLT**, **Mitsubishi FR-E800**), Régulateurs (**Morningstar**), Relais & E/S (**Advantech ADAM**, **Moxa ioLogik**, **Wago 750-362**, **Waveshare**) |
+| **`MET`** (Compteurs & Analyseurs) | **208** | **Socomec** (`DIRIS A20/A30/A40`, `Digiware`), **Schneider**, **Carlo Gavazzi**, **Janitza**, **ABB**, **Legrand**, **Eastron** (`SDM630MCT`), **Bender** (`iso685`), **IME** (`Nemo 96HD`), **Hager**, **Kamstrup** (`MULTICAL 403/603/803`), **DENT**, **ORNO**, **Phoenix Contact**, **Shelly**, **Circutor**, **Siemens**, **Finder**, **go-e**, **Accuenergy**, **ChauvinArnoux**, **Measurlogic**, **Rayleigh Instruments**, **Veris**, **WattNode** |
+| **`OTH`** (Bornes IRVE, PAC, Variateurs & E/S) | **163** | Bornes de recharge (**KEBA P30**, **go-eCharger**, **Ingeteam Rapid Fusion**, **ABB Terra AC**), Pompes à chaleur & ventilation (**Stiebel Eltron**, **NIBE**, **Systemair**), Variateurs (**ABB ACS580**, **Danfoss VLT**, **Mitsubishi FR-E800**), Régulateurs (**Morningstar**), Relais & E/S (**Advantech ADAM**, **Moxa ioLogik**, **Wago 750-362**, **Waveshare**) |
 | **`SEN`** (Capteurs & Météo) | **102** | Pyranomètres, stations météo & capteurs : **Kipp & Zonen** (`SMP10`, `RT1`, `DustIQ`), **Lufft** (`WS501_UMB`), **Vaisala** (`WXT530`), **Lambrecht** (`uSonic`), **E+E Elektronik** (`EE071`–`EE872`), **Apogee Instruments**, **Campbell Scientific**, **Comet**, **Elsner**, **Advantech** (`ADAM-6217`), **Hukseflux**, **DeltaOHM**, **Webdyn** |
 | **`COM`** (Passerelles & Contrôleurs) | **51** | Routeurs & passerelles : **Teltonika** (`RUT200`–`RUTX50`, `TRB140`–`TRB245`), **Victron GX**, **Sinapsi**, **Tbox**, **Siel** |
 | **`BAT`** (Stockage BESS) | **39** | Systèmes BESS C&I et utilitaires : **AlphaESS** (`SMILE T30`), **Dyness** (`DH100F`/`DH200F`/`DH200Y`), **Sigenergy** (`SigenStor`), **Mars Renewable**, **X7**, **Pixii** (`PowerShaper`), **Huawei LUNA**, **SunSpec Storage** |
@@ -74,7 +74,7 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
 
 - **Exécutable Windows autonome** : Télécharger `DefFileGenerator-vX.X.X-windows-x64.zip` depuis [GitHub Releases](https://github.com/Cylae/DefFileGenerator/releases), extraire l'archive et lancer `DefFileGenerator-GUI.exe` (ou `deffilegen.exe` en ligne de commande).
 - **Lanceur Windows rapide** : `scripts/launch_gui.bat` ou `python scripts/run_web.py --open`.
-- **Reconstruction déterministe du pack complet** (`1 020 CSV | 1 013 INI | 130 split64` dans `generated_definitions/webdyn-definitions.zip`) :
+- **Reconstruction déterministe du pack complet** (`1 024 CSV | 1 017 INI | 130 split64` dans `generated_definitions/webdyn-definitions.zip`) :
   ```sh
   python scripts/rebuild_definitions.py
   ```
@@ -105,8 +105,8 @@ Chaque dossier fabricant dispose de son propre **`README_DOC.md`** :
 
 - `DefFileGenerator/` — moteur principal, 28 moteurs fabricants, SunSpec, découverte, CLI, GUI & laboratoire virtuel (`virtual_lab`)
 - `web/` — serveur FastAPI Web Studio et interface statique (`web/static/`)
-- `production/` — **996** couples CSV/INI certifiés sur **175** fabricants + `README_DOC.md`
-- `sources/` — **629** documentations constructeurs archivées SHA-256 sur **133** fabricants + `README_DOC.md`
+- `production/` — **1 000** couples CSV/INI certifiés sur **176** fabricants + `README_DOC.md`
+- `sources/` — **633** documentations constructeurs archivées SHA-256 sur **135** fabricants + `README_DOC.md`
 - `catalog/` — **24** couples complémentaires (`Gill` + `IMT`)
 - `scripts/` & `tests/` — outillage CI/catalogue/câblage et plus de **5 330** tests automatisés
 - `docs/` — guides bilingues EN/FR et **21** planches CAD HD (`docs/images/`)

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "ABB",
   "range": "ACS580_Drive",
-  "updated_at": "2026-12-31T10:54:31+00:00",
+  "updated_at": "2026-12-31T11:27:46+00:00",
   "sources": [
     {
       "filename": "ABB_ACS580_Firmware_Manual.pdf",
@@ -18,7 +18,7 @@
       "sha256": "8dbaec944591196ecdf29ae2358b8cf785bcdb836fa7d19f513b2d0e73a70ee3",
       "size_bytes": 1212,
       "register_count": 25,
-      "updated_at": "2026-12-31T10:54:31+00:00",
+      "updated_at": "2026-12-31T11:27:46+00:00",
       "sources": [
         "ABB_ACS580_Firmware_Manual.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "8dbaec944591196ecdf29ae2358b8cf785bcdb836fa7d19f513b2d0e73a70ee3",
           "size_bytes": 1212,
           "register_count": 25,
-          "updated_at": "2026-12-31T10:54:31+00:00",
+          "updated_at": "2026-12-31T11:27:46+00:00",
           "sources": [
             "ABB_ACS580_Firmware_Manual.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "cce628d149412a98bcbc0f4cdde90f3a4aba295383f33b77cfe39ece0b44b6df",
       "size_bytes": 1524,
       "register_count": 25,
-      "updated_at": "2026-12-31T10:54:31+00:00",
+      "updated_at": "2026-12-31T11:27:46+00:00",
       "sources": [
         "ABB_ACS580_Firmware_Manual.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "cce628d149412a98bcbc0f4cdde90f3a4aba295383f33b77cfe39ece0b44b6df",
           "size_bytes": 1524,
           "register_count": 25,
-          "updated_at": "2026-12-31T10:54:31+00:00",
+          "updated_at": "2026-12-31T11:27:46+00:00",
           "sources": [
             "ABB_ACS580_Firmware_Manual.pdf"
           ]

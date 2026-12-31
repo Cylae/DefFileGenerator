@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Teltonika",
   "range": "TRB145",
-  "updated_at": "2026-12-31T10:55:01+00:00",
+  "updated_at": "2026-12-31T11:28:22+00:00",
   "sources": [
     {
       "filename": "Teltonika_TRB145_Monitoring_via_Modbus.html",
@@ -18,7 +18,7 @@
       "sha256": "812406d80b60531108222c640293247494bda2c14982e66667a819b42c5ce743",
       "size_bytes": 1071,
       "register_count": 19,
-      "updated_at": "2026-12-31T10:55:01+00:00",
+      "updated_at": "2026-12-31T11:28:22+00:00",
       "sources": [
         "Teltonika_TRB145_Monitoring_via_Modbus.html"
       ],
@@ -28,7 +28,7 @@
           "sha256": "812406d80b60531108222c640293247494bda2c14982e66667a819b42c5ce743",
           "size_bytes": 1071,
           "register_count": 19,
-          "updated_at": "2026-12-31T10:55:01+00:00",
+          "updated_at": "2026-12-31T11:28:22+00:00",
           "sources": [
             "Teltonika_TRB145_Monitoring_via_Modbus.html"
           ]
@@ -42,7 +42,7 @@
       "sha256": "db2f3a607f6e163bfe7212fd4715d7467d6fa6e17db6678466d82c1fac129b33",
       "size_bytes": 1481,
       "register_count": 19,
-      "updated_at": "2026-12-31T10:55:01+00:00",
+      "updated_at": "2026-12-31T11:28:22+00:00",
       "sources": [
         "Teltonika_TRB145_Monitoring_via_Modbus.html"
       ],
@@ -52,7 +52,7 @@
           "sha256": "db2f3a607f6e163bfe7212fd4715d7467d6fa6e17db6678466d82c1fac129b33",
           "size_bytes": 1481,
           "register_count": 19,
-          "updated_at": "2026-12-31T10:55:01+00:00",
+          "updated_at": "2026-12-31T11:28:22+00:00",
           "sources": [
             "Teltonika_TRB145_Monitoring_via_Modbus.html"
           ]

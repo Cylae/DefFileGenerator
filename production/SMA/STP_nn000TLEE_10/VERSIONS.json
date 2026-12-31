@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "STP_nn000TLEE_10",
-  "updated_at": "2026-12-31T10:55:45+00:00",
+  "updated_at": "2026-12-31T11:29:16+00:00",
   "sources": [
     {
       "filename": "SMA_Modbus-TI-en-22.xlsx",
@@ -18,7 +18,7 @@
       "sha256": "068b4aa72f3d09e14357db6dce186892ba8a1a7ddf10f71704c2a651588ecb55",
       "size_bytes": 8898,
       "register_count": 145,
-      "updated_at": "2026-12-31T10:55:45+00:00",
+      "updated_at": "2026-12-31T11:29:16+00:00",
       "sources": [
         "SMA_Modbus-TI-en-22.xlsx"
       ],
@@ -28,7 +28,7 @@
           "sha256": "068b4aa72f3d09e14357db6dce186892ba8a1a7ddf10f71704c2a651588ecb55",
           "size_bytes": 8898,
           "register_count": 145,
-          "updated_at": "2026-12-31T10:55:45+00:00",
+          "updated_at": "2026-12-31T11:29:16+00:00",
           "sources": [
             "SMA_Modbus-TI-en-22.xlsx"
           ]
@@ -42,7 +42,7 @@
       "sha256": "05f6a15870fd60381f56a310785d081712027c428a0730fcf7de457de6b5f393",
       "size_bytes": 10384,
       "register_count": 138,
-      "updated_at": "2026-12-31T10:55:45+00:00",
+      "updated_at": "2026-12-31T11:29:16+00:00",
       "sources": [
         "SMA_Modbus-TI-en-22.xlsx"
       ],
@@ -52,7 +52,7 @@
           "sha256": "05f6a15870fd60381f56a310785d081712027c428a0730fcf7de457de6b5f393",
           "size_bytes": 10384,
           "register_count": 138,
-          "updated_at": "2026-12-31T10:55:45+00:00",
+          "updated_at": "2026-12-31T11:29:16+00:00",
           "sources": [
             "SMA_Modbus-TI-en-22.xlsx"
           ]

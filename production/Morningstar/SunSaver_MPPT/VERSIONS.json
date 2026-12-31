@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Morningstar",
   "range": "SunSaver_MPPT",
-  "updated_at": "2026-12-31T10:55:48+00:00",
+  "updated_at": "2026-12-31T11:29:20+00:00",
   "sources": [
     {
       "filename": "Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf",
@@ -18,7 +18,7 @@
       "sha256": "fc79937b1ea5e1df3a3d1e02a0d7f497941d9293d2ea80c284f797793ffe77c1",
       "size_bytes": 677,
       "register_count": 14,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "fc79937b1ea5e1df3a3d1e02a0d7f497941d9293d2ea80c284f797793ffe77c1",
           "size_bytes": 677,
           "register_count": 14,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "e55a11cd3b205a37504b4d0a557085bf567a70ed38b2467f103bfdab8adc0f1c",
       "size_bytes": 982,
       "register_count": 14,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:20+00:00",
       "sources": [
         "Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "e55a11cd3b205a37504b4d0a557085bf567a70ed38b2467f103bfdab8adc0f1c",
           "size_bytes": 982,
           "register_count": 14,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:20+00:00",
           "sources": [
             "Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf"
           ]

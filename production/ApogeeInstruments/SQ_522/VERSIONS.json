@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "ApogeeInstruments",
   "range": "SQ_522",
-  "updated_at": "2026-12-31T10:55:48+00:00",
+  "updated_at": "2026-12-31T11:29:19+00:00",
   "sources": [
     {
       "filename": "SQ-522-manual.pdf",
@@ -18,7 +18,7 @@
       "sha256": "cd6bae938adf531cb775943ff4ecafc9a6bb3221fc72d6cb9bd8802768c355d9",
       "size_bytes": 307,
       "register_count": 6,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:19+00:00",
       "sources": [
         "SQ-522-manual.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "cd6bae938adf531cb775943ff4ecafc9a6bb3221fc72d6cb9bd8802768c355d9",
           "size_bytes": 307,
           "register_count": 6,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:19+00:00",
           "sources": [
             "SQ-522-manual.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "5f899bc599ef4e74a2deb934653ef6d7cc5304feb70b14cb10f319bd52f6096d",
       "size_bytes": 608,
       "register_count": 6,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:19+00:00",
       "sources": [
         "SQ-522-manual.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "5f899bc599ef4e74a2deb934653ef6d7cc5304feb70b14cb10f319bd52f6096d",
           "size_bytes": 608,
           "register_count": 6,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:19+00:00",
           "sources": [
             "SQ-522-manual.pdf"
           ]

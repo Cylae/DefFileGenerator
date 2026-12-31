@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Elsner",
   "range": "P03_3_Modbus_GPS",
-  "updated_at": "2026-12-31T10:55:48+00:00",
+  "updated_at": "2026-12-31T11:29:19+00:00",
   "sources": [
     {
       "filename": "Elsner_P03_3_Modbus_Manual2_0_EN.pdf",
@@ -18,7 +18,7 @@
       "sha256": "de315819c1625ad08be4c7fef5a52522f801789be9e6d22fa26d868bf307624f",
       "size_bytes": 681,
       "register_count": 16,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:19+00:00",
       "sources": [
         "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "de315819c1625ad08be4c7fef5a52522f801789be9e6d22fa26d868bf307624f",
           "size_bytes": 681,
           "register_count": 16,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:19+00:00",
           "sources": [
             "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "cc021cdd93773bb79dacf7c94839b3af576bc5177b6d6f47c258e25d6300d716",
       "size_bytes": 967,
       "register_count": 16,
-      "updated_at": "2026-12-31T10:55:48+00:00",
+      "updated_at": "2026-12-31T11:29:19+00:00",
       "sources": [
         "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "cc021cdd93773bb79dacf7c94839b3af576bc5177b6d6f47c258e25d6300d716",
           "size_bytes": 967,
           "register_count": 16,
-          "updated_at": "2026-12-31T10:55:48+00:00",
+          "updated_at": "2026-12-31T11:29:19+00:00",
           "sources": [
             "Elsner_P03_3_Modbus_Manual2_0_EN.pdf"
           ]

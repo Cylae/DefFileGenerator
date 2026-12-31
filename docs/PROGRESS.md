@@ -45,6 +45,10 @@
 
 ## Done (recent)
 
+- **2026-12-31 Autonomous Multi-Agent Swarm & 1,000-Definition Milestone (`996 -> 1,000`)**:
+  - Executed multi-agent Builder <-> Challenger orchestration (`Axis A/B Scouts`, `def-core-auditor`, `def-docs-ci-auditor`, `def-catalog-builder`, `def-remediation-builder`, `adversarial-qa` -> `VERDICT: PASS`).
+  - Added 4 certified profiles (`Accuenergy/Acuvim_II_V3`, `ChauvinArnoux/ULYS_MD100_M`, `Finder/7E_78_86`, `Morningstar/TriStar_MPPT`) bringing `production/` to **1,000** CSV/INI pairs (**2,000** files, **223,307** CSV rows, **176** manufacturers), `sources/` to **633** SHA-256 archived docs (**135** vendors), and `webdyn-definitions.zip` to **1,024 CSV | 1,017 INI | 130 split64**.
+  - Remediated `DFG-COMP-001`, `DFG-COMP-002` (`DefFileGenerator/core/compiler.py`), and `DFG-REGEN-001` (`scripts/regenerate_all_definitions.py`) with regression tests.
 - **2026-12-30 Full Catalog Regeneration & Waves 1–3 Global Expansion (`969 -> 996`)**:
   - Added permanent 5-stage regeneration plan (`docs/process/catalog-regeneration-and-sourcing-plan.md`) and `python scripts/dev_actions.py regenerate-all` (`d70082bff`).
   - Live-sourced & archived official manuals under `sources/` (`Elsner_P03_3_Modbus_Manual2_0_EN.pdf`, `Morningstar_SunSaver_MPPT_Modbus_v11_EN.pdf`, `RI-F400-C-COMM-V01.pdf`, `WND-Modbus-Register-List-FW33.xls`, `Victron_dbus_modbustcp_attributes_latest.csv` -> **629** SHA-256 archived docs across **133** vendors).
